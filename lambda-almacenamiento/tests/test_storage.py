@@ -240,5 +240,80 @@ class StorageTests(unittest.TestCase):
                     {**self.reading, "reported": {**self.state, **fields}}, None)
                 self.assertFalse(result["descartado"])
 
+
+    def test_two_cuts_in_same_second_have_distinct_keys(self):
+        first = self.laser_event({"cortes": 0}, {"cortes": 1})
+        second = self.laser_event({"cortes": 1}, {"cortes": 2})
+        a, = storage.event_records(first)
+        b, = storage.event_records(second)
+        self.assertEqual(a["tipo_ts"], "corte#2026-11-20T10:15:42Z#0000001")
+        self.assertEqual(b["tipo_ts"], "corte#2026-11-20T10:15:42Z#0000002")
+        self.assertNotEqual(a["tipo_ts"], b["tipo_ts"])
+
+    def test_aggregated_cuts_create_each_identifier_and_one_lockdown(self):
+        event = self.laser_event({"cortes": 10, "modo": "automatico"},
+                                 {"cortes": 12, "modo": "bloqueo", "seq": 8})
+        cuts = [r for r in storage.event_records(event) if r["tipo"] == "corte"]
+        self.assertEqual([r["cortes"] for r in cuts], [11, 12])
+        self.assertEqual([r["bloqueo"] for r in cuts], [False, True])
+        self.assertTrue(all(r["reconstruido"] and r["seq"] == 8 for r in cuts))
+
+    def test_large_increment_does_not_silently_drop_first_cuts(self):
+        event = self.laser_event({"cortes": 0}, {"cortes": 125})
+        result = storage.lambda_handler(event, None)
+        self.assertEqual(result["guardados"], 125)
+        items = [call.kwargs["Item"] for call in self.db.put_item.call_args_list]
+        self.assertEqual([int(i["cortes"]["N"]) for i in items], list(range(1, 126)))
+        self.assertEqual(len({i["tipo_ts"]["S"] for i in items}), 125)
+        self.assertTrue(result["claves_truncadas"])
+        self.assertEqual(len(result["claves"]), 50)  # limite solo del resumen
+
+    def test_delivery_retry_uses_same_keys_without_duplicate_rows(self):
+        rows = {}
+        def put(**args):
+            item = args["Item"]
+            rows[(item["thingName"]["S"], item["tipo_ts"]["S"])] = item
+        self.db.put_item.side_effect = put
+        event = self.laser_event({"cortes": 0}, {"cortes": 2})
+        storage.lambda_handler(event, None)
+        storage.lambda_handler(event, None)
+        self.assertEqual(len(rows), 2)
+
+    def test_two_readings_same_millisecond_use_seq_in_key(self):
+        keys = []
+        for seq in (1, 2):
+            message = {**self.reading, "reported": {**self.state, "seq": seq}}
+            result = storage.lambda_handler(message, None)
+            keys.extend(result["claves"])
+            self.assertEqual(self.db.put_item.call_args.kwargs["Item"]["seq"], {"N": str(seq)})
+        self.assertNotEqual(keys[0], keys[1])
+        self.assertTrue(keys[0].startswith("lectura#2026-11-20T10:15:42.123Z#"))
+        # Un reintento del mismo evento conserva la clave.
+        self.assertEqual(storage.lambda_handler(message, None)["claves"], [keys[-1]])
+
+    def test_invalid_seq_never_writes(self):
+        for seq in (-1, True, "2", 1.5, 18_446_744_073_709_551_616):
+            message = {**self.reading, "reported": {**self.state, "seq": seq}}
+            self.assertTrue(storage.lambda_handler(message, None)["descartado"])
+        self.db.put_item.assert_not_called()
+
+    def test_seq_uint64_max_is_preserved_exactly(self):
+        seq = 18_446_744_073_709_551_615
+        message = {**self.reading, "reported": {**self.state, "seq": seq}}
+        record, = storage.reading_records(message)
+        self.assertEqual(record["seq"], seq)
+        self.assertTrue(record["tipo_ts"].endswith(str(seq)))
+
+    def test_database_partial_failure_can_retry_all_cuts(self):
+        event = self.laser_event({"cortes": 0}, {"cortes": 3})
+        self.db.put_item.side_effect = [None, RuntimeError("timeout")]
+        with self.assertRaises(RuntimeError):
+            storage.lambda_handler(event, None)
+        self.db.put_item.side_effect = None
+        self.db.reset_mock()
+        self.assertEqual(storage.lambda_handler(event, None)["guardados"], 3)
+        self.assertEqual(self.db.put_item.call_count, 3)
+
+
 if __name__ == "__main__":
     unittest.main()

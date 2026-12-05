@@ -55,17 +55,31 @@ Las lecturas aceptan también `laser` (`encendido`/`apagado`), `barrera`
 compatibilidad con el firmware anterior. Booleanos y decimales no son contadores.
 
 Un cambio de `laser` crea `laser#<fecha>` con `anterior` y `origen`.
-Un incremento de `cortes` crea `corte#<fecha>` con el contador, el estado disponible
-de modo/puerta/alarma y `bloqueo`: verdadero únicamente al pasar a bloqueo
-en ese documento. Un corte mientras ya estaba en bloqueo lleva `bloqueo: false`.
-Un reinicio del contador, un latido y el primer contador sin anterior no crean cortes.
-Un atributo conocido inválido descarta todo el mensaje antes de cualquier escritura.
+Un incremento de `cortes` genera una fila por cada número pendiente:
+`corte#<fecha UTC>#0000012`. Dos cortes del mismo segundo tienen claves distintas.
+Todos los números se procesan con un iterador; no se descartan los primeros si el
+salto supera 50. El resumen de respuesta muestra como máximo 50 claves y agrega
+`claves_truncadas: true`; `guardados` cuenta todas las escrituras realizadas.
 
-Los eventos usan la clave de la guía, con resolución de segundos. Dos eventos del
-mismo tipo y Thing en el mismo segundo comparten clave y `PutItem` puede sobrescribirlos.
-Asimismo, el Shadow conserva estados: varios cortes acumulados sin red pueden llegar
-como un único incremento. Esta implementación no garantiza un registro por cada corte
-offline; la integridad debe medirse por contador y sesión, no inferirse del total de filas.
+Cada fila incluye `cortes`, `bloqueo`, `reconstruido` y los estados disponibles.
+En un grupo, la hora y los estados corresponden al documento agregado y `bloqueo`
+se atribuye solo al último corte si hubo transición. No se recuperan horas individuales.
+Un reinicio, un latido y el primer valor sin contador anterior no crean cortes.
+Los reintentos del mismo evento conservan las claves; un error de escritura se propaga.
+
+`seq` es un uint64 opcional para compatibilidad con el firmware previo. El nuevo
+firmware lo publica desde 1 y solo avanza tras un envío aceptado por el transporte.
+La clave de lectura con seq es `lectura#<fecha UTC ms>#<seq de 20 digitos>`; sin seq
+se conserva la clave anterior. Las reglas SQL existentes transportan el reported
+completo, por lo que no requieren una selección adicional de `seq`.
+
+Para consultas por rango, el límite superior debe incluir el sufijo: por ejemplo,
+`BETWEEN 'lectura#<desde>' AND 'lectura#<hasta>~'`, o usar intervalos semiabiertos.
+Los prefijos `begins_with(tipo_ts, 'corte#2026-12')` siguen funcionando.
+El cruce por identificador se realiza por Thing y sesión de arranque con
+`tools/validar_integridad_final.py`. No confundir el retorno MQTT con entrega durable.
+Probar el mayor salto esperado: un incremento extraordinario puede exceder el
+timeout de Lambda y requiere revisar/reprocesar el mensaje fallido.
 
 Los ejemplos `04_corte_bloqueo.json`, `05_corte_manual.json`, `06_laser_apagado.json`
 y `07_barrera_invalida.json` permiten probar el código en Lambda. Para uso real,

@@ -4,6 +4,7 @@ Entradas: tipo=lectura (reported, ts en ms) o tipo=cambio (anterior/actual,
 ts en segundos), ambas con thingName. Credenciales mediante el rol de Lambda.
 """
 import json
+from itertools import chain
 import logging
 import os
 import re
@@ -49,6 +50,7 @@ FIELDS = {
     "origen": one_of("voz", "edge", "nube", "inicio"),
     "alarma": one_of("encendida", "apagada"),
     "uptime_s": int_between(0, 10_000_000_000),
+    "seq": int_between(0, 18_446_744_073_709_551_615),
     "rssi": int_between(-120, 0),
     "laser": one_of("encendido", "apagado"),
     "barrera": one_of("libre", "cortada", "inactiva"),
@@ -105,10 +107,13 @@ def reading_records(message):
     thing = validate_thing(message.get("thingName"))
     record = base_record(thing, "lectura", validate_ts(message.get("ts")), millis=True)
     record.update(clean(message.get("reported")))
+    if "seq" in record:
+        # Dos publicaciones en el mismo milisegundo siguen siendo filas distintas.
+        record["tipo_ts"] += "#{:020d}".format(record["seq"])
     return [record]
 
 
-def event_records(message):
+def event_records(message, stream=False):
     thing = validate_thing(message.get("thingName"))
     epoch = validate_ts(message.get("ts"))
     if not isinstance(message.get("anterior"), dict):
@@ -130,17 +135,29 @@ def event_records(message):
         if "modo" in now:
             record["modo"] = now["modo"]
         records.append(record)
-    if "cortes" in before and "cortes" in now and now["cortes"] > before["cortes"]:
+    # Toda validacion termina antes de construir el iterador o escribir una fila.
+    # El camino Lambda no materializa el salto completo en memoria ni descarta
+    # arbitrariamente cortes anteriores cuando el incremento supera 50.
+    cuts = iter_cut_records(thing, epoch, before, now)
+    result = chain(records, cuts)
+    return result if stream else list(result)
+
+
+def iter_cut_records(thing, epoch, before, now):
+    if "cortes" not in before or "cortes" not in now:
+        return
+    first, last = before["cortes"] + 1, now["cortes"]
+    locked = now.get("modo") == "bloqueo" and before.get("modo") != "bloqueo"
+    for number in range(first, last + 1):
         record = base_record(thing, "corte", epoch, millis=False)
-        record.update({
-            "cortes": now["cortes"],
-            "bloqueo": now.get("modo") == "bloqueo" and before.get("modo") != "bloqueo",
-        })
-        for key in ("modo", "puerta", "alarma"):
+        record["tipo_ts"] += "#{:07d}".format(number)
+        record.update({"cortes": number,
+                       "bloqueo": locked and number == last,
+                       "reconstruido": last - first + 1 > 1})
+        for key in ("modo", "puerta", "alarma", "origen", "seq"):
             if key in now:
                 record[key] = now[key]
-        records.append(record)
-    return records
+        yield record
 
 
 def log(event, **fields):
@@ -154,15 +171,21 @@ def lambda_handler(event, context):
         if event.get("tipo") == "lectura":
             records = reading_records(event)
         elif event.get("tipo") == "cambio":
-            records = event_records(event)
+            records = event_records(event, stream=True)
         else:
             raise InvalidMessage("tipo desconocido: {!r}".format(event.get("tipo")))
     except InvalidMessage as error:
         log("descartado", motivo=str(error), mensaje=event)
         return {"guardados": 0, "descartado": True, "motivo": str(error)}
+    count, keys = 0, []
     for record in records:
         item = {key: serializer.serialize(value) for key, value in record.items()}
         dynamodb.put_item(TableName=TABLE, Item=item)
-        log("guardado", thing=record["thingName"], tipo_ts=record["tipo_ts"])
-    return {"guardados": len(records), "descartado": False,
-            "claves": [record["tipo_ts"] for record in records]}
+        log("guardado", thing=record["thingName"], tipo_ts=record["tipo_ts"], seq=record.get("seq"))
+        count += 1
+        if len(keys) < 50:
+            keys.append(record["tipo_ts"])
+    result = {"guardados": count, "descartado": False, "claves": keys}
+    if count > len(keys):
+        result["claves_truncadas"] = True  # solo el resumen; se escribieron TODAS las filas
+    return result
