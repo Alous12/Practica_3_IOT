@@ -11,6 +11,9 @@
  *   · "automatico" : se permite el cierre automático;
  *   · "bloqueo"    : se permite el cierre automático (modo de máxima seguridad).
  * Cualquier otro valor se ignora.
+ *
+ * El modo lo cambia el Shadow (voz o Nube) con applyDesired() y, solo hacia "bloqueo",
+ * una regla local con lockdown() (corte de la barrera láser, LaserTripRule).
  */
 class OperatingMode : public Setting {
  public:
@@ -23,6 +26,13 @@ class OperatingMode : public Setting {
 
   /** true si el modo permite cerrar la puerta automáticamente ("automatico" o "bloqueo"). */
   bool autoLockEnabled() const;
+
+  /**
+   * Pasa a "bloqueo" por una regla local del Edge (RF21), sin pasar por el Shadow.
+   * Devuelve true si cambió (no estaba ya en bloqueo). La regla que lo llama debe
+   * limpiar desired.modo para que una orden anterior no deshaga el bloqueo.
+   */
+  bool lockdown();
 
  private:
   // Apunta a una constante MODE_*, nunca al búfer JSON (se libera tras el delta).

@@ -16,7 +16,11 @@ try {
         @{ Source = 'test/luciana/test_edge.cpp'; Extra = @('src/app/SmartObject.cpp', 'src/rules/AutoLockRule.cpp') },
         @{ Source = 'test/luciana/test_alarm.cpp'; Includes = @('-I', 'test/luciana/alarm_stubs');
            Extra = @('src/app/SmartObject.cpp', 'src/settings/OperatingMode.cpp',
-                     'src/rules/AutoLockRule.cpp', 'src/rules/AlarmRule.cpp') }
+                     'src/rules/AutoLockRule.cpp', 'src/rules/AlarmRule.cpp') },
+        @{ Source = 'test/alejandro/test_laser.cpp'; Includes = @('-I', 'test/luciana/alarm_stubs');
+           Extra = @('src/app/SmartObject.cpp', 'src/settings/OperatingMode.cpp',
+                     'src/settings/IntSetting.cpp', 'src/actuators/LaserEmitter.cpp',
+                     'src/sensors/BeamSensor.cpp', 'src/rules/LaserTripRule.cpp') }
     )
     foreach ($case in $tests) {
         $binaryPath = [IO.Path]::ChangeExtension($case.Source, '.exe')

@@ -59,14 +59,17 @@ Practica_3_IOT/
 │   ├── main.cpp              crea los objetos, muestra el código de vinculación y ejecuta el loop
 │   ├── core/                 interfaces Sensor, Actuator, Setting, ControlRule y ShadowPort
 │   ├── sensors/PirSensor     HC-SR501 (RF1)
+│   ├── sensors/BeamSensor    módulo LDR, receptor de la barrera láser (PF, RF20)
 │   ├── actuators/DoorLock    servo SG90 como cerradura (RF3)
 │   ├── actuators/Buzzer      buzzer como alarma (P4)
+│   ├── actuators/LaserEmitter láser KY-008, emisor de la barrera (PF, RF22)
 │   ├── settings/             OperatingMode e IntSetting: modo y parámetros (P4, RF14)
-│   ├── rules/                AutoLockRule y AlarmRule: reglas del Edge (P4, RF13)
+│   ├── rules/                AutoLockRule, AlarmRule y LaserTripRule: reglas del Edge (P4 RF13, PF RF21)
 │   ├── app/SmartObject       reportes, reparto del delta y evaluación de reglas (RF2, RF3)
 │   └── net/                  WifiConnection, ShadowClient (MQTT/TLS), TimeSync (NTP)
 ├── test/luciana/             pruebas C++ de SmartObject, reglas del Edge y alarma con dobles de hardware
 ├── test/ruben/               prueba C++ del filtro del PIR y la calibración del servo
+├── test/alejandro/           prueba C++ del láser, OperatingMode::lockdown() y tamaño del reporte
 ├── tools/prueba_hardware/    banco de pruebas en la placa: PIR + servo sin WiFi (RNF2, calibración)
 ├── tools/mockups-rf15/       fuente de los mockups de los reportes (RF15) y sus datos ilustrativos
 ├── lambda/                   Lambda vigilante-skill: backend de la skill (Python 3.13, ASK SDK)

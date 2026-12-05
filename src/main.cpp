@@ -7,11 +7,14 @@
 #include <esp_system.h>
 #include "actuators/Buzzer.h"
 #include "actuators/DoorLock.h"
+#include "actuators/LaserEmitter.h"
 #include "app/SmartObject.h"
 #include "config.h"
+#include "sensors/BeamSensor.h"
 #include "sensors/PirSensor.h"
 #include "rules/AlarmRule.h"
 #include "rules/AutoLockRule.h"
+#include "rules/LaserTripRule.h"
 #include "settings/IntSetting.h"
 #include "settings/OperatingMode.h"
 
@@ -19,10 +22,26 @@
 #error "Seleccione un entorno de platformio.ini."
 #endif
 
+// Hardware y parámetros: no dependen del transporte (local o AWS).
+namespace {
+PirSensor pir(PIR_PIN, PIR_WARMUP_MS);
+DoorLock door(SERVO_PIN, SERVO_ANGLE_CLOSED, SERVO_ANGLE_OPEN, SERVO_SETTLE_MS);
+Buzzer buzzer(BUZZER_PIN);
+LaserEmitter laser(LASER_PIN);
+BeamSensor beam(BEAM_PIN, laser);
+OperatingMode mode;
+IntSetting maxDetections(KEY_MAX_DETECTIONS, DEFAULT_MAX_DETECTIONS,
+                         MAX_DETECTIONS_MIN, MAX_DETECTIONS_MAX);
+IntSetting windowMinutes(KEY_WINDOW_MIN, DEFAULT_WINDOW_MIN,
+                         WINDOW_MINUTES_MIN, WINDOW_MINUTES_MAX);
+}  // namespace
+
 #if FIRMWARE_LOCAL_TEST
 namespace {
 /** Transporte de diagnóstico LOCAL: JSON por USB; no representa AWS (RF2/RF3).
- * a/c generan un delta de prueba, solo tras una orden explícita del operador.
+ * Cada letra genera un delta de prueba, solo tras una orden explícita del operador:
+ *   a/c = abrir/cerrar la puerta; l = encender/apagar el láser;
+ *   u = modo automático; n = modo manual.
  */
 class LocalShadowPort : public ShadowPort {
  public:
@@ -45,10 +64,15 @@ class LocalShadowPort : public ShadowPort {
   void loop() {
     // Una orden por iteración para no acumular trabajo bloqueante.
     if (!Serial.available()) return;
-    const char command = Serial.read();
-    if (command != 'a' && command != 'c') return;
     JsonDocument doc;
-    doc[KEY_DOOR] = command == 'a' ? DOOR_OPEN : DOOR_CLOSED;
+    switch (Serial.read()) {
+      case 'a': doc[KEY_DOOR] = DOOR_OPEN; break;
+      case 'c': doc[KEY_DOOR] = DOOR_CLOSED; break;
+      case 'l': doc[KEY_LASER] = laser.isOn() ? LASER_OFF : LASER_ON; break;
+      case 'u': doc[KEY_MODE] = MODE_AUTO; break;
+      case 'n': doc[KEY_MODE] = MODE_MANUAL; break;
+      default: return;  // otras letras y saltos de línea se ignoran
+    }
     if (delta_) delta_(doc.as<JsonObjectConst>());
   }
  private:
@@ -85,34 +109,32 @@ AwsShadowPort channel;
 #endif
 
 namespace {
-PirSensor pir(PIR_PIN, PIR_WARMUP_MS);
-DoorLock door(SERVO_PIN, SERVO_ANGLE_CLOSED, SERVO_ANGLE_OPEN, SERVO_SETTLE_MS);
-Buzzer buzzer(BUZZER_PIN);
-OperatingMode mode;
-IntSetting maxDetections(KEY_MAX_DETECTIONS, DEFAULT_MAX_DETECTIONS,
-                         MAX_DETECTIONS_MIN, MAX_DETECTIONS_MAX);
-IntSetting windowMinutes(KEY_WINDOW_MIN, DEFAULT_WINDOW_MIN,
-                         WINDOW_MINUTES_MIN, WINDOW_MINUTES_MAX);
 SmartObject smartObject(channel, REPORT_MIN_GAP_MS, REPORT_PERIOD_MS);
 AutoLockRule autoLock(pir, door);
+LaserTripRule laserTrip(beam, mode, door, buzzer);
 AlarmRule alarmRule(pir, buzzer);
-}
+}  // namespace
 
 void setup() {
   Serial.begin(SERIAL_BAUD);
   delay(200);
   Serial.printf("\n[Vigilante] Reinicio: %d\n", static_cast<int>(esp_reset_reason()));
   smartObject.addSensor(&pir);
+  smartObject.addSensor(&beam);
   smartObject.addActuator(&door);
   smartObject.addActuator(&buzzer);
+  smartObject.addActuator(&laser);
   smartObject.addSetting(&mode);
   smartObject.addSetting(&maxDetections);
   smartObject.addSetting(&windowMinutes);
   smartObject.addRule(&autoLock);
+  // Antes de AlarmRule: el corte enciende la alarma y AlarmRule solo cuenta sus 30 s.
+  smartObject.addRule(&laserTrip);
   smartObject.addRule(&alarmRule);
   smartObject.begin();
 #if FIRMWARE_LOCAL_TEST
-  Serial.println("[LOCAL] Sin AWS ni Alexa. a=abrir; c=cerrar. PIR: esperar 60 s.");
+  Serial.println("[LOCAL] Sin AWS ni Alexa. a=abrir; c=cerrar; l=láser; u=automático; "
+                 "n=manual. PIR: esperar 60 s.");
   channel.begin();
 #else
   // El código de vinculación (parte numérica del Thing) es lo que el usuario le dice a
@@ -120,7 +142,7 @@ void setup() {
   const char *code = strncmp(THING_NAME, THING_PREFIX, strlen(THING_PREFIX)) == 0
                          ? THING_NAME + strlen(THING_PREFIX) : THING_NAME;
   Serial.println("==============================================");
-  Serial.println(" Vigilante Inteligente (PIR + cerradura servo)");
+  Serial.println(" Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)");
   Serial.printf(" Thing:                  %s\n", THING_NAME);
   Serial.printf(" Código de vinculación:  %s\n", code);
   Serial.println("==============================================");

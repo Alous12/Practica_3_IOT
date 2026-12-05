@@ -30,6 +30,26 @@
 #define ALARM_BEEP_MS         500UL     // pitido intermitente: 500 ms sí, 500 ms no
 #define ALARM_MAX_MS          30000UL   // la alarma se apaga sola tras 30 s (AlarmRule)
 
+// ---------- Barrera láser (KY-008 + módulo LDR) ----------
+// Láser KY-008 (actuador): S -> GPIO 32, "-" -> GND, el pin del medio queda libre.
+// Módulo LDR con LM393 (sensor): VCC -> 3V3 (no 5 V), GND -> GND, DO -> GPIO 34 (sin divisor).
+#define LASER_PIN             32         // S del KY-008 (el pin del medio queda libre)
+#define BEAM_PIN              34         // DO del módulo LDR (solo entrada; el módulo trae pull-up)
+#define BEAM_RECEIVED_LEVEL   LOW        // el LM393 baja DO cuando la LDR recibe el láser
+#define BEAM_DEBOUNCE_MS      30UL       // un corte debe durar al menos esto
+#define BEAM_SETTLE_MS        200UL      // tras encender el láser, ignorar la LDR este tiempo
+#define LASER_DEFAULT_ON      1          // al encender el ESP32 la barrera arranca armada
+
+#define KEY_LASER             "laser"         // "encendido" | "apagado"  (desired y reported)
+#define LASER_ON              "encendido"
+#define LASER_OFF             "apagado"
+#define KEY_BEAM              "barrera"       // "libre" | "cortada" | "inactiva"  (reported)
+#define BEAM_CLEAR            "libre"
+#define BEAM_CUT              "cortada"
+#define BEAM_IDLE             "inactiva"
+#define KEY_CUTS              "cortes"        // int, cortes desde el encendido  (reported)
+#define KEY_LAST_CUT          "ultimo_corte"  // epoch s UTC, 0 = sin hora  (reported)
+
 // ---------- Device Shadow ----------
 #define MQTT_PORT             8883
 #define MQTT_BUFFER_SIZE      3072  // get/accepted trae desired+reported+delta+metadata (>256 B)

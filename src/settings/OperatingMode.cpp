@@ -39,3 +39,12 @@ void OperatingMode::report(JsonObject reported) const { reported[KEY_MODE] = val
 bool OperatingMode::autoLockEnabled() const {
   return strcmp(value_, MODE_AUTO) == 0 || strcmp(value_, MODE_LOCKDOWN) == 0;
 }
+
+bool OperatingMode::lockdown() {
+  if (strcmp(value_, MODE_LOCKDOWN) == 0) {
+    return false;  // ya estaba en bloqueo
+  }
+  value_ = MODE_LOCKDOWN;
+  Serial.println("[Modo] bloqueo por la barrera");
+  return true;
+}

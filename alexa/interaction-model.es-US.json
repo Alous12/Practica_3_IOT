@@ -259,6 +259,41 @@
             "está activa la alarma",
             "la alarma está sonando"
           ]
+        },
+        {
+          "name": "EncenderLaserIntent",
+          "slots": [],
+          "samples": [
+            "enciende el láser",
+            "activa el láser",
+            "prende el láser",
+            "arma la barrera",
+            "activa la barrera láser",
+            "enciende la barrera"
+          ]
+        },
+        {
+          "name": "ApagarLaserIntent",
+          "slots": [],
+          "samples": [
+            "apaga el láser",
+            "desactiva el láser",
+            "desarma la barrera",
+            "apaga la barrera",
+            "desactiva la barrera láser"
+          ]
+        },
+        {
+          "name": "EstadoBarreraIntent",
+          "slots": [],
+          "samples": [
+            "cómo está la barrera",
+            "estado de la barrera",
+            "está encendido el láser",
+            "está cortado el láser",
+            "alguien cruzó el láser",
+            "cuántas veces se cortó el láser"
+          ]
         }
       ],
       "types": [
