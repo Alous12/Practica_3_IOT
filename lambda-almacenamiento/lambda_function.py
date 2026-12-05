@@ -50,6 +50,10 @@ FIELDS = {
     "alarma": one_of("encendida", "apagada"),
     "uptime_s": int_between(0, 10_000_000_000),
     "rssi": int_between(-120, 0),
+    "laser": one_of("encendido", "apagado"),
+    "barrera": one_of("libre", "cortada", "inactiva"),
+    "cortes": int_between(0, 10_000_000),
+    "ultimo_corte": int_between(0, 4_102_444_800),
 }
 REQUIRED = ("movimiento", "detecciones", "puerta")
 
@@ -113,7 +117,7 @@ def event_records(message):
     now = clean(message.get("actual"))
     origin = now.get("origen")
     records = []
-    for key in ("puerta", "modo", "alarma"):
+    for key in ("puerta", "modo", "alarma", "laser"):
         if key in now and key in before and now[key] != before[key]:
             record = base_record(thing, key, epoch, millis=False)
             record.update({key: now[key], "anterior": before[key]})
@@ -125,6 +129,16 @@ def event_records(message):
         record.update({"detecciones": now["detecciones"], "puerta": now["puerta"]})
         if "modo" in now:
             record["modo"] = now["modo"]
+        records.append(record)
+    if "cortes" in before and "cortes" in now and now["cortes"] > before["cortes"]:
+        record = base_record(thing, "corte", epoch, millis=False)
+        record.update({
+            "cortes": now["cortes"],
+            "bloqueo": now.get("modo") == "bloqueo" and before.get("modo") != "bloqueo",
+        })
+        for key in ("modo", "puerta", "alarma"):
+            if key in now:
+                record[key] = now[key]
         records.append(record)
     return records
 

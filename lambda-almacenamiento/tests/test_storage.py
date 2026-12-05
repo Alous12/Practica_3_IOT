@@ -149,5 +149,96 @@ class StorageTests(unittest.TestCase):
                 self.assertEqual(self.db.put_item.call_args.kwargs["Item"]["alarma"], {"S": alarm})
 
 
+
+    def laser_event(self, before, now):
+        return {"tipo": "cambio", "thingName": "vigilante-123456", "ts": 1795169742,
+                "anterior": {**self.state, **before}, "actual": {**self.state, **now}}
+
+    def test_reading_preserves_all_laser_fields(self):
+        fields = {"laser": "encendido", "barrera": "libre", "cortes": 2,
+                  "ultimo_corte": 1795169740}
+        result = storage.lambda_handler({**self.reading, "reported": {**self.state, **fields}}, None)
+        self.assertEqual(result["guardados"], 1)
+        item = self.db.put_item.call_args.kwargs["Item"]
+        self.assertEqual(item["laser"], {"S": "encendido"})
+        self.assertEqual(item["barrera"], {"S": "libre"})
+        self.assertEqual(item["cortes"], {"N": "2"})
+        self.assertEqual(item["ultimo_corte"], {"N": "1795169740"})
+
+    def test_laser_changes_retain_previous_state_and_origin(self):
+        for before, now in (("encendido", "apagado"), ("apagado", "encendido")):
+            with self.subTest(laser=now):
+                self.db.reset_mock()
+                event = self.laser_event({"laser": before}, {"laser": now, "origen": "voz"})
+                result = storage.lambda_handler(event, None)
+                self.assertEqual(result["claves"], ["laser#2026-11-20T10:15:42Z"])
+                item = self.db.put_item.call_args.kwargs["Item"]
+                self.assertEqual(item["laser"], {"S": now})
+                self.assertEqual(item["anterior"], {"S": before})
+                self.assertEqual(item["origen"], {"S": "voz"})
+
+    def test_new_cut_that_enters_lockdown(self):
+        event = self.laser_event(
+            {"cortes": 0, "modo": "automatico", "puerta": "abierta", "alarma": "apagada"},
+            {"cortes": 1, "modo": "bloqueo", "puerta": "cerrada", "alarma": "encendida"})
+        records = storage.event_records(event)
+        self.assertEqual([r["tipo"] for r in records], ["puerta", "modo", "alarma", "corte"])
+        self.assertEqual(records[-1]["cortes"], 1)
+        self.assertIs(records[-1]["bloqueo"], True)
+        result = storage.lambda_handler(event, None)
+        self.assertEqual(result["guardados"], 4)
+        item = self.db.put_item.call_args_list[-1].kwargs["Item"]
+        self.assertEqual(item["bloqueo"], {"BOOL": True})
+        for key, value in (("modo", "bloqueo"), ("puerta", "cerrada"), ("alarma", "encendida")):
+            self.assertEqual(item[key], {"S": value})
+
+    def test_cut_in_manual_and_already_locked_does_not_mark_new_lockdown(self):
+        for mode in ("manual", "bloqueo"):
+            with self.subTest(mode=mode):
+                event = self.laser_event({"cortes": 2, "modo": mode}, {"cortes": 3, "modo": mode})
+                record, = storage.event_records(event)
+                self.assertEqual(record["tipo"], "corte")
+                self.assertIs(record["bloqueo"], False)
+                self.assertEqual(record["cortes"], 3)
+
+    def test_cut_heartbeat_restart_and_first_value_are_not_events(self):
+        for before, now in ((3, 3), (3, 0), (None, 1)):
+            with self.subTest(before=before, now=now):
+                event = self.laser_event({"cortes": before}, {"cortes": now})
+                self.assertEqual(storage.lambda_handler(event, None)["guardados"], 0)
+        self.db.put_item.assert_not_called()
+
+    def test_invalid_laser_fields_discard_whole_message_before_writing(self):
+        invalid = (("laser", "Encendido"), ("barrera", "rota"), ("cortes", -1),
+                   ("cortes", True), ("cortes", 1.5), ("cortes", 10_000_001),
+                   ("ultimo_corte", -1), ("ultimo_corte", True),
+                   ("ultimo_corte", 4_102_444_801))
+        for key, value in invalid:
+            for kind in ("lectura", "cambio", "anterior_invalido"):
+                with self.subTest(key=key, value=value, kind=kind):
+                    if kind == "lectura":
+                        message = {**self.reading, "reported": {**self.state, key: value}}
+                    elif kind == "cambio":
+                        message = self.laser_event({"puerta": "abierta"}, {key: value})
+                    else:
+                        message = self.laser_event({key: value}, {})
+                    self.assertTrue(storage.lambda_handler(message, None)["descartado"])
+        self.db.put_item.assert_not_called()
+
+    def test_laser_fields_are_optional_for_previous_firmware(self):
+        self.assertEqual(storage.lambda_handler(self.reading, None)["guardados"], 1)
+        item = self.db.put_item.call_args.kwargs["Item"]
+        for key in ("laser", "barrera", "cortes", "ultimo_corte"):
+            self.assertNotIn(key, item)
+
+    def test_laser_field_boundaries(self):
+        for beam in ("libre", "cortada", "inactiva"):
+            for count, epoch in ((0, 0), (10_000_000, 4_102_444_800)):
+                fields = {"laser": "apagado", "barrera": beam,
+                          "cortes": count, "ultimo_corte": epoch}
+                result = storage.lambda_handler(
+                    {**self.reading, "reported": {**self.state, **fields}}, None)
+                self.assertFalse(result["descartado"])
+
 if __name__ == "__main__":
     unittest.main()

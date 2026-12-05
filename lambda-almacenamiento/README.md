@@ -14,7 +14,7 @@ Valida, enriquece y guarda en DynamoDB las lecturas y los eventos del objeto int
 | Regla de AWS IoT | Tópico | Mensaje que recibe |
 |---|---|---|
 | [`vigilante_lecturas`](../aws/iot-rules/vigilante_lecturas.sql) | `$aws/things/+/shadow/update/accepted` | `tipo: "lectura"`, `thingName`, `ts` (ms) y `reported` |
-| [`vigilante_eventos`](../aws/iot-rules/vigilante_eventos.sql) | `$aws/things/+/shadow/update/documents` | `tipo: "cambio"`, `thingName`, `ts` (s), `anterior` y `actual`; solo si cambió `puerta`, `modo` o `alarma`, o si subió `detecciones` |
+| [`vigilante_eventos`](../aws/iot-rules/vigilante_eventos.sql) | `$aws/things/+/shadow/update/documents` | `tipo: "cambio"`, `thingName`, `ts` (s), `anterior` y `actual`; solo si cambió `puerta`, `modo` o `alarma`, o si subió `detecciones` o `cortes`, o cambió `laser` |
 
 ## Qué hace
 
@@ -46,3 +46,28 @@ python -m pytest -v lambda-almacenamiento/tests    # desde la raíz del reposito
 ```
 
 Reemplazan el cliente de DynamoDB por un doble: no necesitan cuenta de AWS ni credenciales, solo `boto3` y `pytest`.
+
+## Barrera láser (Proyecto Final)
+
+Las lecturas aceptan también `laser` (`encendido`/`apagado`), `barrera`
+(`libre`/`cortada`/`inactiva`), `cortes` (entero 0–10 000 000) y
+`ultimo_corte` (epoch UTC 0–4 102 444 800). Son opcionales para conservar
+compatibilidad con el firmware anterior. Booleanos y decimales no son contadores.
+
+Un cambio de `laser` crea `laser#<fecha>` con `anterior` y `origen`.
+Un incremento de `cortes` crea `corte#<fecha>` con el contador, el estado disponible
+de modo/puerta/alarma y `bloqueo`: verdadero únicamente al pasar a bloqueo
+en ese documento. Un corte mientras ya estaba en bloqueo lleva `bloqueo: false`.
+Un reinicio del contador, un latido y el primer contador sin anterior no crean cortes.
+Un atributo conocido inválido descarta todo el mensaje antes de cualquier escritura.
+
+Los eventos usan la clave de la guía, con resolución de segundos. Dos eventos del
+mismo tipo y Thing en el mismo segundo comparten clave y `PutItem` puede sobrescribirlos.
+Asimismo, el Shadow conserva estados: varios cortes acumulados sin red pueden llegar
+como un único incremento. Esta implementación no garantiza un registro por cada corte
+offline; la integridad debe medirse por contador y sesión, no inferirse del total de filas.
+
+Los ejemplos `04_corte_bloqueo.json`, `05_corte_manual.json`, `06_laser_apagado.json`
+y `07_barrera_invalida.json` permiten probar el código en Lambda. Para uso real,
+Alejandro debe desplegar la Lambda y comprobar la regla `vigilante_eventos` según
+la guía; estos cambios locales no modifican la cuenta AWS ni los permisos.

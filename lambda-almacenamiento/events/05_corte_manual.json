@@ -1,0 +1,29 @@
+{
+  "tipo": "cambio",
+  "thingName": "vigilante-654321",
+  "ts": 1795169742,
+  "anterior": {
+    "movimiento": false,
+    "detecciones": 5,
+    "puerta": "abierta",
+    "modo": "manual",
+    "alarma": "apagada",
+    "laser": "encendido",
+    "barrera": "libre",
+    "cortes": 0,
+    "ultimo_corte": 0,
+    "origen": "inicio"
+  },
+  "actual": {
+    "movimiento": false,
+    "detecciones": 5,
+    "puerta": "abierta",
+    "modo": "manual",
+    "alarma": "apagada",
+    "laser": "encendido",
+    "barrera": "cortada",
+    "cortes": 1,
+    "ultimo_corte": 0,
+    "origen": "inicio"
+  }
+}
