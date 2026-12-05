@@ -24,7 +24,9 @@ try {
         @{ Source = 'test/luciana/test_laser_trip.cpp'; NoHardware = $true;
            Includes = @('-I', 'test/luciana/laser_stubs', '-I', 'test/luciana/alarm_stubs');
            Extra = @('src/app/SmartObject.cpp', 'src/settings/OperatingMode.cpp',
-                     'src/settings/IntSetting.cpp', 'src/rules/LaserTripRule.cpp') }
+                     'src/settings/IntSetting.cpp', 'src/rules/LaserTripRule.cpp') },
+        @{ Source = 'test/alejandro/test_portal.cpp'; NoHardware = $true;
+           Extra = @('src/input/HoldButton.cpp') }
     )
     foreach ($case in $tests) {
         $binaryPath = [IO.Path]::ChangeExtension($case.Source, '.exe')

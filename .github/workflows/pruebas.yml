@@ -107,6 +107,10 @@ jobs:
               src/app/SmartObject.cpp src/settings/OperatingMode.cpp \
               src/settings/IntSetting.cpp src/rules/LaserTripRule.cpp -o test_laser
           ./test_laser
+          # Pulsador de reapertura del portal cautivo (RF16): lógica pura, sin WiFiManager.
+          g++ -std=c++17 -Wall -Wextra $INC test/alejandro/test_portal.cpp \
+              src/input/HoldButton.cpp -o test_portal
+          ./test_portal
 
       - name: Compilar el banco de pruebas del hardware
         run: pio run -d tools/prueba_hardware

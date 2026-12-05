@@ -13,7 +13,9 @@
 // ---------- Pines (ESP32 DOIT DevKit V1) ----------
 #define PIR_PIN               27   // salida digital del HC-SR501 (3.3 V)
 #define SERVO_PIN             25   // señal PWM del servo SG90 (se movió de GPIO 13 durante el diagnóstico)
-#define BUZZER_PIN            26   // señal del buzzer (alarma); suelto: a través de 220 Ω
+#define BUZZER_PIN            26   // base del transistor NPN del buzzer (2N2222, 1 kΩ en la base)
+#define PORTAL_BUTTON_PIN     33   // pulsador de reapertura del portal, a GND (pull-up interno)
+#define STATUS_LED_PIN        2    // LED azul de la placa: estado de la red (ver WifiPortal)
 
 // ---------- Sensor PIR (HC-SR501) ----------
 // El HC-SR501 necesita ~60 s tras energizarse para estabilizarse.
@@ -105,6 +107,17 @@
 // ---------- Reconexión ----------
 #define WIFI_RETRY_MS         5000UL
 #define MQTT_RETRY_MS         5000UL
+
+// ---------- Portal cautivo (RF16, WiFiManager) ----------
+// Sin credenciales guardadas, o si la red guardada no responde al encender, el ESP32 abre
+// su propio punto de acceso "Vigilante-<código>" con un portal para elegir la red.
+// Mantener el pulsador PORTAL_BUTTON_PIN al encender lo vuelve a abrir sin reprogramar.
+#define PORTAL_AP_PREFIX      "Vigilante-"   // + código de vinculación (parte numérica del Thing)
+#define PORTAL_HOLD_MS        3000UL         // pulsador mantenido al encender para abrir el portal
+#define PORTAL_TIMEOUT_S      180            // el portal se cierra solo si hay red guardada
+#define PORTAL_CONNECT_TIMEOUT_S 10          // intento con la red guardada antes de abrir el portal
+#define STATUS_LED_PORTAL_MS  150UL          // LED parpadea rápido: portal abierto
+#define STATUS_LED_OFFLINE_MS 1000UL         // LED parpadea lento: sin red; fijo: conectado
 
 // ---------- Hora (NTP) para sellar la última detección ----------
 #define NTP_SERVER_1          "pool.ntp.org"

@@ -66,7 +66,8 @@ Practica_3_IOT/
 │   ├── settings/             OperatingMode e IntSetting: modo y parámetros (P4, RF14)
 │   ├── rules/                AutoLockRule, AlarmRule y LaserTripRule: reglas del Edge (P4 RF13, PF RF21)
 │   ├── app/SmartObject       reportes, reparto del delta y evaluación de reglas (RF2, RF3)
-│   └── net/                  WifiConnection, ShadowClient (MQTT/TLS), TimeSync (NTP)
+│   ├── input/HoldButton      pulsador de reapertura del portal cautivo (PF, RF16)
+│   └── net/                  WifiPortal (portal cautivo, WiFiManager), ShadowClient (MQTT/TLS), TimeSync (NTP)
 ├── test/luciana/             pruebas C++ de SmartObject, reglas del Edge y alarma con dobles de hardware
 ├── test/ruben/               prueba C++ del filtro del PIR y la calibración del servo
 ├── test/alejandro/           prueba C++ del láser, OperatingMode::lockdown() y tamaño del reporte
@@ -92,18 +93,19 @@ Practica_3_IOT/
 
 ### 1. Objeto inteligente (ESP32 DOIT DevKit V1)
 
-1. Copiar `include/secrets.example.h` como `include/secrets.h` y completar el WiFi (2.4 GHz), el endpoint, el nombre del Thing (`vigilante-<código>`) y los tres certificados.
+1. Copiar `include/secrets.example.h` como `include/secrets.h` y completar la contraseña del portal (`PORTAL_AP_PASSWORD`), el endpoint, el nombre del Thing (`vigilante-<código>`) y los tres certificados. La red WiFi no va en el archivo: se elige en el portal cautivo (paso 5).
 2. Abrir esta carpeta en VS Code con PlatformIO.
 3. Elegir el entorno y cargar. Mientras se carga, desconectar el servo, el PIR y el buzzer; si se queda en `Connecting....`, mantener presionado **BOOT**.
 
 | Entorno | Para qué | Comando |
 |---|---|---|
-| `esp32dev-aws` (predeterminado) | **Demo**: WiFi + MQTT/TLS + Device Shadow | `pio run -e esp32dev-aws -t upload` |
-| `esp32dev` | Diagnóstico local por USB, sin AWS (`a` = abrir, `c` = cerrar) | `pio run -e esp32dev -t upload` |
+| `esp32dev-aws` (predeterminado) | **Demo**: WiFi con portal cautivo + MQTT/TLS + Device Shadow | `pio run -e esp32dev-aws -t upload` |
+| `esp32dev` | Diagnóstico local por USB, sin AWS (`a`/`c` = abrir/cerrar, `l` = láser, `u`/`n` = modo automático/manual) | `pio run -e esp32dev -t upload` |
 
 4. Monitor serie a 115200 baudios: `pio device monitor`. Al arrancar se muestra el **código de vinculación** del dispositivo.
+5. **Red WiFi (portal cautivo, RF16).** La primera vez, o si la red guardada no responde, el ESP32 abre la red `Vigilante-<código>` (LED azul parpadeando rápido). Conectarse desde el teléfono con `PORTAL_AP_PASSWORD`, abrir `192.168.4.1`, elegir la red de 2,4 GHz y guardar. La red queda guardada en el ESP32. Para cambiarla, mantener el pulsador del GPIO 33 apretado 3 s al encender (o al pulsar EN).
 
-Conexiones: PIR OUT → **GPIO 27**, servo (señal) → **GPIO 25**, buzzer (+) → **GPIO 26**. El PIR y el servo se alimentan con un **porta pilas de 4 × AA (6 V)** por los rieles de la protoboard; el negativo de las pilas y la pata − del buzzer se unen al **GND del ESP32** (tierra común), y el ESP32 se alimenta por USB desde la computadora. Si el buzzer es pasivo, poner `BUZZER_ACTIVE 0` en `config.h`. Ver [`docs/anexos/p4/circuito.png`](docs/anexos/p4/circuito.png) y la vista isométrica [`docs/anexos/p4/circuito-3d.svg`](docs/anexos/p4/circuito-3d.svg).
+Conexiones: PIR OUT → **GPIO 27**, servo (señal) → **GPIO 25**, buzzer → transistor NPN con la base en el **GPIO 26** (1 kΩ), láser KY-008 S → **GPIO 32**, LDR DO → **GPIO 34** (LDR a 3V3), pulsador del portal → **GPIO 33** y GND. El PIR y el servo se alimentan con un **porta pilas de 4 × AA (6 V)** por los rieles de la protoboard; el negativo de las pilas y la pata − del buzzer se unen al **GND del ESP32** (tierra común), y el ESP32 se alimenta por USB desde la computadora. Si el buzzer es pasivo, poner `BUZZER_ACTIVE 0` en `config.h`. Ver [`docs/anexos/p4/circuito.png`](docs/anexos/p4/circuito.png) y la vista isométrica [`docs/anexos/p4/circuito-3d.svg`](docs/anexos/p4/circuito-3d.svg).
 
 ### 2. AWS (región `us-east-2`)
 
@@ -137,7 +139,7 @@ cd ..;  lambda\.venv\Scripts\python -m pytest -v lambda-almacenamiento/tests   #
 powershell -ExecutionPolicy Bypass -File test/luciana/run.ps1
 ```
 
-GitHub Actions ([`.github/workflows/pruebas.yml`](.github/workflows/pruebas.yml)) ejecuta en cada push y pull request las pruebas de las tres Lambdas, compila los dos entornos del firmware y el banco de pruebas del hardware, y ejecuta las cuatro pruebas C++ del objeto inteligente.
+GitHub Actions ([`.github/workflows/pruebas.yml`](.github/workflows/pruebas.yml)) ejecuta en cada push y pull request las pruebas de las tres Lambdas, compila los dos entornos del firmware y el banco de pruebas del hardware, y ejecuta las pruebas C++ del objeto inteligente (firmware, Edge, alarma, barrera láser y pulsador del portal).
 
 ## Frases de ejemplo
 
