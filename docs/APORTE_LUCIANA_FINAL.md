@@ -19,14 +19,14 @@ sin Internet; la Nube almacena el estado comunicado por el dispositivo.
 | `laser` | texto: `encendido`, `apagado` | Sí | Sí | Habilita o deshabilita el emisor; inicialmente encendido |
 | `barrera` | texto: `libre`, `cortada`, `inactiva` | No | Sí | Estado validado por el receptor; inactiva cuando el emisor está apagado |
 | `cortes` | entero no negativo | No | Sí | Número de flancos libre → cortada desde el arranque |
+| `seq` | entero uint64, desde 1 por arranque | No | Sí | Identificador de publicación; un envío fallido conserva el número para el reintento |
 | `ultimo_corte` | entero, epoch UTC en segundos | No | Sí | Hora del último flanco; 0 si no se dispone de hora válida |
 
 El contrato del sensor exige 30 ms de nivel estable y una espera de 200 ms después
 de encender el láser. `cutStarted()` dura un ciclo. La lectura, el filtro y el
-conteo son responsabilidad de `BeamSensor` (Rubén). En la revisión utilizada para
-este aporte, `BeamSensor.cpp` conserva un esqueleto que reporta `inactiva`;
-por eso la validación de Luciana usa un doble que entrega flancos ya aceptados.
-La detección física de cortes no se considera implementada por estas pruebas.
+conteo están implementados en `BeamSensor` por Rubén desde el commit `6fbfc74`.
+La suite de Luciana usa un doble para aislar su regla; eso no reemplaza la prueba
+específica del sensor ni la calibración de la LDR y las mediciones físicas.
 
 | Modo antes del corte | Con láser activo y flanco válido | Con láser apagado |
 |---|---|---|
@@ -123,11 +123,28 @@ La limpieza pendiente se libera cuando `publishUpdate()` devuelve éxito. En el
 transporte actual ese retorno corresponde al envío MQTT, no a una confirmación
 del servicio mediante `update/accepted`; las pruebas no prueban entrega durable.
 
-La clave de eventos de la guía tiene precisión de segundos: dos eventos del mismo
-tipo y Thing en el mismo segundo pueden sobrescribirse. Además, varios cortes sin
-conexión pueden sincronizarse como un solo salto del contador. Por tanto, disponer
-de `cortes` permite detectar huecos, pero no garantiza conservar un registro por
-cada corte. El identificador debe interpretarse junto con Thing y sesión de arranque.
+La clave de cortes ahora es `corte#<fecha UTC>#<numero de 7 digitos>`.
+Cada entero entre el contador anterior +1 y el actual genera una fila, aunque
+varios cortes lleguen juntos. Los incrementos se recorren con un iterador; el
+límite de 50 se aplica solo a las claves de muestra devueltas por la Lambda.
+Se evitó el truncamiento de los cortes antiguos del ejemplo del plan.
+Los reintentos del mismo mensaje usan las mismas claves. Si hay error de DynamoDB,
+se propaga para permitir el reintento; no se devuelve éxito tras un fallo parcial.
+
+Un grupo reconstruido lleva `reconstruido: true`. Comparte la hora y el estado final
+del reporte; no recupera las horas individuales. `bloqueo` solo se atribuye al último
+número del grupo si el documento cambió a bloqueo, conforme al plan. Esa atribución
+es una convención y no prueba cuál corte causó físicamente la transición.
+Una sesión debe tener un contador anterior conocido: el primer valor sin anterior
+y una disminución por reinicio no se inventan como cortes nuevos.
+
+Las lecturas nuevas conservan `seq` y usan `lectura#<fecha UTC ms>#<seq de 20 digitos>`.
+Se evita que dos reportes en el mismo milisegundo se sobrescriban. `seq` reinicia a 1
+al arrancar: los cruces se separan por Thing y sesión. El éxito de MQTT no garantiza
+entrega durable: el cruce con DynamoDB sigue siendo obligatorio. Los demás tipos de
+evento, por ejemplo `laser#`, mantienen su clave anterior y su resolución temporal.
+Un salto extraordinariamente grande aún puede agotar el tiempo de Lambda; se debe
+ensayar el peor incremento previsto y revisar los reintentos antes del Deploy.
 
 ## Pruebas y validaciones
 
@@ -136,7 +153,8 @@ cada corte. El identificador debe interpretarse junto con Thing y sesión de arr
 Se ejecutaron las seis suites de `test/luciana/run.ps1`: firmware, hardware de
 Rubén, cierre Edge, alarma, integración láser de Alejandro y regla láser de Luciana.
 Pasaron las seis. Se ejecutaron también las pruebas de almacenamiento:
-20 pruebas y 52 subcasos aprobados con DynamoDB simulado.
+28 pruebas de almacenamiento y 4 del cruce por identificador aprobadas;
+52 subcasos de validación. DynamoDB está simulado en las pruebas de almacenamiento.
 
 También compilaron correctamente `esp32dev` y `esp32dev-aws` con PlatformIO;
 el segundo utilizó exclusivamente la plantilla de secretos en una copia de
@@ -172,7 +190,7 @@ La compilación no equivale a una prueba física ni a una integración con AWS.
 | LU-L05 | Automático, cortar WiFi, cruzar, reconectar; 10 repeticiones si se mide tiempo | Bloqueo local conservado; origen Edge al volver | No verificado |
 | LU-L06 | Encender/apagar láser por voz; 10 repeticiones por orden | Media y máximo; máximo ≤ 3 s | No verificado |
 | LU-L07 | Enviar `barrera: rota` a la Lambda desplegada | Log descartado y ninguna escritura | No verificado |
-| LU-L08 | Operación integrada ≥ 30 min | Sin reinicios; registros visibles en reportes | No verificado |
+| LU-L08 | Operación integrada ≥ 60 min, según el plan final | Sin reinicios; registros visibles en reportes | No verificado |
 
 Luciana coordina el registro y el cruce; cada integrante obtiene las evidencias
 de su componente. Para tiempos se conserva cada muestra, se calcula la media
@@ -190,7 +208,28 @@ Las evidencias de la Práctica 4 no sustituyen las de la nueva barrera.
 La lógica y la validación de almacenamiento pasan las pruebas locales descritas.
 Quedan explícitamente sin verificar los tiempos físicos, la calibración, la
 integridad en DynamoDB y el comportamiento integrado con Alexa y reportes.
-El siguiente ensayo físico requiere que el sensor de Rubén deje de ser un
-esqueleto, el firmware esté cargado y Alejandro haya desplegado el almacenamiento.
+El siguiente ensayo físico requiere el firmware actualizado con `seq` cargado,
+la LDR calibrada y el almacenamiento corregido desplegado por Alejandro.
 Los indicadores reales y su análisis para la decisión del usuario corresponden
 a la sección de reportes de Rubén.
+
+## Coordinación según el plan del 5 de diciembre
+
+Mediciones: martes **8 de diciembre de 2026**; revisión cruzada y congelamiento
+del repositorio: miércoles **9 a las 22:00**, hora de Bolivia. Son hitos del plan,
+no evidencia de actividades ya realizadas.
+
+Luciana reúne monitor serie y exportaciones de la misma sesión, ejecuta el cruce
+con `tools/validar_integridad_final.py`, coordina reconexión y alarma sin red,
+obtiene la captura LU-03 y consolida la tabla RF19 en `INFORME_FINAL.md`.
+Las plantillas ampliadas están en `anexos/final/lu-plan-mediciones-final.csv`.
+
+```powershell
+python tools/validar_integridad_final.py --serial monitor.txt --dynamodb historico.csv --thing vigilante-123456 --sesion ensayo-20261208-01 --salida cruce.json
+```
+
+Se debe exportar una única cohorte por arranque, con columnas `thingName`, `tipo`
+(o `tipo_ts`), `seq` y `cortes`. La herramienta informa los identificadores
+faltantes, inesperados y duplicados. No acepta reportes sin `seq`, un archivo sin
+publicaciones exitosas o secuencias decrecientes. El código de salida es 1 si hay
+discrepancias; un cruce completo de archivos no acredita por sí solo la medición física.
