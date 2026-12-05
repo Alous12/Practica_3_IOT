@@ -20,11 +20,16 @@ try {
         @{ Source = 'test/alejandro/test_laser.cpp'; Includes = @('-I', 'test/luciana/alarm_stubs');
            Extra = @('src/app/SmartObject.cpp', 'src/settings/OperatingMode.cpp',
                      'src/settings/IntSetting.cpp', 'src/actuators/LaserEmitter.cpp',
-                     'src/sensors/BeamSensor.cpp', 'src/rules/LaserTripRule.cpp') }
+                     'src/sensors/BeamSensor.cpp', 'src/rules/LaserTripRule.cpp') },
+        @{ Source = 'test/luciana/test_laser_trip.cpp'; NoHardware = $true;
+           Includes = @('-I', 'test/luciana/laser_stubs', '-I', 'test/luciana/alarm_stubs');
+           Extra = @('src/app/SmartObject.cpp', 'src/settings/OperatingMode.cpp',
+                     'src/settings/IntSetting.cpp', 'src/rules/LaserTripRule.cpp') }
     )
     foreach ($case in $tests) {
         $binaryPath = [IO.Path]::ChangeExtension($case.Source, '.exe')
-        & g++ @($case.Includes) @commonArgs $case.Source @hardwareSources @($case.Extra) -o $binaryPath
+        $caseHardware = if ($case.NoHardware) { @() } else { $hardwareSources }
+        & g++ @($case.Includes) @commonArgs $case.Source @caseHardware @($case.Extra) -o $binaryPath
         if ($LASTEXITCODE -ne 0) { throw "No compilo $($case.Source)" }
         & (Join-Path $projectPath $binaryPath)
         if ($LASTEXITCODE -ne 0) { throw "Fallo $($case.Source)" }

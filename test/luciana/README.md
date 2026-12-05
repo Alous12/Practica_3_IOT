@@ -12,3 +12,17 @@ Ejecutar el binario. Se comprueban calentamiento, conteo por flanco, temporizado
 con desborde, comandos inválidos, PWM de 700 ms, evento, latido, confirmación,
 reintento y reporte al reconectar el transporte simulado. No incluir los stubs
 en src/ ni cargar el binario de pruebas al ESP32.
+
+## Regla de la barrera láser (Proyecto Final)
+
+`./test/luciana/run.ps1` ejecuta también `test_laser_trip.cpp`. Para usar otra
+instalación de ArduinoJson: `./test/luciana/run.ps1 -ArduinoJsonPath <ruta-src>`.
+La nueva suite compila SmartObject, OperatingMode, IntSetting y LaserTripRule
+reales con dobles de BeamSensor, DoorLock y Buzzer. Los dobles `laser_stubs/`
+van antes de `alarm_stubs/` y `src/`; no se compilan fuentes físicas junto a ellos.
+Prueba el contrato del flanco validado, no el filtrado físico de la LDR.
+
+Comprueba manual/automático/bloqueo, rearme, temporizador no renovado, acción sin
+red, delta viejo protegido incluso después de un envío fallido, limpieza de los
+cuatro atributos, conservación de otras limpiezas y ajustes independientes.
+La documentación y el plan físico están en `docs/APORTE_LUCIANA_FINAL.md`.
