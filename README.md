@@ -1,15 +1,16 @@
-# Vigilante Inteligente — Prácticas 3 y 4 (SIS-234)
+# Vigilante Inteligente — Prácticas 3 y 4 y Proyecto Final (SIS-234)
 
 Objeto inteligente que vigila un objeto valioso con un **sensor PIR HC-SR501**, controla la **cerradura de la puerta con un servo SG90** y da la **alarma con un buzzer**. Se integra con **Alexa** a través de **AWS Lambda**, **Amazon DynamoDB** y el **Device Shadow de AWS IoT Core** (MQTT sobre TLS). Alexa nunca habla directamente con el dispositivo: todo pasa por el Shadow. Cada usuario de Alexa vincula su propio dispositivo con un código de 6 dígitos.
 
 | Informe | Contenido |
 |---|---|
+| [`docs/INFORME_FINAL.md`](docs/INFORME_FINAL.md) | **Proyecto Final**: barrera láser, portal cautivo (WiFiManager), reportes con datos reales y atención de las observaciones de la P4 |
 | [`docs/INFORME_P4.md`](docs/INFORME_P4.md) | **Práctica 4**: buzzer como alarma, modos de operación, reglas en el Edge y en la Nube, reglas de AWS IoT, histórico en DynamoDB y mockups de reportes |
 | [`docs/INFORME_P3.md`](docs/INFORME_P3.md) | **Práctica 3** (base): PIR, servo, Device Shadow, skill de Alexa y vinculación usuario ↔ Thing |
 
 Evidencias: [`docs/anexos/`](docs/anexos/) (Práctica 3) y [`docs/anexos/p4/`](docs/anexos/p4/) (Práctica 4).
 
-Reportes (RF15): dashboards de las tres pantallas en [`docs/dashboards/`](docs/dashboards/) (`mockup-*.png`), descritos en el informe (§2.11); su fuente está en [`tools/mockups-rf15/`](tools/mockups-rf15/).
+Reportes del Proyecto Final (RF17, RF18): dashboard con datos reales en [`reportes/`](reportes/), que lee el histórico solo a través de la Lambda de solo lectura [`lambda-reportes/`](lambda-reportes/). Los mockups de la P4 (RF15) siguen en [`docs/dashboards/`](docs/dashboards/) y su fuente en [`tools/mockups-rf15/`](tools/mockups-rf15/).
 
 ## Qué agregó la Práctica 4
 
@@ -83,10 +84,12 @@ Practica_3_IOT/
 ├── lambda-almacenamiento/    (P4) Lambda vigilante-almacenamiento: valida y guarda lecturas y
 │                             cambios en vigilante_historico
 ├── lambda-logica/            (P4) Lambda vigilante-logica: regla de la Nube (RF13)
+├── lambda-reportes/          (PF) Lambda vigilante-reportes: solo Query sobre el histórico (RF18)
+├── reportes/                 (PF) dashboard estático con filtros por Thing y fecha (RF17)
 ├── alexa/interaction-model.es-US.json   modelo de interacción (JSON Editor de la consola)
 ├── aws/                      política de IoT, políticas de los roles de las Lambdas y tablas de DynamoDB
 │   └── iot-rules/            (P4) SQL de las reglas vigilante_lecturas, _eventos y _deteccion
-└── docs/                     informes de las prácticas 3 y 4, y anexos (con los mockups de RF15)
+└── docs/                     informes de las prácticas 3 y 4 y del Proyecto Final, y anexos
 ```
 
 ## Puesta en marcha
@@ -115,6 +118,7 @@ Conexiones: PIR OUT → **GPIO 27**, servo (señal) → **GPIO 25**, buzzer → 
 | `vigilante-almacenamiento` y `vigilante-logica` | Pegar el `lambda_function.py` de cada carpeta en el editor de la consola y pulsar *Deploy*. `vigilante-logica` necesita `IOT_ENDPOINT` |
 | Tablas | `vigilante_vinculaciones` y `vigilante_historico` con TTL en `expira`: definiciones en [`aws/`](aws/) |
 | Reglas | Las tres de [`aws/iot-rules/`](aws/iot-rules/), cada una con su acción Lambda |
+| `vigilante-reportes` (PF) | Pegar [`lambda-reportes/lambda_function.py`](lambda-reportes/lambda_function.py), rol con [`politica-rol.json`](lambda-reportes/politica-rol.json) y Function URL con CORS: pasos en [`lambda-reportes/README.md`](lambda-reportes/README.md). El dashboard se abre según [`reportes/README.md`](reportes/README.md) |
 
 ### 3. Alexa
 
@@ -131,15 +135,16 @@ No necesitan cuenta de AWS ni hardware: usan dobles en memoria.
 cd lambda
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python -m pytest -v                                  # skill y contratos (144)
+.\.venv\Scripts\python -m pytest -v                                  # skill y contratos (169)
 cd ..\lambda-logica;  ..\lambda\.venv\Scripts\python -m pytest -v    # regla de la Nube (15)
-cd ..;  lambda\.venv\Scripts\python -m pytest -v lambda-almacenamiento/tests   # almacenamiento (12)
+cd ..;  lambda\.venv\Scripts\python -m pytest -v lambda-almacenamiento/tests   # almacenamiento (32)
+cd lambda-reportes;  ..\lambda\.venv\Scripts\python -m pytest -v  # reportes de solo lectura (23)
 
 # Pruebas C++ del objeto inteligente (después de pio run -e esp32dev, que descarga ArduinoJson)
 powershell -ExecutionPolicy Bypass -File test/luciana/run.ps1
 ```
 
-GitHub Actions ([`.github/workflows/pruebas.yml`](.github/workflows/pruebas.yml)) ejecuta en cada push y pull request las pruebas de las tres Lambdas, compila los dos entornos del firmware y el banco de pruebas del hardware, y ejecuta las pruebas C++ del objeto inteligente (firmware, Edge, alarma, barrera láser y pulsador del portal).
+GitHub Actions ([`.github/workflows/pruebas.yml`](.github/workflows/pruebas.yml)) ejecuta en cada push y pull request las pruebas de las cuatro Lambdas, compila los dos entornos del firmware y el banco de pruebas del hardware, y ejecuta las pruebas C++ del objeto inteligente (firmware, PIR, receptor y emisor de la barrera, Edge, alarma, regla de la barrera y pulsador del portal).
 
 ## Frases de ejemplo
 

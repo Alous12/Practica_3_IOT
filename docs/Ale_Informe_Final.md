@@ -343,7 +343,7 @@ WHERE startswith(topic(3), 'vigilante-')
 | Pieza | Permiso | Qué no puede hacer |
 |---|---|---|
 | Dashboard (navegador) | Solo llama por HTTPS a la Function URL de `vigilante-reportes` | No recibe claves de AWS; no tiene ninguna operación de escritura |
-| Lambda `vigilante-reportes` (código de Rubén) | [`aws/reportes-role-policy.json`](../aws/reportes-role-policy.json): solo `dynamodb:Query` sobre `table/vigilante_historico` | No puede escribir en la tabla (`PutItem`, `UpdateItem`, `DeleteItem`), ni leer otras tablas, ni tocar el Shadow |
+| Lambda [`vigilante-reportes`](../lambda-reportes/lambda_function.py) (código de Rubén) | [`lambda-reportes/politica-rol.json`](../lambda-reportes/politica-rol.json): solo `dynamodb:Query` sobre `table/vigilante_historico` | No puede escribir en la tabla (`PutItem`, `UpdateItem`, `DeleteItem`), ni leer otras tablas, ni tocar el Shadow |
 
 ### Roles reales de cada función (observación 2 de la P4)
 
@@ -352,7 +352,7 @@ WHERE startswith(topic(3), 'vigilante-')
 | `vigilante-skill` | [`aws/lambda-role-policy.json`](../aws/lambda-role-policy.json) | `vigilante-lambda-role` |
 | `vigilante-almacenamiento` | [`aws/almacenamiento-role-policy.json`](../aws/almacenamiento-role-policy.json): solo `PutItem` | **⚠ COMPLETAR** (Lambda › Configuración › Permisos) |
 | `vigilante-logica` | [`lambda-logica/politica-rol.json`](../lambda-logica/politica-rol.json) | `PowerUserRole`: la cuenta del curso no permite crear roles |
-| `vigilante-reportes` | [`aws/reportes-role-policy.json`](../aws/reportes-role-policy.json): solo `Query` | **⚠ COMPLETAR** |
+| `vigilante-reportes` | [`lambda-reportes/politica-rol.json`](../lambda-reportes/politica-rol.json): solo `Query` | **⚠ COMPLETAR** |
 
 Donde la cuenta obliga a usar `PowerUserRole`, el código de la función sigue siendo de solo lectura o de solo escritura según su archivo de permisos. El archivo documenta el rol que se usaría en producción.
 
@@ -425,7 +425,7 @@ bool portalRequestedAtBoot() {
 | SQL de `vigilante_eventos` (§2.9) | IoT Core › Enrutamiento de mensajes › Reglas | **⚠ COMPLETAR** fecha y captura |
 | Deploy de `vigilante-almacenamiento` con `laser`, `barrera`, `cortes`, `ultimo_corte` y `corte#` | Lambda › Código › Deploy | **⚠ COMPLETAR** (después de la corrección de `corte#` de Luciana) |
 | Prueba con el *Thing* `vigilante-654321` (P-A3) | IoT Core › Sombra clásica | **⚠ COMPLETAR** (§4, ALE-PA3) |
-| `vigilante-reportes` con su rol y Function URL | Lambda + IAM | **⚠ COMPLETAR** (código de Rubén) |
+| `vigilante-reportes` con su rol, Function URL y CORS (pasos en [`lambda-reportes/README.md`](../lambda-reportes/README.md)) | Lambda + IAM | **⚠ COMPLETAR** fecha, captura y origen CORS |
 
 ---
 
@@ -498,7 +498,7 @@ Otras correcciones de Alejandro en este entregable: la integración continua no 
 # 9. Anexos (Alejandro)
 
 - Mediciones: [`docs/anexos/final/ale-mediciones.csv`](anexos/final/ale-mediciones.csv) y [`tools/analizar_mediciones_ale.py`](../tools/analizar_mediciones_ale.py).
-- Configuración: [`aws/iot-rules/vigilante_eventos.sql`](../aws/iot-rules/vigilante_eventos.sql), [`aws/reportes-role-policy.json`](../aws/reportes-role-policy.json) y [`aws/README.md`](../aws/README.md).
+- Configuración: [`aws/iot-rules/vigilante_eventos.sql`](../aws/iot-rules/vigilante_eventos.sql), [`lambda-reportes/politica-rol.json`](../lambda-reportes/politica-rol.json) y [`aws/README.md`](../aws/README.md).
 - **⚠ COMPLETAR:** circuito final, fotos del montaje y de la maqueta, videos de ALE-L01/L02 y ALE-E01/E02 (o su enlace con acceso verificado), logs del monitor serie del portal y capturas de la consola.
 
 ---
