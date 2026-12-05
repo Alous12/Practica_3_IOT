@@ -40,6 +40,11 @@ jobs:
       - name: vigilante-almacenamiento (RF10–RF12)
         run: python -m pytest -v -rs lambda-almacenamiento/tests
 
+      # Usa el código de vigilante-almacenamiento para generar los ítems: si cambia tipo_ts, falla.
+      - name: vigilante-reportes (RF18, solo lectura)
+        working-directory: lambda-reportes
+        run: python -m pytest -v -rs
+
   firmware:
     name: Firmware (PlatformIO y pruebas C++)
     runs-on: ubuntu-latest
@@ -111,6 +116,13 @@ jobs:
           g++ -std=c++17 -Wall -Wextra $INC test/alejandro/test_portal.cpp \
               src/input/HoldButton.cpp -o test_portal
           ./test_portal
+
+      - name: Pruebas C++ del receptor de la barrera láser (Rubén)
+        run: |
+          INC="-I test/luciana/stubs -I src -I include -I .pio/libdeps/esp32dev/ArduinoJson/src"
+          g++ -std=c++17 -Wall -Wextra $INC test/ruben/test_beam.cpp \
+              src/actuators/LaserEmitter.cpp src/sensors/BeamSensor.cpp -o test_beam
+          ./test_beam
 
       - name: Compilar el banco de pruebas del hardware
         run: pio run -d tools/prueba_hardware

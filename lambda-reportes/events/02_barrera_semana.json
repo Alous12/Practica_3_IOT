@@ -1,0 +1,8 @@
+{
+  "version": "2.0",
+  "rawPath": "/",
+  "rawQueryString": "thing=vigilante-482917&desde=2026-12-02&hasta=2026-12-08&tipo=corte,laser,modo",
+  "queryStringParameters": {"thing": "vigilante-482917", "desde": "2026-12-02", "hasta": "2026-12-08",
+                            "tipo": "corte,laser,modo"},
+  "requestContext": {"http": {"method": "GET", "path": "/"}}
+}
