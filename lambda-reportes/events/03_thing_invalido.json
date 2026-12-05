@@ -1,0 +1,7 @@
+{
+  "version": "2.0",
+  "rawPath": "/",
+  "rawQueryString": "thing=vigilante-X",
+  "queryStringParameters": {"thing": "vigilante-X"},
+  "requestContext": {"http": {"method": "GET", "path": "/"}}
+}
