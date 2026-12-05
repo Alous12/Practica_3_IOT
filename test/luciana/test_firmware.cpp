@@ -56,18 +56,22 @@ int main() {
   obj.loop(1000); assert(shadow.reports==0);
   shadow.online=true; shadow.connect(); obj.loop(1000);
   assert(shadow.reports==1);
+  assert(shadow.last["seq"].as<uint64_t>()==1);
   obj.loop(60999); assert(shadow.reports==1);
   obj.loop(61000); assert(shadow.reports==2);
   fakeLevel=1; obj.loop(61100); assert(shadow.reports==2);
   obj.loop(61500); assert(shadow.reports==3);
+  assert(shadow.last["seq"].as<uint64_t>()==3);
   shadow.publishOk=false;
   value.clear(); value["puerta"]="abierta";
   fakeMillis=61501; shadow.delta(value.as<JsonObjectConst>());
   obj.loop(61501); assert(shadow.reports==3);
   shadow.publishOk=true; obj.loop(61502); assert(shadow.reports==4);
+  assert(shadow.last["seq"].as<uint64_t>()==4);
   assert(shadow.last["puerta"].as<const char*>()==std::string("abierta"));
   shadow.online=false; obj.loop(70000); assert(shadow.reports==4);
   shadow.online=true; shadow.connect(); obj.loop(70001); assert(shadow.reports==5);
+  assert(shadow.last["seq"].as<uint64_t>()==5);
   std::cout << "OK: PIR, servo y reportes: calentamiento, flancos, desborde, "
                "validacion, PWM, eventos, latido, reintento y reconexion simulada.\n";
 }

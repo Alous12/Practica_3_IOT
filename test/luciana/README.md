@@ -26,3 +26,9 @@ Comprueba manual/automático/bloqueo, rearme, temporizador no renovado, acción 
 red, delta viejo protegido incluso después de un envío fallido, limpieza de los
 cuatro atributos, conservación de otras limpiezas y ajustes independientes.
 La documentación y el plan físico están en `docs/APORTE_LUCIANA_FINAL.md`.
+
+El firmware ahora reporta seq desde 1 por arranque. test_firmware.cpp comprueba
+la primera publicacion, que un envio fallido no consuma un numero y el valor tras
+reconectar. La prueba de Alejandro incluye UINT64_MAX en el peor caso del buffer.
+El cruce fisico de seq/cortes se hace con tools/validar_integridad_final.py;
+sus pruebas sinteticas forman parte de lambda-almacenamiento/tests/.

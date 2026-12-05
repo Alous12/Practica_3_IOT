@@ -61,6 +61,7 @@
 #define KEY_DETECTIONS        "detecciones"       // int, desde el encendido (reported)
 #define KEY_LAST_DETECTION    "ultima_deteccion"  // epoch s UTC, 0 = sin hora (reported)
 #define KEY_SENSOR_READY      "sensor_listo"      // bool, false durante el calentamiento
+#define KEY_SEQ               "seq"  // publicacion exitosa, contador por arranque
 #define KEY_UPTIME            "uptime_s"          // int (reported, para la prueba de estabilidad)
 #define KEY_RSSI              "rssi"              // dBm (reported)
 

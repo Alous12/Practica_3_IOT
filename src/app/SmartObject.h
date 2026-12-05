@@ -56,6 +56,7 @@ class SmartObject {
   unsigned long minGapMs_;
   unsigned long periodMs_;
   unsigned long lastReportMs_ = 0;
+  uint64_t nextSeq_ = 1;  // mismo identificador durante reintentos fallidos
   bool forceReport_ = false;  // confirmación sin alterar el reloj del latido
   bool reportPending_ = true;  // publicar el estado completo al conectarse
 };

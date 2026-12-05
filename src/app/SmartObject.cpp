@@ -14,6 +14,7 @@ SmartObject::SmartObject(ShadowPort &shadow, unsigned long minGapMs, unsigned lo
     : shadow_(shadow), minGapMs_(minGapMs), periodMs_(periodMs) {}
 
 void SmartObject::begin() {
+  nextSeq_ = 1;
   for (Sensor *sensor : sensors_) {
     sensor->begin();
   }
@@ -113,6 +114,7 @@ void SmartObject::publishState(unsigned long nowMs) {
   collectState(reported, nowMs);
 
   if (shadow_.publishUpdate(reported, pendingDesired_.as<JsonObjectConst>())) {
+    ++nextSeq_;  // solo consumir seq cuando el transporte acepta la publicacion
     pendingDesired_.clear();
     reportPending_ = false;
     forceReport_ = false;
@@ -131,6 +133,7 @@ void SmartObject::collectState(JsonObject reported, unsigned long nowMs) const {
     setting->report(reported);
   }
   reported[KEY_ORIGIN] = origin_.c_str();  // ArduinoJson copia el texto
+  reported[KEY_SEQ] = nextSeq_;
   reported[KEY_UPTIME] = nowMs / 1000;
   reported[KEY_RSSI] = WiFi.RSSI();
 }
