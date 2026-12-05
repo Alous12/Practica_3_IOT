@@ -98,5 +98,15 @@ jobs:
               src/settings/IntSetting.cpp src/rules/LaserTripRule.cpp -o test_laser_trip
           ./test_laser_trip
 
+      - name: Pruebas C++ del emisor láser, lockdown y tamaño del reporte (Alejandro)
+        run: |
+          INC="-I test/luciana/alarm_stubs -I test/luciana/stubs -I src -I include -I .pio/libdeps/esp32dev/ArduinoJson/src"
+          g++ -std=c++17 -Wall -Wextra $INC test/alejandro/test_laser.cpp \
+              src/sensors/PirSensor.cpp src/actuators/DoorLock.cpp \
+              src/actuators/LaserEmitter.cpp src/sensors/BeamSensor.cpp \
+              src/app/SmartObject.cpp src/settings/OperatingMode.cpp \
+              src/settings/IntSetting.cpp src/rules/LaserTripRule.cpp -o test_laser
+          ./test_laser
+
       - name: Compilar el banco de pruebas del hardware
         run: pio run -d tools/prueba_hardware
