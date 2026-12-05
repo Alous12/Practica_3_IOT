@@ -1,7 +1,7 @@
 /**
- * Integración y comunicación de Luciana: WiFi, MQTT/TLS y Shadow.
+ * Punto de entrada: crea los objetos, los registra en SmartObject y atiende la red.
  * esp32dev: prueba LOCAL por serie; NO se conecta a AWS ni usa Alexa.
- * esp32dev-aws: requiere los archivos net/ y secrets.h de comunicación de Luciana.
+ * esp32dev-aws: WiFi con portal cautivo (RF16), MQTT/TLS y Shadow; requiere secrets.h.
  */
 #include <Arduino.h>
 #include <esp_system.h>
@@ -82,15 +82,25 @@ class LocalShadowPort : public ShadowPort {
 LocalShadowPort channel;
 }  // namespace
 #else
-#if !__has_include("net/ShadowClient.h") || !__has_include("net/WifiConnection.h") || !__has_include("net/TimeSync.h") || !__has_include("secrets.h")
+#if !__has_include("net/ShadowClient.h") || !__has_include("net/WifiPortal.h") || !__has_include("net/TimeSync.h") || !__has_include("secrets.h")
 #error "Complete include/secrets.h desde secrets.example.h para compilar la demo AWS."
 #endif
+#include "input/HoldButton.h"
 #include "net/ShadowClient.h"
-#include "net/WifiConnection.h"
 #include "net/TimeSync.h"
+#include "net/WifiPortal.h"
 #include "secrets.h"
+#ifndef PORTAL_AP_PASSWORD
+#error "Agregue PORTAL_AP_PASSWORD (8 caracteres o más) a include/secrets.h; ver secrets.example.h."
+#endif
 namespace {
-WifiConnection wifi(WIFI_SSID, WIFI_PASSWORD, WIFI_RETRY_MS);
+/** Código de vinculación (RF7): la parte numérica del Thing, la que el usuario dice a Alexa. */
+const char *linkingCode() {
+  return strncmp(THING_NAME, THING_PREFIX, strlen(THING_PREFIX)) == 0
+             ? THING_NAME + strlen(THING_PREFIX) : THING_NAME;
+}
+WifiPortal wifi(linkingCode(), PORTAL_AP_PASSWORD, WIFI_RETRY_MS, STATUS_LED_PIN);
+HoldButton portalButton(PORTAL_BUTTON_PIN, PORTAL_HOLD_MS);
 ShadowClient shadow(AWS_IOT_ENDPOINT, MQTT_PORT, THING_NAME, AWS_ROOT_CA,
                     AWS_DEVICE_CERT, AWS_PRIVATE_KEY, MQTT_RETRY_MS);
 /** Adapta la API del código base anterior, sin modificar net/. */
@@ -105,6 +115,17 @@ class AwsShadowPort : public ShadowPort {
   void onConnected(ConnectedHandler handler) override { shadow.onConnected(handler); }
 };
 AwsShadowPort channel;
+
+/** RF16: el portal se reabre manteniendo el pulsador PORTAL_HOLD_MS al encender. */
+bool portalRequestedAtBoot() {
+  portalButton.begin();
+  // Solo espera si ya está apretado: un arranque normal no se demora.
+  while (portalButton.pressed()) {
+    if (portalButton.update(millis())) return true;
+    delay(10);
+  }
+  return false;
+}
 }  // namespace
 #endif
 
@@ -137,16 +158,15 @@ void setup() {
                  "n=manual. PIR: esperar 60 s.");
   channel.begin();
 #else
-  // El código de vinculación (parte numérica del Thing) es lo que el usuario le dice a
-  // Alexa (RF7): el dispositivo lo muestra al iniciar, como recomienda la práctica.
-  const char *code = strncmp(THING_NAME, THING_PREFIX, strlen(THING_PREFIX)) == 0
-                         ? THING_NAME + strlen(THING_PREFIX) : THING_NAME;
+  // El código de vinculación es lo que el usuario le dice a Alexa (RF7): el dispositivo
+  // lo muestra al iniciar y también en el portal cautivo.
   Serial.println("==============================================");
   Serial.println(" Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)");
   Serial.printf(" Thing:                  %s\n", THING_NAME);
-  Serial.printf(" Código de vinculación:  %s\n", code);
+  Serial.printf(" Código de vinculación:  %s\n", linkingCode());
+  Serial.printf(" Portal WiFi: mantener el pulsador %lu s al encender\n", PORTAL_HOLD_MS / 1000);
   Serial.println("==============================================");
-  wifi.begin();
+  wifi.begin(portalRequestedAtBoot());
   shadow.begin(MQTT_BUFFER_SIZE);
 #endif
 }

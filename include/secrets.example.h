@@ -9,9 +9,11 @@
 
 #include <pgmspace.h>
 
-// ---------- Red WiFi ----------
-#define WIFI_SSID         "NOMBRE_DE_SU_RED"
-#define WIFI_PASSWORD     "CLAVE_DE_SU_RED"
+// ---------- Red WiFi (RF16) ----------
+// La red YA NO se escribe aquí: se elige en el portal cautivo y queda guardada en el ESP32.
+// Solo se define la contraseña del punto de acceso "Vigilante-<código>" que abre el portal
+// (8 caracteres o más; con menos, el teléfono no puede conectarse).
+#define PORTAL_AP_PASSWORD "CAMBIE_ESTA_CLAVE"
 
 // ---------- AWS IoT Core ----------
 // AWS IoT > Objetos > su Thing > Sombras de dispositivo > Sombra clásica:
