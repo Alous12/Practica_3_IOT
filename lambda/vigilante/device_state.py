@@ -4,9 +4,13 @@ from typing import Any, Dict, Optional
 
 from .config import (
     KEY_ALARM,
+    KEY_BEAM,
+    KEY_CUTS,
     KEY_DETECTIONS,
     KEY_DOOR,
+    KEY_LAST_CUT,
     KEY_LAST_DETECTION,
+    KEY_LASER,
     KEY_MAX_DETECTIONS,
     KEY_MODE,
     KEY_MOTION,
@@ -97,6 +101,35 @@ class DeviceState:
     @property
     def alarm_pending(self) -> bool:
         return self.is_pending(KEY_ALARM)
+
+    # --- Barrera láser (emisor y receptor) ---
+
+    @property
+    def laser(self) -> Optional[str]:
+        """"encendido" o "apagado"; None si el firmware aún no lo reporta."""
+        return self.reported_value(KEY_LASER)
+
+    @property
+    def desired_laser(self) -> Optional[str]:
+        return self.desired_value(KEY_LASER)
+
+    @property
+    def laser_pending(self) -> bool:
+        return self.is_pending(KEY_LASER)
+
+    @property
+    def beam(self) -> Optional[str]:
+        """"libre", "cortada" o "inactiva"; None si el firmware aún no la reporta."""
+        return self.reported_value(KEY_BEAM)
+
+    @property
+    def cuts(self) -> int:
+        return int(self.reported.get(KEY_CUTS, 0) or 0)
+
+    @property
+    def last_cut(self) -> int:
+        """Hora UTC (epoch, s) del último corte; 0 si no hubo o si no había hora NTP."""
+        return int(self.reported.get(KEY_LAST_CUT, 0) or 0)
 
     # --- PIR (sensor) ---
 

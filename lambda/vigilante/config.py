@@ -16,6 +16,18 @@ KEY_ALARM = "alarma"
 ALARM_ON = "encendida"
 ALARM_OFF = "apagada"
 
+# Barrera láser: el emisor (laser) es un actuador; la barrera, los cortes y el último corte
+# los reporta el receptor LDR del ESP32.
+KEY_LASER = "laser"
+LASER_ON = "encendido"
+LASER_OFF = "apagado"
+KEY_BEAM = "barrera"
+BEAM_CLEAR = "libre"
+BEAM_CUT = "cortada"
+BEAM_IDLE = "inactiva"
+KEY_CUTS = "cortes"
+KEY_LAST_CUT = "ultimo_corte"
+
 # Modo de operación y parámetros (desired los escribe la skill; reported, el ESP32).
 KEY_MODE = "modo"
 KEY_MAX_DETECTIONS = "max_detecciones"

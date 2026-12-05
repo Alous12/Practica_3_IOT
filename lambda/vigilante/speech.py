@@ -3,6 +3,9 @@ from typing import Optional
 
 from .config import (
     ALARM_ON,
+    BEAM_CUT,
+    BEAM_IDLE,
+    LASER_OFF,
     MAX_DETECTIONS_MAX,
     MAX_DETECTIONS_MIN,
     MODE_AUTO,
@@ -117,6 +120,49 @@ def alarm_pending_note(alarm: str) -> str:
     return " Hay una orden pendiente para dejarla {}.".format(alarm)
 
 
+def laser_changed(laser: str) -> str:
+    return "Listo, el láser quedó {}.".format(laser)
+
+
+def laser_already(laser: str) -> str:
+    return "El láser ya está {}.".format(laser)
+
+
+def laser_pending(verb: str) -> str:
+    return ("Envié la orden de {} el láser, pero el dispositivo aún no la confirmó. "
+            "Se aplicará en cuanto se conecte.".format(verb))
+
+
+def laser_pending_note(laser: str) -> str:
+    return " Hay una orden pendiente para dejar el láser {}.".format(laser)
+
+
+def beam_status(laser: Optional[str], beam: Optional[str], mode: Optional[str]) -> str:
+    """Estado de la barrera según el láser y lo que ve el receptor."""
+    if laser == LASER_OFF or beam == BEAM_IDLE:
+        return ("El láser está apagado, así que la barrera no está vigilando. "
+                "Para activarla di: enciende el láser.")
+    if beam == BEAM_CUT:
+        text = "¡Atención! La barrera está cortada ahora mismo."
+        if mode == MODE_LOCKDOWN:
+            text += " El dispositivo está en modo bloqueo."
+        return text
+    return "La barrera está activa y libre."
+
+
+def beam_cuts(cuts: int, seconds_since_last: Optional[int]) -> str:
+    """Cuántas veces se cortó y, si hay hora, hace cuánto fue el último corte."""
+    text = " Se cortó {} {} desde que se encendió el dispositivo.".format(
+        cuts, "vez" if cuts == 1 else "veces")
+    if seconds_since_last is not None:
+        text += " El último corte fue {}.".format(elapsed(seconds_since_last))
+    return text
+
+
+BEAM_MANUAL_NOTE = (" En modo manual un corte solo se registra: no cierra la puerta "
+                    "ni enciende la alarma.")
+
+
 MANUAL_ALARM_OFF = " También envié la orden de apagar la alarma."
 MANUAL_ALREADY_ALARM_OFF = " Apagué la alarma."
 MANUAL_ALREADY_ALARM_PENDING = (" Envié la orden de apagar la alarma, pero el dispositivo aún no "
@@ -162,7 +208,8 @@ def stale_warning(seconds_since_report: Optional[int], stale_after_s: int) -> st
 
 WELCOME_LINKED = ("Bienvenido a Vigilante Inteligente. Puedes preguntarme si hay movimiento, "
                   "pedirme que cierre o abra la puerta, encender o apagar la alarma, "
-                  "o cambiar el modo de operación. ¿Qué deseas hacer?")
+                  "o cambiar el modo de operación. Para la barrera láser di: "
+                  "enciende o apaga el láser, o cómo está la barrera. ¿Qué deseas hacer?")
 WELCOME_UNLINKED = ("Bienvenido a Vigilante Inteligente. Aún no tienes un dispositivo vinculado. "
                     "Di: vincula mi dispositivo con el código, seguido de los seis dígitos que "
                     "muestra tu dispositivo.")
@@ -171,6 +218,7 @@ NOT_LINKED = ("Aún no tienes un dispositivo vinculado. Di: vincula mi dispositi
 HELP = ("Puedes decir: vincula mi dispositivo con el código uno dos tres cuatro cinco seis; "
         "hay movimiento; cierra la puerta; abre la puerta; la puerta está cerrada; "
         "enciende la alarma; apaga la alarma; está sonando la alarma; "
+        "enciende o apaga el láser; cómo está la barrera; "
         "cambia el modo a manual, automático o bloqueo; en qué modo está; "
         "cambia el máximo de detecciones a cinco; cambia la ventana a diez minutos; "
         "cuáles son los parámetros; qué dispositivo tengo vinculado; "
@@ -185,6 +233,8 @@ MAX_DETECTIONS_OUT_OF_RANGE = ("El máximo de detecciones debe ser un número en
 WINDOW_OUT_OF_RANGE = ("La ventana debe ser un número de minutos entre {} y {}."
                        .format(WINDOW_MINUTES_MIN, WINDOW_MINUTES_MAX))
 NO_ALARM = ("Tu dispositivo todavía no informó el estado de la alarma. "
+            "Verifica que esté encendido y con el firmware actualizado.")
+NO_LASER = ("Tu dispositivo todavía no informó el estado de la barrera láser. "
             "Verifica que esté encendido y con el firmware actualizado.")
 NO_MODE = ("Tu dispositivo todavía no informó su modo de operación. "
            "Verifica que esté encendido y con el firmware actualizado.")

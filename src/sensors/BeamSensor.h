@@ -23,8 +23,8 @@ class LaserEmitter;
  *  - LaserTripRule usa cutStarted() en el mismo ciclo (las reglas se evalúan después de
  *    leer los sensores).
  *
- * Esqueleto creado por Alejandro para que compile el firmware; la lógica de update() y
- * report() la completa Rubén.
+ * Todas las comparaciones de tiempo son restas sin signo (ahora - inicio), que siguen
+ * funcionando cuando millis() se desborda a los ~49 días.
  */
 class BeamSensor : public Sensor {
  public:
@@ -56,4 +56,7 @@ class BeamSensor : public Sensor {
   bool cutStarted_ = false;
   uint32_t cuts_ = 0;
   uint32_t lastCutEpoch_ = 0;
+  bool rawValid_ = false;         // false hasta la primera lectura con el láser estable
+  bool rawReceived_ = false;      // última lectura cruda: true = la LDR recibe el haz
+  unsigned long rawSinceMs_ = 0;  // desde cuándo la lectura cruda no cambia
 };

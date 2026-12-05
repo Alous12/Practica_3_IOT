@@ -20,13 +20,19 @@ from .config import (
     ALARM_OFF,
     ALARM_ON,
     AUTOLOCK_MODES,
+    BEAM_CLEAR,
+    BEAM_CUT,
+    BEAM_IDLE,
     DOOR_CLOSED,
     DOOR_OPEN,
     KEY_ALARM,
     KEY_DOOR,
+    KEY_LASER,
     KEY_MAX_DETECTIONS,
     KEY_MODE,
     KEY_WINDOW_MIN,
+    LASER_OFF,
+    LASER_ON,
     MAX_DETECTIONS_MAX,
     MAX_DETECTIONS_MIN,
     MODE_LOCKDOWN,
@@ -381,6 +387,64 @@ class AlarmStatusHandler(LinkedDeviceHandler):
         text = speech.alarm_status(state.alarm, state.origin)
         if state.alarm_pending:
             text += speech.alarm_pending_note(state.desired_alarm)
+        return text + self._stale(state)
+
+
+# ---------- Barrera láser ----------
+
+class LaserCommandHandler(LinkedDeviceHandler):
+    """Escribe state.desired.laser (origen "voz") y espera la confirmación en reported."""
+
+    target = LASER_ON
+    verb = "encender"
+
+    def handle_linked(self, thing: str, handler_input: HandlerInput) -> str:
+        current = self._gateway.get_state(thing)
+        if current.laser == self.target and not current.laser_pending:
+            return speech.laser_already(self.target) + self._stale(current)
+
+        self._gateway.request_desired(thing, **{KEY_LASER: self.target})
+        confirmed, latency_ms = self._gateway.wait_for(
+            thing, KEY_LASER, self.target, self._settings.confirm_timeout_s)
+        _log_event("comando_laser", thing=thing, objetivo=self.target,
+                   confirmado=confirmed, latencia_ms=latency_ms)
+        if confirmed:
+            return speech.laser_changed(self.target)
+        return speech.laser_pending(self.verb)
+
+
+class TurnOnLaserHandler(LaserCommandHandler):
+    intent_name = "EncenderLaserIntent"
+    target = LASER_ON
+    verb = "encender"
+
+
+class TurnOffLaserHandler(LaserCommandHandler):
+    intent_name = "ApagarLaserIntent"
+    target = LASER_OFF
+    verb = "apagar"
+
+
+class BeamStatusHandler(LinkedDeviceHandler):
+    """Dice si la barrera vigila, si está cortada y cuántos cortes hubo (solo lee reported)."""
+
+    intent_name = "EstadoBarreraIntent"
+
+    def handle_linked(self, thing: str, handler_input: HandlerInput) -> str:
+        state = self._gateway.get_state(thing)
+        if not state.has_report:
+            return speech.NO_REPORT
+        if state.laser not in (LASER_ON, LASER_OFF) or state.beam not in (
+                BEAM_CLEAR, BEAM_CUT, BEAM_IDLE):
+            return speech.NO_LASER
+        text = speech.beam_status(state.laser, state.beam, state.mode)
+        if state.cuts > 0:
+            since = (max(0, int(self._now()) - state.last_cut) if state.last_cut else None)
+            text += speech.beam_cuts(state.cuts, since)
+        if state.mode == MODE_MANUAL and state.laser == LASER_ON:
+            text += speech.BEAM_MANUAL_NOTE
+        if state.laser_pending:
+            text += speech.laser_pending_note(state.desired_laser)
         return text + self._stale(state)
 
 
