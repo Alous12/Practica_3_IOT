@@ -78,6 +78,8 @@ void SmartObject::handleDelta(JsonObjectConst delta) {
     }
   }
   for (Setting *setting : settings_) {
+    // El modo local no se revierte por un get/accepted antiguo al reconectar.
+    if (!pendingDesired_.as<JsonObjectConst>()[setting->key()].isUnbound()) continue;
     JsonVariantConst value = delta[setting->key()];
     if (!value.isNull() && setting->applyDesired(value)) {
       changed = true;  // un parámetro cambió: confirmarlo en reported de inmediato

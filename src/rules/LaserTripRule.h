@@ -21,8 +21,8 @@ class Buzzer;
  *    del Shadow no deshaga el bloqueo.
  *  - Se registra antes de AlarmRule (main.cpp).
  *
- * Esqueleto creado por Alejandro para que compile el firmware; la lógica la completa
- * Luciana. Mientras tanto la regla no actúa.
+ * Implementada por Luciana. Solo consume el flanco validado por BeamSensor;
+ * la lectura y el filtrado fisico del receptor pertenecen al sensor.
  */
 class LaserTripRule : public ControlRule {
  public:
