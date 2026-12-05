@@ -13,6 +13,8 @@ try {
     $tests = @(
         @{ Source = 'test/luciana/test_firmware.cpp'; Extra = @('src/app/SmartObject.cpp') },
         @{ Source = 'test/ruben/test_hardware.cpp'; Extra = @() },
+        @{ Source = 'test/ruben/test_beam.cpp'; NoHardware = $true;
+           Extra = @('src/actuators/LaserEmitter.cpp', 'src/sensors/BeamSensor.cpp') },
         @{ Source = 'test/luciana/test_edge.cpp'; Extra = @('src/app/SmartObject.cpp', 'src/rules/AutoLockRule.cpp') },
         @{ Source = 'test/luciana/test_alarm.cpp'; Includes = @('-I', 'test/luciana/alarm_stubs');
            Extra = @('src/app/SmartObject.cpp', 'src/settings/OperatingMode.cpp',
