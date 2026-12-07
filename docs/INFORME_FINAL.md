@@ -1,224 +1,1878 @@
-# Proyecto Final — Vigilante Inteligente
+# Informe técnico — Proyecto Final: Vigilante Inteligente
 
-SIS-234 · Ingeniería de Sistemas · UCB
+**Carrera:** Ingeniería de Sistemas · **Asignatura:** SIS-234 (Internet de las Cosas) · **Gestión:** 2-2026
+**Actividad:** Diseño, construcción e integración de un Sistema IoT completo: objeto inteligente configurable mediante portal cautivo, AWS (IoT Core, IoT Rules, Lambda y DynamoDB), Alexa y reportes para la toma de decisiones
+**Fecha de entrega:** jueves 10 de diciembre de 2026, 17:45
+**Repositorio:** <https://github.com/Alous12/Practica_3_IOT>
 
-Integrantes: Alejandro Machaca, Rubén Cordero y Luciana Leaño.
-Versión de integración al 5 de diciembre de 2026. Este informe distingue código
-verificado localmente de pruebas físicas y configuraciones aún no verificadas.
-Las observaciones y las correcciones de la P4 se integran aquí; los informes
-[P3](INFORME_P3.md) y [P4](INFORME_P4.md) conservan su contenido histórico.
+El Proyecto Final extiende el sistema de las Prácticas 3 y 4. Sus informes se conservan sin cambios en [`INFORME_P3.md`](INFORME_P3.md) y [`INFORME_P4.md`](INFORME_P4.md). Este documento describe el **sistema final completo**: incluye, actualizado, todo lo que exige la Práctica 4 (§4.2) y los agregados del Proyecto Final (§3.2 del enunciado). Donde un tema no cambió desde la P3 o la P4, se resume aquí y se enlaza el detalle.
 
-## 1. Caso de uso y requerimientos
+| Integrante | GitHub | Responsabilidad principal en el Proyecto Final | Secciones |
+|---|---|---|---|
+| Alejandro Machaca | `alous12` | Caso de uso ampliado, circuito final, emisor láser y `lockdown()`, portal cautivo (RF16), configuración de AWS e IAM, despliegue de `vigilante-reportes` | 1.1, 1.2 (RF16, RF20–RF22), 2.1, 2.3, 2.4.1, 2.7, 2.10, 3.1.1, 3.2, ALE-* |
+| Rubén Cordero | `Ruben-Cordero` | Receptor de la barrera (`BeamSensor`), skill de Alexa (23 intents), Lambda `vigilante-reportes` y dashboard (RF17, RF18) | 2.4.2, 2.5 (voz y reportes), 2.11, 2.12, 3.1.2, 3.3, 3.4, 5.2, RU-* |
+| Luciana Leaño | `lucianaaaaaaa` | Requerimientos no funcionales, regla `LaserTripRule`, protección de ajustes al reconectar, `seq`, almacenamiento de `corte#`/`laser#`, integridad por identificador, plan de pruebas y tabla RF19 | 1.3, 2.2, 2.4.3, 2.6, 2.8, 2.9, 4, 6, LU-* |
 
-El sistema protege una pieza de una vitrina de museo con un ESP32. El PIR detecta
-acercamientos; el láser y la LDR forman una barrera que detecta el cruce del haz.
-El servo representa el pestillo y el buzzer da la alarma. La voz opera a través
-de Alexa, Lambda y Device Shadow. La lógica local funciona sin red y la lógica
-de Nube usa el histórico de detecciones. La cantidad propuesta es un objeto con
-dos sensores y tres actuadores; la calibración y el montaje final se verifican
-en el prototipo físico.
+Las secciones 4 (plan de pruebas), 5, 7 y 8 son compartidas: cada integrante mide y redacta lo de su capa, y los tres revisan el documento completo.
 
-| Requerimientos | Estado documentado al corte |
+**Datos de la implementación final**
+
+| Dato | Valor |
 |---|---|
-| RF1–RF9 | Base implementada en P3; especificaciones y evidencia histórica en INFORME_P3.md. Validación física del montaje final: No verificado |
-| RF10–RF14 | Almacenamiento, eventos, reglas y parámetros de P4; pruebas locales disponibles. Repetición física final: No verificado |
-| RF15 | Diseño de reportes de P4, reemplazado por RF17 en la entrega final |
-| RF16 | Portal cautivo y reapertura: asignados a Alejandro; No verificado |
-| RF17 | Dashboard con datos reales, filtro por Thing y fecha: asignado a Rubén; No verificado |
-| RF18 | Acceso de solo lectura y frecuencia de actualización: asignados a Rubén y despliegue de Alejandro; No verificado |
-| RF19 | Matriz de observaciones y evidencias en §6; sin cierres físicos ficticios |
-| RF20 | Contar cortes válidos del haz y reportarlos: sensor implementado; medición física de 20 cruces: No verificado |
-| RF21 | Corte en automático/bloqueo → modo bloqueo, puerta cerrada y alarma, incluso sin red: código y pruebas locales; máximo físico ≤ 1 s: No verificado |
-| RF22 | Encender/apagar láser y consultar barrera desde Alexa: handlers implementados; respuesta física ≤ 3 s: No verificado |
+| Región de AWS | `us-east-2` (Ohio) |
+| Objeto inteligente | Un ESP32 DevKit por vitrina: PIR HC-SR501 (GPIO 27), módulo LDR con LM393 (GPIO 34), servo SG90 (GPIO 25), buzzer activo con transistor 2N2222 (GPIO 26), láser KY-008 (GPIO 32), pulsador del portal (GPIO 33) y LED de estado de la placa (GPIO 2) |
+| Things | `vigilante-123456` (objeto real) y `vigilante-654321` (Thing de prueba, sin hardware) |
+| Configuración de red | Portal cautivo con WiFiManager 2.0.17: punto de acceso `Vigilante-<código>` |
+| Tablas de DynamoDB | `vigilante_vinculaciones` (P3) y `vigilante_historico` (P4, con TTL de 30 días) |
+| Reglas de AWS IoT | `vigilante_lecturas`, `vigilante_eventos` (ampliada con `laser` y `cortes`) y `vigilante_deteccion` |
+| Funciones Lambda | `vigilante-skill`, `vigilante-almacenamiento`, `vigilante-logica` y **`vigilante-reportes`** (Python 3.13) |
+| Skill | *Vigilante Inteligente* · invocación `vigilante inteligente` · `es-US` · **23 intents** (18 propios y 5 de Amazon) |
+| Reportes | Dashboard estático [`reportes/index.html`](../reportes/index.html) con 5 pantallas, que lee los datos solo a través de la Function URL de `vigilante-reportes` |
 
-Objetivos medibles del plan: estabilidad integrada ≥ 60 min, 0 falsos cortes en
-10 min, 0 identificadores faltantes o duplicados, reacción Edge ≤ 1 s, voz ≤ 3 s
-y actualidad de reportes ≤ 60 s con consulta cada 30 s. Los tiempos requieren
-10 repeticiones, media y máximo; los valores medidos se incorporan desde los
-CSV de la sesión física del martes 8. Ningún objetivo se presenta aquí como
-medido solo por compilar o pasar pruebas con dobles.
+El ID de la cuenta de AWS, el endpoint de IoT, el Skill ID, la Function URL, los certificados y la contraseña del punto de acceso no se publican: en el repositorio aparecen como `<ACCOUNT_ID>`, `xxxxxxxx-ats.iot.us-east-2.amazonaws.com` y la plantilla [`include/secrets.example.h`](../include/secrets.example.h).
 
-## 2. Análisis y diseño
+**Cómo leer los resultados.** Un valor medido indica la fecha de la sesión y enlaza su evidencia en el repositorio. Las mediciones de la P4 se citan como **antecedente P4** y no se cuentan como verificación del sistema final, porque el montaje cambió. Un requerimiento que no se midió con el objeto físico figura como **No verificado**.
 
-### Arquitectura y asignación de lógica
+## Contenido
+
+1. [Caso de uso y requerimientos](#1-caso-de-uso-y-requerimientos)
+2. [Análisis y diseño](#2-análisis-y-diseño)
+3. [Desarrollo e implementación](#3-desarrollo-e-implementación)
+4. [Pruebas y validaciones](#4-pruebas-y-validaciones)
+5. [Resultados](#5-resultados)
+6. [Atención de observaciones de la Práctica 4 (RF19)](#6-atención-de-observaciones-de-la-práctica-4-rf19)
+7. [Conclusiones](#7-conclusiones)
+8. [Recomendaciones](#8-recomendaciones)
+9. [Anexos](#9-anexos)
+
+---
+
+# 1. Caso de uso y requerimientos
+
+## 1.1 Caso de uso final: la vitrina de una sala de museo
+
+### Problema
+
+Una sala de museo exhibe piezas de valor en vitrinas. El personal no puede vigilar cada vitrina todo el tiempo, y un guardia necesita saber tres cosas: si alguien se acerca demasiado, si alguien intenta sacar una pieza y cuándo ocurre más a menudo, para decidir dónde y a qué hora reforzar la vigilancia. El Vigilante Inteligente protege **una vitrina** y responde esas tres preguntas.
+
+### Del sistema de la Práctica 4 al sistema final
+
+En la P3 el objeto detectaba personas con un **PIR** y movía un **pestillo** (servo) solo por voz. En la P4 aprendió a decidir solo (modos `manual`, `automatico` y `bloqueo`), agregó un **buzzer** como alarma, la regla de la Nube que bloquea ante exceso de detecciones y el **histórico** en DynamoDB. El Proyecto Final completa el sistema con:
+
+| Agregado | Para qué | Dónde corre | RF |
+|---|---|---|---|
+| **Láser KY-008** (actuador, emisor) | Armar o desarmar la barrera, también por voz | Firmware `LaserEmitter`; Shadow `laser` | RF22 |
+| **Módulo LDR con LM393** (sensor, receptor) | Detectar y contar cada corte del haz alrededor de la pieza | Firmware `BeamSensor`; Shadow `barrera`, `cortes`, `ultimo_corte` | RF20 |
+| **Regla del Edge `LaserTripRule`** | Un corte en `automatico` o `bloqueo` pasa a `bloqueo`, cierra la vitrina y enciende la alarma, también sin Internet | Firmware | RF21 |
+| **Portal cautivo con WiFiManager**, pulsador y LED de estado | Configurar la red WiFi del museo sin reprogramar; reabrir el portal con el pulsador | Firmware `WifiPortal`, `HoldButton` | RF16 |
+| **Transistor para el buzzer** | Sacar la corriente del buzzer del GPIO (observación de la P4) | Circuito | RF19 |
+| **Identificador `seq` por publicación** y clave única de cada corte | Medir la integridad del almacenamiento por identificador, no por conteo | Firmware y `vigilante-almacenamiento` | RNF6 |
+| **Lambda `vigilante-reportes` y dashboard** | Indicadores con datos reales para decidir; filtros por *Thing* y fechas | Nube + navegador | RF17, RF18 |
+
+### Por qué dos sensores
+
+Los dos sensores responden preguntas distintas, y ninguno reemplaza al otro:
+
+- **PIR (acercamiento).** Alguien entra en la zona de la vitrina. En un museo abierto es normal; solo es sospechoso cuando se repite mucho en poco tiempo (regla de la Nube) o cuando la sala está en `bloqueo`.
+- **Barrera láser (intento de sacar la pieza).** El haz rodea la pieza **dentro** de la vitrina, rebotando en dos espejos a 45°. Cortarlo significa que algo entró en la vitrina. En `automatico` o `bloqueo` eso es siempre una intrusión, y el objeto reacciona en el Edge sin esperar a la Nube.
+
+### Cantidad de objetos inteligentes
+
+Se usa **un objeto inteligente por vitrina**. Todos los sensores y actuadores están a menos de 30 cm de la pieza, y la regla de la barrera necesita el modo, el pestillo y el buzzer en el mismo ciclo del `loop()` para reaccionar en menos de 1 s y sin red. Dividirlo en dos ESP32 obligaría a coordinar el bloqueo a través de la Nube, que en la P4 tardó entre 0,525 y 0,603 s y no funciona sin Internet. Una sala con varias vitrinas usa un *Thing* por vitrina con el mismo firmware: cada uno tiene su código de vinculación y el dashboard filtra por *Thing*.
+
+### Sensores, actuadores y elementos locales
+
+| Tipo | Componente | Cant. | Atributo del Shadow | Por qué este y no otro |
+|---|---|:-:|---|---|
+| Sensor | PIR HC-SR501 | 1 | `movimiento`, `detecciones`, `ultima_deteccion`, `sensor_listo` | Detecta personas a 3 m sin contacto y en un cono de ~110° (P3) |
+| Sensor | Módulo LDR con comparador LM393 | 1 | `barrera`, `cortes`, `ultimo_corte` | Salida digital con umbral ajustable por potenciómetro: el ESP32 no calibra nada en software |
+| Actuador | Servo SG90 (pestillo) | 1 | `puerta` | Cierra la vitrina; dos estados estables (P3) |
+| Actuador | Buzzer activo con transistor | 1 | `alarma` | Alarma audible intermitente, se apaga sola a los 30 s (P4) |
+| Actuador | Láser KY-008 | 1 | `laser` | Emisor de la barrera; se arma y desarma por voz |
+| Entrada local | Pulsador NA | 1 | — | Reabrir el portal cautivo sin reprogramar (RF16) |
+| Indicador local | LED azul de la placa | 1 | — | Estado de la red: portal abierto, sin red o conectado |
+
+### Restricciones del enunciado
+
+| Restricción | Cómo se cumple |
+|---|---|
+| LEDs no como únicos actuadores | Hay tres actuadores reales: servo, buzzer y láser. El LED de la placa es solo un indicador de estado |
+| Ultrasónico solo si se justifica | No se usa: no se mide ninguna distancia ni nivel |
+| Actuadores a ≤ 12 V DC | Servo y PIR a 6 V (4 × AA); buzzer a 5 V del USB a través del transistor; láser y LDR a 3,3 V. Nada se conecta a 220 V |
+| Vinculación usuario ↔ *Thing* | Sin cambios desde la P3: código de 6 dígitos, tabla `vigilante_vinculaciones` (§2.11) |
+| Toda interacción pasa por el Shadow | Alexa y la Nube solo escriben `desired`; el ESP32 solo escribe `reported` y borra claves de `desired` con `null` |
+
+### Alternativas consideradas para la barrera
+
+| Alternativa | Por qué no se eligió |
+|---|---|
+| Sensor ultrasónico dentro de la vitrina | La consigna lo restringe y mide distancia, no la interrupción de un perímetro |
+| Segundo PIR dentro de la vitrina | No distingue una mano dentro de la vitrina de una persona frente a ella, y tarda unos 6 s en rearmarse |
+| Fotodiodo o LDR suelta en el ADC | Exige calibrar el umbral en el firmware y cambia con la luz de la sala; el LM393 lo resuelve con un potenciómetro |
+| Barrera infrarroja comercial | Más cara y suele trabajar a 12 V con salida de relé; el láser visible además disuade y se alinea a simple vista |
+
+## 1.2 Requerimientos funcionales
+
+Se mantienen **RF1 a RF14** de las Prácticas 3 y 4, aplicados ahora a todos los sensores y actuadores. **RF15** (diseño de reportes) se reemplaza por **RF17**. **RF16 a RF19** son del enunciado y **RF20 a RF22** son propios del caso de uso. "Prueba automática" significa una prueba de código con dobles de hardware o de AWS; no acredita por sí sola el funcionamiento en el montaje.
+
+| RF | Comportamiento requerido | Implementación | Verificación |
+|---|---|---|---|
+| RF1 | Capturar movimiento (PIR) | [`PirSensor`](../src/sensors/PirSensor.cpp): calentamiento de 60 s, filtro de 50 ms, conteo de flancos | `test_firmware.cpp`, `test_hardware.cpp`; RU-P01 |
+| RF2 | Publicar en `reported` el estado de todos los sensores y actuadores, por evento y cada 60 s | [`SmartObject::collectState()` y `publishState()`](../src/app/SmartObject.cpp) | `test_firmware.cpp`, `test_laser.cpp` (tamaño del reporte); LU-I01 |
+| RF3 | Aplicar el `delta` y confirmar en `reported` | `ShadowClient::handleMessage()`, `SmartObject::handleDelta()` | Pruebas C++ de delta y reconexión; LU-R01 |
+| RF4 | Responder por voz sobre el movimiento del *Thing* vinculado | `MotionQueryHandler` | `test_skill.py`; guion del simulador (§4.6) |
+| RF5 | Ejecutar por voz los comandos de puerta, alarma y láser mediante `desired` | `DoorCommandHandler`, `AlarmCommandHandler`, `LaserCommandHandler` | `test_skill.py`, `test_alarma.py`, `test_laser.py`; RU-V01, RU-V02 |
+| RF6 | Consultar por voz puerta, alarma y barrera | `DoorStatusHandler`, `AlarmStatusHandler`, `BeamStatusHandler` | Pruebas de la skill; §4.6 |
+| RF7 | Vincular un *Thing* y conservar la vinculación | `LinkRepository`, tabla `vigilante_vinculaciones` | `test_skill.py`; §4.6 |
+| RF8 | Resolver el *Thing* en cada solicitud | `LinkedThingInterceptor` | `test_skill.py`, `test_guion_alexa.py` |
+| RF9 | Verificar que el *Thing* exista; cambiar o eliminar el vínculo | `DeviceGateway.thing_exists()`, `LinkDeviceHandler`, `UnlinkDeviceHandler` | `test_skill.py`; §4.6 |
+| RF10 | Reglas de AWS IoT que invoquen procesamiento y almacenamiento | [`aws/iot-rules/`](../aws/iot-rules/) | ALE-PA3, LU-I01 |
+| RF11 | Validar, enriquecer y almacenar lecturas | `reading_records()`, `clean()`, `base_record()` | `test_storage.py`; LU-L07 |
+| RF12 | Guardar los cambios de actuadores con su origen (`voz`, `edge`, `nube`, `inicio`) | `event_records()`: `puerta#`, `modo#`, `alarma#`, `laser#` con `anterior` y `origen` | `test_storage.py`; ALE-PA3 |
+| RF13 | Control automático: Edge (`AutoLockRule`, `AlarmRule`, `LaserTripRule`) y Nube (`vigilante-logica`) | §2.6 | Pruebas C++; ALE-E01/E02, ALE-L01/L02, RU-N01 |
+| RF14 | Modo y parámetros consultables y modificables por voz | `OperatingMode`, `IntSetting`, `SettingCommandHandler` | `test_modos.py`; §4.6 |
+| **RF16** | Conectarse a una red WiFi elegida en un **portal cautivo** (WiFiManager). Sin red guardada, o si la guardada no responde al encender, el objeto abre el punto de acceso `Vigilante-<código>` con un portal para elegir SSID y contraseña. Las credenciales **persisten** en la NVS. Mantener el **pulsador 3 s al encender** reabre el portal sin reprogramar. El portal muestra el código de vinculación (parámetro propio, solo lectura) | [`WifiPortal`](../src/net/WifiPortal.cpp), [`HoldButton`](../src/input/HoldButton.cpp), `portalRequestedAtBoot()` en [`main.cpp`](../src/main.cpp) | [`test_portal.cpp`](../test/alejandro/test_portal.cpp); ALE-W01 a ALE-W04 |
+| **RF17** | **Reportes implementados con datos reales** de DynamoDB, con indicadores para decidir, **filtro por *Thing* y por rango de fechas** | [`reportes/index.html`](../reportes/index.html): 5 pantallas (§2.12) | `test_reportes.py`; RU-R01; capturas con datos reales (§5.2) |
+| **RF18** | **Flujo de datos documentado y automatizado** de DynamoDB a los reportes, con su frecuencia de actualización | [`vigilante-reportes`](../lambda-reportes/lambda_function.py) (solo `Query`) + Function URL; el dashboard consulta **cada 30 s**. Plan B: [`exportar_reportes.py`](../lambda-reportes/exportar_reportes.py) | `test_reportes.py`; RU-R01 |
+| **RF19** | Atender las observaciones de la revisión de la P4 | Tabla del §6 | §6 |
+| **RF20** | Con el láser encendido, cada corte del haz de al menos **30 ms** se cuenta (`cortes` + 1), se fecha (`ultimo_corte`) y se reporta como evento (`barrera: cortada`) | [`BeamSensor`](../src/sensors/BeamSensor.cpp) | [`test_beam.cpp`](../test/ruben/test_beam.cpp); LU-L02, LU-L03, LU-L04 |
+| **RF21** | En `automatico` o `bloqueo`, un corte pasa el objeto a `bloqueo`, cierra la puerta y enciende la alarma **desde el Edge en ≤ 1 s, también sin conexión**. En `manual` solo se registra | [`LaserTripRule`](../src/rules/LaserTripRule.cpp), [`OperatingMode::lockdown()`](../src/settings/OperatingMode.cpp) | [`test_laser_trip.cpp`](../test/luciana/test_laser_trip.cpp); ALE-L01, ALE-L02, LU-L05 |
+| **RF22** | Desde Alexa se **enciende y apaga el láser** y se **consulta el estado de la barrera** (libre, cortada o inactiva; cuántos cortes y hace cuánto el último); la orden se confirma en ≤ 3 s | `TurnOnLaserHandler`, `TurnOffLaserHandler`, `BeamStatusHandler` | [`test_laser.py`](../lambda/tests/test_laser.py); RU-V01 |
+
+## 1.3 Requerimientos no funcionales
+
+Cada tiempo se mide **al menos 10 veces con el objeto físico** y se informan la **media y el máximo**. La integridad se mide **por identificador** (`seq` de cada publicación y número de cada corte). Las evidencias se suben a [`docs/anexos/final/`](anexos/final/).
+
+| ID | Atributo y valor declarado | Método de medición | Prueba |
+|---|---|---|---|
+| RNF1 | **Estabilidad prolongada:** el sistema completo (objeto, reglas, skill, almacenamiento y dashboard) opera **≥ 60 min** sin reinicios ni bloqueos, y los datos de ese periodo se ven en los reportes | `uptime_s` creciente y `[Vigilante] Reinicio` una sola vez en el monitor serie; `seq` sin huecos; pantalla Dispositivo del dashboard sin reinicios ni huecos en el rango | LU-L08 |
+| RNF2 | Detección del PIR ≥ 95 % hasta 3 m; 0 falsos positivos en 10 min | 20 pasadas a 1, 2 y 3 m en el montaje final; 10 min sin presencia | RU-P01 |
+| RNF3 | Respuesta a la voz ≤ 3 s (puerta, alarma y láser) | `latencia_ms` de los logs `comando_*` de CloudWatch y video de la orden al efecto | RU-V01, RU-V02 |
+| RNF4 | Reporte por evento ≤ 1 s; latido cada 60 ± 1 s | Monitor serie con marca de tiempo (`monitor_filters = time`) | LU-L08 |
+| RNF5 | Reconexión ≤ 30 s desde que vuelve la red, con el `desired` pendiente aplicado | Cortar el hotspot 60 s, dar una orden por voz durante el corte y reconectar | LU-R01 |
+| RNF6 | Integridad del almacenamiento: ≥ 99 % de las publicaciones guardadas, cruzando `seq` uno a uno; **100 %** de los cortes (`corte#`) sin faltantes ni duplicados; 100 % de los valores inválidos descartados | [`tools/validar_integridad_final.py`](../tools/validar_integridad_final.py) sobre el monitor serie y la exportación de DynamoDB de la misma sesión | LU-I01, LU-L03, LU-L07 |
+| RNF7 | Latencia de almacenamiento ≤ 5 s desde la publicación hasta el log `guardado` | `timestamp()` de la regla frente al log posterior a `PutItem`, más el tramo ESP32 → IoT Core | LU-I01 |
+| RNF8 | Respuesta del Edge ≤ 1 s: PIR → cierre o primer pitido; **corte del haz → primer pitido e inicio del giro del servo** | Video a 60 fps (un cuadro = 16,7 ms) y monitor serie | ALE-E01, ALE-E02, ALE-L01, ALE-L02 |
+| RNF9 | Respuesta de la Nube ≤ 5 s de la detección que completa el umbral al primer pitido | Monitor serie y CloudWatch de `vigilante-logica` | RU-N01 |
+| RNF10 | **Operación sin conexión:** cierre, alarma, bloqueo por la barrera y apagado a los 30 s funcionan sin red; al volver se reporta el estado local con `origen: edge` | Apagar el hotspot y provocar cada efecto | LU-A01, LU-L05 |
+| RNF11 | **Costo** < USD 1 al mes por objeto, **incluidos el acceso a datos y la herramienta de reportes** | Cálculo con precios de lista y captura de facturación (§4.8) | ALE-C01 |
+| RNF12 | **Configuración de red:** red nueva configurada en ≤ 2 min; con contraseña incorrecta el portal sigue disponible; con la red guardada caída, el portal abre en ≤ 15 s y las reglas del Edge siguen activas; reapertura con el pulsador en ≤ 5 s | Monitor serie con marca de tiempo: `[Portal] Abierto` → `[WiFi] Conectado` | ALE-W01 a ALE-W04 |
+| RNF13 | **Actualidad de los reportes:** un dato es visible en el dashboard ≤ 60 s después de quedar en DynamoDB (refresco de 30 s + consulta) | `fecha` del registro frente a la hora "Actualizado …" en que aparece en pantalla | RU-R01 |
+| RNF14 | **Barrera sin falsos cortes:** 0 cortes en 10 min sin cruzar, con la luz de la sala encendida; 20 de 20 cruces detectados, uno por cruce | Monitor serie | LU-L02, LU-L04 |
+
+**Frecuencia de reporte y ubicación de la lógica.** Los cambios (movimiento, corte, actuadores) se publican al instante, con 500 ms mínimo entre publicaciones; el latido completo es cada 60 s. Un latido más frecuente multiplicaría el costo sin mejorar la respuesta, porque los eventos ya se publican al instante (§4.8). Lo que debe pasar ya y sin red (cerrar, sonar, bloquear por la barrera) corre en el Edge; lo que depende del histórico (exceso de detecciones en una ventana) corre en la Nube.
+
+**Seguridad y calidad.** Certificados, clave privada y contraseña del portal fuera de Git; mínimo privilegio en la política del certificado, en el rol de cada Lambda y en el acceso de los reportes (§3.2.4). Firmware orientado a objetos; Lambdas funcionales y separadas por responsabilidad; integración continua en cada *push*.
+
+---
+
+# 2. Análisis y diseño
+
+## 2.1 Diagrama de bloques del objeto inteligente
 
 ```mermaid
 flowchart LR
-    AX[Alexa] --> SK[Lambda skill]
-    SK --> VI[(Vinculaciones)]
-    SK --> SH[(Device Shadow)]
-    OI[ESP32: PIR, LDR, servo, buzzer y laser] <--> SH
-    SH --> RI[IoT Rules]
-    RI --> AL[Lambda almacenamiento]
-    AL --> HI[(DynamoDB historico)]
-    RI --> LO[Lambda logica]
-    LO --> HI
-    LO --> SH
-    HI -. acceso solo lectura previsto .-> RE[Reportes de Ruben]
-    PC[Portal WiFi de Alejandro] -. integracion por verificar .-> OI
+    subgraph POW["Alimentación"]
+        USB["USB<br/>5 V"]
+        BAT["Porta pilas 4 × AA<br/>6 V"]
+    end
+
+    subgraph IN["Entradas"]
+        PIR["PIR HC-SR501<br/>GPIO 27"]
+        LDR["Módulo LDR + LM393 (DO)<br/>GPIO 34"]
+        BTN["Pulsador del portal<br/>GPIO 33"]
+    end
+
+    subgraph ESP["ESP32 DevKit (firmware src/)"]
+        direction TB
+        SENS["PirSensor · BeamSensor"]
+        ACT["DoorLock · Buzzer · LaserEmitter"]
+        SET["OperatingMode · IntSetting × 2"]
+        RULES["AutoLockRule · LaserTripRule · AlarmRule<br/>reglas del Edge"]
+        SO["SmartObject<br/>orquestador"]
+        NET["WifiPortal (WiFiManager) · ShadowClient · TimeSync"]
+        SENS --> SO
+        SO --> ACT
+        SET --> SO
+        RULES <--> SO
+        SO <--> NET
+    end
+
+    subgraph OUT["Salidas"]
+        SERVO["Servo SG90<br/>GPIO 25"]
+        BUZ["Buzzer activo vía 2N2222<br/>GPIO 26"]
+        LAS["Láser KY-008<br/>GPIO 32"]
+        LED["LED de estado<br/>GPIO 2"]
+    end
+
+    CLOUD[("AWS IoT Core<br/>Device Shadow")]
+    PHONE["Teléfono del usuario<br/>portal 192.168.4.1"]
+
+    USB -->|"5 V"| ESP
+    USB -->|"5 V"| BUZ
+    BAT -->|"6 V"| PIR
+    BAT -->|"6 V"| SERVO
+    PIR --> SENS
+    LDR --> SENS
+    BTN --> NET
+    ACT --> SERVO
+    ACT --> BUZ
+    ACT --> LAS
+    NET --> LED
+    LAS -. "haz con 2 espejos" .-> LDR
+    NET <-->|"MQTT/TLS 8883"| CLOUD
+    PHONE -. "WiFi del punto de acceso" .-> NET
 ```
 
-El bloqueo por barrera usa datos locales y se ejecuta en el Edge. La regla
-de la Nube permanece vinculada a detecciones del PIR, no al contador de cortes.
-La arquitectura propuesta de portal y reportes debe contrastarse con los
-componentes efectivamente desplegados antes de la entrega.
+*Figura 2.1.1 — Bloques del objeto inteligente final. El haz del láser recorre la vitrina y vuelve a la LDR.*
 
-### Shadow, estados y secuencias
-
-El [aporte de Luciana](APORTE_LUCIANA_FINAL.md) contiene la tabla por modo, la
-especificación de `laser`, `barrera`, `cortes`, `ultimo_corte` y `seq`, el diagrama
-de estados y la secuencia del corte con y sin conexión. El diseño previo de
-sensores, actuadores, clases y vinculación está en P4; la evidencia del circuito
-ampliado y del arranque con portal corresponde al trabajo de Alejandro.
-
-La prioridad local se implementa manteniendo una limpieza pendiente de
-`desired.modo`, `puerta`, `alarma` y `origen`. Los deltas antiguos no pisan esas
-claves antes de enviar la sincronización. Otros ajustes siguen siendo aplicables.
-
-### Modelo de datos y patrones de acceso
-
-Partición: `thingName`. Ordenación: `tipo_ts`. TTL: `expira`.
-
-| Tipo | Clave nueva | Propósito |
+| Bloque | Componentes | Responsabilidad |
 |---|---|---|
-| Lectura con seq | `lectura#<fecha UTC ms>#<seq de 20 digitos>` | Cruzar cada publicación y evitar colisiones del mismo milisegundo |
-| Corte | `corte#<fecha UTC>#<numero de 7 digitos>` | Conservar cada número de un incremento agregado |
-| Láser | `laser#<fecha UTC>` | Historial de encendido/apagado; mantiene resolución anterior |
+| Alimentación | USB (5 V) y porta pilas 4 × AA (6 V), con tierra común | El USB alimenta la lógica y el buzzer; las pilas, el servo y el PIR, para que los picos del servo no reinicien el ESP32 |
+| Sensado | `PirSensor`, `BeamSensor` | Convierten las señales digitales en `movimiento`/`detecciones` y en `barrera`/`cortes`, con filtro de rebote y espera de estabilización |
+| Actuación | `DoorLock`, `Buzzer`, `LaserEmitter` | Cada uno es dueño de una clave del Shadow (`puerta`, `alarma`, `laser`), valida el `desired` y reporta su estado |
+| Configuración | `OperatingMode`, `IntSetting` × 2 | `modo`, `max_detecciones`, `ventana_min`, con los mismos rangos que la skill |
+| Lógica del Edge | `AutoLockRule`, `LaserTripRule`, `AlarmRule` | Cerrar, bloquear y hacer sonar o apagar la alarma **sin depender de la red** |
+| Orquestación | `SmartObject` | En cada vuelta: actuadores → sensores → reglas → publicación por evento o por latido |
+| Comunicación | `WifiPortal`, `HoldButton`, `ShadowClient`, `TimeSync` | Portal cautivo y reconexión WiFi, MQTT/TLS con el Shadow, hora NTP, LED de estado |
 
-Las claves históricas conservan su formato. Las consultas por prefijo de tipo,
-mes y día siguen siendo válidas. Para un rango inclusivo se agrega `~` a la cota
-superior y se incluyen así los sufijos. Los patrones están en [AWS](../aws/README.md).
-Un grupo de cortes reconstruido conserva números, pero comparte la hora y el
-estado final del documento: no representa una serie de tiempos individuales.
+## 2.2 Arquitectura del sistema
 
-## 3. Desarrollo e implementación
+```mermaid
+flowchart LR
+    U(["Usuario / guardia"])
+    AX["Skill de Alexa<br/>(simulador de pruebas)"]
+    SK["Lambda vigilante-skill"]
+    V[("DynamoDB<br/>vigilante_vinculaciones")]
+    subgraph IOT["AWS IoT Core"]
+        SH[("Device Shadow<br/>desired / reported")]
+        RL{{"vigilante_lecturas"}}
+        RE{{"vigilante_eventos"}}
+        RD{{"vigilante_deteccion"}}
+    end
+    AL["Lambda vigilante-almacenamiento"]
+    LN["Lambda vigilante-logica"]
+    H[("DynamoDB<br/>vigilante_historico")]
+    RP["Lambda vigilante-reportes<br/>(solo Query)"]
+    FU["Function URL<br/>CORS: solo GET"]
+    DB["Dashboard<br/>reportes/index.html"]
+    PC["Portal cautivo<br/>(WiFiManager)"]
+    ESP["ESP32: PIR, LDR, servo, buzzer, láser<br/>reglas del Edge · MQTT/TLS"]
 
-Luciana implementó `LaserTripRule`, el filtro de settings pendientes, la
-reconstrucción de cortes y `seq` por publicación. `seq` comienza en 1 por arranque;
-un envío que devuelve fallo no lo consume. `publishUpdate()` confirma aceptación
-por el transporte, no persistencia en AWS.
+    U -- "voz / texto" --> AX
+    AX -- "intent + userId" --> SK
+    SK <--> V
+    SK -- "Get / UpdateThingShadow" --> SH
+    U -. "configura WiFi" .-> PC
+    PC -. "SSID y contraseña" .-> ESP
+    ESP -- "reported" --> SH
+    SH -- "delta / get accepted" --> ESP
+    SH -- "update/accepted" --> RL
+    SH -- "update/documents" --> RE
+    SH -- "update/documents" --> RD
+    RL --> AL
+    RE --> AL
+    AL -- "PutItem" --> H
+    RD --> LN
+    LN -- "Query" --> H
+    LN -- "desired (bloqueo)" --> SH
+    H -- "Query" --> RP
+    RP --> FU
+    FU -- "JSON cada 30 s" --> DB
+    U -- "consulta" --> DB
+```
 
-El almacenamiento valida tipos y rangos antes de escribir. Los cortes se recorren
-con un iterador: no se aplica el truncamiento de los primeros números del ejemplo
-del plan. Solo el resumen devuelto contiene hasta 50 claves. Los errores de DynamoDB
-se propagan; reintentar el mismo evento usa las mismas claves.
-El máximo incremento previsto debe ensayarse contra el timeout configurado de Lambda.
+*Figura 2.2.1 — Arquitectura del sistema final, reconstruida a partir del firmware, el SQL de las reglas y las cuatro Lambdas del repositorio. Todos los recursos están en `us-east-2`.*
 
-La implementación de `BeamSensor` ya existe desde `6fbfc74` y pertenece a Rubén.
-Las funciones y políticas exportadas permanecen en sus carpetas; comprobar las
-configuraciones efectivas, los roles IAM y los despliegues corresponde a Alejandro.
-La nueva Lambda no se ha desplegado mediante este trabajo.
+- **Toda interacción con el objeto pasa por el Shadow.** La skill y `vigilante-logica` escriben `desired`; el ESP32 escribe `reported`. Ninguna Lambda toca un GPIO.
+- **Cuatro Lambdas, una responsabilidad cada una:** traducir voz (`vigilante-skill`), guardar (`vigilante-almacenamiento`), decidir el bloqueo por exceso de detecciones (`vigilante-logica`) y servir los reportes en solo lectura (`vigilante-reportes`). Cada una tiene solo los permisos de su tarea (§3.2.4).
+- **Dos tablas:** `vigilante_vinculaciones` (a quién pertenece cada *Thing*) y `vigilante_historico` (lecturas y eventos por *Thing*, con TTL de 30 días).
+- **El dashboard nunca ve credenciales de AWS:** solo conoce la Function URL, que responde JSON de solo lectura.
 
-El portal cautivo y el acceso a reportes son frentes separados. El plan asigna a
-Rubén la Lambda de consultas y los dashboards y a Alejandro su despliegue.
-La verificación debe confirmar acceso de solo lectura y ausencia de claves AWS
-en el navegador. Su implementación efectiva y sus permisos están No verificado
-en esta versión de integración.
+## 2.3 Diagrama de circuito
 
-## 4. Pruebas y validaciones
+### Componentes
 
-### Pruebas locales
+| Cant. | Componente | Especificación relevante |
+|---|---|---|
+| 1 | ESP32 DevKit (30 pines) | Lógica de 3,3 V; alimentado por USB |
+| 1 | PIR HC-SR501 | 4,5–20 V; salida digital de 3,3 V; jumper en L; Tx al mínimo |
+| 1 | Servo SG90 | 4,8–6 V; picos de cientos de mA al arrancar |
+| 1 | Buzzer activo de 12 mm | Oscilador interno: suena con un nivel alto continuo |
+| 1 | Transistor NPN 2N2222 + resistencia de 1 kΩ | Conmuta el buzzer desde el GPIO 26 |
+| 1 | Láser KY-008 (HW-493) | Módulo con su resistencia; pin S = alimentación del diodo |
+| 1 | Módulo LDR con comparador LM393 | 3,3–5 V; salida DO digital; potenciómetro de umbral |
+| 1 | Pulsador de 2 pines | Normalmente abierto |
+| 1 | Porta pilas 4 × AA | 6 V para el servo y el PIR |
+| 2 | Espejos pequeños | Desvían el haz 45° alrededor de la pieza |
+| 1 | Protoboard de 830 puntos y cables Dupont | — |
 
-Las seis suites de `test/luciana/run.ps1` verifican firmware, hardware simulado,
-cierre Edge, alarma, integración del emisor y regla de Luciana. Se añadieron
-aserciones de seq inicial, secuencia tras un fallo y secuencia al reconectar.
-La prueba de tamaño del reporte incluye un seq uint64 máximo; el JSON ocupa
-453 bytes en el caso ensayado, dentro del búfer de 1024 bytes.
+### Conexiones
 
-La suite de almacenamiento contiene 28 pruebas y la del cruce 4, además de
-52 subcasos de validación. Casos nuevos: dos cortes del mismo segundo, incremento
-+2, 125 cortes sin truncamiento, reintento idempotente y fallo parcial de DynamoDB;
-lecturas del mismo milisegundo separadas por seq; tipos inválidos y máximo uint64.
-La lógica de Nube dispone de 15 pruebas de regresión.
+| Componente | Terminal | Conexión |
+|---|---|---|
+| Porta pilas | + / − | Riel + (6 V) / riel − (GND común) |
+| ESP32 | GND / USB | Riel − / cargador o computadora |
+| PIR | VCC / OUT / GND | Riel + (6 V) / **GPIO 27** / riel − |
+| Servo | Rojo / naranja / marrón | Riel + (6 V) / **GPIO 25** / riel − |
+| Buzzer | + / − | Pin **5V** del ESP32 / colector del 2N2222 |
+| 2N2222 | Base / emisor | **GPIO 26** a través de 1 kΩ / riel − |
+| Láser KY-008 | S / − / pin del medio | **GPIO 32** / riel − / sin conectar |
+| Módulo LDR | VCC / GND / DO | **3V3** (no 5 V) / riel − / **GPIO 34** |
+| Pulsador | Pata 1 / pata 2 | **GPIO 33** / riel − |
+| LED de estado | — | LED azul de la placa (GPIO 2), sin cableado |
 
-Las salidas locales se conservan en `anexos/final/`. La compilación de firmware
-se realiza con la plantilla de secretos; no equivale a cargar la placa ni a
-demostrar la cuenta AWS. La prueba C++ específica del sensor físico permanece
-asignada a Rubén según el plan; los dobles de Luciana aíslan su propia regla.
+Los pines están en [`include/config.h`](../include/config.h): `PIR_PIN 27`, `SERVO_PIN 25`, `BUZZER_PIN 26`, `LASER_PIN 32`, `BEAM_PIN 34`, `PORTAL_BUTTON_PIN 33` y `STATUS_LED_PIN 2`.
 
-### Medición física y cruce
+![Diagrama de conexiones del sistema final](anexos/final/circuito-final.png)
 
-El plan completo y la tabla de Luciana están en [APORTE_LUCIANA_FINAL.md](APORTE_LUCIANA_FINAL.md).
-La plantilla ampliada contiene 10 filas por escenario de tiempo y 20 cruces de
-barrera, más estabilidad de 60 min, falsos cortes de 10 min y captura LU-03.
-Todos figuran como **No verificado** hasta adjuntar evidencia física.
+*Figura 2.3.1 — Diagrama de conexiones del sistema final, por terminal. ⟦COMPLETAR: generar `docs/anexos/final/circuito-final.png` con láser, LDR, pulsador y transistor⟧*
 
-Se conservan el monitor serie completo y una exportación de la misma cohorte
-DynamoDB por cada arranque. `tools/validar_integridad_final.py` cruza identificadores
-uno a uno; comparar solo las cantidades no acredita integridad. Se registran
-faltantes, inesperados y duplicados, incluso si los totales coinciden.
-Los datos de ejemplo de tests no se utilizan como mediciones del prototipo.
+![Foto del montaje final](anexos/final/montaje-final.jpg)
 
-## 5. Resultados
+*Figura 2.3.2 — Prototipo final montado en la maqueta de la vitrina. ⟦COMPLETAR: foto `docs/anexos/final/montaje-final.jpg`⟧*
 
-Se verificó localmente la corrección de colisiones y la reconstrucción de todos
-los números en los casos de prueba indicados. Las lecturas conservan seq y el
-cruce detecta huecos y duplicados. Los indicadores del dashboard con datos reales,
-los resultados físicos de la barrera y las latencias están **No verificado**.
-Rubén incorpora aquí los indicadores obtenidos del prototipo después de las
-mediciones, incluyendo su interpretación para la decisión del usuario.
+### Justificación de las conexiones nuevas
 
-## 6. Atención de observaciones de la Práctica 4 — RF19
+- **Buzzer con transistor (observación 1 de la P4).** En la P4 el buzzer tomaba 20–30 mA directo del GPIO 26, cerca del límite del pin. Ahora el GPIO solo alimenta la base: (3,3 V − 0,7 V) / 1 kΩ ≈ 2,6 mA. Con una ganancia mínima de 50, el 2N2222 puede conducir unos 130 mA, de sobra para el buzzer, que además se alimenta de 5 V y suena más fuerte. El firmware no cambia: nivel alto en el GPIO 26 sigue siendo "suena".
+- **Láser en el GPIO 32.** Admite salida, no es pin de arranque (0, 2, 5, 12, 15) ni de la flash (6–11). En el KY-008 el pin S alimenta el diodo a través de la resistencia del módulo, así que el GPIO entrega la corriente del láser. Corriente medida en S con el láser encendido: ⟦COMPLETAR: valor en mA medido con multímetro⟧. Si supera 20 mA (la corriente por defecto del pin), el láser también pasa a un transistor.
+- **LDR en el GPIO 34, alimentada a 3V3.** El GPIO 34 es solo de entrada y no tiene pull-up interno; el módulo trae el suyo. Alimentado a 3,3 V, el comparador entrega como máximo 3,3 V en DO, el nivel que tolera el ESP32: no hace falta divisor. A 5 V entregaría 5 V y dañaría el pin.
+- **Pulsador en el GPIO 33, a GND.** Usa el pull-up interno (`INPUT_PULLUP`): suelto lee HIGH, apretado lee LOW. No es pin de arranque, así que apretarlo al encender no cambia el modo de arranque. El firmware exige 3 s seguidos (`PORTAL_HOLD_MS`): un toque o un rebote no abren el portal.
+- **LED de la placa (GPIO 2).** Ya está soldado, así que indica el estado sin cables nuevos. El GPIO 2 es pin de arranque, pero solo se usa como salida después del arranque y no lleva nada conectado por fuera.
+- **Recorrido del haz.** El láser va en el taco trasero de la vitrina; el haz rebota en dos espejos a 45° y llega a la LDR del taco delantero, dentro de un tubito negro de 1–2 cm para que la luz de la sala no la active. El potenciómetro se ajusta para que el LED DO del módulo se encienda con el láser y se apague al tapar el haz, con la luz de la sala encendida y apagada.
+- **Seguridad.** Todo trabaja a 6 V como máximo, con tierra común. El láser KY-008 es de baja potencia, pero el haz se mantiene dentro de la vitrina, por debajo de la altura de los ojos.
 
-Esta matriz integra las diez observaciones del plan; una acción propuesta no se
-presenta como realizada. Las evidencias históricas no sustituyen la validación final.
+## 2.4 Diagramas de clases
 
-| # | Observación | Acción y responsable | Evidencia requerida | Estado al 5/12 |
+### 2.4.1 Objeto inteligente (firmware)
+
+El firmware ([`src/`](../src/)) se organiza en capas. Las interfaces del núcleo (`core/`) separan hardware, lógica y red, y `SmartObject` las une sin conocer ninguna clase concreta. Las clases del Proyecto Final entraron por las mismas interfaces: `LaserEmitter` es un `Actuator` más, `BeamSensor` un `Sensor` más y `LaserTripRule` una `ControlRule` más. `WifiPortal` reemplazó a `WifiConnection` y `HoldButton` es la entrada local nueva.
+
+```mermaid
+classDiagram
+    direction LR
+    class Sensor {
+        <<interface>>
+        +begin()*
+        +update(nowMs)* bool
+        +report(reported)*
+    }
+    class Actuator {
+        <<interface>>
+        +key()* const char*
+        +begin()*
+        +loop(nowMs)*
+        +applyDesired(value)* bool
+        +report(reported)*
+    }
+    class Setting {
+        <<interface>>
+        +key()* const char*
+        +applyDesired(value)* bool
+        +report(reported)*
+    }
+    class ControlRule {
+        <<interface>>
+        +evaluate(reported)* bool
+        +clearDesired(desired)*
+    }
+    class ShadowPort {
+        <<interface>>
+        +connected()* bool
+        +publishUpdate(reported, desired) bool
+        +onDelta(handler)*
+        +onConnected(handler)*
+    }
+    class SmartObject {
+        -sensors_ / actuators_ / settings_ / rules_
+        -pendingDesired_ : JsonDocument
+        -origin_ : String
+        -nextSeq_ : uint64
+        +addSensor() addActuator() addSetting() addRule()
+        +begin()
+        +loop(nowMs)
+        -handleDelta(delta)
+        -collectState(reported, nowMs)
+        -publishState(nowMs)
+    }
+    class PirSensor {
+        +motion() bool
+        +motionStarted() bool
+    }
+    class BeamSensor {
+        -debounceMs_ = 30
+        -settleMs_ = 200
+        +cutStarted() bool
+        +cuts() uint32
+    }
+    class DoorLock {
+        +isClosed() bool
+        +close() bool
+    }
+    class Buzzer {
+        +turnOn() bool
+        +turnOff() bool
+        +isOn() bool
+        +onSinceMs()
+    }
+    class LaserEmitter {
+        +turnOn() bool
+        +turnOff() bool
+        +isOn() bool
+        +onSinceMs()
+    }
+    class OperatingMode {
+        +value() const char*
+        +autoLockEnabled() bool
+        +lockdown() bool
+    }
+    class IntSetting
+    class AutoLockRule
+    class AlarmRule
+    class LaserTripRule
+    class WifiPortal {
+        +begin(forcePortal)
+        +ensure(nowMs) bool
+        +justConnected() bool
+        +portalActive() bool
+    }
+    class HoldButton {
+        +begin()
+        +pressed() bool
+        +update(nowMs) bool
+    }
+    class WiFiManager
+    class ShadowClient
+    class TimeSync
+    class AwsShadowPort
+    class LocalShadowPort
+
+    Sensor <|.. PirSensor
+    Sensor <|.. BeamSensor
+    Actuator <|.. DoorLock
+    Actuator <|.. Buzzer
+    Actuator <|.. LaserEmitter
+    Setting <|.. OperatingMode
+    Setting <|.. IntSetting
+    ControlRule <|.. AutoLockRule
+    ControlRule <|.. AlarmRule
+    ControlRule <|.. LaserTripRule
+    ShadowPort <|.. AwsShadowPort
+    ShadowPort <|.. LocalShadowPort
+    SmartObject o-- Sensor
+    SmartObject o-- Actuator
+    SmartObject o-- Setting
+    SmartObject o-- ControlRule
+    SmartObject --> ShadowPort
+    AutoLockRule --> PirSensor
+    AutoLockRule --> DoorLock
+    AlarmRule --> PirSensor
+    AlarmRule --> Buzzer
+    LaserTripRule --> BeamSensor : cutStarted()
+    LaserTripRule --> OperatingMode : lockdown()
+    LaserTripRule --> DoorLock : close()
+    LaserTripRule --> Buzzer : turnOn()
+    BeamSensor --> LaserEmitter : isOn() y onSinceMs()
+    BeamSensor ..> TimeSync : ultimo_corte
+    AwsShadowPort --> ShadowClient
+    WifiPortal *-- WiFiManager
+```
+
+*Figura 2.4.1 — Clases del firmware final. `SmartObject` depende solo de las cinco interfaces.*
+
+| Archivo | Clase | Responsabilidad | RF |
+|---|---|---|---|
+| [`core/*.h`](../src/core/) | `Sensor`, `Actuator`, `Setting`, `ControlRule`, `ShadowPort` | Contratos que desacoplan hardware, lógica y transporte | — |
+| [`sensors/PirSensor.*`](../src/sensors/PirSensor.cpp) | `PirSensor` | Detecciones filtradas (50 ms) tras 60 s de calentamiento; `motionStarted()` marca el flanco del ciclo | RF1 |
+| [`sensors/BeamSensor.*`](../src/sensors/BeamSensor.cpp) | `BeamSensor` | `barrera` = `inactiva` con el láser apagado; espera 200 ms tras encenderlo; filtro de 30 ms; solo `libre → cortada` cuenta un corte y sella `ultimo_corte` | RF20 |
+| [`actuators/DoorLock.*`](../src/actuators/DoorLock.cpp) | `DoorLock` | Dueño de `puerta`; `close()` idempotente; retira el PWM a los 700 ms | RF3, RF13 |
+| [`actuators/Buzzer.*`](../src/actuators/Buzzer.cpp) | `Buzzer` | Dueño de `alarma`; pitido intermitente de 500 ms sin `delay()`; `turnOn()` no reinicia el plazo si ya suena | RF3, RF13 |
+| [`actuators/LaserEmitter.*`](../src/actuators/LaserEmitter.cpp) | `LaserEmitter` | Dueño de `laser`; arranca encendido; acepta solo `encendido`/`apagado`; `turnOn()` no reinicia `onSinceMs()` si ya estaba encendido | RF22 |
+| [`settings/OperatingMode.*`](../src/settings/OperatingMode.cpp) | `OperatingMode` | `modo` ∈ {manual, automatico, bloqueo}; `lockdown()` pasa a bloqueo desde una regla local | RF14, RF21 |
+| [`settings/IntSetting.*`](../src/settings/IntSetting.cpp) | `IntSetting` | `max_detecciones` (1–20) y `ventana_min` (1–120) | RF14 |
+| [`rules/AutoLockRule.*`](../src/rules/AutoLockRule.cpp) | `AutoLockRule` | En `automatico` o `bloqueo`, un flanco del PIR cierra la puerta | RF13 |
+| [`rules/LaserTripRule.*`](../src/rules/LaserTripRule.cpp) | `LaserTripRule` | En `automatico` o `bloqueo`, un corte pasa a `bloqueo`, cierra y enciende la alarma apagada; limpia `desired.modo/puerta/alarma/origen` | RF21 |
+| [`rules/AlarmRule.*`](../src/rules/AlarmRule.cpp) | `AlarmRule` | En `bloqueo`, un flanco del PIR enciende la alarma; en cualquier modo, la apaga a los 30 s | RF13 |
+| [`app/SmartObject.*`](../src/app/SmartObject.cpp) | `SmartObject` | Reparte los deltas, evalúa las reglas **antes** de comprobar la red, unifica `origen`, numera cada publicación aceptada con `seq` y publica `reported` con la limpieza de `desired` | RF2, RF3, RF12 |
+| [`net/WifiPortal.*`](../src/net/WifiPortal.cpp) | `WifiPortal` | Portal cautivo **no bloqueante**, reintento de la red guardada cada 5 s y LED de estado | RF16 |
+| [`input/HoldButton.*`](../src/input/HoldButton.cpp) | `HoldButton` | Pulsador mantenido 3 s, sin rebotes y seguro ante el desborde de `millis()` | RF16 |
+| [`main.cpp`](../src/main.cpp) | `AwsShadowPort`, `LocalShadowPort` | Composición: crea y registra los objetos; elige transporte AWS o diagnóstico por serie | — |
+
+**Decisiones de diseño:**
+
+- **Principio abierto/cerrado, confirmado por tercera vez.** El buzzer (P4) y ahora el láser, la LDR y su regla se agregaron con clases nuevas y líneas en `main.cpp`. Fuera de las clases nuevas solo cambiaron `OperatingMode` (se agregó `lockdown()`) y `SmartObject::handleDelta()` (el filtro de ajustes protegidos, ver abajo).
+- **`BeamSensor` conoce al `LaserEmitter` y no al revés.** El receptor necesita saber si el emisor está encendido y desde cuándo; el emisor no necesita saber nada del receptor.
+- **`lockdown()` es distinto de `applyDesired("bloqueo")`.** `applyDesired` representa una orden del Shadow (voz o Nube). `lockdown()` representa una decisión local: deja otro log (`[Modo] bloqueo por la barrera`) y la regla que lo llama limpia `desired.modo`, para que una orden vieja no deshaga el bloqueo al reconectar.
+- **Protección de los ajustes al reconectar.** `handleDelta()` ya omitía las claves de actuadores con limpieza pendiente; ahora aplica el mismo filtro a los ajustes. Sin esto, al reconectarse el `get/accepted` traía un `desired.modo: automatico` viejo y deshacía el bloqueo que el Edge había aplicado sin red.
+- **Orden de las reglas: `AutoLockRule` → `LaserTripRule` → `AlarmRule`.** El corte enciende la alarma y, en el mismo ciclo, `AlarmRule` solo empieza a contar sus 30 s. Si una regla actúa, `SmartObject` rehace la foto del estado antes de evaluar la siguiente.
+- **`HoldButton` es lógica pura** (no conoce la red ni WiFiManager), por eso se prueba en la PC. `WifiPortal` depende de WiFiManager y se prueba con el objeto físico.
+
+### 2.4.2 Funciones Lambda `vigilante-skill`, `vigilante-logica` y `vigilante-reportes`
+
+#### `vigilante-skill`
+
+Paquete [`lambda/vigilante/`](../lambda/vigilante/) en Python 3.13 con el ASK SDK, **una responsabilidad por módulo**: `config.py` (claves del Shadow y rangos, el contrato con `config.h`), `link_repository.py` (DynamoDB de vinculaciones), `device_gateway.py` (IoT Core), `device_state.py` (vista de solo lectura del Shadow), `handlers.py` (un manejador por intent), `speech.py` (frases) y `skill.py` (registro con dependencias inyectadas). Para el Proyecto Final se agregaron las constantes del láser en `config.py`, las propiedades `laser`, `desired_laser`, `laser_pending`, `beam`, `cuts` y `last_cut` en `DeviceState`, y tres manejadores.
+
+```mermaid
+classDiagram
+    direction LR
+    class AbstractRequestHandler {
+        <<ASK SDK>>
+        +can_handle(handler_input)* bool
+        +handle(handler_input)* Response
+    }
+    class LinkedThingInterceptor {
+        +process(handler_input)
+    }
+    class LinkRepository {
+        +get_thing(user_id) str
+        +save(user_id, thing_name)
+        +delete(user_id)
+    }
+    class DeviceGateway {
+        +thing_exists(thing) bool
+        +get_state(thing) DeviceState
+        +request_desired(thing, attributes)
+        +wait_for(thing, key, value, timeout_s)
+    }
+    class DeviceState {
+        <<dataclass>>
+        +door / alarm / mode / target_mode
+        +laser / desired_laser / laser_pending
+        +beam / cuts / last_cut
+        +is_pending(key) bool
+    }
+    class LinkedDeviceHandler {
+        <<abstract>>
+        +handle_linked(thing, handler_input)* str
+    }
+    class DoorCommandHandler
+    class OpenDoorHandler
+    class CloseDoorHandler
+    class AlarmCommandHandler
+    class TurnOnAlarmHandler
+    class TurnOffAlarmHandler
+    class LaserCommandHandler {
+        +target : str
+        +verb : str
+    }
+    class TurnOnLaserHandler
+    class TurnOffLaserHandler
+    class BeamStatusHandler
+    class SettingCommandHandler {
+        <<abstract>>
+        +parse(handler_input)*
+        +extra_desired(value) dict
+    }
+    class ChangeModeHandler
+    class ChangeMaxDetectionsHandler
+    class ChangeWindowHandler
+    class MotionQueryHandler
+    class DoorStatusHandler
+    class AlarmStatusHandler
+    class ModeQueryHandler
+    class ParametersQueryHandler
+    class LinkDeviceHandler
+    class LinkStatusHandler
+    class UnlinkDeviceHandler
+
+    AbstractRequestHandler <|-- LinkedDeviceHandler
+    AbstractRequestHandler <|-- LinkDeviceHandler
+    AbstractRequestHandler <|-- LinkStatusHandler
+    AbstractRequestHandler <|-- UnlinkDeviceHandler
+    LinkedDeviceHandler <|-- MotionQueryHandler
+    LinkedDeviceHandler <|-- DoorStatusHandler
+    LinkedDeviceHandler <|-- DoorCommandHandler
+    DoorCommandHandler <|-- OpenDoorHandler
+    DoorCommandHandler <|-- CloseDoorHandler
+    LinkedDeviceHandler <|-- AlarmCommandHandler
+    AlarmCommandHandler <|-- TurnOnAlarmHandler
+    AlarmCommandHandler <|-- TurnOffAlarmHandler
+    LinkedDeviceHandler <|-- AlarmStatusHandler
+    LinkedDeviceHandler <|-- LaserCommandHandler
+    LaserCommandHandler <|-- TurnOnLaserHandler
+    LaserCommandHandler <|-- TurnOffLaserHandler
+    LinkedDeviceHandler <|-- BeamStatusHandler
+    LinkedDeviceHandler <|-- SettingCommandHandler
+    SettingCommandHandler <|-- ChangeModeHandler
+    SettingCommandHandler <|-- ChangeMaxDetectionsHandler
+    SettingCommandHandler <|-- ChangeWindowHandler
+    LinkedDeviceHandler <|-- ModeQueryHandler
+    LinkedDeviceHandler <|-- ParametersQueryHandler
+    LinkedThingInterceptor --> LinkRepository
+    LinkDeviceHandler --> LinkRepository
+    LinkDeviceHandler --> DeviceGateway
+    LinkedDeviceHandler --> DeviceGateway
+    DeviceGateway ..> DeviceState : crea
+```
+
+*Figura 2.4.2 — Clases de `vigilante-skill`. También existen `LaunchRequestHandler`, `HelpIntentHandler`, `CancelOrStopIntentHandler`, `FallbackIntentHandler`, `SessionEndedRequestHandler` y `CatchAllExceptionHandler`, sin cambios desde la P3.*
+
+- **Inyección de dependencias:** `build_skill(repository, gateway, settings, now)` recibe los objetos que hablan con AWS; en las pruebas se pasan dobles en memoria, así que toda la skill se prueba sin cuenta de AWS.
+- **Método plantilla:** `LinkedDeviceHandler.handle()` resuelve el *Thing* y traduce los errores; cada subclase implementa solo `handle_linked()`. Ningún intent de dispositivo puede olvidar la vinculación (RF8).
+- **Herencia por actuador:** `LaserCommandHandler` sigue el patrón de `AlarmCommandHandler`: escribe `desired.laser` con `origen: voz`, espera la confirmación en `reported` hasta 3 s y registra `comando_laser` con `latencia_ms`.
+
+#### `vigilante-logica`
+
+Módulo funcional y sin estado ([`lambda-logica/lambda_function.py`](../lambda-logica/lambda_function.py)), sin cambios desde la P4: `parse()` valida el mensaje de la regla, `count_previous_detections()` hace un `Query` con `Select: COUNT` y paginación sobre `deteccion#` en la ventana, y `lambda_handler()` escribe el bloqueo solo por `desired` (`modo: bloqueo`, `puerta: cerrada`, `alarma: encendida`, `origen: nube`). Detalle en la P4, §2.4.2.
+
+#### `vigilante-reportes` (nueva)
+
+```mermaid
+classDiagram
+    direction LR
+    class ReportsModule {
+        <<module>>
+        +TYPES = lectura, deteccion, puerta, modo, alarma, laser, corte
+        +MAX_DAYS = 31
+        +MAX_ITEMS = 5000
+        +lambda_handler(event, context) dict
+        +parse_params(params, now) dict
+        +build_report(params, now) dict
+        +query_type(thing, kind, since, until) list
+        +last_reading(thing) dict
+        +to_record(item) dict
+        +response(status, body) dict
+    }
+    class BadRequest {
+        <<ValueError>>
+    }
+    class DynamoDB {
+        <<boto3>>
+        +query()
+    }
+    ReportsModule ..> BadRequest : 400 sin consultar
+    ReportsModule --> DynamoDB : solo Query
+```
+
+*Figura 2.4.3 — Organización de [`lambda-reportes/lambda_function.py`](../lambda-reportes/lambda_function.py). `ReportsModule` representa el módulo, no una clase del código.*
+
+| Función | Qué hace |
+|---|---|
+| `parse_params()` | Valida `thing` (`vigilante-` + 6 dígitos), `desde`/`hasta` (ISO UTC, máximo 31 días) y `tipo`. Un error devuelve `400` sin tocar DynamoDB |
+| `query_type()` | Un `Query` por tipo: `thingName = :t AND tipo_ts BETWEEN '<tipo>#<desde>' AND '<tipo>#<hasta>~'`, del más nuevo al más viejo, siguiendo `LastEvaluatedKey` hasta 5000 ítems |
+| `last_reading()` | Última `lectura#` del *Thing* (`Limit 1`), aunque esté fuera del rango: dice si el objeto está fuera de línea |
+| `to_record()` | Quita `thingName`, `tipo_ts` y `expira` y convierte los tipos de DynamoDB a JSON |
+| `lambda_handler()` | Solo acepta `GET`; registra `consulta` o `rechazado` con `latencia_ms` |
+
+### 2.4.3 Función Lambda `vigilante-almacenamiento`
+
+Módulo funcional ([`lambda-almacenamiento/lambda_function.py`](../lambda-almacenamiento/lambda_function.py)) con `lambda_handler`, `reading_records`, `event_records`, `iter_cut_records`, `clean`, `validate_thing`, `validate_ts`, `base_record` y la excepción `InvalidMessage`. En el Proyecto Final:
+
+- `FIELDS` valida también `laser` (`encendido`/`apagado`), `barrera` (`libre`/`cortada`/`inactiva`), `cortes`, `ultimo_corte` y `seq` (entero de 64 bits sin signo). Un valor inválido descarta **todo** el mensaje antes de escribir.
+- `event_records()` compara también `laser` y genera `laser#` con `anterior` y `origen`.
+- `iter_cut_records()` genera **una fila `corte#` por cada número** entre el contador anterior + 1 y el actual, aunque varios cortes lleguen en el mismo reporte (por ejemplo, tras un corte de red). Las filas reconstruidas llevan `reconstruido: true` y comparten la hora del reporte.
+- La clave de lectura incluye `seq`: `lectura#<fecha con ms>#<seq de 20 dígitos>`, para que dos reportes del mismo milisegundo no se pisen y para cruzar cada publicación con su fila.
+
+```mermaid
+classDiagram
+    class StorageModule {
+        <<module>>
+        +lambda_handler(event, context)
+        +reading_records(message)
+        +event_records(message)
+        +iter_cut_records(thing, epoch, before, now)
+        +clean(reported, required)
+        +validate_thing(thing)
+        +validate_ts(ts)
+        +base_record(thing, kind, epoch, millis)
+    }
+    class InvalidMessage
+    class ValueError
+    class DynamoDBClient {
+        +put_item(TableName, Item)
+    }
+    ValueError <|-- InvalidMessage
+    StorageModule ..> InvalidMessage : valida y descarta
+    StorageModule ..> DynamoDBClient : PutItem
+```
+
+*Figura 2.4.4 — Organización lógica de `vigilante-almacenamiento`.*
+
+## 2.5 Diagramas de secuencia
+
+| Diagrama | Qué muestra | Origen |
+|---|---|---|
+| 2.5.1 Vinculación | Vincular, rechazar, cambiar y desvincular (RF7–RF9) | P3, sin cambios |
+| 2.5.2 Consulta | "¿hay movimiento?" (RF4) | P3, sin cambios |
+| 2.5.3 Comando y reconexión | "abre la puerta", conectado o no, con el rechazo en `automatico`/`bloqueo` | P3/P4 |
+| 2.5.4 Comando de modo | "cambia el modo a bloqueo" (RF14) | P4 |
+| 2.5.5 Regla de la Nube | Bloqueo por exceso de detecciones (RF13) | P4 |
+| 2.5.6 Almacenamiento | Objeto → reglas → Lambda → DynamoDB, con `seq`, `laser#` y `corte#` | Actualizado |
+| 2.5.7 Edge con el PIR | Cierre y alarma locales, incluso sin conexión | P4 |
+| **2.5.8 Corte de la barrera** | Corte → bloqueo en el Edge, con y sin conexión (RF21) | **Nuevo** |
+| **2.5.9 Láser por voz** | "apaga el láser" y "cómo está la barrera" (RF22) | **Nuevo** |
+| **2.5.10 Portal cautivo** | Configuración de la red desde el teléfono (RF16) | **Nuevo** |
+| **2.5.11 Reportes** | Dashboard → Function URL → `vigilante-reportes` → DynamoDB (RF17, RF18) | **Nuevo** |
+
+### 2.5.1 Vinculación de un *Thing*
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant A as Alexa (simulador)
+    participant L as vigilante-skill
+    participant D as DynamoDB vinculaciones
+    participant I as IoT Core (registro)
+    U->>A: "vincula mi dispositivo con el código 111111" → "sí"
+    A->>L: VincularDispositivoIntent {codigo} + userId
+    L->>D: GetItem(userId)
+    L->>I: DescribeThing("vigilante-111111")
+    I-->>L: ResourceNotFoundException
+    L-->>A: "No encontré ningún dispositivo con el código 1 1 1 1 1 1"
+    U->>A: "vincula mi dispositivo con el código 123456" → "sí"
+    A->>L: VincularDispositivoIntent {codigo} + userId
+    L->>I: DescribeThing("vigilante-123456") → OK
+    L->>D: PutItem(userId, "vigilante-123456", fecha)
+    L-->>A: "Listo, vinculé tu dispositivo 1 2 3 4 5 6"
+    U->>A: "desvincula mi dispositivo" → "sí"
+    A->>L: DesvincularDispositivoIntent (CONFIRMED)
+    L->>D: DeleteItem(userId)
+    L-->>A: "Listo, desvinculé tu dispositivo"
+```
+
+### 2.5.2 Consulta del sensor: "¿hay movimiento?"
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant A as Alexa
+    participant L as vigilante-skill
+    participant D as DynamoDB vinculaciones
+    participant S as Device Shadow
+    participant E as ESP32
+    E->>S: update reported.movimiento=true, detecciones
+    U->>A: hay movimiento
+    A->>L: ConsultarMovimientoIntent + userId
+    L->>D: GetItem(userId) → vigilante-123456
+    L->>S: GetThingShadow
+    S-->>L: reported y metadata
+    L-->>A: "¡Atención! Se está detectando movimiento…"
+```
+
+Si el último reporte tiene más de 150 s, la respuesta agrega "puede estar desconectado"; durante el minuto de calentamiento del PIR responde "el sensor se está calibrando".
+
+### 2.5.3 Comando y reconexión: "abre la puerta"
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant A as Alexa
+    participant L as vigilante-skill
+    participant S as Shadow
+    participant E as ESP32
+    U->>A: abre la puerta
+    A->>L: AbrirPuertaIntent + userId
+    L->>S: GetThingShadow (modo reportado y pedido)
+    alt modo automatico o bloqueo (reportado o pendiente)
+        L-->>A: rechazo: "primero di: cambia el modo a manual"
+    else modo manual
+        L->>S: UpdateThingShadow desired.puerta=abierta, origen=voz
+        alt ESP32 conectado
+            S->>E: update/delta
+        else ESP32 desconectado
+            L-->>A: "Envié la orden… aún no la confirmó"
+            E->>S: al reconectar, shadow/get
+            S-->>E: get/accepted con el delta pendiente
+        end
+        E->>E: servo a la posición abierta
+        E->>S: reported.puerta=abierta, origen=voz
+        L->>S: sondeo cada 250 ms hasta 3 s
+        L-->>A: "Listo, la puerta quedó abierta"
+    end
+```
+
+### 2.5.4 Comando de modo: "cambia el modo a bloqueo"
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant A as Alexa
+    participant L as vigilante-skill
+    participant S as Device Shadow
+    participant E as ESP32
+    U->>A: cambia el modo a bloqueo
+    A->>L: CambiarModoIntent {modo=bloqueo} + userId
+    L->>S: GetThingShadow
+    L->>S: desired modo=bloqueo, puerta=cerrada, origen=voz
+    S->>E: update/delta
+    E->>E: OperatingMode=bloqueo, DoorLock cierra
+    E->>S: reported modo=bloqueo, puerta=cerrada, origen=voz
+    L-->>A: "Listo, cambié al modo bloqueo. También envié la orden de cerrar la puerta"
+```
+
+### 2.5.5 Regla de la Nube: bloqueo por exceso de detecciones
+
+```mermaid
+sequenceDiagram
+    participant E as ESP32
+    participant S as Device Shadow
+    participant RE as vigilante_eventos
+    participant RD as vigilante_deteccion
+    participant LA as vigilante-almacenamiento
+    participant LL as vigilante-logica
+    participant H as vigilante_historico
+    E->>S: reported.detecciones +1 (modo automatico)
+    par almacenamiento
+        S->>RE: update/documents
+        RE->>LA: tipo cambio
+        LA->>H: PutItem deteccion#35;fecha
+    and lógica de negocio
+        S->>RD: update/documents
+        RD->>LL: thingName, ts, max_detecciones, ventana_min
+        LL->>H: Query deteccion#35; entre ts−ventana y ts−1 (COUNT)
+        LL->>LL: total = Count + 1
+    end
+    alt total ≥ max_detecciones
+        LL->>S: desired modo=bloqueo, puerta=cerrada, alarma=encendida, origen=nube
+        S->>E: update/delta
+        E->>E: bloqueo, cierra, enciende el buzzer
+        E->>S: reported origen=nube
+    else total < max_detecciones
+        LL->>LL: log sin_accion
+    end
+```
+
+La consulta termina en `ts − 1` porque la detección actual se guarda al mismo tiempo; contar solo las anteriores y sumar 1 da el mismo resultado en los dos órdenes posibles.
+
+### 2.5.6 Almacenamiento de lecturas y eventos
+
+```mermaid
+sequenceDiagram
+    participant O as ESP32
+    participant S as IoT Shadow
+    participant R as IoT Rules
+    participant L as vigilante-almacenamiento
+    participant D as vigilante_historico
+    O->>S: update state.reported (con seq)
+    par Lectura
+        S-->>R: update/accepted
+        R->>L: tipo lectura, thingName, ts ms, reported
+    and Cambios
+        S-->>R: update/documents (anterior y actual)
+        R->>L: tipo cambio (puerta, modo, alarma, laser, detecciones, cortes)
+    end
+    L->>L: validar Thing, tiempo, tipos y rangos (incluidos laser, barrera, cortes, seq)
+    alt mensaje inválido
+        L-->>L: log descartado, 0 escrituras
+    else mensaje válido
+        L->>L: lectura#35;fecha#35;seq · puerta#35; · modo#35; · alarma#35; · laser#35; · deteccion#35;
+        L->>L: una fila corte#35;fecha#35;número por cada corte nuevo
+        loop por registro
+            L->>D: PutItem
+            L-->>L: log guardado (tipo_ts, seq)
+        end
+    end
+```
+
+*Figura 2.5.6 — Las dos invocaciones pueden correr en paralelo; no forman una transacción. Reintentar el mismo mensaje genera las mismas claves, así que no duplica filas.*
+
+### 2.5.7 Cierre y alarma locales por el PIR, incluso sin conexión
+
+```mermaid
+sequenceDiagram
+    participant A as SmartObject
+    participant P as PirSensor
+    participant C as AutoLockRule
+    participant R as AlarmRule
+    participant B as DoorLock y Buzzer
+    participant S as ShadowPort
+    A->>P: update(nowMs)
+    P-->>A: motionStarted
+    A->>C: evaluate(estado)
+    opt flanco en automatico o bloqueo y puerta abierta
+        C->>B: close()
+    end
+    A->>R: evaluate(estado actualizado)
+    alt alarma encendida y 30 s cumplidos
+        R->>B: turnOff()
+    else bloqueo, flanco y alarma apagada
+        R->>B: turnOn()
+    end
+    alt transporte conectado
+        A->>S: publishUpdate(reported, desired con null)
+    else sin conexión
+        A->>A: conservar estado y limpieza pendiente
+    end
+```
+
+### 2.5.8 Corte de la barrera: bloqueo en el Edge, con y sin conexión (RF21)
+
+```mermaid
+sequenceDiagram
+    participant B as BeamSensor
+    participant O as SmartObject
+    participant R as LaserTripRule
+    participant M as OperatingMode
+    participant A as DoorLock / Buzzer
+    participant S as Device Shadow
+    participant D as Reglas + Lambda + DynamoDB
+    O->>B: update(nowMs)
+    B->>B: DO en HIGH ≥ 30 ms → cortada, cortes + 1, ultimo_corte = hora NTP
+    B-->>O: cutStarted() = true (un ciclo)
+    O->>R: evaluate(estado)
+    alt modo automatico o bloqueo
+        R->>M: lockdown()
+        R->>A: close(), turnOn() solo si estaba apagada
+        R-->>O: true, limpiar desired modo/puerta/alarma/origen
+        O->>O: origen = edge
+    else modo manual
+        R-->>O: false (solo se cuenta el corte)
+    end
+    alt conectado
+        O->>S: un update: cortes, barrera, modo, puerta, alarma, origen + desired null
+        S->>D: lectura#35;, corte#35; (bloqueo true), modo#35;, puerta#35;, alarma#35;
+    else sin conexión
+        O->>O: el bloqueo ya se aplicó, conservar la limpieza pendiente
+        Note over O,S: al volver la red
+        S-->>O: get/accepted con un desired.modo viejo
+        O->>O: handleDelta omite modo/puerta/alarma protegidos
+        O->>S: publicar estado local + limpieza
+        S->>D: corte#35; por cada número acumulado (reconstruido)
+    end
+```
+
+*Figura 2.5.8 — El bloqueo no espera a la red: la regla se evalúa antes de comprobar la conexión. `vigilante_deteccion` y `vigilante-logica` no intervienen, porque solo cuentan detecciones del PIR.*
+
+### 2.5.9 Láser por voz: "apaga el láser" y "cómo está la barrera" (RF22)
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant A as Alexa
+    participant L as vigilante-skill
+    participant S as Device Shadow
+    participant E as ESP32
+    U->>A: apaga el láser
+    A->>L: ApagarLaserIntent + userId
+    L->>S: GetThingShadow
+    alt ya estaba apagado
+        L-->>A: "El láser ya está apagado"
+    else
+        L->>S: desired laser=apagado, origen=voz
+        S->>E: update/delta
+        E->>E: LaserEmitter.turnOff(), barrera = inactiva
+        E->>S: reported laser=apagado, barrera=inactiva, origen=voz
+        L->>S: sondeo hasta 3 s
+        L-->>A: "Listo, el láser quedó apagado" (log comando_laser con latencia_ms)
+    end
+    U->>A: cómo está la barrera
+    A->>L: EstadoBarreraIntent
+    L->>S: GetThingShadow
+    L-->>A: "El láser está apagado, así que la barrera no está vigilando…"
+```
+
+### 2.5.10 Configuración de la red con el portal cautivo (RF16)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario (teléfono)
+    participant E as ESP32 (WifiPortal + WiFiManager)
+    participant R as Router WiFi 2,4 GHz
+    participant A as AWS IoT Core
+    E->>E: arranque sin red guardada, red guardada caída o pulsador 3 s
+    E-->>U: red "Vigilante-<código>" (LED parpadeo rápido)
+    U->>E: conectarse con la contraseña del punto de acceso
+    U->>E: abrir 192.168.4.1, elegir red y escribir su contraseña
+    Note over E: el portal muestra el código de vinculación para Alexa
+    E->>R: conectar como estación
+    alt contraseña correcta
+        R-->>E: dirección IP
+        E->>E: guardar la red en la NVS, cerrar el portal (LED fijo)
+        E->>A: MQTT/TLS con el certificado, shadow/get
+        A-->>E: get/accepted con el delta pendiente
+        E->>A: reported completo
+    else contraseña incorrecta
+        E-->>U: el portal sigue abierto para reintentar
+    end
+```
+
+### 2.5.11 Consulta de los reportes (RF17, RF18)
+
+```mermaid
+sequenceDiagram
+    actor G as Guardia
+    participant W as Dashboard (navegador)
+    participant F as Function URL
+    participant L as vigilante-reportes
+    participant D as vigilante_historico
+    G->>W: Thing, desde, hasta → Consultar
+    loop cada 30 s si el rango incluye hoy
+        W->>F: GET ?thing&desde&hasta&tipo
+        F->>F: CORS: solo el origen del dashboard, solo GET
+        F->>L: evento HTTP
+        alt parámetros inválidos
+            L-->>W: 400 (sin consultar DynamoDB)
+        else válidos
+            loop por tipo pedido
+                L->>D: Query thingName + tipo_ts BETWEEN (paginado)
+            end
+            L->>D: Query última lectura (Limit 1)
+            L-->>W: JSON: registros por tipo, truncado, ultima_lectura
+        end
+        W->>W: calcular indicadores y conclusiones, "Actualizado hh:mm:ss"
+    end
+```
+
+## 2.6 Lógica de control: estados y ubicación de las reglas
+
+### Modos de operación
+
+```mermaid
+stateDiagram-v2
+    [*] --> Manual
+    Manual --> Automatico: voz pide automatico
+    Automatico --> Manual: voz pide manual (también apaga la alarma)
+    Manual --> Bloqueo: voz pide bloqueo (y cierra la puerta)
+    Bloqueo --> Manual: voz pide manual (también apaga la alarma)
+    Bloqueo --> Automatico: voz pide automatico
+    Automatico --> Bloqueo: voz, o umbral de la Nube (origen nube)
+    Automatico --> Bloqueo: corte de la barrera en el Edge (origen edge)
+    Bloqueo --> Bloqueo: corte / cierra y reenciende la alarma apagada
+    Manual --> Manual: corte / solo se cuenta y se guarda corte#35;
+    note right of Automatico
+        PIR: cierra la puerta
+        Nube: cuenta detecciones en la ventana
+        Barrera: pasa a bloqueo
+    end note
+    note right of Bloqueo
+        PIR: cierra y enciende la alarma
+        Barrera: cierra y enciende la alarma
+        "abre la puerta" se rechaza
+    end note
+```
+
+*Figura 2.6.1 — Modo inicial `manual`. El bloqueo de la Nube se aplica cuando el ESP32 recibe el `delta`; el de la barrera, en el mismo ciclo del `loop()`.*
+
+### Estado de la alarma
+
+```mermaid
+stateDiagram-v2
+    [*] --> Apagada
+    Apagada --> Encendida: bloqueo y flanco del PIR (Edge)
+    Apagada --> Encendida: corte de la barrera en automatico o bloqueo (Edge)
+    Apagada --> Encendida: desired encendida (voz o Nube)
+    Encendida --> Apagada: 30 s cumplidos (Edge, cualquier origen)
+    Encendida --> Apagada: desired apagada o paso a manual
+    Encendida --> Encendida: otro flanco o corte no reinicia el plazo
+```
+
+*Figura 2.6.2 — El apagado por tiempo no cambia el modo: el objeto sigue en `bloqueo`.*
+
+### Estado de la barrera
+
+```mermaid
+stateDiagram-v2
+    [*] --> Libre: láser encendido al arrancar (LASER_DEFAULT_ON)
+    Libre --> Cortada: DO en HIGH ≥ 30 ms / cortes + 1, ultimo_corte, cutStarted
+    Cortada --> Libre: DO en LOW ≥ 30 ms
+    Libre --> Inactiva: láser apagado (voz)
+    Cortada --> Inactiva: láser apagado (voz)
+    Inactiva --> Estabilizando: láser encendido (voz)
+    Estabilizando --> Libre: 200 ms y haz recibido
+    Estabilizando --> Cortada: 200 ms y haz tapado (no cuenta como corte)
+```
+
+*Figura 2.6.3 — Solo la transición `Libre → Cortada` cuenta un corte. Armar la barrera con el haz tapado se reporta como `cortada`, pero no suma.*
+
+### Ubicación de cada regla
+
+| Regla | Dónde | Por qué ahí | Convivencia con la voz |
+|---|---|---|---|
+| Cerrar ante un flanco del PIR en `automatico` o `bloqueo` | Edge: `AutoLockRule` | Respuesta inmediata y sin red | "abre la puerta" se rechaza en esos modos: la regla la volvería a cerrar |
+| Encender la alarma ante un flanco en `bloqueo` | Edge: `AlarmRule` | Intrusión: respuesta inmediata | La voz puede apagarla; el modo sigue en `bloqueo` |
+| **Corte de la barrera en `automatico` o `bloqueo` → `bloqueo`, cerrar y encender la alarma** | **Edge: `LaserTripRule`** | **Debe reaccionar en milisegundos y sin Internet, y solo necesita el modo y el sensor, que están en el ESP32** | La regla limpia `desired.modo/puerta/alarma/origen` para que una orden vieja no deshaga el bloqueo; para volver a la normalidad: "cambia el modo a manual" |
+| Apagar la alarma a los 30 s, sea cual sea su origen | Edge: `AlarmRule` | Evita que suene sin fin aunque se pierda la red | — |
+| Bloqueo por `max_detecciones` en `ventana_min` | Nube: `vigilante-logica` | Necesita el histórico de detecciones, que el ESP32 pierde al reiniciar; el umbral se cambia por voz | Escribe solo `desired` con `origen: nube` |
+| Abrir por voz solo en `manual` | Skill: `OpenDoorHandler` | La skill conoce el modo reportado y el pedido | Considera también un modo pedido que el objeto aún no aplicó |
+
+El origen (`inicio`, `voz`, `edge`, `nube`) es un atributo único del **último cambio** reportado, no uno por actuador: si dos actuadores cambian en el mismo reporte, ambos eventos llevan el mismo origen.
+
+## 2.7 Arranque y configuración de red (portal cautivo)
+
+El portal **no bloquea el `loop()`**: mientras está abierto, el ESP32 sigue leyendo el PIR y la LDR y ejecutando las reglas del Edge. Una caída de red después de conectarse **no** abre el portal: el objeto reintenta la red guardada cada 5 s, para no interrumpir la reconexión que mide RNF5.
+
+```mermaid
+stateDiagram-v2
+    state "Leer pulsador (GPIO 33)" as Pulsador
+    state "¿Red guardada en la NVS?" as Guardada
+    state "Conectando a la red guardada (hasta 10 s)" as Conectando
+    state "Portal abierto, se cierra a los 180 s · LED rápido" as Portal
+    state "Portal abierto sin límite · LED rápido" as PortalSinLimite
+    state "Conectado: MQTT/TLS y get del Shadow · LED fijo" as Conectado
+    state "Sin red: reintento cada 5 s · LED lento" as Reintentando
+
+    [*] --> Pulsador: encendido o botón EN
+    Pulsador --> Portal: mantenido 3 s
+    Pulsador --> Guardada: suelto
+    Guardada --> Conectando: sí
+    Guardada --> PortalSinLimite: no
+    Conectando --> Conectado: la red responde
+    Conectando --> Portal: no responde
+    Portal --> Conectado: red válida (se guarda en la NVS)
+    PortalSinLimite --> Conectado: red válida (se guarda en la NVS)
+    Portal --> Portal: contraseña incorrecta
+    PortalSinLimite --> PortalSinLimite: contraseña incorrecta
+    Portal --> Reintentando: 180 s sin configurar
+    Conectado --> Reintentando: se pierde la red
+    Reintentando --> Conectado: vuelve la red
+```
+
+*Figura 2.7.1 — Arranque, configuración de red, reconexión y reapertura del portal. En todos los estados las reglas del Edge siguen activas.*
+
+| Decisión | Justificación |
+|---|---|
+| Portal no bloqueante (`setConfigPortalBlocking(false)` y `process()` en cada vuelta) | En modo bloqueante `autoConnect` no devuelve el control hasta que alguien configura la red: la vitrina quedaría sin vigilancia mientras tanto |
+| 10 s para la red guardada (`PORTAL_CONNECT_TIMEOUT_S`) | Un router entrega la IP en 2–5 s. Con 10 s no se abre el portal por un arranque lento, y con la red caída el portal aparece en unos 15 s |
+| 180 s de portal si hay red guardada (`PORTAL_TIMEOUT_S`); sin límite si no la hay | Si el router se reinició más lento que el ESP32, el portal se cierra solo y el objeto vuelve a su red. Sin red guardada, el portal es la única forma de configurarlo |
+| Pulsador mantenido 3 s al encender (`PORTAL_HOLD_MS`) | Reabre el portal sin reprogramar; un toque o un rebote no lo abren |
+| Parámetro propio: código de vinculación (solo lectura) | El usuario lo necesita para vincular el *Thing* en Alexa (RF7), y el portal es el primer momento en que tiene el objeto en la mano. No es editable porque forma parte del nombre del *Thing*, ligado a su certificado |
+| Contraseña del punto de acceso en `secrets.h` | Sin contraseña, cualquiera en la sala podría cambiar la red del objeto |
+| Endpoint, *Thing* y certificados **no** se configuran en el portal | El portal es una página HTTP sin cifrar: escribir allí la clave privada la expondría |
+| LED de estado | Parpadeo rápido (150 ms) = portal abierto; lento (1 s) = sin red; fijo = conectado |
+
+## 2.8 Especificación del documento Shadow
+
+Shadow clásico de cada *Thing* `vigilante-<código>`. Ejemplo justo después de un corte de la barrera en modo `automatico`, cuando todavía quedaba un `desired.modo` anterior:
+
+```json
+{
+  "state": {
+    "desired": { "max_detecciones": 3, "ventana_min": 10, "laser": "encendido" },
+    "reported": {
+      "movimiento": false, "detecciones": 12, "ultima_deteccion": 1796741520, "sensor_listo": true,
+      "puerta": "cerrada", "alarma": "encendida", "modo": "bloqueo",
+      "max_detecciones": 3, "ventana_min": 10,
+      "laser": "encendido", "barrera": "cortada", "cortes": 4, "ultimo_corte": 1796741982,
+      "origen": "edge", "seq": 87, "uptime_s": 3604, "rssi": -61
+    }
+  }
+}
+```
+
+En el mismo mensaje que reportó el corte, el ESP32 publicó `"desired": {"modo": null, "puerta": null, "alarma": null, "origen": null}`: por eso el `desired` ya no tiene esas claves y no hay `delta` que deshaga el bloqueo.
+
+### Atributos
+
+| Atributo | Sección | Tipo | Valores válidos | Escribe | Lee |
+|---|---|---|---|---|---|
+| `puerta` | desired / reported | string | `abierta`, `cerrada` (`null` para borrar) | Skill, `vigilante-logica`, ESP32 (`null`) / ESP32 | ESP32 / skill, reglas, almacenamiento |
+| `alarma` | desired / reported | string | `encendida`, `apagada` | Skill, `vigilante-logica`, ESP32 (`null`) / ESP32 | ESP32 / skill, `vigilante_eventos` |
+| `modo` | desired / reported | string | `manual`, `automatico`, `bloqueo`; `manual` al encender | Skill, `vigilante-logica`, ESP32 (`null`) / ESP32 | ESP32 / skill, reglas |
+| `max_detecciones` | desired / reported | entero | 1–20; 3 por defecto | Skill / ESP32 | ESP32 / `vigilante_deteccion` |
+| `ventana_min` | desired / reported | entero | 1–120 min; 10 por defecto | Skill / ESP32 | ESP32 / `vigilante_deteccion` |
+| **`laser`** | desired / reported | string | `encendido`, `apagado`; `encendido` al arrancar | Skill (`origen: voz`) / ESP32 | ESP32 / skill, `vigilante_eventos`, reportes |
+| **`barrera`** | reported | string | `libre`, `cortada`, `inactiva` (láser apagado) | ESP32 | Skill, reportes |
+| **`cortes`** | reported | entero ≥ 0 | cortes desde el encendido; vuelve a 0 al reiniciar | ESP32 | `vigilante_eventos` (`>`), skill, integridad |
+| **`ultimo_corte`** | reported | entero | epoch UTC en s; `0` = sin hora NTP | ESP32 | Skill ("hace cuánto fue") |
+| **`seq`** | reported | entero de 64 bits | 1, 2, 3… por arranque; solo se consume si el transporte aceptó la publicación | ESP32 | Almacenamiento (clave), integridad |
+| `origen` | desired / reported | string | `voz`, `nube` / `inicio`, `voz`, `edge`, `nube` | Skill, `vigilante-logica` / ESP32 | ESP32 / skill, almacenamiento |
+| `movimiento`, `detecciones`, `ultima_deteccion`, `sensor_listo` | reported | bool / entero / epoch / bool | — | ESP32 | Skill, reglas |
+| `uptime_s`, `rssi` | reported | entero | s desde el encendido / dBm | ESP32 | Dashboard (pantalla Dispositivo), RNF1 |
+
+Los valores válidos son los mismos en [`include/config.h`](../include/config.h), [`lambda/vigilante/config.py`](../lambda/vigilante/config.py), `vigilante-logica` y `vigilante-almacenamiento`; [`test_contratos.py`](../lambda/tests/test_contratos.py) compara `config.h` con `config.py` en cada *push*.
+
+### Uso de `desired`, `reported`, `delta` y `null`
+
+- **`desired` es una orden.** La escriben la skill (siempre con `origen: voz`) y `vigilante-logica` (siempre con `origen: nube`). Una sola escritura puede llevar varios atributos que deben aplicarse juntos (por ejemplo, el bloqueo de la Nube escribe `modo`, `puerta`, `alarma` y `origen`).
+- **`reported` es el estado real.** Solo lo escribe el ESP32: por evento (500 ms mínimo entre publicaciones) y en un latido completo cada 60 s.
+- **`delta`** lo calcula AWS IoT cuando `desired ≠ reported`. El ESP32 lo recibe en `update/delta` y, al reconectarse, en `get/accepted`.
+- **`null` borra una clave de `desired`.** Cuando una regla del Edge actúa, el ESP32 publica en un mismo mensaje el nuevo `reported` y la limpieza de las claves de esa regla. El ESP32 **nunca** escribe un valor en `desired`: solo borra claves.
+
+### Tópicos
+
+| Tópico (`$aws/things/<thing>/shadow/…`) | Quién | Para qué |
+|---|---|---|
+| `update` | ESP32 publica | `reported` y limpieza de `desired` |
+| `get` | ESP32 publica | Pedir el documento al conectarse |
+| `update/delta`, `get/accepted` | ESP32 se suscribe | Órdenes nuevas y pendientes |
+| `update/accepted` | Regla `vigilante_lecturas` | Guardar cada `reported` aceptado |
+| `update/documents` | Reglas `vigilante_eventos` y `vigilante_deteccion` | Comparar el estado anterior con el actual |
+
+La política del certificado no cambió: el ESP32 solo publica y se suscribe en `shadow/*` de **su propio** *Thing*.
+
+## 2.9 Modelo de datos de DynamoDB
+
+| Tabla | Para qué | Claves | Capacidad | TTL |
 |---|---|---|---|---|
-| 1 | Buzzer conectado directamente al GPIO26 | Alejandro: montaje con transistor y resistencia de base, circuito y fotos | Circuito final y fotografía verificable | No verificado |
-| 2 | Rol IAM de almacenamiento expresado con dudas | Alejandro: consultar el rol real de cada Lambda y documentar permisos concretos | Capturas de configuración y tabla IAM | No verificado |
-| 3 | Segunda lengua de Alexa sin confirmar | Rubén: revisar Language Settings; quitarla o versionar el modelo correspondiente | Captura del build y JSON | No verificado |
-| 4 | Insuficientes repeticiones Edge/Nube/reconexión | Alejandro: Edge; Rubén: Nube; Luciana: reconexión; 10 por escenario | CSV con muestras, media y máximo y logs/videos | Plantilla creada; medición No verificado |
-| 5 | Voz durante corte de red, alarma sin red y apagado de voz a 30 s no ensayados | Rubén: voz y apagado; Luciana: funcionamiento sin red; 10 repeticiones | Logs, CSV y video | No verificado |
-| 6 | P-A3 sin ejecutar; LU-03 sin captura | Alejandro: Thing de prueba; Luciana: recopilar captura LU-03 | Capturas DynamoDB y CloudWatch | No verificado |
-| 7 | PIR y voz-servo tomados de P3 | Rubén: repetir en montaje final | CSV y evidencia del montaje | No verificado |
-| 8 | Mediciones realizadas el día de entrega | Los tres: medir el martes 8; Luciana integra evidencia fechada | Logs, videos y fechas del repositorio | Planificado; ejecución No verificado |
-| 9 | Commits desbalanceados | Rubén: reportes y prueba propia; cada integrante usa su cuenta | Historial real de GitHub | No verificado en la entrega final |
-| 10 | Defensa debe cubrir todas las capas | Los tres: sesión cruzada el miércoles 9 | Ensayo y defensa individual | Planificado; ejecución No verificado |
+| `vigilante_vinculaciones` | `userId` de Alexa → *Thing* | Partición `userId` (S) | Bajo demanda | No |
+| `vigilante_historico` | Lecturas y eventos de cada objeto | Partición `thingName` (S) · ordenación `tipo_ts` (S) | Bajo demanda | Sí, `expira` (30 días) |
 
-## 7. Conclusiones
+Definiciones exportadas: [`aws/dynamodb-table.json`](../aws/dynamodb-table.json), [`aws/dynamodb-historico.json`](../aws/dynamodb-historico.json) y [`aws/dynamodb-historico-ttl.json`](../aws/dynamodb-historico-ttl.json).
 
-Separar sensor, regla local y almacenamiento permite verificar cada responsabilidad.
-La corrección de `corte#` elimina las colisiones entre números de corte del mismo
-segundo en los casos ensayados; seq facilita medir integridad de publicaciones.
-El histórico reconstruido conserva identificadores y estado final, no las horas
-individuales que el dispositivo no envió. Las conclusiones físicas y las decisiones
-derivadas de reportes deben apoyarse en los ensayos y datos del prototipo.
+**Clave de ordenación `tipo_ts = <tipo>#<fecha ISO UTC>[#identificador]`.** El prefijo separa los tipos y la fecha los ordena: un `Query` con `BETWEEN` o `begins_with` responde "registros de tipo X de este *Thing* entre dos fechas" sin `Scan` ni índices.
 
-## 8. Recomendaciones
+| Tipo | Ejemplo de `tipo_ts` | Atributos propios | Lo origina |
+|---|---|---|---|
+| `lectura` | `lectura#2026-12-08T14:59:41.250Z#00000000000000000087` | Todo el `reported` validado, incluido `seq` | `vigilante_lecturas` |
+| `deteccion` | `deteccion#2026-12-08T10:15:42Z` | `detecciones`, `puerta`, `modo` | `vigilante_eventos` (sube `detecciones`) |
+| `puerta`, `modo`, `alarma` | `alarma#2026-12-08T10:15:42Z` | valor nuevo, `anterior`, `origen` | `vigilante_eventos` |
+| **`laser`** | `laser#2026-12-08T11:02:10Z` | `laser`, `anterior`, `origen` | `vigilante_eventos` (cambia `laser`) |
+| **`corte`** | `corte#2026-12-08T10:20:05Z#0000004` | `cortes` (número), `bloqueo` (este corte pasó el objeto a bloqueo), `modo`, `puerta`, `alarma`, `origen`, `seq`; `reconstruido: true` si llegó junto con otros | `vigilante_eventos` (sube `cortes`) |
 
-Medir una sesión por arranque, conservar todos los identificadores y no sustituir
-faltantes por estimaciones. Verificar el circuito del buzzer y la calibración antes
-del ensayo prolongado. Revisar reintentos y timeout con el mayor salto de contador
-esperado; la secuencia no sustituye una cola durable de eventos. Para preservar
-horas individuales durante desconexiones, una evolución requiere eventos locales
-persistentes, no solo el estado acumulado del Shadow.
+Atributos comunes: `thingName`, `tipo_ts`, `tipo`, `fecha`, `epoch` y `expira` (`epoch + 30 días`).
 
-### Costo ampliado
+### Patrones de acceso
 
-Registrar antes de la entrega los precios vigentes y el uso efectivo en us-east-2.
-El costo medido está **No verificado** en esta versión. La ampliación de reportes
-se calcula como: invocaciones de `vigilante-reportes` × precio por invocación,
-más GB-segundo de ejecución × tarifa de cómputo, unidades de lectura de DynamoDB
-× tarifa, transferencia de datos facturable y alojamiento de la página.
-Un dashboard abierto con actualización cada 30 s realiza 120 ciclos por hora;
-el número de consultas por ciclo y las páginas de DynamoDB determinan las operaciones reales.
-Se debe medir el consumo y justificar las tarifas/créditos de la cuenta, evitando
-declarar costo cero sin consultar facturación. Los cortes reconstruidos agregan
-una escritura por identificador, incluso cuando llegan en un mismo reporte.
+Todas las consultas son `Query` con `thingName = :t`:
 
-## 9. Anexos
+| # | Pregunta | Condición sobre `tipo_ts` | Quién la usa |
+|---|---|---|---|
+| PA1 | Lecturas entre dos fechas | `BETWEEN 'lectura#<desde>' AND 'lectura#<hasta>~'` | Pantalla Dispositivo; integridad por `seq` |
+| PA2 | Detecciones en automático de la ventana | `BETWEEN 'deteccion#<ts − ventana>' AND 'deteccion#<ts − 1 s>'`, filtro `modo = automatico` | `vigilante-logica` |
+| PA3 | Aperturas y cierres con su origen | `BETWEEN 'puerta#<desde>' AND 'puerta#<hasta>~'` | Pantalla Puerta y alarma |
+| PA4 | Historial de la alarma | `BETWEEN 'alarma#<desde>' AND 'alarma#<hasta>~'` | Pantalla Puerta y alarma |
+| PA5 | Cambios de modo (bloqueos) | `BETWEEN 'modo#<desde>' AND 'modo#<hasta>~'` | Pantalla Bloqueos y umbral |
+| PA6 | Detecciones por hora y por día | `BETWEEN 'deteccion#<desde>' AND 'deteccion#<hasta>~'` | Pantalla Actividad |
+| **PA7** | Cortes de la barrera de un día o un mes | `begins_with(tipo_ts, 'corte#2026-12')` o `BETWEEN` | Pantalla Barrera láser; integridad por número de corte |
+| **PA8** | Encendidos y apagados del láser | `BETWEEN 'laser#<desde>' AND 'laser#<hasta>~'` | Pantalla Barrera láser (tiempo desarmada) |
+| **PA9** | Última lectura del *Thing* | `begins_with(tipo_ts, 'lectura#')`, orden descendente, `Limit 1` | Estado actual del dashboard |
 
-- [Aporte técnico de Luciana y diagramas](APORTE_LUCIANA_FINAL.md).
-- [Plantilla de mediciones ampliada](anexos/final/lu-plan-mediciones-final.csv).
-- [Plantilla inicial de la barrera](anexos/final/lu-mediciones-laser.csv).
-- [Pruebas de almacenamiento y cruce](anexos/final/lu-pruebas-almacenamiento.txt).
-- [Prueba de la regla láser](anexos/final/lu-pruebas-laser-trip.txt).
-- [Suites C++ con verificación de seq](anexos/final/lu-pruebas-firmware-seq.txt).
-- [Código del cruce por identificador](../tools/validar_integridad_final.py).
-- [Modelo de datos y políticas](../aws/README.md).
+El `~` (0x7E) es mayor que `Z`, `.`, `#` y los dígitos: incluye en la cota superior los milisegundos de las lecturas y los sufijos `#seq` y `#número`.
 
-Mediciones previstas: martes 8 de diciembre. Revisión cruzada y congelamiento:
-miércoles 9 a las 22:00, hora de Bolivia. La entrega final requiere reemplazar los
-estados No verificado únicamente cuando existan evidencias y revisar los enlaces
-de fotos, videos, reportes y configuraciones que agreguen los otros integrantes.
+### Decisiones de diseño
+
+- **`thingName` como partición:** toda pregunta es sobre un objeto, y separa los datos de cada usuario. Un objeto escribe ~1 vez por minuto, lejos del límite de una partición.
+- **Prefijo de tipo en la clave:** pedir "los cortes de hoy" lee solo las filas `corte#`, no las 1 440 lecturas del día.
+- **Sin índices secundarios:** todos los patrones parten de un *Thing* y un tipo. Comparar varios *Things* en un mismo gráfico necesitaría un GSI, que hoy no se justifica: el dashboard filtra por *Thing*.
+- **Unicidad:** las lecturas llevan milisegundos y `seq`; cada corte lleva su número. Así, dos reportes del mismo milisegundo o dos cortes del mismo segundo no se pisan, y reintentar un mensaje genera las mismas claves (idempotente). Los eventos `puerta#`, `modo#`, `alarma#` y `laser#` siguen con resolución de segundos: dos cambios del mismo actuador en el mismo segundo comparten clave (límite conocido, §8).
+- **TTL de 30 días y bajo demanda:** los reportes cubren hasta 31 días; la tabla no crece sin límite; el tráfico es bajo e irregular.
+
+## 2.10 Reglas de AWS IoT y funciones Lambda de la Nube
+
+```mermaid
+flowchart LR
+    ESP["ESP32"] --> SH[("Device Shadow")]
+    SH -->|"update/accepted"| R1{{"vigilante_lecturas"}}
+    SH -->|"update/documents"| R2{{"vigilante_eventos"}}
+    SH -->|"update/documents"| R3{{"vigilante_deteccion"}}
+    R1 -->|"tipo = lectura"| LS["vigilante-almacenamiento"]
+    R2 -->|"tipo = cambio"| LS
+    LS -->|"PutItem"| DB[("vigilante_historico")]
+    R3 --> LN["vigilante-logica"]
+    LN -->|"Query"| DB
+    LN -->|"UpdateThingShadow (desired)"| SH
+    DB -->|"Query"| RP["vigilante-reportes"]
+```
+
+*Figura 2.10.1 — Tres reglas sobre el mismo Shadow y cuatro Lambdas con responsabilidades separadas.*
+
+| Regla | Tópico | Condición | Acción |
+|---|---|---|---|
+| `vigilante_lecturas` | `update/accepted` | *Thing* `vigilante-*` y el mensaje trae `state.reported` | `vigilante-almacenamiento`, `tipo = lectura` |
+| `vigilante_eventos` | `update/documents` | Cambió `puerta`, `modo`, `alarma` o **`laser`**, o subió `detecciones` o **`cortes`** | `vigilante-almacenamiento`, `tipo = cambio` |
+| `vigilante_deteccion` | `update/documents` | Subió `detecciones` y `modo = automatico` | `vigilante-logica` |
+
+SQL de `vigilante_eventos` (el de las tres reglas está en [`aws/iot-rules/`](../aws/iot-rules/)):
+
+```sql
+SELECT 'cambio' AS tipo, topic(3) AS thingName,
+       current.metadata.reported.detecciones.timestamp AS ts,
+       previous.state.reported AS anterior, current.state.reported AS actual
+FROM '$aws/things/+/shadow/update/documents'
+WHERE startswith(topic(3), 'vigilante-')
+  AND (current.state.reported.puerta <> previous.state.reported.puerta
+       OR current.state.reported.modo <> previous.state.reported.modo
+       OR current.state.reported.alarma <> previous.state.reported.alarma
+       OR current.state.reported.laser <> previous.state.reported.laser
+       OR current.state.reported.detecciones > previous.state.reported.detecciones
+       OR current.state.reported.cortes > previous.state.reported.cortes)
+```
+
+- `cortes` usa `>` y no `<>` por la misma razón que `detecciones`: al reiniciar, el contador vuelve a 0 y eso no es un corte.
+- La hora se toma de la metadata de `detecciones` porque el ESP32 incluye `detecciones` en todos sus reportes.
+- **Por qué tres reglas y no una:** cada una entrega a su Lambda un mensaje de forma fija; las lecturas salen de `update/accepted` y los cambios de `update/documents`; el SQL filtra antes de invocar (la lógica de la Nube corre solo con detecciones en automático) y cada Lambda tiene solo sus permisos.
+- **Permisos de las reglas:** su única acción es invocar una Lambda. La consola agrega a cada Lambda una política basada en recursos con `lambda:InvokeFunction` solo para `iot.amazonaws.com` y el ARN de esa regla.
+
+| Lambda | Responsabilidad | Disparador | Permisos mínimos (versionados) |
+|---|---|---|---|
+| `vigilante-skill` | Traducir voz en consultas y órdenes | Alexa Skills Kit (con verificación del Skill ID) | [`aws/lambda-role-policy.json`](../aws/lambda-role-policy.json): `Get/UpdateThingShadow`, `DescribeThing` sobre `thing/vigilante-*`; `Get/Put/DeleteItem` sobre `vigilante_vinculaciones` |
+| `vigilante-almacenamiento` | Validar y guardar lecturas y eventos | `vigilante_lecturas`, `vigilante_eventos` | [`aws/almacenamiento-role-policy.json`](../aws/almacenamiento-role-policy.json): solo `PutItem` en `vigilante_historico` |
+| `vigilante-logica` | Decidir el bloqueo por exceso de detecciones | `vigilante_deteccion` | [`lambda-logica/politica-rol.json`](../lambda-logica/politica-rol.json): `Query` en el histórico + `UpdateThingShadow` sobre `thing/vigilante-*` |
+| `vigilante-reportes` | Servir los datos de los reportes en solo lectura | Function URL (HTTPS `GET`) | [`lambda-reportes/politica-rol.json`](../lambda-reportes/politica-rol.json): solo `Query` en el histórico |
+
+## 2.11 Diseño de la skill de Alexa
+
+| Parámetro | Valor |
+|---|---|
+| Nombre / invocación | Vigilante Inteligente / `vigilante inteligente` |
+| Idioma | Spanish (US), `es-US` |
+| Modelo | Custom, *Provision your own* (endpoint: ARN de `vigilante-skill` en `us-east-2`) |
+| Archivo exportado | [`alexa/interaction-model.es-US.json`](../alexa/interaction-model.es-US.json): **23 intents** (18 propios y 5 de Amazon) y el tipo `TipoModo` |
+
+### Intents
+
+| Intent | Slot | Frases de ejemplo | Manejador | RF |
+|---|---|---|---|---|
+| `VincularDispositivoIntent` | `codigo` (`AMAZON.NUMBER`, con confirmación) | "vincula mi dispositivo con el código {codigo}", "cambia mi dispositivo al código {codigo}" | `LinkDeviceHandler` | RF7, RF9 |
+| `ConsultarVinculacionIntent` | — | "qué dispositivo tengo vinculado" | `LinkStatusHandler` | RF8 |
+| `DesvincularDispositivoIntent` | — (confirmación del intent) | "desvincula mi dispositivo" | `UnlinkDeviceHandler` | RF9 |
+| `ConsultarMovimientoIntent` | — | "hay movimiento", "hay alguien cerca" | `MotionQueryHandler` | RF4 |
+| `CerrarPuertaIntent` / `AbrirPuertaIntent` | — | "cierra la puerta" / "abre la puerta" | `CloseDoorHandler` / `OpenDoorHandler` | RF5 |
+| `EstadoPuertaIntent` | — | "cómo está la puerta" | `DoorStatusHandler` | RF6 |
+| `CambiarModoIntent` | `modo` (`TipoModo`) | "cambia el modo a {modo}" | `ChangeModeHandler` | RF14 |
+| `ConsultarModoIntent` | — | "en qué modo está" | `ModeQueryHandler` | RF14 |
+| `CambiarMaxDeteccionesIntent` | `numero` (1–20) | "cambia el máximo de detecciones a {numero}" | `ChangeMaxDetectionsHandler` | RF14 |
+| `CambiarVentanaIntent` | `minutos` (1–120) | "cambia la ventana a {minutos} minutos" | `ChangeWindowHandler` | RF14 |
+| `ConsultarParametrosIntent` | — | "cuáles son los parámetros" | `ParametersQueryHandler` | RF14 |
+| `EncenderAlarmaIntent` / `ApagarAlarmaIntent` | — | "enciende la alarma" / "apaga la alarma" | `TurnOnAlarmHandler` / `TurnOffAlarmHandler` | RF5 |
+| `EstadoAlarmaIntent` | — | "está sonando la alarma" | `AlarmStatusHandler` | RF6 |
+| **`EncenderLaserIntent`** | — | "enciende el láser", "activa el láser", "prende el láser", "arma la barrera", "activa la barrera láser", "enciende la barrera" | `TurnOnLaserHandler` | RF22 |
+| **`ApagarLaserIntent`** | — | "apaga el láser", "desactiva el láser", "desarma la barrera", "apaga la barrera", "desactiva la barrera láser" | `TurnOffLaserHandler` | RF22 |
+| **`EstadoBarreraIntent`** | — | "cómo está la barrera", "estado de la barrera", "está encendido el láser", "está cortado el láser", "alguien cruzó el láser", "cuántas veces se cortó el láser" | `BeamStatusHandler` | RF22 |
+| `AMAZON.HelpIntent`, `CancelIntent`, `StopIntent`, `NavigateHomeIntent`, `FallbackIntent` | — | integradas | `HelpIntentHandler`, `CancelOrStopIntentHandler`, `FallbackIntentHandler` | — |
+
+La correspondencia intent ↔ manejador se verifica automáticamente en las dos direcciones. El modelo de diálogo (`delegationStrategy: ALWAYS`) pide los slots que faltan y confirma el código de vinculación dígito por dígito; los tres intents del láser no tienen slots. La lista completa de frases, el tipo `TipoModo` y el mecanismo de vinculación están en la P4, §2.10, y no cambiaron.
+
+### Respuestas nuevas
+
+| Situación | Respuesta |
+|---|---|
+| Láser encendido o apagado | "Listo, el láser quedó apagado." / "El láser ya está encendido." |
+| Sin confirmación en 3 s | "Envié la orden de apagar el láser, pero el dispositivo aún no la confirmó…" |
+| Barrera con el láser apagado | "El láser está apagado, así que la barrera no está vigilando. Para activarla di: enciende el láser." |
+| Barrera cortada | "¡Atención! La barrera está cortada ahora mismo." (y si está en bloqueo, lo dice) |
+| Barrera libre con cortes | "La barrera está activa y libre. Se cortó 3 veces desde que se encendió el dispositivo. El último corte fue hace 5 minutos." |
+| En modo manual | Agrega: "En modo manual un corte solo se registra: no cierra la puerta…" |
+
+### Convivencia de la voz con la lógica automática
+
+| Situación | Comportamiento |
+|---|---|
+| "abre la puerta" en `automatico` o `bloqueo` | Se rechaza con una explicación, sin escribir `desired` |
+| "cambia el modo a bloqueo" | `desired = {modo: bloqueo, puerta: cerrada, origen: voz}` |
+| "cambia el modo a manual" | `desired = {modo: manual, alarma: apagada, origen: voz}`: es la forma de salir del bloqueo de la barrera |
+| "apaga el láser" en cualquier modo | Se ejecuta: con la barrera `inactiva`, `LaserTripRule` no actúa |
+| La puerta la cerró el Edge o la alarma la activó la Nube | Las consultas dicen quién actuó (leen `reported.origen`) |
+
+## 2.12 Diseño de los reportes y dashboards (RF17, RF18)
+
+### Herramienta elegida
+
+| Opción | Evaluación |
+|---|---|
+| Amazon QuickSight | Requiere su propia suscripción y no lee DynamoDB sin un paso intermedio (Athena/S3). La cuenta del curso no permite asumir ese costo |
+| Grafana (Cloud o Managed) | Hay que operar o pagar un servicio aparte y entregarle credenciales de AWS |
+| Power BI / Tableau | Necesitan un conector a DynamoDB o exportaciones manuales, y un archivo que no se versiona |
+| **Página estática + Lambda de solo lectura con Function URL** | **Elegida.** Un archivo HTML sin dependencias, versionado en Git, y una función que solo hace `Query`. El navegador nunca ve claves de AWS, el costo es de fracciones de centavo y la misma consulta funciona sin la Function URL (plan B con `exportar_reportes.py`) |
+
+### Flujo de datos (RF18)
+
+```mermaid
+flowchart LR
+    ESP["ESP32"] --> SH[("Shadow")]
+    SH --> R{{"IoT Rules"}}
+    R --> LA["vigilante-almacenamiento"]
+    LA -->|"PutItem"| T[("vigilante_historico")]
+    T -->|"Query por tipo y fechas"| L["vigilante-reportes<br/>solo dynamodb:Query"]
+    L --> U["Function URL<br/>CORS: origen del dashboard, GET"]
+    U -->|"JSON cada 30 s"| D["reportes/index.html"]
+    T -.->|"mismas consultas, credenciales locales"| E["exportar_reportes.py --cada 30<br/>(plan B)"]
+    E -.->|"datos.json"| D
+```
+
+*Figura 2.12.1 — De DynamoDB al dashboard. Frecuencia de actualización: el dashboard vuelve a consultar cada 30 s mientras el rango incluye hoy; un dato aparece como máximo ~60 s después de guardarse (RNF13).*
+
+### Pantallas, indicadores y decisión que apoya cada uno
+
+Todas las pantallas comparten el filtro de **Thing** y de **rango de fechas** (Hoy, 7 días, 30 días o fechas libres, hasta 31 días) y la barra de **estado actual** (conexión, modo, puerta, alarma, láser, barrera, RSSI) tomada de la última lectura. Cada pantalla abre con una **conclusión** calculada con los datos y cada gráfico tiene su tabla.
+
+| Pantalla | Indicador | Consulta | Decisión que apoya |
+|---|---|---|---|
+| Actividad | Detecciones por hora del día y por día, separadas por modo; hora pico; % en modo manual | PA6 | A qué horas reforzar la vigilancia o dejar la vitrina en `automatico` |
+| Puerta y alarma | Aperturas y cierres por origen (voz, edge, nube); aperturas fuera de horario | PA3 | Si alguien abre la vitrina por voz fuera del horario del museo |
+| Puerta y alarma | Alarmas por origen y duración; alarmas apagadas por voz en < 2 min | PA4 | Si el umbral genera falsas alarmas |
+| Bloqueos y umbral | Bloqueos de la Nube frente a los de la barrera, por día; bloqueos de la Nube levantados por voz en < 5 min | PA5, PA7 | Si `max_detecciones` y `ventana_min` están bien elegidos |
+| Barrera láser | Cortes por hora y por día; % de cortes que terminaron en bloqueo; cortes en modo manual | PA7 | Cuándo la pieza está más expuesta y si el modo elegido la protege |
+| Barrera láser | Tiempo con el láser apagado y sus tramos, con quién lo apagó | PA8 | Si la barrera queda desarmada demasiado tiempo |
+| Dispositivo | En línea / fuera de línea (> 2 min sin lecturas), RSSI, uptime, reinicios y huecos sin lecturas | PA1, PA9 | Si hay que revisar la red WiFi o la alimentación |
+
+**Cómo se calculan los indicadores derivados:** cada alarma o bloqueo se empareja con el siguiente cambio que lo deshace (duración y "levantado por"); la causa de un bloqueo es el `origen` del registro `modo#` que pasó a `bloqueo` (`nube` o `edge`); el tiempo con el láser apagado suma los tramos `apagado` dentro del rango; un reinicio es una baja de `uptime_s` entre dos lecturas seguidas y un hueco, dos lecturas separadas más de 150 s.
+
+**Evolución desde los mockups de la P4 (RF15).** Las tres pantallas de los mockups se implementaron con las mismas consultas; se agregaron la pantalla de la barrera láser y la del dispositivo, y la comparación entre bloqueos de la Nube y de la barrera. Las detecciones por hora se calculan con los eventos `deteccion#` y no con el contador acumulado de las lecturas.
+
+---
+
+# 3. Desarrollo e implementación
+
+## 3.1 Estructura del código
+
+| Carpeta | Contenido |
+|---|---|
+| [`src/`](../src/), [`include/`](../include/) | Firmware del ESP32 (C++ con Arduino y PlatformIO): `core/`, `sensors/`, `actuators/`, `settings/`, `rules/`, `app/`, `net/`, `input/` y `main.cpp` |
+| [`lambda/`](../lambda/) | `vigilante-skill`: paquete `vigilante/`, 20 eventos de prueba, 169 pruebas y scripts de empaquetado |
+| [`lambda-almacenamiento/`](../lambda-almacenamiento/), [`lambda-logica/`](../lambda-logica/), [`lambda-reportes/`](../lambda-reportes/) | Una carpeta por Lambda: código, eventos, pruebas y política del rol |
+| [`reportes/`](../reportes/) | Dashboard estático `index.html` y su guía |
+| [`aws/`](../aws/), [`alexa/`](../alexa/) | Configuraciones exportadas: SQL de las reglas, políticas, tablas y modelo de interacción |
+| [`test/`](../test/) | Pruebas C++ del firmware con dobles de hardware, por integrante |
+| [`tools/`](../tools/) | Validación de integridad, análisis de mediciones, banco de pruebas del hardware y generador de mockups |
+| [`.github/workflows/pruebas.yml`](../.github/workflows/pruebas.yml) | Integración continua: pruebas de las cuatro Lambdas, compilación de los dos entornos del firmware y ocho programas de prueba C++ |
+
+### 3.1.1 Firmware del objeto inteligente
+
+| Módulo | Función y fragmento clave |
+|---|---|
+| [`LaserEmitter`](../src/actuators/LaserEmitter.cpp) | `applyDesired()` compara el texto exacto con `LASER_ON`/`LASER_OFF` (rechaza `Encendido` u `on` y lo registra en el log). Un valor válido devuelve `true` aunque ya estuviera en ese estado, para que `SmartObject` confirme el `reported` y la skill reciba la confirmación |
+| [`BeamSensor`](../src/sensors/BeamSensor.cpp) | `update()`: con el láser apagado, `inactiva`; durante 200 ms tras encenderlo, no lee; si no, filtra DO 30 ms. Solo `libre → cortada` suma `cortes`, sella `ultimo_corte` (0 sin NTP) y activa `cutStarted()` un ciclo. Todas las comparaciones de tiempo son restas sin signo, válidas al desbordar `millis()` |
+| [`LaserTripRule`](../src/rules/LaserTripRule.cpp) | Consume `cutStarted()`; en `automatico` o `bloqueo` llama a `lockdown()`, `close()` y, si la alarma está apagada, `turnOn()`, **sin cortocircuito** (evalúa los tres efectos por separado). `clearDesired()` pone `modo`, `puerta`, `alarma` y `origen` en `null` |
+| [`OperatingMode::lockdown()`](../src/settings/OperatingMode.cpp) | Pasa a `bloqueo` desde una regla local y devuelve `true` solo si cambió |
+| [`SmartObject`](../src/app/SmartObject.cpp) | Evalúa las reglas antes de comprobar la red; `handleDelta()` omite actuadores **y ajustes** con limpieza pendiente; asigna `seq` y solo lo consume cuando el transporte acepta la publicación (un fallo conserva el número para el reintento) |
+| [`WifiPortal`](../src/net/WifiPortal.cpp) | Portal no bloqueante con WiFiManager (fragmento abajo); `ensure()` atiende el portal, detecta conexión o pérdida, reintenta cada 5 s y actualiza el LED |
+| [`HoldButton`](../src/input/HoldButton.cpp) | Se activa exactamente una vez a los 3 s de pulsación continua |
+| [`main.cpp`](../src/main.cpp) | Registra los sensores, actuadores, ajustes y reglas (`AutoLockRule` → `LaserTripRule` → `AlarmRule`); en el entorno local agrega comandos por serie (`a`/`c` puerta, `l` láser, `u`/`n` modo) |
+
+**Portal cautivo (RF16).**
+
+```cpp
+wm_.addParameter(&codeInfo_);                       // código de vinculación, solo lectura
+wm_.setConfigPortalBlocking(false);                 // las reglas del Edge siguen corriendo
+wm_.setConnectTimeout(PORTAL_CONNECT_TIMEOUT_S);    // 10 s con la red guardada
+const bool saved = wm_.getWiFiIsSaved();
+wm_.setConfigPortalTimeout(saved ? PORTAL_TIMEOUT_S : 0);  // sin red guardada: sin límite
+if (forcePortal) { openPortal("pulsador mantenido al encender"); return; }
+if (!wm_.autoConnect(apName_.c_str(), apPassword_)) { /* portal abierto, no bloquea */ }
+```
+
+Al encender, `portalRequestedAtBoot()` solo espera si el pulsador ya está apretado, así que un arranque normal no se demora:
+
+```cpp
+bool portalRequestedAtBoot() {
+  portalButton.begin();
+  while (portalButton.pressed()) {
+    if (portalButton.update(millis())) return true;
+    delay(10);
+  }
+  return false;
+}
+```
+
+Las credenciales las guarda el ESP32 en su NVS al conectarse: persisten entre reinicios y entre cargas de firmware. WiFiManager se fija a la versión `tzapu/WiFiManager@2.0.17` en [`platformio.ini`](../platformio.ini).
+
+**Tamaños.** El firmware de la demo ocupa el 81,2 % de la flash (1 063 921 de 1 310 720 bytes) y el 14,7 % de la RAM; WiFiManager agrega unos 120 KB. El peor caso del `update` publicado (atributos del láser, `seq` máximo y la limpieza de `desired` de `LaserTripRule`) ocupa 453 B de los 1024 B del búfer de serialización, verificado por una prueba automática.
+
+**Orden de ejecución y recuperación.** En `SmartObject::loop()` se actualizan actuadores y sensores, luego las reglas y al final se comprueba la conexión: la falta de red impide publicar, no decidir. La limpieza de `desired` se acumula entre reglas y se conserva en RAM hasta que una publicación se acepte. No hay cola persistente de lecturas sin red: al reconectar se publica el estado actual, y los cortes acumulados se reconstruyen en la Nube por su número.
+
+### 3.1.2 Funciones Lambda
+
+| Lambda | Archivos | Fragmentos clave |
+|---|---|---|
+| `vigilante-skill` | [`lambda/vigilante/`](../lambda/vigilante/), eventos `01`–`20` | `DeviceGateway.request_desired()` agrega siempre `origen: voz`; `wait_for()` espera hasta 3 s consultando cada 250 ms; `LaserCommandHandler` registra `comando_laser` con `latencia_ms`; `BeamStatusHandler` arma la respuesta con `speech.beam_status()` y el conteo de cortes |
+| `vigilante-almacenamiento` | [`lambda_function.py`](../lambda-almacenamiento/lambda_function.py), eventos `01`–`07` | `FIELDS` valida los atributos nuevos; `iter_cut_records()` recorre todos los números nuevos con un iterador (sin truncar); un error de DynamoDB se propaga para que se reintente el evento completo |
+| `vigilante-logica` | [`lambda_function.py`](../lambda-logica/lambda_function.py) | Sin cambios desde la P4 |
+| `vigilante-reportes` | [`lambda_function.py`](../lambda-reportes/lambda_function.py), [`exportar_reportes.py`](../lambda-reportes/exportar_reportes.py), eventos `01`–`03` | `parse_params()` rechaza con `400` sin consultar; `query_type()` pagina hasta `MAX_ITEMS` y conserva los más recientes si llega al tope (`truncado`) |
+
+La skill se empaqueta con [`build.ps1`](../lambda/build.ps1) o [`build.sh`](../lambda/build.sh) (`ask-sdk-core` y `python-dateutil < 3`, sin `boto3`). Las otras tres Lambdas solo usan la biblioteca estándar y `boto3`: se despliegan pegando el archivo en la consola.
+
+### 3.1.3 Dashboard de reportes
+
+[`reportes/index.html`](../reportes/index.html) es un solo archivo (HTML, CSS y JavaScript, sin bibliotecas externas). Al abrirlo se pega la Function URL (queda en el navegador, no en el repositorio), se elige el *Thing* y el rango, y se pulsa **Consultar**. Si el rango incluye hoy, vuelve a consultar cada 30 s y muestra la hora de la última actualización y la latencia de la consulta. Con `?demo=1` dibuja datos generados en el navegador, marcados en cada pantalla como "DATOS DE EJEMPLO": sirven para revisar el diseño, no como evidencia. Los colores por origen son los mismos en todas las pantallas (voz azul, edge naranja, nube verde agua, inicio amarillo), con paleta validada para daltonismo; cada gráfico tiene tabla y tooltip accesible con el teclado. Guía completa: [`reportes/README.md`](../reportes/README.md).
+
+## 3.2 Configuraciones en AWS
+
+Todos los recursos están en **`us-east-2`**. Los JSON de [`aws/`](../aws/) usan `<ACCOUNT_ID>`; en las capturas se tapan el ID de cuenta, el endpoint, el Skill ID y la Function URL.
+
+### 3.2.1 AWS IoT Core
+
+| Recurso | Configuración | Cambio en el Proyecto Final |
+|---|---|---|
+| *Thing* `vigilante-123456` | Shadow clásico; certificado X.509 activo con `vigilante-device-policy` | Reporta `laser`, `barrera`, `cortes`, `ultimo_corte` y `seq` |
+| *Thing* `vigilante-654321` | Sin certificado: se usa para probar las reglas editando su Sombra clásica (ALE-PA3) | — |
+| Política `vigilante-device-policy` | [`aws/iot-policy.json`](../aws/iot-policy.json): `Connect` solo con client ID = nombre del *Thing*; publicar y suscribirse solo en su propio `shadow/*` | Sin cambios |
+| Reglas | §2.10; SQL versión `2016-03-23` | `vigilante_eventos` actualizada con `laser` y `cortes` el ⟦COMPLETAR: fecha⟧ ([captura](anexos/final/ale-regla-eventos.png)) |
+
+### 3.2.2 Amazon DynamoDB
+
+| Parámetro | `vigilante_vinculaciones` | `vigilante_historico` |
+|---|---|---|
+| Claves | `userId` (S) | `thingName` (S) + `tipo_ts` (S) |
+| Capacidad | Bajo demanda | Bajo demanda |
+| TTL | No | Activado en `expira` |
+| Índices | Ninguno | Ninguno |
+
+No hubo cambios de tabla en el Proyecto Final: `corte#` y `laser#` son solo prefijos nuevos de `tipo_ts`.
+
+### 3.2.3 Funciones Lambda
+
+| Función | Runtime / memoria / espera | Disparador | Variables de entorno | Rol asignado en la cuenta |
+|---|---|---|---|---|
+| `vigilante-skill` | Python 3.13 / 256 MB / 10 s | Alexa Skills Kit con verificación del Skill ID | `IOT_ENDPOINT`, `LINKS_TABLE` | `vigilante-lambda-role` (`AWSLambdaBasicExecutionRole` + `vigilante-lambda-minimo`) |
+| `vigilante-almacenamiento` | Python 3.13 / 128 MB / 10 s | Reglas `vigilante_lecturas` y `vigilante_eventos` | Opcionales: `HISTORY_TABLE`, `THING_PREFIX`, `TTL_DAYS` | ⟦COMPLETAR: nombre del rol leído en Configuración › Permisos⟧ |
+| `vigilante-logica` | Python 3.13 / 128 MB / 10 s | Regla `vigilante_deteccion` | `IOT_ENDPOINT` | `PowerUserRole` |
+| `vigilante-reportes` | Python 3.13 / 256 MB / 10 s | Function URL, auth `NONE`, CORS: origen del dashboard y solo `GET` | Opcionales: `HISTORY_TABLE`, `MAX_DAYS`, `MAX_ITEMS` | ⟦COMPLETAR: nombre del rol⟧ |
+
+Código desplegado: `vigilante-almacenamiento` con los atributos del láser y la clave `corte#<fecha>#<número>` (⟦COMPLETAR: fecha del Deploy⟧); `vigilante-skill` con el `.zip` de los 23 intents (⟦COMPLETAR: fecha⟧); `vigilante-reportes` creada el ⟦COMPLETAR: fecha⟧. Capturas en [`anexos/final/`](anexos/final/).
+
+### 3.2.4 Seguridad y mínimo privilegio
+
+| Componente | Permisos mínimos documentados | Qué tiene en la cuenta del curso | Justificación si es más amplio |
+|---|---|---|---|
+| Certificado del ESP32 | Solo su propio Shadow | La misma política mínima | — |
+| Reglas de IoT | `lambda:InvokeFunction` para `iot.amazonaws.com`, limitado al ARN de cada regla | Lo mismo (lo agrega la consola) | — |
+| `vigilante-skill` | 6 acciones sobre `thing/vigilante-*` y una tabla | La política mínima | — |
+| `vigilante-almacenamiento` | Solo `dynamodb:PutItem` en `vigilante_historico` | ⟦COMPLETAR⟧ | ⟦COMPLETAR: si es `PowerUserRole`, la misma justificación que `vigilante-logica`⟧ |
+| `vigilante-logica` | `dynamodb:Query` + `iot:UpdateThingShadow` | `PowerUserRole` | La cuenta del curso no permite crear roles IAM. El código solo llama a esas dos operaciones; en producción se asignaría un rol con [`politica-rol.json`](../lambda-logica/politica-rol.json) |
+| `vigilante-reportes` | Solo `dynamodb:Query` en `vigilante_historico` | ⟦COMPLETAR⟧ | Si la cuenta obliga a `PowerUserRole`: el código solo llama a `query` (una prueba automática falla si llama a otra operación) y el navegador nunca recibe credenciales |
+| Dashboard | Solo conoce la Function URL; no recibe claves | — | Auth `NONE`: quien conozca la URL y el nombre del *Thing* puede **leer** el historial, pero no escribir. Para un uso real: `AWS_IAM` detrás de CloudFront o Cognito (§8) |
+
+- **Sin access keys en ningún componente:** el ESP32 usa su certificado X.509 (TLS mutuo) y las Lambdas, las credenciales temporales de su rol.
+- **Secretos fuera de Git:** `include/secrets.h` (endpoint, *Thing*, certificados y `PORTAL_AP_PASSWORD`) está en `.gitignore`; solo se versiona [`secrets.example.h`](../include/secrets.example.h). La Function URL tampoco se versiona.
+- **Verificación automática:** [`test_contratos.py`](../lambda/tests/test_contratos.py) falla si se versiona un secreto, una access key `AKIA…`, un ID de cuenta real o un permiso de más en el rol de la skill; [`test_reportes.py`](../lambda-reportes/tests/test_reportes.py) falla si la política de reportes incluye una acción de escritura.
+
+## 3.3 Configuración en Alexa
+
+| Paso | Dónde | Estado |
+|---|---|---|
+| Agregar `EncenderLaserIntent`, `ApagarLaserIntent` y `EstadoBarreraIntent` (o pegar el JSON del repositorio en el *JSON Editor*) | *Build › Interaction Model* | ⟦COMPLETAR: fecha y captura `ru-alexa-intents-final.png`⟧ |
+| *Build skill* con 23 intents, 0 errores | *Build* | ⟦COMPLETAR: captura `ru-alexa-build-final.png`⟧ |
+| Idiomas del build (observación 3 de la P4) | *Build › Language Settings* | ⟦COMPLETAR: idiomas encontrados y acción (se quitó la segunda lengua o se versionó su JSON en `alexa/`)⟧ |
+| Subir el `.zip` nuevo a `vigilante-skill` | Lambda › *Code* › *Upload from .zip* | ⟦COMPLETAR: fecha⟧ |
+| Simulador en *Development* con *Skill I/O* | *Test* | Sin cambios desde la P3 |
+
+El endpoint, el Skill ID y la verificación del Skill ID en el disparador no cambian. El segundo usuario de Alexa se demuestra como en la P3 (§3.3 de la P4).
+
+## 3.4 Configuración del acceso a datos de los reportes
+
+| Dato | Valor |
+|---|---|
+| Función | `vigilante-reportes`, handler `lambda_function.lambda_handler` |
+| Function URL | Auth `NONE`; la URL no se versiona |
+| CORS | *Allow origin*: ⟦COMPLETAR: origen real, p. ej. `http://localhost:8000`⟧ · *Allow methods*: `GET` · *Max age*: 300 |
+| Frecuencia de actualización | El dashboard consulta cada 30 s mientras el rango incluye hoy |
+| Logs | `/aws/lambda/vigilante-reportes`: una línea JSON por petición (`consulta` con registros y `latencia_ms`, o `rechazado`) |
+| Plan B | `python lambda-reportes/exportar_reportes.py vigilante-123456 --cada 30` escribe `reportes/datos.json`; en el dashboard, **Abrir JSON** |
+
+Pasos detallados: [`lambda-reportes/README.md`](../lambda-reportes/README.md#configuración-en-aws-alejandro).
+
+---
+
+# 4. Pruebas y validaciones
+
+## 4.1 Condiciones de las mediciones
+
+Las pruebas siguen las condiciones del §2.2 del enunciado, aprendidas de la revisión de la P4:
+
+1. **Objeto físico.** Todas las mediciones de §4.3 a §4.6 se hacen con `vigilante-123456` y el montaje final, con el firmware `esp32dev-aws` cargado, el `.zip` nuevo de la skill, las Lambdas desplegadas y la LDR calibrada. El *Thing* de prueba solo se usa para ALE-PA3.
+2. **Al menos 10 repeticiones** por tiempo medido; se informan la **media y el máximo**. Una sola corrida no verifica un requerimiento.
+3. **Integridad por identificador:** cada publicación lleva `seq` y cada corte su número; se cruzan uno a uno con las filas de DynamoDB de la misma sesión, con [`tools/validar_integridad_final.py`](../tools/validar_integridad_final.py), que informa faltantes, inesperados y duplicados aunque los totales coincidan.
+4. **Evidencias en el repositorio:** monitor serie completo con marca de tiempo (`monitor_filters = time`), exportaciones de CloudWatch y DynamoDB, fotos y videos en [`docs/anexos/final/`](anexos/final/) (o enlazados desde allí con acceso verificado).
+5. **Sesiones fechadas:** las mediciones se hacen el martes 8 de diciembre, dos días antes de la entrega; cada registro anota fecha, hora, *Thing*, sesión (arranque) y versión del firmware.
+6. Lo que no se mida se declara **No verificado**, nunca "Aprobado".
+
+**Cómo medir con video.** Se graba a 60 fps con el estímulo (la mano que corta el haz o entra al campo del PIR) y la reacción en el mismo cuadro. El tiempo es (cuadro de la reacción − cuadro del estímulo) × 16,7 ms. El retardo propio del PIR se informa aparte del tiempo de reacción del firmware.
+
+## 4.2 Pruebas automáticas
+
+No necesitan cuenta de AWS ni hardware. La integración continua ([`.github/workflows/pruebas.yml`](../.github/workflows/pruebas.yml)) las ejecuta en cada *push*, compila los dos entornos del firmware y el banco de pruebas del hardware. Resultados de la ejecución local del **7 de diciembre de 2026** sobre el commit `446e0f2`:
+
+| Suite | Pruebas | Qué cubre | Resultado |
+|---|---:|---|---|
+| Skill [`lambda/tests/`](../lambda/tests/) | 169 | RF4–RF9, modos, parámetros, alarma, **láser y barrera** (`test_laser.py`, 23), guion del simulador y contratos entre capas con los 23 intents | ✅ 169/169 |
+| Lógica [`lambda-logica/tests/`](../lambda-logica/tests/) | 15 | Ventana, borde, paginación, modo manual, mensajes inválidos | ✅ 15/15 |
+| Almacenamiento [`lambda-almacenamiento/tests/`](../lambda-almacenamiento/tests/) | 32 (+ 52 subcasos) | Validación de los atributos nuevos; `corte#` con `bloqueo` verdadero y falso; dos cortes del mismo segundo; incremento +2; 125 cortes sin truncar; reintento idempotente; fallo parcial de DynamoDB; lecturas del mismo milisegundo separadas por `seq`; `barrera: "rota"` descartada; cruce por identificador | ✅ 32/32 |
+| Reportes [`lambda-reportes/tests/`](../lambda-reportes/tests/) | 23 | Parámetros inválidos sin consultar, solo `GET`, filtros por *Thing*/tipo/fecha, `corte#` y `laser#`, paginación, tope con los más recientes, última lectura fuera del rango, política con solo `Query`, ítems generados con el código real del almacenamiento | ✅ 23/23 |
+| **Total Python** | **239** | | ✅ |
+
+| Programa C++ ([`test/`](../test/)) | Qué cubre | Resultado |
+|---|---|---|
+| `test_firmware` | PIR, servo y reportes: calentamiento, flancos, eventos, latido, reintento, reconexión, `seq` | ✅ |
+| `test_hardware` | Filtro del PIR y calibración del servo | ✅ |
+| `test_edge` | `AutoLockRule`: manual/automático/bloqueo, cierre sin red, delta antiguo, limpieza atómica | ✅ |
+| `test_alarm` | `AlarmRule`: bloqueo, 30 s, voz/nube, desborde de `millis()`, sin red | ✅ |
+| `test_laser_trip` | `LaserTripRule`: manual no actúa; automático → bloqueo + cierre + alarma; rearme en bloqueo; conserva el plazo de la alarma; sin red; un delta viejo de `modo` no deshace el bloqueo; reintento; ajustes no protegidos se siguen aplicando | ✅ |
+| `test_laser` | `LaserEmitter`: arranca encendido, rechaza valores inválidos, no reinicia `onSinceMs()`; `lockdown()` cambia una vez; delta de voz del láser; tamaño del peor `update` (453 B < 1024 B) | ✅ |
+| `test_portal` | `HoldButton`: se activa a los 3 s y una sola vez; un toque o un rebote no; desborde de `millis()`; arranque sin pulsador no espera | ✅ |
+| `test_beam` | `BeamSensor`: espera de 200 ms, filtro de 30 ms (29 ms no cuenta), `cutStarted()` un ciclo, láser apagado no cuenta, armar con el haz tapado no cuenta, sin NTP `ultimo_corte = 0`, desborde de `millis()` | ✅ |
+
+Salidas conservadas: [`lu-pruebas-almacenamiento.txt`](anexos/final/lu-pruebas-almacenamiento.txt), [`lu-pruebas-laser-trip.txt`](anexos/final/lu-pruebas-laser-trip.txt), [`lu-pruebas-firmware-seq.txt`](anexos/final/lu-pruebas-firmware-seq.txt). Compilación del firmware (Alejandro, 5 de diciembre): `pio run -e esp32dev` y `pio run -e esp32dev-aws` con la plantilla de secretos, sin advertencias en los archivos del proyecto; la integración continua repite ambas en cada *push*.
+
+**Errores encontrados por las pruebas y corregidos en el Proyecto Final:**
+
+| Hallazgo | Causa | Corrección |
+|---|---|---|
+| Al reconectar, el bloqueo hecho por la barrera sin red se deshacía | `handleDelta()` protegía los actuadores con limpieza pendiente, pero no los ajustes: el `get/accepted` traía un `desired.modo: automatico` viejo | Mismo filtro para los ajustes (`19717b2`); prueba en `test_laser_trip` |
+| Dos cortes del mismo segundo se pisaban en DynamoDB | La clave `corte#<fecha al segundo>` no era única | Clave `corte#<fecha>#<número de 7 dígitos>` (`5f80326`) |
+| Varios cortes acumulados sin red se guardaban como uno solo | Solo se comparaba el contador anterior con el actual | Una fila por cada número nuevo, marcada `reconstruido` (`5f80326`) |
+| Dos lecturas del mismo milisegundo compartían clave, y no había forma de cruzar publicaciones por identificador | La clave de lectura era solo la fecha | `seq` por publicación y clave `lectura#<fecha>#<seq>` (`be3be75`) |
+| La integración continua no ejecutaba las pruebas del láser y del portal | Faltaban los pasos en el *workflow* | Pasos nuevos para `test_laser`, `test_portal`, `test_laser_trip` y `test_beam` |
+
+## 4.3 Plan de pruebas con el objeto físico
+
+Registro de cada repetición: [`ale-mediciones.csv`](anexos/final/ale-mediciones.csv) (pruebas ALE, analizadas con [`tools/analizar_mediciones_ale.py`](../tools/analizar_mediciones_ale.py)) y [`lu-plan-mediciones-final.csv`](anexos/final/lu-plan-mediciones-final.csv) (pruebas LU y RU; la columna `prueba` indica la fila).
+
+| ID | RF / RNF | Procedimiento | Valor declarado | Resp. | Fila en el registro |
+|---|---|---|---|---|---|
+| ALE-L01 | RF21, RNF8 | `automatico`, la mano corta el haz; video a 60 fps hasta el primer pitido. 10 veces | ≤ 1 s | Alejandro | `ALE-L01` |
+| ALE-L02 | RF21, RNF8 | Mismo video, hasta el inicio del giro del servo. 10 veces | ≤ 1 s | Alejandro | `ALE-L02` |
+| ALE-E01 | RF13, RNF8 | `automatico`, pasada frente al PIR; video hasta el inicio del cierre. 10 veces | ≤ 1 s | Alejandro | `ALE-E01` |
+| ALE-E02 | RF13, RNF8 | `bloqueo`, pasada frente al PIR; video hasta el primer pitido. 10 veces | ≤ 1 s | Alejandro | `ALE-E02` |
+| ALE-W01 | RF16, RNF12 | Red nueva desde el teléfono: `[Portal] Abierto` → `[WiFi] Conectado`. 10 veces | ≤ 2 min | Alejandro | `ALE-W01` |
+| ALE-W02 | RF16, RNF12 | Contraseña incorrecta 3 veces; luego la correcta | El portal sigue disponible | Alejandro | `ALE-W02` |
+| ALE-W03 | RF16, RNF12 | Hotspot apagado al encender: reinicio → `[Portal] Abierto`; cortar el haz con el portal abierto. 10 veces | ≤ 15 s; la barrera bloquea igual | Alejandro | `ALE-W03` |
+| ALE-W04 | RF16, RNF12 | Pulsador 3 s al encender: soltar EN → portal abierto. 10 veces | ≤ 5 s | Alejandro | `ALE-W04` |
+| ALE-PA3 | RF10, RF12 | 4 documentos en la Sombra clásica de `vigilante-654321` (guía del láser, Parte 2.4) | `lectura#`; `corte#` con `bloqueo: true`; `laser#` con origen `voz`; `barrera: "rota"` descartada | Alejandro | `ALE-PA3` |
+| ALE-C01 | RNF11 | Cálculo con precios de lista y captura de facturación del mes | < USD 1 / mes | Alejandro | — |
+| LU-L02 | RF20, RNF14 | 20 cruces de la mano a velocidad normal | 20 cortes; `cortes` sube de 1 en 1 | Luciana | `cruce_barrera` |
+| LU-L03 | RNF6 | Cruzar los `cortes` del monitor serie con las filas `corte#`, por *Thing* y sesión | 0 faltantes, 0 duplicados | Luciana | `integridad_cortes` |
+| LU-L04 | RNF14 | 10 min sin cruzar, luz de la sala encendida | 0 cortes | Luciana | `falsos_cortes_10min` |
+| LU-L05 | RF21, RNF10 | `automatico`, apagar el hotspot, cortar el haz; reconectar. 10 veces | Bloquea sin red; al volver, Shadow con `bloqueo`, `origen: edge` y los cortes | Luciana | `corte_sin_red` |
+| LU-A01 | RNF10 | `bloqueo`, hotspot apagado, pasada frente al PIR. 10 veces | La alarma suena y se apaga sola a los 30 ± 1 s | Luciana | `alarma_sin_red` |
+| LU-R01 | RF3, RNF5 | Hotspot apagado 60 s; "cierra la puerta" por voz durante el corte; reconectar. 10 veces | Orden aplicada ≤ 30 s después de volver la red | Luciana + Rubén | `reconexion_desired_pendiente` |
+| LU-I01 | RNF6, RNF7 | Sesión con red: cruzar cada `seq` publicado con `lectura#…#seq`; tramo regla → log `guardado` | ≥ 99 % guardado; latencia ≤ 5 s | Luciana | `integridad_seq` |
+| LU-L07 | RF11, RNF6 | Enviar `barrera: "rota"` (Lambda desplegada) | `descartado`, ninguna escritura | Luciana | — |
+| LU-L08 | RNF1, RNF4 | Sistema completo ≥ 60 min: guion de voz, cortes y pasadas cada 5 min; dashboard abierto | 0 reinicios; datos del periodo en los reportes; latido 60 ± 1 s; evento ≤ 1 s | Luciana | `estabilidad_60min` |
+| RU-V01 | RF22, RNF3 | "enciende el láser" y "apaga el láser", 10 veces cada una; `latencia_ms` de `comando_laser` | ≤ 3 s | Rubén | `voz_laser_encender`, `voz_laser_apagar` |
+| RU-V02 | RF5, RNF3 | "abre la puerta" / "cierra la puerta" en `manual`, video de la orden al servo. 10 veces | ≤ 3 s | Rubén | `voz_servo` |
+| RU-V03 | RF13 | "enciende la alarma" y esperar el apagado automático. 10 veces | 30 ± 1 s | Rubén | `apagado_alarma_voz_30s` |
+| RU-N01 | RF13, RNF9 | `automatico`, `max_detecciones = 3`, `ventana_min = 1`; 3 pasadas; 3.ª detección → `[Alarma] Encendida`. 10 veces, más una prueba negativa con 2 detecciones | ≤ 5 s; con 2 detecciones, `sin_accion` | Rubén | `regla_nube` |
+| RU-P01 | RF1, RNF2 | 20 pasadas a 1, 2 y 3 m en el montaje final; 10 min sin presencia | ≥ 95 %; 0 falsos positivos | Rubén | — |
+| RU-R01 | RF17, RNF13 | Provocar un evento; `fecha` del registro en DynamoDB frente a la hora "Actualizado" en que aparece. 10 veces | ≤ 60 s | Rubén | `actualidad_reportes` |
+
+## 4.4 Resultados de las pruebas con el objeto físico
+
+Fecha de la sesión de mediciones: ⟦COMPLETAR: fecha y horas⟧. Firmware: commit ⟦COMPLETAR⟧. Monitor serie completo: [`final-monitor-serie.txt`](anexos/final/final-monitor-serie.txt).
+
+### Barrera láser y reglas del Edge
+
+| ID | n | Media | Máximo | Valor declarado | Estado | Evidencia |
+|---|---:|---:|---:|---|---|---|
+| ALE-L01 corte → primer pitido | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Video y `ale-mediciones.csv` |
+| ALE-L02 corte → giro del servo | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
+| ALE-E01 PIR → cierre | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
+| ALE-E02 PIR → primer pitido | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
+| LU-L02 20 cruces | 20 | — | — | 20 cortes de 1 en 1 | No verificado | Monitor serie |
+| LU-L04 10 min sin cruzar | 1 | — | — | 0 cortes | No verificado | Monitor serie |
+| LU-L05 corte sin red | ⟦COMPLETAR⟧ | — | — | Bloquea; `origen: edge` al reconectar | No verificado | Video y monitor serie |
+| LU-A01 alarma sin red | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | Suena y se apaga a los 30 ± 1 s | No verificado | Monitor serie |
+
+### Configuración de red (portal cautivo)
+
+| ID | n | Media | Máximo | Valor declarado | Estado | Evidencia |
+|---|---:|---:|---:|---|---|---|
+| ALE-W01 red nueva | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 2 min | No verificado | Monitor serie y capturas del portal |
+| ALE-W02 contraseña incorrecta | 3 | — | — | El portal sigue disponible | No verificado | Monitor serie |
+| ALE-W03 red guardada caída | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 15 s; la barrera bloquea | No verificado | Monitor serie |
+| ALE-W04 reapertura con pulsador | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 5 s | No verificado | Monitor serie |
+
+### Voz y Nube
+
+| ID | n | Media | Máximo | Valor declarado | Estado | Evidencia |
+|---|---:|---:|---:|---|---|---|
+| RU-V01 encender láser | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 3 s | No verificado | CloudWatch `comando_laser` |
+| RU-V01 apagar láser | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 3 s | No verificado | Ídem |
+| RU-V02 voz → servo | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 3 s | No verificado | Video y CloudWatch |
+| RU-V03 apagado de la alarma encendida por voz | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | 30 ± 1 s | No verificado | Monitor serie |
+| RU-N01 regla de la Nube | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 5 s | No verificado | Monitor serie y CloudWatch |
+| RU-N01 prueba negativa | 1 | — | — | `sin_accion` con 2 detecciones | No verificado | CloudWatch |
+| RU-P01 PIR 1/2/3 m | 60 | — | — | ≥ 95 %; 0 falsos positivos | No verificado | `deteccion-final.csv` |
+| LU-R01 orden pendiente al reconectar | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 30 s | No verificado | Monitor serie y Shadow |
+
+### Almacenamiento, estabilidad y reportes
+
+| ID | Resultado | Valor declarado | Estado | Evidencia |
+|---|---|---|---|---|
+| LU-I01 integridad por `seq` | ⟦COMPLETAR: publicadas / guardadas / faltantes / duplicadas⟧ | ≥ 99 % | No verificado | `cruce-seq.json` |
+| LU-I01 latencia de almacenamiento | ⟦COMPLETAR: n, media, máximo del tramo regla → `guardado`⟧ | ≤ 5 s | No verificado | Exportación de CloudWatch |
+| LU-L03 integridad de cortes | ⟦COMPLETAR: cortes publicados / filas `corte#` / faltantes / duplicados⟧ | 0 / 0 | No verificado | `cruce-cortes.json` |
+| LU-L07 valor inválido | ⟦COMPLETAR⟧ | Descartado, 0 escrituras | No verificado | Captura del log |
+| ALE-PA3 *Thing* de prueba | ⟦COMPLETAR: registros obtenidos por paso⟧ | Ver §4.3 | No verificado | Capturas de DynamoDB y CloudWatch |
+| LU-L08 estabilidad | ⟦COMPLETAR: duración, `uptime_s` inicial y final, reinicios⟧ | ≥ 60 min, 0 reinicios | No verificado | Monitor serie y pantalla Dispositivo |
+| LU-L08 latido / evento | ⟦COMPLETAR: intervalos de latido (n, mín., máx.); evento → publicación (n, media, máx.)⟧ | 60 ± 1 s; ≤ 1 s | No verificado | Monitor serie |
+| RU-R01 actualidad de los reportes | ⟦COMPLETAR: n, media, máximo⟧ | ≤ 60 s | No verificado | Capturas con la hora "Actualizado" |
+
+Comandos para reproducir los cálculos:
+
+```powershell
+python tools/analizar_mediciones_ale.py
+python tools/validar_integridad_final.py --serial docs/anexos/final/final-monitor-serie.txt `
+  --dynamodb docs/anexos/final/historico-sesion.csv --thing vigilante-123456 `
+  --sesion ensayo-20261208-01 --salida docs/anexos/final/cruce-seq.json
+```
+
+## 4.5 Guion del simulador de Alexa
+
+Condiciones: firmware final cargado, `.zip` nuevo en `vigilante-skill`, modelo de 23 intents compilado, `vigilante-123456` vinculado y en `manual`, simulador en *Development* con *Skill I/O*. Se esperan los 60 s del PIR. Cada paso se captura (`ru-sim-final-NN.png`, tapando Skill ID y `userId`).
+
+| # | Se escribe / se hace | Respuesta esperada | Efecto en el objeto | RF | Resultado |
+|---|---|---|---|---|---|
+| F-01 | `cómo está la barrera` | "La barrera está activa y libre." | `laser: encendido`, `barrera: libre` | RF22 | ⟦COMPLETAR⟧ |
+| F-02 | `cambia el modo a manual` · `abre la puerta` | "…manual…" · "Listo, la puerta quedó abierta." | Puerta abierta | RF14, RF5 | ⟦COMPLETAR⟧ |
+| F-03 | (pasar la mano por el haz) | — | Solo `cortes` + 1; `corte#` con `bloqueo: false`; nada se mueve | RF20 | ⟦COMPLETAR⟧ |
+| F-04 | `cambia el modo a automático` | "Listo, cambié al modo automático…" | — | RF14 | ⟦COMPLETAR⟧ |
+| F-05 | (pasar la mano por el haz) | — | Bloqueo, puerta cerrada y alarma; `origen: edge`; `corte#` con `bloqueo: true` | RF21 | ⟦COMPLETAR⟧ |
+| F-06 | `está sonando la alarma` | "La alarma está sonando…" | Se apaga sola a los 30 s; el modo sigue en `bloqueo` | RF6 | ⟦COMPLETAR⟧ |
+| F-07 | `abre la puerta` | Rechazo: está en bloqueo | Nada | RF14 | ⟦COMPLETAR⟧ |
+| F-08 | `cambia el modo a manual` | "…manual… También envié la orden de apagar la alarma." (si aún sonaba) | Alarma apagada | RF14 | ⟦COMPLETAR⟧ |
+| F-09 | `apaga el láser` · `cómo está la barrera` | "Listo, el láser quedó apagado." · "…la barrera no está vigilando…" | `laser: apagado`, `barrera: inactiva`; `laser#` con origen `voz` | RF22 | ⟦COMPLETAR⟧ |
+| F-10 | (pasar la mano) | — | No cuenta | RF20 | ⟦COMPLETAR⟧ |
+| F-11 | `enciende el láser` | "Listo, el láser quedó encendido." | `barrera: libre` tras 0,2 s | RF22 | ⟦COMPLETAR⟧ |
+
+La regresión de RF4–RF9 (16 frases de la P3) y de RF14 (S-01 a S-13 de la P4) se mantiene automatizada en [`test_guion_alexa.py`](../lambda/tests/test_guion_alexa.py) y se repite en el simulador durante LU-L08.
+
+## 4.6 Costo mensual ampliado (ALE-C01)
+
+Se parte de la estimación de la P4 (≈ USD 0,19 al mes por objeto, con latido de 60 s, 100 detecciones y 20 órdenes de voz por día) y se agregan la barrera y los reportes. Precios de lista de `us-east-2`: DynamoDB bajo demanda USD 0,625 por millón de escrituras y USD 0,125 por millón de lecturas; Lambda con 1 millón de invocaciones y 400 000 GB-s gratis al mes.
+
+| Concepto agregado | Supuesto | Uso al mes | Costo |
+|---|---|---|---|
+| Reportes de cortes y cambios del láser | 50 cortes al día, cada uno con un reporte y sus eventos | ≈ 1 500 mensajes, 4 500 reglas evaluadas, 3 000 escrituras | ≈ USD 0,007 |
+| Invocaciones de `vigilante-reportes` | Dashboard abierto 2 h al día, consulta cada 30 s | 7 200 | USD 0 (capa gratuita) |
+| Cómputo de `vigilante-reportes` | 256 MB × 0,3 s por consulta | ≈ 540 GB-s | USD 0 (capa gratuita) |
+| Lecturas de DynamoDB de los reportes | 8 `Query` por consulta; el peor caso es "Hoy" al final del día: 1 440 lecturas × ~0,45 KB ≈ 650 KB ≈ 81 unidades de lectura eventualmente consistentes, más ~9 de los eventos | ≈ 650 000 unidades | ≈ USD 0,08 |
+| Function URL, transferencia y alojamiento del dashboard | Sin cargo propio; < 100 GB de salida; página local o GitHub Pages | — | USD 0 |
+| **Total estimado** | | | **≈ USD 0,28 al mes** |
+
+**Análisis.** El costo de los reportes lo dominan las **lecturas de las `lectura#` del día**, que el dashboard vuelve a pedir completas cada 30 s. Con el dashboard abierto las 24 h serían ~86 000 consultas y ~7,8 millones de unidades de lectura (≈ USD 0,97), y el total superaría USD 1 al mes. Por eso RNF11 se declara con un uso de 2 h al día, y §8 recomienda consultas incrementales (pedir solo lo nuevo desde la última respuesta), que llevan ese costo a casi cero sin cambiar la frecuencia de actualización. Captura de facturación del mes: ⟦COMPLETAR: `ale-facturacion-diciembre.png` y costo real a la fecha⟧.
+
+---
+
+# 5. Resultados
+
+## 5.1 Requerimientos no funcionales: valor declarado frente a obtenido
+
+La columna "Antecedente P4" es la medición del montaje anterior (24/11/2026); se muestra para comparar, pero el estado depende solo de la medición final.
+
+| RNF | Valor declarado | Antecedente P4 | Obtenido en el sistema final | Estado | Prueba |
+|---|---|---|---|---|---|
+| RNF1 Estabilidad prolongada | ≥ 60 min, 0 reinicios, datos visibles en los reportes | 1800 s sin reinicios | ⟦COMPLETAR⟧ | No verificado | LU-L08 |
+| RNF2 Detección del PIR | ≥ 95 % hasta 3 m; 0 falsos positivos | 98,3 % (medición de la P3) | ⟦COMPLETAR⟧ | No verificado | RU-P01 |
+| RNF3 Respuesta a la voz | ≤ 3 s | Puerta: media 1,60 s, máx. 2,12 s (P3) | ⟦COMPLETAR: láser y puerta, media / máx.⟧ | No verificado | RU-V01, RU-V02 |
+| RNF4 Frecuencia de reporte | Evento ≤ 1 s; latido 60 ± 1 s | Evento máx. 0,301 s; latido 59,995–60,001 s | ⟦COMPLETAR⟧ | No verificado | LU-L08 |
+| RNF5 Reconexión | ≤ 30 s con el `desired` pendiente aplicado | ≤ 8,2 s (1 corte; sin orden pendiente) | ⟦COMPLETAR⟧ | No verificado | LU-R01 |
+| RNF6 Integridad | ≥ 99 % por `seq`; 100 % de cortes; inválidos descartados | 132/132 (por atributos) | ⟦COMPLETAR⟧ | No verificado | LU-I01, LU-L03, LU-L07 |
+| RNF7 Latencia de almacenamiento | ≤ 5 s | Tramo AWS: media 161 ms, máx. 378 ms | ⟦COMPLETAR⟧ | No verificado | LU-I01 |
+| RNF8 Respuesta del Edge | ≤ 1 s (PIR y barrera) | 0,002–0,003 s (4 muestras, monitor serie) | ⟦COMPLETAR⟧ | No verificado | ALE-E01/E02, ALE-L01/L02 |
+| RNF9 Respuesta de la Nube | ≤ 5 s | Media 0,574 s, máx. 0,603 s (3 ensayos) | ⟦COMPLETAR⟧ | No verificado | RU-N01 |
+| RNF10 Sin conexión | Cierre, alarma, bloqueo por la barrera y apagado a los 30 s sin red | Cierre sin red; alarma sin red no ensayada | ⟦COMPLETAR⟧ | No verificado | LU-A01, LU-L05 |
+| RNF11 Costo | < USD 1 al mes por objeto, con reportes | ≈ USD 0,19 | ≈ USD 0,28 (estimación, §4.6) | ⟦COMPLETAR: Cumple con la captura de facturación⟧ | ALE-C01 |
+| RNF12 Configuración de red | ≤ 2 min; portal disponible con clave errónea; ≤ 15 s con la red caída; ≤ 5 s al reabrir | — | ⟦COMPLETAR⟧ | No verificado | ALE-W01 a W04 |
+| RNF13 Actualidad de los reportes | ≤ 60 s | — | ⟦COMPLETAR⟧ | No verificado | RU-R01 |
+| RNF14 Barrera sin falsos cortes | 0 en 10 min; 20/20 cruces | — | ⟦COMPLETAR⟧ | No verificado | LU-L02, LU-L04 |
+
+## 5.2 Indicadores de los reportes con los datos del prototipo
+
+Capturas del dashboard sobre `vigilante-123456` con los datos reales de la sesión de mediciones, incluidos los generados durante la demostración. Las capturas con `?demo=1` no se usan como evidencia: la página las marca como datos de ejemplo.
+
+| Pantalla | Captura | Indicador obtenido | Decisión que permite tomar |
+|---|---|---|---|
+| Actividad | [`ru-dashboard-actividad.png`](anexos/final/ru-dashboard-actividad.png) | ⟦COMPLETAR: detecciones del rango, hora pico, % en manual⟧ | ⟦COMPLETAR⟧ |
+| Puerta y alarma | [`ru-dashboard-puerta-alarma.png`](anexos/final/ru-dashboard-puerta-alarma.png) | ⟦COMPLETAR: aperturas por origen, alarmas por origen, apagadas en < 2 min⟧ | ⟦COMPLETAR⟧ |
+| Bloqueos y umbral | [`ru-dashboard-bloqueos.png`](anexos/final/ru-dashboard-bloqueos.png) | ⟦COMPLETAR: bloqueos de la Nube frente a los de la barrera; levantados en < 5 min⟧ | ⟦COMPLETAR⟧ |
+| Barrera láser | [`ru-dashboard-barrera.png`](anexos/final/ru-dashboard-barrera.png) | ⟦COMPLETAR: cortes, % que terminó en bloqueo, tiempo con el láser apagado⟧ | ⟦COMPLETAR⟧ |
+| Dispositivo | [`ru-dashboard-dispositivo.png`](anexos/final/ru-dashboard-dispositivo.png) | ⟦COMPLETAR: RSSI mediano, reinicios, huecos en la sesión de 60 min⟧ | ⟦COMPLETAR⟧ |
+
+## 5.3 Datos almacenados en DynamoDB
+
+Exportación de la sesión de mediciones: [`historico-sesion.csv`](anexos/final/historico-sesion.csv), con todos los tipos de registro del *Thing* real en el rango de la sesión.
+
+| Tipo de registro | Filas en la sesión | Observación |
+|---|---:|---|
+| `lectura#` | ⟦COMPLETAR⟧ | Cruzadas una a una por `seq` en LU-I01 |
+| `deteccion#` | ⟦COMPLETAR⟧ | — |
+| `corte#` | ⟦COMPLETAR⟧ | Cruzadas por número en LU-L03; ⟦COMPLETAR⟧ con `bloqueo: true` y ⟦COMPLETAR⟧ reconstruidas tras cortes de red |
+| `laser#` | ⟦COMPLETAR⟧ | Con origen `voz` |
+| `puerta#`, `modo#`, `alarma#` | ⟦COMPLETAR⟧ | Con `anterior` y `origen` |
+
+## 5.4 Análisis: Edge frente a Nube
+
+| Criterio | Reglas del Edge (PIR y barrera) | Regla de la Nube (exceso de detecciones) |
+|---|---|---|
+| Latencia | Sin viaje de red. Antecedente P4: 0,002–0,003 s del flanco a la orden. Final, del corte al primer pitido: ⟦COMPLETAR: media / máx. de ALE-L01⟧ | MQTT + regla + Lambda + `Query` + `delta`. Antecedente P4: 0,525–0,603 s. Final: ⟦COMPLETAR: RU-N01⟧ |
+| Sin conexión | Siguen funcionando; el bloqueo por la barrera se mantiene al reconectar gracias a la protección de los ajustes (LU-L05) | No funciona: depende de que el reporte llegue a AWS |
+| Datos que necesita | Estado local: modo, flanco del PIR o corte del haz | Histórico de detecciones de una ventana, que el ESP32 pierde al reiniciar |
+| Costo | Ningún mensaje adicional | Una invocación por detección en `automatico` |
+| Mantenimiento | Cambiarla exige reprogramar el objeto | Umbral y ventana se ajustan por voz; la regla se cambia desplegando la Lambda |
+
+La barrera confirmó el criterio de la P4: **lo que debe pasar ya y sin red va en el Edge; lo que depende de la historia va en la Nube.** Un corte del haz es una intrusión inequívoca que no necesita contexto, así que poner su regla en la Nube habría sumado medio segundo de latencia y la habría hecho inútil sin Internet. La Nube solo guarda los cortes para los reportes, donde sí aportan: el dashboard permite comparar cuántos bloqueos vinieron de la barrera y cuántos de la regla de la Nube, y si estos últimos se levantan por voz enseguida (señal de un umbral demasiado sensible). ⟦COMPLETAR: conclusión con los números de la sesión (bloqueos por causa y levantados en < 5 min)⟧
+
+## 5.5 Decisiones que permiten tomar los reportes
+
+| Pregunta del guardia | Pantalla e indicador | Decisión |
+|---|---|---|
+| ¿A qué hora reforzar la vigilancia de la vitrina? | Actividad: detecciones por hora; Barrera: cortes por hora | Programar rondas o dejar la vitrina en `automatico` en las horas pico |
+| ¿El umbral de la Nube está bien elegido? | Bloqueos: bloqueos de la Nube levantados por voz en < 5 min | Subir `max_detecciones` o acortar `ventana_min` por voz si hay falsas alarmas |
+| ¿La barrera protege de verdad? | Barrera: % de cortes que terminaron en bloqueo; cortes en modo manual | No dejar la vitrina en `manual` en horario de visitas |
+| ¿Alguien deja la barrera desarmada? | Barrera: tiempo con el láser apagado y quién lo apagó | Pedir que se encienda el láser al terminar una limpieza o mantenimiento |
+| ¿Alguien abre la vitrina fuera de horario? | Puerta y alarma: aperturas por voz fuera de horario | Revisar quién tiene la skill vinculada |
+| ¿El objeto está bien instalado? | Dispositivo: RSSI, reinicios y huecos | Mover el router o revisar la alimentación |
+
+---
+
+# 6. Atención de observaciones de la Práctica 4 (RF19)
+
+Fuente: revisión del informe técnico de la P4 (15/16, commit `00a5f2b`), secciones 3 y 4. Una acción que todavía no tiene evidencia no se presenta como realizada.
+
+| # | Observación de la revisión | Acción realizada | Evidencia | Estado |
+|---|---|---|---|---|
+| 1 | El buzzer se alimentaba directo del GPIO 26, cerca del límite del pin (§3.1 y recomendación 4) | Transistor 2N2222 con 1 kΩ en la base; el buzzer toma 5 V del USB y el GPIO entrega ~2,6 mA. El firmware no cambia | §2.3; `config.h` (commit `3781675`); ⟦COMPLETAR: foto del montaje y diagrama final⟧ | ⟦COMPLETAR⟧ |
+| 2 | El informe dudaba de qué rol IAM tenía `vigilante-almacenamiento` (§3.2) | Se leyó el rol de cada función en la consola y se documentó sin condicionales | §3.2.3 y §3.2.4; ⟦COMPLETAR: captura de Configuración › Permisos de cada Lambda⟧ | ⟦COMPLETAR⟧ |
+| 3 | Nota pendiente: "Falta comprobar qué segunda lengua incluye el build" (§3.2 y recomendación 3) | Se revisó *Language Settings*: ⟦COMPLETAR: idiomas y acción⟧. Este informe no contiene notas pendientes | §3.3; ⟦COMPLETAR: captura del build⟧ | ⟦COMPLETAR⟧ |
+| 4 | Menos repeticiones que las planificadas: Edge 1 y 3, Nube 3, reconexión 1 (§3.3 y recomendación 1) | 10 repeticiones por efecto con el objeto físico, con media y máximo | §4.4: ALE-E01/E02, ALE-L01/L02, RU-N01, LU-R01 | ⟦COMPLETAR⟧ |
+| 5 | Escenarios declarados no ensayados: orden de voz durante un corte, alarma sin red y apagado de una alarma encendida por voz (§3.3 y recomendación 2) | Se ensayaron los tres, 10 veces cada uno | §4.4: LU-R01, LU-A01, RU-V03 | ⟦COMPLETAR⟧ |
+| 6 | P-A3 con el *Thing* de prueba no se ejecutó; LU-03 sin captura (§3.3) | Se ejecutó ALE-PA3 con `vigilante-654321` (incluye los registros del láser) y se capturó el evento `alarma#` con su origen | §4.4: ALE-PA3; ⟦COMPLETAR: capturas⟧ | ⟦COMPLETAR⟧ |
+| 7 | RNF2 y el tiempo voz → servo se tomaron de la P3 (§3.3) | Se repitieron en el montaje final | §4.4: RU-P01, RU-V02 | ⟦COMPLETAR⟧ |
+| 8 | Mediciones el mismo día de la entrega (recomendación 1) | Mediciones el martes 8; congelamiento del repositorio el miércoles 9 a las 22:00 | Fechas de los archivos de evidencia y del historial de commits | ⟦COMPLETAR⟧ |
+| 9 | Commits desbalanceados: Rubén 5 frente a 15 y 22 (recomendación 5) | Cada integrante commitea su código, sus mediciones y sus secciones con su propia cuenta | Historial de GitHub del Proyecto Final: ⟦COMPLETAR: commits por autor al 10/12⟧ | ⟦COMPLETAR⟧ |
+| 10 | Cada integrante debe poder explicar las capas de los otros (§5 de la revisión) | Sesión de defensa cruzada con las preguntas del §5 de la revisión | ⟦COMPLETAR: fecha de la sesión⟧ | ⟦COMPLETAR⟧ |
+| 11 | Nota menor: para el prototipo debía usarse al menos la resistencia de 220 Ω del buzzer (§3.1) | Superada por el transistor de la fila 1 | Fila 1 | Atendida |
+| 12 | Valor estimado "E" en la versión entregada (§2 de la revisión) | Este informe no contiene estimaciones presentadas como mediciones: lo no medido figura como "No verificado" | §4.4, §5.1 | Atendida |
+
+---
+
+# 7. Conclusiones
+
+El Proyecto Final cerró el sistema que empezó en la P3: un objeto que **decide en el Edge** lo que no puede esperar, **delega en la Nube** lo que necesita historia, se **configura en una red nueva** sin reprogramarlo y **deja datos** que un guardia puede usar para decidir. Toda interacción sigue pasando por el Device Shadow.
+
+**Objeto inteligente, red y AWS (Alejandro).** La arquitectura de interfaces de la P3 absorbió un sensor, un actuador y una regla nuevos sin tocar `SmartObject` ni la capa MQTT; el único cambio fuera de las clases nuevas fue `OperatingMode::lockdown()`. Un portal cautivo bloqueante habría dejado la vitrina sin vigilancia mientras se configura la red; el modo no bloqueante hace independientes la configuración y la protección. ⟦COMPLETAR: conclusión con ALE-L01/L02 y ALE-W01–W04⟧
+
+**Barrera, Alexa y reportes (Rubén).** Separar el receptor (`BeamSensor`) de la regla (`LaserTripRule`) permitió probar el filtro de 30 ms y la espera de 200 ms sin hardware, y agregar el láser a la skill solo requirió una subclase de manejador por comando, como pasó con la alarma en la P4. Para los reportes, una página estática con una Lambda de solo `Query` resultó suficiente y más segura que una herramienta de BI: el navegador no recibe credenciales y las consultas son las mismas del modelo de datos. ⟦COMPLETAR: conclusión con los indicadores reales y RU-R01⟧
+
+**Requerimientos, Edge y almacenamiento (Luciana).** El análisis de la secuencia sin conexión encontró, antes de montar nada, que un `desired.modo` viejo deshacía el bloqueo de la barrera al reconectar; proteger los ajustes igual que los actuadores lo resolvió. Pasar de contar filas a cruzar identificadores (`seq` y número de corte) cambió la pregunta de "¿hay tantas filas como publicaciones?" a "¿qué publicación falta?", y obligó a corregir dos colisiones de clave que el conteo no habría detectado. ⟦COMPLETAR: conclusión con LU-I01, LU-L03 y LU-L08⟧
+
+---
+
+# 8. Recomendaciones
+
+**Objeto inteligente y red**
+
+- **Láser en un transistor** si su corriente medida supera 20 mA, igual que el buzzer.
+- **Reabrir el portal con el objeto encendido** (pulsador mantenido 5 s en funcionamiento), para no reiniciar la vitrina en una sala con público.
+- **Sensor magnético (reed) en la puerta de la vitrina:** el servo no mide su posición; `puerta: cerrada` es la posición ordenada, no la real.
+- **Batería de respaldo:** hoy un corte de luz apaga el láser y la vigilancia.
+- **Fleet provisioning de AWS IoT** para fabricar varias vitrinas sin compilar un firmware por *Thing*.
+
+**Nube y almacenamiento**
+
+- **Cola persistente de eventos sin red** en el ESP32: los cortes acumulados se reconstruyen por número, pero comparten la hora del reporte; para una auditoría de intrusiones hace falta la hora de cada uno.
+- **Identificador por evento** también en `puerta#`, `modo#`, `alarma#` y `laser#`, para que dos cambios del mismo actuador en un segundo no se pisen.
+- **Guardar un latido cada 5 min** y todos los eventos: ~65 % menos escrituras e invocaciones de almacenamiento.
+- **Notificaciones** con Amazon SNS cuando la barrera bloquea, y una Lambda programada con EventBridge que avise si un objeto deja de reportar.
+- **Infraestructura como código** (AWS SAM o CloudFormation) con los JSON y SQL del repositorio, y roles mínimos para las cuatro Lambdas en una cuenta que permita crearlos.
+
+**Alexa y reportes**
+
+- **Consultas incrementales en el dashboard:** pedir solo los registros posteriores a la última respuesta reduce las lecturas de DynamoDB a casi cero con el dashboard abierto todo el día (§4.6).
+- **Autenticación de la Function URL** (`AWS_IAM` detrás de CloudFront, o Cognito) antes de publicar el dashboard fuera de la red del museo.
+- **Account Linking (OAuth)** y códigos de vinculación aleatorios para un despliegue real con varios usuarios.
+- **Vista de varias vitrinas** en el dashboard, con un índice secundario por tipo de registro si el museo necesita comparar salas.
+
+---
+
+# 9. Anexos
+
+| Contenido | Archivo |
+|---|---|
+| Informes anteriores | [`INFORME_P3.md`](INFORME_P3.md), [`INFORME_P4.md`](INFORME_P4.md) |
+| Circuito final y fotos del prototipo y la maqueta | [`anexos/final/circuito-final.png`](anexos/final/circuito-final.png), [`anexos/final/montaje-final.jpg`](anexos/final/montaje-final.jpg), ⟦COMPLETAR: fotos de la maqueta⟧ |
+| Videos de las mediciones (60 fps) | ⟦COMPLETAR: enlace con acceso verificado⟧ |
+| Registros de mediciones | [`ale-mediciones.csv`](anexos/final/ale-mediciones.csv), [`lu-plan-mediciones-final.csv`](anexos/final/lu-plan-mediciones-final.csv) |
+| Monitor serie y exportaciones | [`final-monitor-serie.txt`](anexos/final/final-monitor-serie.txt), [`historico-sesion.csv`](anexos/final/historico-sesion.csv), exportaciones de CloudWatch |
+| Cruces de integridad | [`cruce-seq.json`](anexos/final/cruce-seq.json), [`cruce-cortes.json`](anexos/final/cruce-cortes.json) |
+| Salidas de las pruebas automáticas | [`lu-pruebas-almacenamiento.txt`](anexos/final/lu-pruebas-almacenamiento.txt), [`lu-pruebas-laser-trip.txt`](anexos/final/lu-pruebas-laser-trip.txt), [`lu-pruebas-firmware-seq.txt`](anexos/final/lu-pruebas-firmware-seq.txt) |
+| Capturas del dashboard con datos reales | `anexos/final/ru-dashboard-*.png` (§5.2) |
+| Capturas del simulador | `anexos/final/ru-sim-final-*.png` (§4.5) |
+| Capturas de AWS y Alexa | `anexos/final/ale-*.png`, `anexos/final/ru-alexa-*.png` |
+| Configuraciones exportadas | [`aws/`](../aws/) (política de IoT, SQL de las reglas, políticas de los roles, tablas), [`lambda-logica/politica-rol.json`](../lambda-logica/politica-rol.json), [`lambda-reportes/politica-rol.json`](../lambda-reportes/politica-rol.json), [`alexa/interaction-model.es-US.json`](../alexa/interaction-model.es-US.json), [`include/secrets.example.h`](../include/secrets.example.h) |
+| Acceso a datos de los reportes | [`lambda-reportes/README.md`](../lambda-reportes/README.md), [`reportes/README.md`](../reportes/README.md) |
+| Herramientas | [`tools/validar_integridad_final.py`](../tools/validar_integridad_final.py), [`tools/analizar_mediciones_ale.py`](../tools/analizar_mediciones_ale.py) |
+| Evidencias de la P4 (antecedente) | [`anexos/p4/`](anexos/p4/) |
