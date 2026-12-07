@@ -1,0 +1,199 @@
+prueba,responsable,descripcion,repeticion,fecha,thingName,sesion,valor_ms,valor_conteo,resultado,evidencia,estado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",1,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",2,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",3,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",4,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",5,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",6,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",7,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",8,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",9,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",10,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),1,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),2,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),3,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),4,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),5,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),6,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),7,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),8,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),9,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),10,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",1,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",2,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",3,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",4,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",5,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",6,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",7,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",8,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",9,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",10,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",1,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",2,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",3,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",4,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",5,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",6,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",7,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",8,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",9,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",10,,,,,,,,No verificado
+ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",1,,,,,,,,No verificado
+ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",2,,,,,,,,No verificado
+ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",3,,,,,,,,No verificado
+ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",4,,,,,,,,No verificado
+ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",5,,,,,,,,No verificado
+ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",6,,,,,,,,No verificado
+ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",7,,,,,,,,No verificado
+ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",8,,,,,,,,No verificado
+ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",9,,,,,,,,No verificado
+ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",10,,,,,,,,No verificado
+ALE-W02,Alejandro,Portal: contrasena incorrecta; luego la correcta (el portal sigue disponible),1,,,,,,,,No verificado
+ALE-W02,Alejandro,Portal: contrasena incorrecta; luego la correcta (el portal sigue disponible),2,,,,,,,,No verificado
+ALE-W02,Alejandro,Portal: contrasena incorrecta; luego la correcta (el portal sigue disponible),3,,,,,,,,No verificado
+ALE-W03,Alejandro,"Portal: hotspot apagado al encender, reinicio -> [Portal] Abierto; cortar el haz con el portal abierto",1,,,,,,,,No verificado
+ALE-W03,Alejandro,"Portal: hotspot apagado al encender, reinicio -> [Portal] Abierto; cortar el haz con el portal abierto",2,,,,,,,,No verificado
+ALE-W03,Alejandro,"Portal: hotspot apagado al encender, reinicio -> [Portal] Abierto; cortar el haz con el portal abierto",3,,,,,,,,No verificado
+ALE-W03,Alejandro,"Portal: hotspot apagado al encender, reinicio -> [Portal] Abierto; cortar el haz con el portal abierto",4,,,,,,,,No verificado
+ALE-W03,Alejandro,"Portal: hotspot apagado al encender, reinicio -> [Portal] Abierto; cortar el haz con el portal abierto",5,,,,,,,,No verificado
+ALE-W03,Alejandro,"Portal: hotspot apagado al encender, reinicio -> [Portal] Abierto; cortar el haz con el portal abierto",6,,,,,,,,No verificado
+ALE-W03,Alejandro,"Portal: hotspot apagado al encender, reinicio -> [Portal] Abierto; cortar el haz con el portal abierto",7,,,,,,,,No verificado
+ALE-W03,Alejandro,"Portal: hotspot apagado al encender, reinicio -> [Portal] Abierto; cortar el haz con el portal abierto",8,,,,,,,,No verificado
+ALE-W03,Alejandro,"Portal: hotspot apagado al encender, reinicio -> [Portal] Abierto; cortar el haz con el portal abierto",9,,,,,,,,No verificado
+ALE-W03,Alejandro,"Portal: hotspot apagado al encender, reinicio -> [Portal] Abierto; cortar el haz con el portal abierto",10,,,,,,,,No verificado
+ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",1,,,,,,,,No verificado
+ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",2,,,,,,,,No verificado
+ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",3,,,,,,,,No verificado
+ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",4,,,,,,,,No verificado
+ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",5,,,,,,,,No verificado
+ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",6,,,,,,,,No verificado
+ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",7,,,,,,,,No verificado
+ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",8,,,,,,,,No verificado
+ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",9,,,,,,,,No verificado
+ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",10,,,,,,,,No verificado
+ALE-PA3,Alejandro,Paso 1: estado inicial -> lectura#,1,,,,,,,,No verificado
+ALE-PA3,Alejandro,Paso 2: corte que bloquea -> corte# con bloqueo true,2,,,,,,,,No verificado
+ALE-PA3,Alejandro,Paso 3: apagar el laser -> laser# con origen voz,3,,,,,,,,No verificado
+ALE-PA3,Alejandro,Paso 4: barrera rota -> descartado,4,,,,,,,,No verificado
+ALE-C01,Alejandro,Costo mensual: calculo con precios de lista y captura de facturacion,1,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,1,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,2,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,3,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,4,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,5,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,6,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,7,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,8,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,9,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,10,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,11,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,12,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,13,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,14,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,15,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,16,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,17,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,18,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,19,,,,,,,,No verificado
+LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,20,,,,,,,,No verificado
+LU-L03,Luciana,"Integridad: cortes del monitor serie contra filas corte# (0 faltantes, 0 duplicados)",1,,,,,,,,No verificado
+LU-L04,Luciana,10 min sin cruzar con la luz de la sala encendida (0 cortes),1,,,,,,,,No verificado
+LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",1,,,,,,,,No verificado
+LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",2,,,,,,,,No verificado
+LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",3,,,,,,,,No verificado
+LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",4,,,,,,,,No verificado
+LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",5,,,,,,,,No verificado
+LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",6,,,,,,,,No verificado
+LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",7,,,,,,,,No verificado
+LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",8,,,,,,,,No verificado
+LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",9,,,,,,,,No verificado
+LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",10,,,,,,,,No verificado
+LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",1,,,,,,,,No verificado
+LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",2,,,,,,,,No verificado
+LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",3,,,,,,,,No verificado
+LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",4,,,,,,,,No verificado
+LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",5,,,,,,,,No verificado
+LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",6,,,,,,,,No verificado
+LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",7,,,,,,,,No verificado
+LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",8,,,,,,,,No verificado
+LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",9,,,,,,,,No verificado
+LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",10,,,,,,,,No verificado
+LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",1,,,,,,,,No verificado
+LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",2,,,,,,,,No verificado
+LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",3,,,,,,,,No verificado
+LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",4,,,,,,,,No verificado
+LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",5,,,,,,,,No verificado
+LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",6,,,,,,,,No verificado
+LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",7,,,,,,,,No verificado
+LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",8,,,,,,,,No verificado
+LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",9,,,,,,,,No verificado
+LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",10,,,,,,,,No verificado
+LU-I01,Luciana,Integridad seq: cada seq publicado contra lectura#...#seq; tramo regla -> guardado,1,,,,,,,,No verificado
+LU-L07,Luciana,"barrera rota con la Lambda desplegada -> descartado, sin escritura",1,,,,,,,,No verificado
+LU-L08,Luciana,"Sistema completo >= 60 min: 0 reinicios, datos en los reportes",1,,,,,,,,No verificado
+RU-V01,Ruben,'enciende el laser',1,,,,,,,,No verificado
+RU-V01,Ruben,'enciende el laser',2,,,,,,,,No verificado
+RU-V01,Ruben,'enciende el laser',3,,,,,,,,No verificado
+RU-V01,Ruben,'enciende el laser',4,,,,,,,,No verificado
+RU-V01,Ruben,'enciende el laser',5,,,,,,,,No verificado
+RU-V01,Ruben,'enciende el laser',6,,,,,,,,No verificado
+RU-V01,Ruben,'enciende el laser',7,,,,,,,,No verificado
+RU-V01,Ruben,'enciende el laser',8,,,,,,,,No verificado
+RU-V01,Ruben,'enciende el laser',9,,,,,,,,No verificado
+RU-V01,Ruben,'enciende el laser',10,,,,,,,,No verificado
+RU-V01,Ruben,'apaga el laser',11,,,,,,,,No verificado
+RU-V01,Ruben,'apaga el laser',12,,,,,,,,No verificado
+RU-V01,Ruben,'apaga el laser',13,,,,,,,,No verificado
+RU-V01,Ruben,'apaga el laser',14,,,,,,,,No verificado
+RU-V01,Ruben,'apaga el laser',15,,,,,,,,No verificado
+RU-V01,Ruben,'apaga el laser',16,,,,,,,,No verificado
+RU-V01,Ruben,'apaga el laser',17,,,,,,,,No verificado
+RU-V01,Ruben,'apaga el laser',18,,,,,,,,No verificado
+RU-V01,Ruben,'apaga el laser',19,,,,,,,,No verificado
+RU-V01,Ruben,'apaga el laser',20,,,,,,,,No verificado
+RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",1,,,,,,,,No verificado
+RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",2,,,,,,,,No verificado
+RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",3,,,,,,,,No verificado
+RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",4,,,,,,,,No verificado
+RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",5,,,,,,,,No verificado
+RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",6,,,,,,,,No verificado
+RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",7,,,,,,,,No verificado
+RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",8,,,,,,,,No verificado
+RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",9,,,,,,,,No verificado
+RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",10,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),1,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),2,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),3,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),4,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),5,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),6,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),7,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),8,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),9,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),10,,,,,,,,No verificado
+RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",1,,,,,,,,No verificado
+RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",2,,,,,,,,No verificado
+RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",3,,,,,,,,No verificado
+RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",4,,,,,,,,No verificado
+RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",5,,,,,,,,No verificado
+RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",6,,,,,,,,No verificado
+RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",7,,,,,,,,No verificado
+RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",8,,,,,,,,No verificado
+RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",9,,,,,,,,No verificado
+RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",10,,,,,,,,No verificado
+RU-N01,Ruben,Prueba negativa: 2 detecciones -> sin_accion,11,,,,,,,,No verificado
+RU-P01,Ruben,20 pasadas a 1 m (valor_conteo = detectadas),1,,,,,,,,No verificado
+RU-P01,Ruben,20 pasadas a 2 m (valor_conteo = detectadas),2,,,,,,,,No verificado
+RU-P01,Ruben,20 pasadas a 3 m (valor_conteo = detectadas),3,,,,,,,,No verificado
+RU-P01,Ruben,10 min sin presencia (valor_conteo = falsos positivos),4,,,,,,,,No verificado
+RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',1,,,,,,,,No verificado
+RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',2,,,,,,,,No verificado
+RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',3,,,,,,,,No verificado
+RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',4,,,,,,,,No verificado
+RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',5,,,,,,,,No verificado
+RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',6,,,,,,,,No verificado
+RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',7,,,,,,,,No verificado
+RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',8,,,,,,,,No verificado
+RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',9,,,,,,,,No verificado
+RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',10,,,,,,,,No verificado

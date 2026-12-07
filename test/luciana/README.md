@@ -25,7 +25,7 @@ Prueba el contrato del flanco validado, no el filtrado físico de la LDR.
 Comprueba manual/automático/bloqueo, rearme, temporizador no renovado, acción sin
 red, delta viejo protegido incluso después de un envío fallido, limpieza de los
 cuatro atributos, conservación de otras limpiezas y ajustes independientes.
-La documentación y el plan físico están en el [informe final](../../docs/INFORME_FINAL.md) (§4) y en [`docs/anexos/final/lu-plan-mediciones-final.csv`](../../docs/anexos/final/lu-plan-mediciones-final.csv).
+La documentación y el plan físico están en el [informe final](../../docs/INFORME_FINAL.md) (§4) y en [`docs/anexos/final/mediciones.csv`](../../docs/anexos/final/mediciones.csv).
 
 El firmware ahora reporta seq desde 1 por arranque. test_firmware.cpp comprueba
 la primera publicacion, que un envio fallido no consuma un numero y el valor tras

@@ -1598,7 +1598,7 @@ Salidas conservadas: [`lu-pruebas-almacenamiento.txt`](anexos/final/lu-pruebas-a
 
 ## 4.3 Plan de pruebas con el objeto físico
 
-Registro de cada repetición: [`ale-mediciones.csv`](anexos/final/ale-mediciones.csv) (pruebas ALE, analizadas con [`tools/analizar_mediciones_ale.py`](../tools/analizar_mediciones_ale.py)) y [`lu-plan-mediciones-final.csv`](anexos/final/lu-plan-mediciones-final.csv) (pruebas LU y RU; la columna `prueba` indica la fila).
+Registro de cada repetición: [`mediciones.csv`](anexos/final/mediciones.csv), una fila por repetición con el ID de la prueba en la columna `prueba`. Quien mide completa `fecha`, `thingName`, `sesion`, `valor_ms` o `valor_conteo`, `resultado` y `evidencia`, y cambia `estado` a `Medido`. [`tools/analizar_mediciones.py`](../tools/analizar_mediciones.py) calcula la media, el máximo y el estado de cada prueba.
 
 | ID | RF / RNF | Procedimiento | Valor declarado | Resp. | Fila en el registro |
 |---|---|---|---|---|---|
@@ -1611,22 +1611,22 @@ Registro de cada repetición: [`ale-mediciones.csv`](anexos/final/ale-mediciones
 | ALE-W03 | RF16, RNF12 | Hotspot apagado al encender: reinicio → `[Portal] Abierto`; cortar el haz con el portal abierto. 10 veces | ≤ 15 s; la barrera bloquea igual | Alejandro | `ALE-W03` |
 | ALE-W04 | RF16, RNF12 | Pulsador 3 s al encender: soltar EN → portal abierto. 10 veces | ≤ 5 s | Alejandro | `ALE-W04` |
 | ALE-PA3 | RF10, RF12 | 4 documentos en la Sombra clásica de `vigilante-654321` (guía del láser, Parte 2.4) | `lectura#`; `corte#` con `bloqueo: true`; `laser#` con origen `voz`; `barrera: "rota"` descartada | Alejandro | `ALE-PA3` |
-| ALE-C01 | RNF11 | Cálculo con precios de lista y captura de facturación del mes | < USD 1 / mes | Alejandro | — |
-| LU-L02 | RF20, RNF14 | 20 cruces de la mano a velocidad normal | 20 cortes; `cortes` sube de 1 en 1 | Luciana | `cruce_barrera` |
-| LU-L03 | RNF6 | Cruzar los `cortes` del monitor serie con las filas `corte#`, por *Thing* y sesión | 0 faltantes, 0 duplicados | Luciana | `integridad_cortes` |
-| LU-L04 | RNF14 | 10 min sin cruzar, luz de la sala encendida | 0 cortes | Luciana | `falsos_cortes_10min` |
-| LU-L05 | RF21, RNF10 | `automatico`, apagar el hotspot, cortar el haz; reconectar. 10 veces | Bloquea sin red; al volver, Shadow con `bloqueo`, `origen: edge` y los cortes | Luciana | `corte_sin_red` |
-| LU-A01 | RNF10 | `bloqueo`, hotspot apagado, pasada frente al PIR. 10 veces | La alarma suena y se apaga sola a los 30 ± 1 s | Luciana | `alarma_sin_red` |
-| LU-R01 | RF3, RNF5 | Hotspot apagado 60 s; "cierra la puerta" por voz durante el corte; reconectar. 10 veces | Orden aplicada ≤ 30 s después de volver la red | Luciana + Rubén | `reconexion_desired_pendiente` |
-| LU-I01 | RNF6, RNF7 | Sesión con red: cruzar cada `seq` publicado con `lectura#…#seq`; tramo regla → log `guardado` | ≥ 99 % guardado; latencia ≤ 5 s | Luciana | `integridad_seq` |
-| LU-L07 | RF11, RNF6 | Enviar `barrera: "rota"` (Lambda desplegada) | `descartado`, ninguna escritura | Luciana | — |
-| LU-L08 | RNF1, RNF4 | Sistema completo ≥ 60 min: guion de voz, cortes y pasadas cada 5 min; dashboard abierto | 0 reinicios; datos del periodo en los reportes; latido 60 ± 1 s; evento ≤ 1 s | Luciana | `estabilidad_60min` |
-| RU-V01 | RF22, RNF3 | "enciende el láser" y "apaga el láser", 10 veces cada una; `latencia_ms` de `comando_laser` | ≤ 3 s | Rubén | `voz_laser_encender`, `voz_laser_apagar` |
-| RU-V02 | RF5, RNF3 | "abre la puerta" / "cierra la puerta" en `manual`, video de la orden al servo. 10 veces | ≤ 3 s | Rubén | `voz_servo` |
-| RU-V03 | RF13 | "enciende la alarma" y esperar el apagado automático. 10 veces | 30 ± 1 s | Rubén | `apagado_alarma_voz_30s` |
-| RU-N01 | RF13, RNF9 | `automatico`, `max_detecciones = 3`, `ventana_min = 1`; 3 pasadas; 3.ª detección → `[Alarma] Encendida`. 10 veces, más una prueba negativa con 2 detecciones | ≤ 5 s; con 2 detecciones, `sin_accion` | Rubén | `regla_nube` |
-| RU-P01 | RF1, RNF2 | 20 pasadas a 1, 2 y 3 m en el montaje final; 10 min sin presencia | ≥ 95 %; 0 falsos positivos | Rubén | — |
-| RU-R01 | RF17, RNF13 | Provocar un evento; `fecha` del registro en DynamoDB frente a la hora "Actualizado" en que aparece. 10 veces | ≤ 60 s | Rubén | `actualidad_reportes` |
+| ALE-C01 | RNF11 | Cálculo con precios de lista y captura de facturación del mes | < USD 1 / mes | Alejandro | `ALE-C01` |
+| LU-L02 | RF20, RNF14 | 20 cruces de la mano a velocidad normal | 20 cortes; `cortes` sube de 1 en 1 | Luciana | `LU-L02` |
+| LU-L03 | RNF6 | Cruzar los `cortes` del monitor serie con las filas `corte#`, por *Thing* y sesión | 0 faltantes, 0 duplicados | Luciana | `LU-L03` |
+| LU-L04 | RNF14 | 10 min sin cruzar, luz de la sala encendida | 0 cortes | Luciana | `LU-L04` |
+| LU-L05 | RF21, RNF10 | `automatico`, apagar el hotspot, cortar el haz; reconectar. 10 veces | Bloquea sin red; al volver, Shadow con `bloqueo`, `origen: edge` y los cortes | Luciana | `LU-L05` |
+| LU-A01 | RNF10 | `bloqueo`, hotspot apagado, pasada frente al PIR. 10 veces | La alarma suena y se apaga sola a los 30 ± 1 s | Luciana | `LU-A01` |
+| LU-R01 | RF3, RNF5 | Hotspot apagado 60 s; "cierra la puerta" por voz durante el corte; reconectar. 10 veces | Orden aplicada ≤ 30 s después de volver la red | Luciana + Rubén | `LU-R01` |
+| LU-I01 | RNF6, RNF7 | Sesión con red: cruzar cada `seq` publicado con `lectura#…#seq`; tramo regla → log `guardado` | ≥ 99 % guardado; latencia ≤ 5 s | Luciana | `LU-I01` |
+| LU-L07 | RF11, RNF6 | Enviar `barrera: "rota"` (Lambda desplegada) | `descartado`, ninguna escritura | Luciana | `LU-L07` |
+| LU-L08 | RNF1, RNF4 | Sistema completo ≥ 60 min: guion de voz, cortes y pasadas cada 5 min; dashboard abierto | 0 reinicios; datos del periodo en los reportes; latido 60 ± 1 s; evento ≤ 1 s | Luciana | `LU-L08` |
+| RU-V01 | RF22, RNF3 | "enciende el láser" y "apaga el láser", 10 veces cada una; `latencia_ms` de `comando_laser` | ≤ 3 s | Rubén | `RU-V01` |
+| RU-V02 | RF5, RNF3 | "abre la puerta" / "cierra la puerta" en `manual`, video de la orden al servo. 10 veces | ≤ 3 s | Rubén | `RU-V02` |
+| RU-V03 | RF13 | "enciende la alarma" y esperar el apagado automático. 10 veces | 30 ± 1 s | Rubén | `RU-V03` |
+| RU-N01 | RF13, RNF9 | `automatico`, `max_detecciones = 3`, `ventana_min = 1`; 3 pasadas; 3.ª detección → `[Alarma] Encendida`. 10 veces, más una prueba negativa con 2 detecciones | ≤ 5 s; con 2 detecciones, `sin_accion` | Rubén | `RU-N01` |
+| RU-P01 | RF1, RNF2 | 20 pasadas a 1, 2 y 3 m en el montaje final; 10 min sin presencia | ≥ 95 %; 0 falsos positivos | Rubén | `RU-P01` |
+| RU-R01 | RF17, RNF13 | Provocar un evento; `fecha` del registro en DynamoDB frente a la hora "Actualizado" en que aparece. 10 veces | ≤ 60 s | Rubén | `RU-R01` |
 
 ## 4.4 Resultados de las pruebas con el objeto físico
 
@@ -1636,7 +1636,7 @@ Fecha de la sesión de mediciones: ⟦COMPLETAR: fecha y horas⟧. Firmware: com
 
 | ID | n | Media | Máximo | Valor declarado | Estado | Evidencia |
 |---|---:|---:|---:|---|---|---|
-| ALE-L01 corte → primer pitido | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Video y `ale-mediciones.csv` |
+| ALE-L01 corte → primer pitido | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Video y `mediciones.csv` |
 | ALE-L02 corte → giro del servo | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
 | ALE-E01 PIR → cierre | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
 | ALE-E02 PIR → primer pitido | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
@@ -1683,7 +1683,7 @@ Fecha de la sesión de mediciones: ⟦COMPLETAR: fecha y horas⟧. Firmware: com
 Comandos para reproducir los cálculos:
 
 ```powershell
-python tools/analizar_mediciones_ale.py
+python tools/analizar_mediciones.py
 python tools/validar_integridad_final.py --serial docs/anexos/final/final-monitor-serie.txt `
   --dynamodb docs/anexos/final/historico-sesion.csv --thing vigilante-123456 `
   --sesion ensayo-20261208-01 --salida docs/anexos/final/cruce-seq.json
@@ -1865,7 +1865,7 @@ El Proyecto Final cerró el sistema que empezó en la P3: un objeto que **decide
 | Informes anteriores | [`INFORME_P3.md`](INFORME_P3.md), [`INFORME_P4.md`](INFORME_P4.md) |
 | Circuito final y fotos del prototipo y la maqueta | [`anexos/final/circuito-final.png`](anexos/final/circuito-final.png), [`anexos/final/montaje-final.jpg`](anexos/final/montaje-final.jpg), ⟦COMPLETAR: fotos de la maqueta⟧ |
 | Videos de las mediciones (60 fps) | ⟦COMPLETAR: enlace con acceso verificado⟧ |
-| Registros de mediciones | [`ale-mediciones.csv`](anexos/final/ale-mediciones.csv), [`lu-plan-mediciones-final.csv`](anexos/final/lu-plan-mediciones-final.csv) |
+| Registros de mediciones | [`mediciones.csv`](anexos/final/mediciones.csv) |
 | Monitor serie y exportaciones | [`final-monitor-serie.txt`](anexos/final/final-monitor-serie.txt), [`historico-sesion.csv`](anexos/final/historico-sesion.csv), exportaciones de CloudWatch |
 | Cruces de integridad | [`cruce-seq.json`](anexos/final/cruce-seq.json), [`cruce-cortes.json`](anexos/final/cruce-cortes.json) |
 | Salidas de las pruebas automáticas | [`lu-pruebas-almacenamiento.txt`](anexos/final/lu-pruebas-almacenamiento.txt), [`lu-pruebas-laser-trip.txt`](anexos/final/lu-pruebas-laser-trip.txt), [`lu-pruebas-firmware-seq.txt`](anexos/final/lu-pruebas-firmware-seq.txt) |
@@ -1874,5 +1874,5 @@ El Proyecto Final cerró el sistema que empezó en la P3: un objeto que **decide
 | Capturas de AWS y Alexa | `anexos/final/ale-*.png`, `anexos/final/ru-alexa-*.png` |
 | Configuraciones exportadas | [`aws/`](../aws/) (política de IoT, SQL de las reglas, políticas de los roles, tablas), [`lambda-logica/politica-rol.json`](../lambda-logica/politica-rol.json), [`lambda-reportes/politica-rol.json`](../lambda-reportes/politica-rol.json), [`alexa/interaction-model.es-US.json`](../alexa/interaction-model.es-US.json), [`include/secrets.example.h`](../include/secrets.example.h) |
 | Acceso a datos de los reportes | [`lambda-reportes/README.md`](../lambda-reportes/README.md), [`reportes/README.md`](../reportes/README.md) |
-| Herramientas | [`tools/validar_integridad_final.py`](../tools/validar_integridad_final.py), [`tools/analizar_mediciones_ale.py`](../tools/analizar_mediciones_ale.py) |
+| Herramientas | [`tools/validar_integridad_final.py`](../tools/validar_integridad_final.py), [`tools/analizar_mediciones.py`](../tools/analizar_mediciones.py) |
 | Evidencias de la P4 (antecedente) | [`anexos/p4/`](anexos/p4/) |

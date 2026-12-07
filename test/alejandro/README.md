@@ -10,7 +10,7 @@ Comprueba:
 
 ## `test_portal.cpp` — pulsador del portal cautivo (RF16)
 
-Comprueba `HoldButton`: se activa exactamente a los `PORTAL_HOLD_MS` (3 s) y una sola vez por pulsación, un toque corto o un rebote no lo activan, la cuenta sigue bien al desbordarse `millis()`, y el bucle de `portalRequestedAtBoot()` no hace esperar un arranque normal. `WifiPortal` usa WiFiManager y se prueba con el objeto físico (ALE-W01 a ALE-W04 en `docs/anexos/final/ale-mediciones.csv`).
+Comprueba `HoldButton`: se activa exactamente a los `PORTAL_HOLD_MS` (3 s) y una sola vez por pulsación, un toque corto o un rebote no lo activan, la cuenta sigue bien al desbordarse `millis()`, y el bucle de `portalRequestedAtBoot()` no hace esperar un arranque normal. `WifiPortal` usa WiFiManager y se prueba con el objeto físico (ALE-W01 a ALE-W04 en `docs/anexos/final/mediciones.csv`).
 
 Las dos se ejecutan junto con las demás pruebas, desde la raíz y después de `pio run -e esp32dev`:
 
