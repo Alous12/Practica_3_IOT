@@ -1,0 +1,7 @@
+Grupo: /aws/lambda/vigilante-skill
+Rango: 2026-12-09 20:38:00 a 20:43:00 UTC
+
+fields @timestamp, @message
+| filter @message like /comando_laser/
+| sort @timestamp asc
+| limit 100

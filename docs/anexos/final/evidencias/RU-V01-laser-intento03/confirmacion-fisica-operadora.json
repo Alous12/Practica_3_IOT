@@ -1,0 +1,11 @@
+{
+  "fuente": "Respuesta explicita de la operadora en el chat",
+  "pregunta": "¿También viste físicamente los 10 apagados y los 10 encendidos?",
+  "respuesta": "Sí, vi los 20 cambios físicos",
+  "cambios_fisicos_confirmados": 20,
+  "apagados": 10,
+  "encendidos": 10,
+  "video_por_solicitud": false,
+  "observacion_adicional_literal": "eso fue instantaneo, mandaba la orden y se apagaba o encendia",
+  "alcance_observacion_adicional": "Percepcion visual de respuesta inmediata. Observacion cualitativa, sin cronometraje ni video sincronizado; no se asigna un tiempo fisico numerico."
+}

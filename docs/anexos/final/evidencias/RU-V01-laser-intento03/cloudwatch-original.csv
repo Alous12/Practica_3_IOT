@@ -1,0 +1,41 @@
+@timestamp,@message
+2026-12-09 20:39:02.875,"[INFO]	2026-12-09T20:39:02.875Z	2a32fb33-fac0-4882-aa75-883ccc184c7d	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""apagado"", ""confirmado"": true, ""latencia_ms"": 2694}
+"
+2026-12-09 20:39:10.598,"[INFO]	2026-12-09T20:39:10.598Z	1f09f1a1-a9ea-4ec0-8191-48b889e1b892	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendido"", ""confirmado"": true, ""latencia_ms"": 579}
+"
+2026-12-09 20:39:29.914,"[INFO]	2026-12-09T20:39:29.914Z	29d0a485-59bb-4d9d-8296-d6e4fa4995a1	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""apagado"", ""confirmado"": true, ""latencia_ms"": 575}
+"
+2026-12-09 20:39:38.196,"[INFO]	2026-12-09T20:39:38.196Z	1c4a8fb3-6704-44d8-8c5b-324992970380	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendido"", ""confirmado"": true, ""latencia_ms"": 852}
+"
+2026-12-09 20:39:52.865,"[INFO]	2026-12-09T20:39:52.865Z	43066d70-be20-4538-a518-344102270e1a	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""apagado"", ""confirmado"": true, ""latencia_ms"": 591}
+"
+2026-12-09 20:40:00.970,"[INFO]	2026-12-09T20:40:00.970Z	199ed5f9-17d1-43a6-a04c-24f7434fa3e2	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendido"", ""confirmado"": true, ""latencia_ms"": 731}
+"
+2026-12-09 20:40:09.019,"[INFO]	2026-12-09T20:40:09.019Z	06fd0370-0613-4fbb-8d57-6bbb81010c4e	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""apagado"", ""confirmado"": true, ""latencia_ms"": 322}
+"
+2026-12-09 20:40:18.014,"[INFO]	2026-12-09T20:40:18.014Z	3ebf01ec-ba7a-4436-a63e-ee0cb6e3a624	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendido"", ""confirmado"": true, ""latencia_ms"": 578}
+"
+2026-12-09 20:40:24.953,"[INFO]	2026-12-09T20:40:24.953Z	18a50898-9a5b-44ba-be43-fd3404f637c0	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""apagado"", ""confirmado"": true, ""latencia_ms"": 576}
+"
+2026-12-09 20:40:40.653,"[INFO]	2026-12-09T20:40:40.653Z	bca897cf-6b20-440f-9afe-0669fb0a412d	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendido"", ""confirmado"": true, ""latencia_ms"": 576}
+"
+2026-12-09 20:40:50.954,"[INFO]	2026-12-09T20:40:50.954Z	b0d8daf0-fb9c-4088-b493-13a14e2e4eba	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""apagado"", ""confirmado"": true, ""latencia_ms"": 582}
+"
+2026-12-09 20:40:56.817,"[INFO]	2026-12-09T20:40:56.817Z	689c75c8-c8ea-45c7-aa29-85de66c27dde	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendido"", ""confirmado"": true, ""latencia_ms"": 427}
+"
+2026-12-09 20:41:04.739,"[INFO]	2026-12-09T20:41:04.739Z	f3c3f1e5-4a6d-4f74-a30b-cfb48f872595	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""apagado"", ""confirmado"": true, ""latencia_ms"": 324}
+"
+2026-12-09 20:41:13.469,"[INFO]	2026-12-09T20:41:13.469Z	2b34cc7e-5b4d-4e2c-a469-a5b657484735	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendido"", ""confirmado"": true, ""latencia_ms"": 573}
+"
+2026-12-09 20:41:19.076,"[INFO]	2026-12-09T20:41:19.076Z	4326ce23-df93-4fd9-885b-efc104dc9ed0	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""apagado"", ""confirmado"": true, ""latencia_ms"": 585}
+"
+2026-12-09 20:41:25.531,"[INFO]	2026-12-09T20:41:25.531Z	28ec699e-32b2-429f-8e06-5e5fb255a3b0	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendido"", ""confirmado"": true, ""latencia_ms"": 567}
+"
+2026-12-09 20:41:45.452,"[INFO]	2026-12-09T20:41:45.452Z	fba455c4-b940-4a03-bb73-308e2cd796c2	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""apagado"", ""confirmado"": true, ""latencia_ms"": 581}
+"
+2026-12-09 20:41:50.492,"[INFO]	2026-12-09T20:41:50.492Z	9e3fe0b6-9dbf-40e1-856f-bf79ed38ab83	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendido"", ""confirmado"": true, ""latencia_ms"": 577}
+"
+2026-12-09 20:41:58.785,"[INFO]	2026-12-09T20:41:58.785Z	9d1055f5-0fb0-4d5c-87ce-f22be7354f7d	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""apagado"", ""confirmado"": true, ""latencia_ms"": 589}
+"
+2026-12-09 20:42:04.880,"[INFO]	2026-12-09T20:42:04.880Z	090aed69-f64b-4b11-8f36-86145b7dbc7c	{""evento"": ""comando_laser"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendido"", ""confirmado"": true, ""latencia_ms"": 567}
+"

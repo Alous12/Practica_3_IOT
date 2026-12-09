@@ -1,0 +1,34 @@
+{
+  "prueba": "RU-V01-laser-intento03",
+  "ciclos_previstos": 10,
+  "apagados_previstos": 10,
+  "encendidos_previstos": 10,
+  "entrada": "Simulador Alexa; operadora enviara ordenes seguidas y confirmara cada una despues",
+  "secuencia": "apaga el láser -> respuesta Alexa y cambio fisico -> enciende el láser -> respuesta Alexa y cambio fisico, diez veces",
+  "baseline": {
+    "recepcion_pc_utc": "2026-12-09T16:32:01.949492-04:00",
+    "transcurrido_monotonico_s": 35.1880000000092,
+    "reported": {
+      "movimiento": false,
+      "detecciones": 3,
+      "ultima_deteccion": 1796848317,
+      "sensor_listo": true,
+      "barrera": "libre",
+      "cortes": 0,
+      "ultimo_corte": 0,
+      "puerta": "cerrada",
+      "alarma": "apagada",
+      "laser": "encendido",
+      "modo": "manual",
+      "max_detecciones": 3,
+      "ventana_min": 1,
+      "origen": "voz",
+      "seq": 10,
+      "uptime_s": 81,
+      "rssi": -70
+    }
+  },
+  "red_nueva_verificada": false,
+  "nota_red": "La nueva red no se ha identificado en esta captura; no atribuir cambio de resultados a otra red sin confirmacion.",
+  "limites": "Captura UART pasiva. Pendientes confirmaciones fisicas por orden y exportacion CloudWatch. Resultado no aprobado por anticipado."
+}
