@@ -1,0 +1,21 @@
+@timestamp,@message
+2026-12-09 21:28:12.448,"[INFO]	2026-12-09T21:28:12.448Z	a88bbe5e-35d2-432e-8687-48af26626560	{""evento"": ""comando_alarma"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendida"", ""confirmado"": true, ""latencia_ms"": 639}
+"
+2026-12-09 21:28:46.057,"[INFO]	2026-12-09T21:28:46.057Z	3836e238-b613-4946-ac25-5796dbcc8eb4	{""evento"": ""comando_alarma"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendida"", ""confirmado"": true, ""latencia_ms"": 885}
+"
+2026-12-09 21:29:23.112,"[INFO]	2026-12-09T21:29:23.112Z	98196d6d-49f3-4efd-a3f8-2337a4835ebe	{""evento"": ""comando_alarma"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendida"", ""confirmado"": true, ""latencia_ms"": 389}
+"
+2026-12-09 21:29:54.827,"[INFO]	2026-12-09T21:29:54.827Z	33f28a53-b6a5-4855-98da-83ecd139fa81	{""evento"": ""comando_alarma"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendida"", ""confirmado"": true, ""latencia_ms"": 631}
+"
+2026-12-09 21:30:53.481,"[INFO]	2026-12-09T21:30:53.481Z	098896c7-65da-4b5b-8330-dd342ce00a8c	{""evento"": ""comando_alarma"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendida"", ""confirmado"": true, ""latencia_ms"": 353}
+"
+2026-12-09 21:31:27.147,"[INFO]	2026-12-09T21:31:27.147Z	5de373b4-a256-4b98-b45b-690787635f8d	{""evento"": ""comando_alarma"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendida"", ""confirmado"": true, ""latencia_ms"": 368}
+"
+2026-12-09 21:32:05.308,"[INFO]	2026-12-09T21:32:05.308Z	b0e56909-4e0f-40d0-9c4f-d864d14fce12	{""evento"": ""comando_alarma"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendida"", ""confirmado"": true, ""latencia_ms"": 369}
+"
+2026-12-09 21:33:20.527,"[INFO]	2026-12-09T21:33:20.527Z	d9f4d834-cb93-4b57-a32a-02f8b6c3665d	{""evento"": ""comando_alarma"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendida"", ""confirmado"": true, ""latencia_ms"": 363}
+"
+2026-12-09 21:33:58.309,"[INFO]	2026-12-09T21:33:58.309Z	39d13ba0-686a-4671-a2ec-ad400f17b118	{""evento"": ""comando_alarma"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendida"", ""confirmado"": true, ""latencia_ms"": 381}
+"
+2026-12-09 21:34:35.489,"[INFO]	2026-12-09T21:34:35.488Z	c55ebfa9-2a1f-4008-b22d-ed1bf1a63bcf	{""evento"": ""comando_alarma"", ""thing"": ""vigilante-123456"", ""objetivo"": ""encendida"", ""confirmado"": true, ""latencia_ms"": 386}
+"

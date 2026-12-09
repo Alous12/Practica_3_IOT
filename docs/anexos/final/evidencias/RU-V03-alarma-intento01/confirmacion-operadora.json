@@ -1,0 +1,7 @@
+{
+  "prueba": "RU-V03-alarma-intento01",
+  "fecha_hora_local": "2026-12-09T17:38",
+  "confirmacion": "Escuchó bien el buzzer durante la prueba.",
+  "fuente": "Mensaje de la operadora en el chat: «si escuche bien el buzzer».",
+  "alcance": "Observación auditiva cualitativa; no añade un tiempo. La duración sale del monitor serie."
+}

@@ -1,0 +1,221 @@
+{
+  "prueba": "RU-V03-alarma-intento01",
+  "thing": "vigilante-123456",
+  "inicio_serie_local": "17:27:48",
+  "criterio": "30 +/- 1 s entre [Alarma] Encendida y [Alarma] Apagada, sin orden de apagado",
+  "ciclos_serie": 10,
+  "ciclos_dentro_del_criterio": 10,
+  "duracion_s": {
+    "media": 29.995,
+    "min": 29.994,
+    "max": 29.996
+  },
+  "ciclos": [
+    {
+      "encendida_local": "17:28:15.464",
+      "apagada_local": "17:28:45.460",
+      "duracion_s": 29.996,
+      "dentro_de_30_mas_menos_1": true,
+      "ciclo": 1,
+      "encendida_utc": "21:28:15.464",
+      "apagada_utc": "21:28:45.460"
+    },
+    {
+      "encendida_local": "17:28:49.256",
+      "apagada_local": "17:29:19.251",
+      "duracion_s": 29.995,
+      "dentro_de_30_mas_menos_1": true,
+      "ciclo": 2,
+      "encendida_utc": "21:28:49.256",
+      "apagada_utc": "21:29:19.251"
+    },
+    {
+      "encendida_local": "17:29:26.324",
+      "apagada_local": "17:29:56.319",
+      "duracion_s": 29.995,
+      "dentro_de_30_mas_menos_1": true,
+      "ciclo": 3,
+      "encendida_utc": "21:29:26.324",
+      "apagada_utc": "21:29:56.319"
+    },
+    {
+      "encendida_local": "17:29:57.863",
+      "apagada_local": "17:30:27.857",
+      "duracion_s": 29.994,
+      "dentro_de_30_mas_menos_1": true,
+      "ciclo": 4,
+      "encendida_utc": "21:29:57.863",
+      "apagada_utc": "21:30:27.857"
+    },
+    {
+      "encendida_local": "17:30:56.743",
+      "apagada_local": "17:31:26.738",
+      "duracion_s": 29.995,
+      "dentro_de_30_mas_menos_1": true,
+      "ciclo": 5,
+      "encendida_utc": "21:30:56.743",
+      "apagada_utc": "21:31:26.738"
+    },
+    {
+      "encendida_local": "17:31:30.434",
+      "apagada_local": "17:32:00.429",
+      "duracion_s": 29.995,
+      "dentro_de_30_mas_menos_1": true,
+      "ciclo": 6,
+      "encendida_utc": "21:31:30.434",
+      "apagada_utc": "21:32:00.429"
+    },
+    {
+      "encendida_local": "17:32:08.525",
+      "apagada_local": "17:32:38.520",
+      "duracion_s": 29.995,
+      "dentro_de_30_mas_menos_1": true,
+      "ciclo": 7,
+      "encendida_utc": "21:32:08.525",
+      "apagada_utc": "21:32:38.520"
+    },
+    {
+      "encendida_local": "17:33:23.794",
+      "apagada_local": "17:33:53.789",
+      "duracion_s": 29.995,
+      "dentro_de_30_mas_menos_1": true,
+      "ciclo": 8,
+      "encendida_utc": "21:33:23.794",
+      "apagada_utc": "21:33:53.789"
+    },
+    {
+      "encendida_local": "17:34:01.575",
+      "apagada_local": "17:34:31.570",
+      "duracion_s": 29.995,
+      "dentro_de_30_mas_menos_1": true,
+      "ciclo": 9,
+      "encendida_utc": "21:34:01.575",
+      "apagada_utc": "21:34:31.570"
+    },
+    {
+      "encendida_local": "17:34:38.751",
+      "apagada_local": "17:35:08.745",
+      "duracion_s": 29.994,
+      "dentro_de_30_mas_menos_1": true,
+      "ciclo": 10,
+      "encendida_utc": "21:34:38.751",
+      "apagada_utc": "21:35:08.745"
+    }
+  ],
+  "ciclos_previos_ensayo_no_sumados": [
+    {
+      "encendida_local": "17:24:43.404",
+      "apagada_local": "17:25:13.399",
+      "duracion_s": 29.995,
+      "dentro_de_30_mas_menos_1": true
+    },
+    {
+      "encendida_local": "17:25:16.779",
+      "apagada_local": "17:25:46.773",
+      "duracion_s": 29.994,
+      "dentro_de_30_mas_menos_1": true
+    },
+    {
+      "encendida_local": "17:25:57.022",
+      "apagada_local": "17:26:27.012",
+      "duracion_s": 29.99,
+      "dentro_de_30_mas_menos_1": true
+    },
+    {
+      "encendida_local": "17:26:55.290",
+      "apagada_local": "17:27:25.285",
+      "duracion_s": 29.995,
+      "dentro_de_30_mas_menos_1": true
+    }
+  ],
+  "eventos_red_en_la_serie": [],
+  "ordenes_cloudwatch": {
+    "n": 10,
+    "confirmadas": 10,
+    "request_id_distintos": 10,
+    "objetivos": [
+      "encendida"
+    ],
+    "latencia_sondeo_ms": {
+      "media": 476.4,
+      "min": 353,
+      "max": 885
+    },
+    "detalle": [
+      {
+        "timestamp_utc": "2026-12-09 21:28:12.448",
+        "request_id": "a88bbe5e-35d2-432e-8687-48af26626560",
+        "objetivo": "encendida",
+        "confirmado": true,
+        "latencia_ms": 639
+      },
+      {
+        "timestamp_utc": "2026-12-09 21:28:46.057",
+        "request_id": "3836e238-b613-4946-ac25-5796dbcc8eb4",
+        "objetivo": "encendida",
+        "confirmado": true,
+        "latencia_ms": 885
+      },
+      {
+        "timestamp_utc": "2026-12-09 21:29:23.112",
+        "request_id": "98196d6d-49f3-4efd-a3f8-2337a4835ebe",
+        "objetivo": "encendida",
+        "confirmado": true,
+        "latencia_ms": 389
+      },
+      {
+        "timestamp_utc": "2026-12-09 21:29:54.827",
+        "request_id": "33f28a53-b6a5-4855-98da-83ecd139fa81",
+        "objetivo": "encendida",
+        "confirmado": true,
+        "latencia_ms": 631
+      },
+      {
+        "timestamp_utc": "2026-12-09 21:30:53.481",
+        "request_id": "098896c7-65da-4b5b-8330-dd342ce00a8c",
+        "objetivo": "encendida",
+        "confirmado": true,
+        "latencia_ms": 353
+      },
+      {
+        "timestamp_utc": "2026-12-09 21:31:27.147",
+        "request_id": "5de373b4-a256-4b98-b45b-690787635f8d",
+        "objetivo": "encendida",
+        "confirmado": true,
+        "latencia_ms": 368
+      },
+      {
+        "timestamp_utc": "2026-12-09 21:32:05.308",
+        "request_id": "b0e56909-4e0f-40d0-9c4f-d864d14fce12",
+        "objetivo": "encendida",
+        "confirmado": true,
+        "latencia_ms": 369
+      },
+      {
+        "timestamp_utc": "2026-12-09 21:33:20.527",
+        "request_id": "d9f4d834-cb93-4b57-a32a-02f8b6c3665d",
+        "objetivo": "encendida",
+        "confirmado": true,
+        "latencia_ms": 363
+      },
+      {
+        "timestamp_utc": "2026-12-09 21:33:58.309",
+        "request_id": "39d13ba0-686a-4671-a2ec-ad400f17b118",
+        "objetivo": "encendida",
+        "confirmado": true,
+        "latencia_ms": 381
+      },
+      {
+        "timestamp_utc": "2026-12-09 21:34:35.489",
+        "request_id": "c55ebfa9-2a1f-4008-b22d-ed1bf1a63bcf",
+        "objetivo": "encendida",
+        "confirmado": true,
+        "latencia_ms": 386
+      }
+    ]
+  },
+  "sha256": {
+    "cloudwatch-original.csv": "309add0ed5bb9721c076c9238380511809ccaa1056d8858e0372153f08a76674",
+    "monitor-serie.log": "a5226aafef8c78af6d7943b165a5868bc442b26404f04fca7f70bb21b6a523b2"
+  }
+}
