@@ -132,36 +132,46 @@ LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; recone
 LU-I01,Luciana,Tramo AWS: regla IoT -> log guardado tras PutItem; seq 121; no incluye ESP32 -> IoT,1,2026-12-09T03:27:29.704-04:00,vigilante-123456,LU-I01-AWS-20261209-intento01,928,,ok,docs/anexos/final/evidencias/LU-I01-latencia-AWS-intento01/analisis-latencia.json,Medido
 LU-L07,Luciana,"barrera rota con la Lambda desplegada -> descartado, sin escritura",1,2026-12-09T09:22:38.508-04:00,vigilante-654321,LU-L07-20261209-intento02,,0,ok,docs/anexos/final/evidencias/LU-L07-intento02/validacion-final.json,Medido
 LU-L08,Luciana,"Continuidad UART >=60 min sin reinicios; integridad del historico evaluada por separado (96,07%)",1,2026-12-09T13:05:01.309-04:00,vigilante-123456,LU-L08-hora-intento01,3625641,0,ok,docs/anexos/final/evidencias/LU-L08-hora-intento01/validacion-hora.json,Medido
-RU-V01,Ruben,'enciende el laser',1,,,,,,,,No verificado
-RU-V01,Ruben,'enciende el laser',2,,,,,,,,No verificado
-RU-V01,Ruben,'enciende el laser',3,,,,,,,,No verificado
-RU-V01,Ruben,'enciende el laser',4,,,,,,,,No verificado
-RU-V01,Ruben,'enciende el laser',5,,,,,,,,No verificado
-RU-V01,Ruben,'enciende el laser',6,,,,,,,,No verificado
-RU-V01,Ruben,'enciende el laser',7,,,,,,,,No verificado
-RU-V01,Ruben,'enciende el laser',8,,,,,,,,No verificado
-RU-V01,Ruben,'enciende el laser',9,,,,,,,,No verificado
-RU-V01,Ruben,'enciende el laser',10,,,,,,,,No verificado
-RU-V01,Ruben,'apaga el laser',11,,,,,,,,No verificado
-RU-V01,Ruben,'apaga el laser',12,,,,,,,,No verificado
-RU-V01,Ruben,'apaga el laser',13,,,,,,,,No verificado
-RU-V01,Ruben,'apaga el laser',14,,,,,,,,No verificado
-RU-V01,Ruben,'apaga el laser',15,,,,,,,,No verificado
-RU-V01,Ruben,'apaga el laser',16,,,,,,,,No verificado
-RU-V01,Ruben,'apaga el laser',17,,,,,,,,No verificado
-RU-V01,Ruben,'apaga el laser',18,,,,,,,,No verificado
-RU-V01,Ruben,'apaga el laser',19,,,,,,,,No verificado
-RU-V01,Ruben,'apaga el laser',20,,,,,,,,No verificado
-RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",1,,,,,,,,No verificado
-RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",2,,,,,,,,No verificado
-RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",3,,,,,,,,No verificado
-RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",4,,,,,,,,No verificado
-RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",5,,,,,,,,No verificado
-RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",6,,,,,,,,No verificado
-RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",7,,,,,,,,No verificado
-RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",8,,,,,,,,No verificado
-RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",9,,,,,,,,No verificado
-RU-V02,Ruben,"'abre la puerta' / 'cierra la puerta' en manual, video de la orden al servo",10,,,,,,,,No verificado
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: encendido; simulador de texto, no voz a efecto",1,2026-12-09T16:39:10.598-04:00,vigilante-123456,RU-V01-laser-intento03,579,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: encendido; simulador de texto, no voz a efecto",2,2026-12-09T16:39:38.196-04:00,vigilante-123456,RU-V01-laser-intento03,852,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: encendido; simulador de texto, no voz a efecto",3,2026-12-09T16:40:00.970-04:00,vigilante-123456,RU-V01-laser-intento03,731,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: encendido; simulador de texto, no voz a efecto",4,2026-12-09T16:40:18.014-04:00,vigilante-123456,RU-V01-laser-intento03,578,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: encendido; simulador de texto, no voz a efecto",5,2026-12-09T16:40:40.653-04:00,vigilante-123456,RU-V01-laser-intento03,576,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: encendido; simulador de texto, no voz a efecto",6,2026-12-09T16:40:56.817-04:00,vigilante-123456,RU-V01-laser-intento03,427,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: encendido; simulador de texto, no voz a efecto",7,2026-12-09T16:41:13.469-04:00,vigilante-123456,RU-V01-laser-intento03,573,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: encendido; simulador de texto, no voz a efecto",8,2026-12-09T16:41:25.531-04:00,vigilante-123456,RU-V01-laser-intento03,567,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: encendido; simulador de texto, no voz a efecto",9,2026-12-09T16:41:50.492-04:00,vigilante-123456,RU-V01-laser-intento03,577,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: encendido; simulador de texto, no voz a efecto",10,2026-12-09T16:42:04.880-04:00,vigilante-123456,RU-V01-laser-intento03,567,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: apagado; simulador de texto, no voz a efecto",11,2026-12-09T16:39:02.875-04:00,vigilante-123456,RU-V01-laser-intento03,2694,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: apagado; simulador de texto, no voz a efecto",12,2026-12-09T16:39:29.914-04:00,vigilante-123456,RU-V01-laser-intento03,575,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: apagado; simulador de texto, no voz a efecto",13,2026-12-09T16:39:52.865-04:00,vigilante-123456,RU-V01-laser-intento03,591,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: apagado; simulador de texto, no voz a efecto",14,2026-12-09T16:40:09.019-04:00,vigilante-123456,RU-V01-laser-intento03,322,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: apagado; simulador de texto, no voz a efecto",15,2026-12-09T16:40:24.953-04:00,vigilante-123456,RU-V01-laser-intento03,576,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: apagado; simulador de texto, no voz a efecto",16,2026-12-09T16:40:50.954-04:00,vigilante-123456,RU-V01-laser-intento03,582,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: apagado; simulador de texto, no voz a efecto",17,2026-12-09T16:41:04.739-04:00,vigilante-123456,RU-V01-laser-intento03,324,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: apagado; simulador de texto, no voz a efecto",18,2026-12-09T16:41:19.076-04:00,vigilante-123456,RU-V01-laser-intento03,585,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: apagado; simulador de texto, no voz a efecto",19,2026-12-09T16:41:45.452-04:00,vigilante-123456,RU-V01-laser-intento03,581,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V01,Ruben,"Sondeo de confirmacion Shadow: apagado; simulador de texto, no voz a efecto",20,2026-12-09T16:41:58.785-04:00,vigilante-123456,RU-V01-laser-intento03,589,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 1; cambio fisico observado,1,2026-12-09T17:00:18.609-04:00,vigilante-123456,RU-V02-puerta-intento01,1130,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 1; cambio fisico observado,2,2026-12-09T17:00:28.564-04:00,vigilante-123456,RU-V02-puerta-intento01,860,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 2; cambio fisico observado,3,2026-12-09T17:00:40.570-04:00,vigilante-123456,RU-V02-puerta-intento01,597,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 2; cambio fisico observado,4,2026-12-09T17:00:50.139-04:00,vigilante-123456,RU-V02-puerta-intento01,1381,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 3; cambio fisico observado,5,2026-12-09T17:00:58.308-04:00,vigilante-123456,RU-V02-puerta-intento01,1121,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 3; cambio fisico observado,6,2026-12-09T17:01:04.924-04:00,vigilante-123456,RU-V02-puerta-intento01,864,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 4; cambio fisico observado,7,2026-12-09T17:01:15.108-04:00,vigilante-123456,RU-V02-puerta-intento01,1397,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 4; cambio fisico observado,8,2026-12-09T17:01:23.928-04:00,vigilante-123456,RU-V02-puerta-intento01,1141,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 5; cambio fisico observado,9,2026-12-09T17:01:45.193-04:00,vigilante-123456,RU-V02-puerta-intento01,886,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 5; cambio fisico observado,10,2026-12-09T17:01:54.386-04:00,vigilante-123456,RU-V02-puerta-intento01,615,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 6; cambio fisico observado,11,2026-12-09T17:02:03.783-04:00,vigilante-123456,RU-V02-puerta-intento01,1146,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 6; cambio fisico observado,12,2026-12-09T17:02:13.234-04:00,vigilante-123456,RU-V02-puerta-intento01,1471,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 7; cambio fisico observado,13,2026-12-09T17:02:20.915-04:00,vigilante-123456,RU-V02-puerta-intento01,909,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 7; cambio fisico observado,14,2026-12-09T17:02:26.683-04:00,vigilante-123456,RU-V02-puerta-intento01,604,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 8; cambio fisico observado,15,2026-12-09T17:02:47.544-04:00,vigilante-123456,RU-V02-puerta-intento01,1386,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 8; cambio fisico observado,16,2026-12-09T17:02:53.326-04:00,vigilante-123456,RU-V02-puerta-intento01,866,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 9; cambio fisico observado,17,2026-12-09T17:02:59.689-04:00,vigilante-123456,RU-V02-puerta-intento01,1169,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 9; cambio fisico observado,18,2026-12-09T17:03:06.801-04:00,vigilante-123456,RU-V02-puerta-intento01,2430,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 10; cambio fisico observado,19,2026-12-09T17:03:30.420-04:00,vigilante-123456,RU-V02-puerta-intento01,1172,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
+RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 10; cambio fisico observado,20,2026-12-09T17:03:38.117-04:00,vigilante-123456,RU-V02-puerta-intento01,2159,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
 RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),1,,,,,,,,No verificado
 RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),2,,,,,,,,No verificado
 RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),3,,,,,,,,No verificado
