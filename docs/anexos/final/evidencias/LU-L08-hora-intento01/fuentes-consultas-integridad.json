@@ -1,0 +1,107 @@
+[
+  {
+    "archivo": "integridad-respuesta-01.json",
+    "parametros": {
+      "thing": "vigilante-123456",
+      "tipo": "lectura,corte",
+      "desde": "2026-12-09T17:03:01",
+      "hasta": "2026-12-09T17:18:00"
+    },
+    "http_status": 200,
+    "http_date_aws": "Wed, 09 Dec 2026 18:17:46 GMT",
+    "sha256": "9cb85e78ac1814f5f6c4ce5fd90cebdff9753d748cea23f9f1d2c150f9a4806e",
+    "truncado": {
+      "lectura": false,
+      "corte": false
+    },
+    "registros": {
+      "lectura": 390,
+      "corte": 0
+    },
+    "usado_en_cruce": true
+  },
+  {
+    "archivo": "integridad-respuesta-02.json",
+    "parametros": {
+      "thing": "vigilante-123456",
+      "tipo": "lectura,corte",
+      "desde": "2026-12-09T17:18:01",
+      "hasta": "2026-12-09T17:33:00"
+    },
+    "http_status": 200,
+    "http_date_aws": "Wed, 09 Dec 2026 18:17:47 GMT",
+    "sha256": "d0ad924af2d74eeaa3248fad35c5f78f72de1750cda3bfdbf393bbb414303711",
+    "truncado": {
+      "lectura": false,
+      "corte": false
+    },
+    "registros": {
+      "lectura": 343,
+      "corte": 0
+    },
+    "usado_en_cruce": true
+  },
+  {
+    "archivo": "integridad-respuesta-03.json",
+    "parametros": {
+      "thing": "vigilante-123456",
+      "tipo": "lectura,corte",
+      "desde": "2026-12-09T17:33:01",
+      "hasta": "2026-12-09T17:48:00"
+    },
+    "http_status": 200,
+    "http_date_aws": "Wed, 09 Dec 2026 18:17:49 GMT",
+    "sha256": "ef2c41a1bf979b30af3f34ce85ea89ea5a250043c28cd30c2196539195191fd2",
+    "truncado": {
+      "lectura": false,
+      "corte": false
+    },
+    "registros": {
+      "lectura": 324,
+      "corte": 0
+    },
+    "usado_en_cruce": true
+  },
+  {
+    "archivo": "integridad-respuesta-04.json",
+    "parametros": {
+      "thing": "vigilante-123456",
+      "tipo": "lectura,corte",
+      "desde": "2026-12-09T17:48:01",
+      "hasta": "2026-12-09T18:03:00"
+    },
+    "http_status": 200,
+    "http_date_aws": "Wed, 09 Dec 2026 18:17:50 GMT",
+    "sha256": "77292e1639882433df07cfac44985f98310e708dcb72cea8611ecd178c6061fc",
+    "truncado": {
+      "lectura": false,
+      "corte": false
+    },
+    "registros": {
+      "lectura": 76,
+      "corte": 0
+    },
+    "usado_en_cruce": true
+  },
+  {
+    "archivo": "integridad-respuesta-05.json",
+    "parametros": {
+      "thing": "vigilante-123456",
+      "tipo": "lectura,corte",
+      "desde": "2026-12-09T18:03:01",
+      "hasta": "2026-12-09T18:07:26"
+    },
+    "http_status": 200,
+    "http_date_aws": "Wed, 09 Dec 2026 18:17:51 GMT",
+    "sha256": "b0a11c1cb9f67ffb660af04a5071b3a83264514c99be8a69ab47738cf9882770",
+    "truncado": {
+      "lectura": false,
+      "corte": false
+    },
+    "registros": {
+      "lectura": 5,
+      "corte": 0
+    },
+    "usado_en_cruce": true
+  }
+]

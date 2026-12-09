@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-09T16:50:31.378Z",
+  "request_id": "b776e0df-5c82-467a-a631-998cb9b82af3",
+  "evento": "comando_laser",
+  "thing": "vigilante-123456",
+  "objetivo": "apagado",
+  "confirmado": false,
+  "latencia_ms": 3213,
+  "inicio_request": "2026-12-09T16:50:28.008Z",
+  "duracion_request_ms": 3372.32,
+  "fuente": "Fragmento de CloudWatch copiado por la operadora en respuesta de chat; no es una exportacion original."
+}

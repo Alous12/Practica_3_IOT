@@ -1,0 +1,148 @@
+{
+  "fecha": "2026-12-09",
+  "modelo_original": "modelo-MX-antes.json",
+  "locale": "es-MX",
+  "intents_antes": 12,
+  "intents_preparados": 23,
+  "intents_agregados": [
+    "ApagarAlarmaIntent",
+    "ApagarLaserIntent",
+    "CambiarMaxDeteccionesIntent",
+    "CambiarModoIntent",
+    "CambiarVentanaIntent",
+    "ConsultarModoIntent",
+    "ConsultarParametrosIntent",
+    "EncenderAlarmaIntent",
+    "EncenderLaserIntent",
+    "EstadoAlarmaIntent",
+    "EstadoBarreraIntent"
+  ],
+  "intents_existentes_preservados": true,
+  "dialogos_y_prompts_existentes_preservados": true,
+  "invocacion": "vigilante inteligente",
+  "sha256_modelo_original": "cce2278f6afbb947ee4ea017c4b3e78a4d5364e52cc59cc8fbed688d705b10e5",
+  "sha256_modelo_preparado": "e05c9dcfdc21fd09b58879570d0218958b1a34bac194aa357c31037ea6d89afc",
+  "verificacion_local": {
+    "solicitudes": 23,
+    "correctas": 23,
+    "detalle": [
+      {
+        "intent": "AMAZON.CancelIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "AMAZON.HelpIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "AMAZON.StopIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "AMAZON.NavigateHomeIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "AMAZON.FallbackIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "VincularDispositivoIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "ConsultarVinculacionIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "DesvincularDispositivoIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "ConsultarMovimientoIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "CerrarPuertaIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "AbrirPuertaIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "EstadoPuertaIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "CambiarModoIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "ConsultarModoIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "CambiarMaxDeteccionesIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "CambiarVentanaIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "ConsultarParametrosIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "EncenderAlarmaIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "ApagarAlarmaIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "EstadoAlarmaIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "EncenderLaserIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "ApagarLaserIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      },
+      {
+        "intent": "EstadoBarreraIntent",
+        "locale": "es-MX",
+        "respuesta_valida": true
+      }
+    ],
+    "alcance": "Lambda real con dobles de AWS y eventos es-MX; no acredita reconocimiento de voz, build en Alexa ni efectos fisicos."
+  },
+  "estado_consola": "Pendiente pegar el modelo es-MX, guardar y compilar. Pendiente acreditar build de es-US."
+}

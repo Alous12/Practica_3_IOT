@@ -1,0 +1,32 @@
+{
+  "estado": "Repeticiones pausadas por la operadora para iniciar LU-L08; no completadas diez por objetivo.",
+  "duracion_captura_s": 579.25,
+  "cambios_laser_observados": [
+    {
+      "recepcion_pc_utc": "2026-12-09T16:49:48.607587+00:00",
+      "anterior": null,
+      "laser": "encendido",
+      "seq": 172,
+      "modo": "manual"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T16:50:31.918385+00:00",
+      "anterior": "encendido",
+      "laser": "apagado",
+      "seq": 192,
+      "modo": "manual"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T16:55:24.058603+00:00",
+      "anterior": "apagado",
+      "laser": "encendido",
+      "seq": 318,
+      "modo": "manual"
+    }
+  ],
+  "muestras_documentadas": {
+    "apagado": 1,
+    "encendido": 1
+  },
+  "nota": "No confundir esta captura breve con la hora nueva."
+}

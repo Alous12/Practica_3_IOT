@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-09",
+  "locale_visible": "Spanish (MX)",
+  "modo_visible": "Development",
+  "frases_visibles": [
+    "abre vigilante inteligente",
+    "cómo está la barrera"
+  ],
+  "apertura": "Bienvenida correcta, incluida la explicacion de los comandos y consulta del laser.",
+  "respuesta_barrera_transcrita": "La barrera está activa y libre. En modo manual un corte solo se registra: no cierra la puerta ni enciende la alarma.",
+  "advertencia_desconexion_visible": false,
+  "antecedente": "La operadora reporto una respuesta de no reconocimiento al abrir tras cambiar de idioma. Se indico terminar la sesion y volver a abrir. No se recibio JSON Input de ese fallo, por lo que su causa no esta confirmada.",
+  "resultado": "Apertura y consulta correctas en es-MX; junto con la captura de US acredita consulta del estado en ambos locales.",
+  "limites": "Entrada de texto en simulador. No mide reconocimiento de audio, latencia fisica ni ordenes de encendido/apagado.",
+  "fuente": "Captura compartida por la operadora; transcripcion visual sin acceso al navegador.",
+  "sha256_captura": "49ca29f870ecab0336262bf3dd7a708a7c48bd5cb0bbad2f000d81216b705825"
+}

@@ -1,0 +1,24 @@
+{
+  "fecha": "2026-12-09",
+  "fuente": "Texto de CloudWatch pegado por la operadora; copia preservada sin modificar.",
+  "sha256_fuente": "ff444207afe862ce37e30d8b08f8bf422f78cbc56560bb6b2b021294d87e57e6",
+  "funcion": "vigilante-skill",
+  "version_visible": "$LATEST",
+  "errores": [
+    {
+      "request_id": "8e0d7a41-667b-428b-b26c-b38b7b43c98f",
+      "timestamp_log": "2026-12-09T16:27:48.510Z"
+    },
+    {
+      "request_id": "1c2b1212-36a8-4725-a22b-9839d2a28c93",
+      "timestamp_log": "2026-12-09T16:27:55.830Z"
+    }
+  ],
+  "excepcion": "ask_sdk_runtime.exceptions.DispatchException: Unable to find a suitable request handler",
+  "diagnostico": "La Lambda recibio solicitudes sin un manejador registrado que las aceptara. Coincide con el backend anterior que no anuncia el laser; se prepara actualizar al paquete final con BeamStatusHandler.",
+  "limite_diagnostico": "El log no incluye el JSON Input ni el nombre del intent; la relacion con EstadoBarreraIntent corresponde a la frase y contexto reportados por la operadora.",
+  "wifi": "El error de despacho no es un fallo de conectividad del ESP32. El cambio de WiFi puede ser un problema adicional que se comprobara despues.",
+  "accion_pendiente": "Subir manualmente el paquete final a vigilante-skill y repetir la consulta; no se ha desplegado desde las herramientas.",
+  "zip_preparado_sha256": "d3b329004c1320a5411a98d870a13e2da5bf00de779de3d6bfd58043b15dc002",
+  "codigo_del_zip_coincide_con_repositorio": true
+}

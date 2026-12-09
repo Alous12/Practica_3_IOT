@@ -1,0 +1,31 @@
+{
+  "prueba": "LU-L08-hora-intento01",
+  "thingName": "vigilante-123456",
+  "autorizacion": "La operadora indico: listo, inicia la hora, despues de acomodar la LDR.",
+  "duracion_minima_objetivo_s": 3600,
+  "baseline": {
+    "recepcion_pc_utc": "2026-12-09T17:05:01.309709+00:00",
+    "movimiento": false,
+    "detecciones": 274,
+    "ultima_deteccion": 1796835896,
+    "sensor_listo": true,
+    "barrera": "libre",
+    "cortes": 0,
+    "ultimo_corte": 0,
+    "puerta": "cerrada",
+    "alarma": "apagada",
+    "laser": "encendido",
+    "modo": "manual",
+    "max_detecciones": 3,
+    "ventana_min": 1,
+    "origen": "voz",
+    "seq": 566,
+    "uptime_s": 1417,
+    "rssi": -71
+  },
+  "fin_previsto_local_aproximado": "2026-12-09T14:05:01.309709-04:00",
+  "metodo": "Puerto COM4, 115200, lectura pasiva. Termina con un reporte posterior a 3600 segundos monotonicos desde el primer estado manual/laser encendido/barrera libre. Se verifica incremento de uptime y continuidad de seq; GET publico de reportes cada 5 min. Suspension automatica impedida temporalmente por el proceso.",
+  "reloj": "PC UTC para recepcion, sin usarlo para medir latencia. Duracion con reloj monotonico y uptime; hora local estimada UTC-04.",
+  "alcance": "Sesion de estabilidad en modo manual. Repeticiones de voz del laser pausadas por la operadora. No ejecuta por si sola el guion completo de actuadores ni prueba la alarma.",
+  "estado": "En curso; pendiente completar ventana, cruce con DynamoDB, dashboard y validacion final. No se declara aprobada."
+}

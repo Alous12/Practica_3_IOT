@@ -1,0 +1,391 @@
+{
+  "prueba": "LU-L08-hora-intento01",
+  "thingName": "vigilante-123456",
+  "ventana_monotonica_s": 3625.6410000000033,
+  "incremento_uptime_s": 3626,
+  "inicio_recepcion_pc_utc": "2026-12-09T17:05:01.309709+00:00",
+  "fin_recepcion_pc_utc": "2026-12-09T18:05:26.955190+00:00",
+  "seq_inicial": 566,
+  "seq_final": 1686,
+  "uptime_inicial_s": 1417,
+  "uptime_final_s": 5043,
+  "reinicios_o_discontinuidades": [],
+  "captura_minima_60min_sin_fallos_observados": true,
+  "cruce": {
+    "thingName": "vigilante-123456",
+    "sesion": "LU-L08-hora-intento01",
+    "lecturas": {
+      "esperados": 1121,
+      "almacenados": 1077,
+      "faltantes": [
+        970,
+        971,
+        972,
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980,
+        981,
+        982,
+        983,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1453,
+        1454,
+        1455,
+        1456,
+        1457,
+        1458,
+        1459,
+        1460,
+        1461,
+        1462,
+        1463,
+        1464,
+        1465,
+        1466,
+        1681
+      ],
+      "inesperados": [],
+      "duplicados_publicados": [],
+      "duplicados_almacenados": []
+    },
+    "cortes": {
+      "esperados": 0,
+      "almacenados": 0,
+      "faltantes": [],
+      "inesperados": [],
+      "duplicados_publicados": [],
+      "duplicados_almacenados": []
+    },
+    "cruce_completo": false,
+    "nota": "Cruce de archivos suministrados; verificar cohorte y evidencia fisica por separado"
+  },
+  "porcentaje_seq_guardados": 96.07493309545049,
+  "diferencias_atributos": [],
+  "todos_atributos_coinciden": true,
+  "intervalos_publicaciones_UART_s": {
+    "n": 1120,
+    "min": 0.031000000002677552,
+    "max": 60.0,
+    "media": 3.2371794642857172
+  },
+  "rssi_reportado_dbm": {
+    "min": -83,
+    "max": -68
+  },
+  "estados_observados": {
+    "modo": [
+      "automatico",
+      "bloqueo",
+      "manual"
+    ],
+    "laser": [
+      "encendido"
+    ],
+    "barrera": [
+      "libre"
+    ],
+    "puerta": [
+      "abierta",
+      "cerrada"
+    ],
+    "alarma": [
+      "apagada",
+      "encendida"
+    ]
+  },
+  "consultas_periodicas_AWS": [
+    {
+      "numero": 1,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:05:01.309709+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:04:58 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:04:57.884Z",
+      "seq": 566,
+      "uptime_s": 1417,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 0.116,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 2,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:10:04.349293+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:10:01 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:09:55.072Z",
+      "seq": 690,
+      "uptime_s": 1714,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 5.928,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 3,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:15:07.264289+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:15:04 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:15:02.940Z",
+      "seq": 820,
+      "uptime_s": 2022,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 1.06,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 4,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:20:10.714357+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:20:07 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:20:04.401Z",
+      "seq": 946,
+      "uptime_s": 2324,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 2.599,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 5,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:25:14.164201+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:25:11 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:25:10.343Z",
+      "seq": 1068,
+      "uptime_s": 2630,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 0.657,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 6,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:30:17.630096+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:30:14 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:30:12.453Z",
+      "seq": 1198,
+      "uptime_s": 2932,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 1.547,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 7,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:35:21.344132+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:35:18 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:35:17.960Z",
+      "seq": 1325,
+      "uptime_s": 3237,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 0.04,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 8,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:40:24.695830+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:40:21 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:40:18.283Z",
+      "seq": 1450,
+      "uptime_s": 3526,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 2.717,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 9,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:45:27.842792+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:45:25 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:45:21.375Z",
+      "seq": 1573,
+      "uptime_s": 3840,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 3.625,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 10,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:50:31.075203+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:50:28 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:50:13.974Z",
+      "seq": 1645,
+      "uptime_s": 4133,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 14.026,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 11,
+      "consulta_recepcion_pc_utc": "2026-12-09T17:55:33.851966+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 17:55:30 GMT",
+      "ultima_lectura_fecha": "2026-12-09T17:54:38.791Z",
+      "seq": 1658,
+      "uptime_s": 4398,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 51.209,
+      "reporte_reciente_150s": true
+    },
+    {
+      "numero": 12,
+      "consulta_recepcion_pc_utc": "2026-12-09T18:00:36.678689+00:00",
+      "fuente": "GET publico sin navegador ni credenciales AWS; URL omitida.",
+      "http_status": 200,
+      "http_date_aws": "Wed, 09 Dec 2026 18:00:33 GMT",
+      "ultima_lectura_fecha": "2026-12-09T18:00:16.498Z",
+      "seq": 1680,
+      "uptime_s": 4734,
+      "cortes": 0,
+      "antiguedad_s_segun_date_aws": 16.502,
+      "reporte_reciente_150s": true
+    }
+  ],
+  "origen_filas_cruce": "JSON devuelto por vigilante-reportes, que consulta DynamoDB. thingName se reintegra desde el parametro/thing de cada respuesta; la API omite las claves tipo_ts y expira. No es exportacion directa de consola.",
+  "cohorte": "Mismo arranque observado por UART. Intervalos de consulta disjuntos por segundos; se excluyen registros anteriores/posteriores al rango seq del monitor, no se deduplican filas.",
+  "sha256_monitor": "b2517b597c7627a310b6290c3b53620ecadd7d11a92be8f1c87d4f566d32f67a",
+  "estado": "Continuidad observada durante 60 minutos y 25,641 segundos, sin reinicios ni discontinuidades UART. Historial consultado: 1077/1121 identificadores (96,07%); integridad de esta cohorte por debajo del objetivo >=99%. Visualizacion final del rango pendiente.",
+  "limites": [
+    "La sesion comenzo en manual; durante la ventana se reportaron manual, automatico y bloqueo, puerta abierta/cerrada y alarma encendida/apagada. Estos estados reportados no miden la precision del PIR ni prueban acusticamente el buzzer.",
+    "No mide latencia de voz ni de almacenamiento extremo a extremo.",
+    "Los intervalos entre publicaciones incluyen eventos; no todos son latidos periodicos aislados.",
+    "No se documentaron condiciones sin presencia durante toda la hora: no valida ausencia de falsos positivos del PIR.",
+    "Falta acreditar visualmente en el dashboard el rango especifico de la sesion."
+  ],
+  "confirmacion_cruce_por_segunda_consulta": {
+    "parametros": {
+      "thing": "vigilante-123456",
+      "tipo": "lectura,corte",
+      "desde": "2026-12-09T17:03:01",
+      "hasta": "2026-12-09T18:07:26"
+    },
+    "http_date_aws": "Wed, 09 Dec 2026 18:20:55 GMT",
+    "truncado": {
+      "lectura": false,
+      "corte": false
+    },
+    "lecturas_cohorte": 1077,
+    "seq_faltantes": [
+      970,
+      971,
+      972,
+      973,
+      974,
+      975,
+      976,
+      977,
+      978,
+      979,
+      980,
+      981,
+      982,
+      983,
+      997,
+      998,
+      999,
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1453,
+      1454,
+      1455,
+      1456,
+      1457,
+      1458,
+      1459,
+      1460,
+      1461,
+      1462,
+      1463,
+      1464,
+      1465,
+      1466,
+      1681
+    ],
+    "coincide_con_cruce_por_intervalos": true,
+    "sha256_respuesta": "a1483084f172bc2ca309038c6093da28df228ed4d18a990611b7642d8f1a242d",
+    "alcance": "Reconsulta del mismo historial mediante reportes. Confirma el resultado del cruce sin depender de limites de los intervalos de 15 minutos. No identifica la causa de los identificadores ausentes."
+  },
+  "reconexiones_mqtt_observadas": [
+    {
+      "recepcion_pc_utc": "2026-12-09T17:21:37.303297+00:00",
+      "evento": "intento_conexion"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T17:21:42.418681+00:00",
+      "evento": "conectado"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T17:23:02.019650+00:00",
+      "evento": "intento_conexion"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T17:23:04.643447+00:00",
+      "evento": "conectado"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T17:34:27.265971+00:00",
+      "evento": "intento_conexion"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T17:34:31.033722+00:00",
+      "evento": "conectado"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T17:41:08.514261+00:00",
+      "evento": "intento_conexion"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T17:41:11.124968+00:00",
+      "evento": "conectado"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T18:01:24.262272+00:00",
+      "evento": "intento_conexion"
+    },
+    {
+      "recepcion_pc_utc": "2026-12-09T18:01:26.915409+00:00",
+      "evento": "conectado"
+    }
+  ],
+  "numero_reconexiones_mqtt": 5,
+  "interpretacion_contador_captura": "El campo captura_minima_60min_sin_fallos_observados del recolector solo evalua duracion, uptime y continuidad de seq. No evalua la continuidad MQTT ni el almacenamiento: se registraron cinco reconexiones y 96,07% de integridad."
+}

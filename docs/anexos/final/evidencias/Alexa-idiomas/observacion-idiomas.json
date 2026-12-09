@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-12-09",
+  "fuente": "Capturas compartidas por la operadora; transcripcion visual, sin acceso al navegador",
+  "skill": "Vigilante Inteligente",
+  "locales_configurados": [
+    "es-MX",
+    "es-US"
+  ],
+  "locale_seleccionado": "es-US",
+  "sync_locales": false,
+  "aclaracion": "Espana aparece como opcion secundaria de sincronizacion; no aparece como locale configurado en el desplegable",
+  "modelo_versionado": "alexa/interaction-model.es-US.json",
+  "intents_modelo_local": 23,
+  "modelo_es_MX_versionado": false,
+  "estado": "Idiomas identificados. Pendiente exportar y revisar el modelo es-MX y acreditar el build de ambos locales. No acredita pruebas de voz ni modelo desplegado."
+}

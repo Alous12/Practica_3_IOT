@@ -1,0 +1,16 @@
+{
+  "fecha_registro": "2026-12-09",
+  "locale_visible": "Spanish (MX)",
+  "intents_visibles": 23,
+  "ultimo_build_correcto_texto": "9/12/2026 @ 12:19",
+  "zona_horaria_del_build": "No indicada en la captura; se conserva el texto mostrado sin convertirlo a UTC.",
+  "errores_visibles": 0,
+  "advertencias_visibles": 0,
+  "fuente": "Capturas aportadas por la operadora; transcripcion visual. Sin acceso al navegador.",
+  "estado": "MX guardado y compilado correctamente en consola.",
+  "pendiente": "Acreditar build de es-US. No acredita reconocimiento de voz, invocacion de Lambda ni efectos fisicos.",
+  "sha256_capturas": {
+    "modelo-MX-guardado-23-intents.png": "72e8127161875602b9636f793e7b98d8b2f0b90a4259293c0c014a163a2ae937",
+    "build-MX-correcto.png": "000cc6a53991fd024d1cea45611350e838c4841d6f10b1f445fa2c7a1332a91f"
+  }
+}

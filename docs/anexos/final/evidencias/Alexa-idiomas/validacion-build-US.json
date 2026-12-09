@@ -1,0 +1,13 @@
+{
+  "fecha_registro": "2026-12-09",
+  "locale_visible": "Spanish (US)",
+  "intents_visibles": 23,
+  "ultimo_build_correcto_texto": "9/12/2026 @ 12:22",
+  "zona_horaria_del_build": "No indicada en la captura; no se convierte a UTC.",
+  "errores_visibles": 0,
+  "advertencias_visibles": 0,
+  "fuente": "Captura compartida por la operadora; transcripcion visual, sin acceso al navegador.",
+  "estado": "Build correcto de es-US acreditado; junto con la evidencia de MX quedan documentadas ambas variantes.",
+  "limites": "No verifica todos los bytes del JSON es-US de la consola ni acredita reconocimiento de voz, despliegue de Lambda o efectos fisicos.",
+  "sha256_captura": "4d6087dcc086f25aa3e1a0e3c60d054481a4520a564f07705c29b396f6c559cd"
+}

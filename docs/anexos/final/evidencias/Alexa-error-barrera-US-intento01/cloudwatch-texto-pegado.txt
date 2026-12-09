@@ -1,0 +1,128 @@
+Marca temporal
+	
+Mensaje
+
+Marca temporal
+	
+Mensaje
+
+No hay eventos antiguos en este momento. 
+Volver a intentar
+2026-12-09T16:26:21.297Z
+INIT_START Runtime Version: python:3.13.mainlinev2.v86 Runtime Version ARN: arn:aws:lambda:us-east-2::runtime:41f88f18c15dcc5ab2dff3d50fd78f22bfe112ea0192d989c2dc0088af6a699d
+2026-12-09T16:26:21.691Z
+/var/task/ask_sdk_model/permissions.py:36: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.691Z
+:param scopes: A map where the key is a LoginWithAmazon(LWA) scope and value is a list of key:value pairs which describe the state of user actions on the LWA scope. For e.g. \&quot;scopes\&quot; :{ \&quot;alexa::devices:all:geolocation:read\&quot;:{\&quot;status\&quot;:\&quot;GRANTED\&quot;}} This value of \&quot;alexa::devices:all:geolocation:read\&quot; will determine if the Geolocation data access is granted by the user, or else it will show a card of type AskForPermissionsConsent to the user to get this permission.
+2026-12-09T16:26:21.692Z
+/var/task/ask_sdk_model/permissions.py:57: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.692Z
+:param scopes: A map where the key is a LoginWithAmazon(LWA) scope and value is a list of key:value pairs which describe the state of user actions on the LWA scope. For e.g. \&quot;scopes\&quot; :{ \&quot;alexa::devices:all:geolocation:read\&quot;:{\&quot;status\&quot;:\&quot;GRANTED\&quot;}} This value of \&quot;alexa::devices:all:geolocation:read\&quot; will determine if the Geolocation data access is granted by the user, or else it will show a card of type AskForPermissionsConsent to the user to get this permission.
+2026-12-09T16:26:21.703Z
+/var/task/ask_sdk_model/device.py:36: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.703Z
+:param persistent_endpoint_id: A persistent identifier for the Endpoint ID where the skill request is issued from. An endpoint represents an Alexa-connected Endpoint (like an Echo device, or an application) with which an Alexa customer can interact rather than a physical device, so it could represent applications on your fire TV or your Alexa phone app. The persistentEndpointId is a string that represents a unique identifier for the endpoint in the context of a request. It is in the Amazon Common Identifier format \&quot;amzn1.alexa.endpoint.did.{id}\&quot;. This identifier space is scoped to a vendor, therefore it will stay the same regardless of skill enablement.
+2026-12-09T16:26:21.703Z
+/var/task/ask_sdk_model/device.py:61: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.703Z
+:param persistent_endpoint_id: A persistent identifier for the Endpoint ID where the skill request is issued from. An endpoint represents an Alexa-connected Endpoint (like an Echo device, or an application) with which an Alexa customer can interact rather than a physical device, so it could represent applications on your fire TV or your Alexa phone app. The persistentEndpointId is a string that represents a unique identifier for the endpoint in the context of a request. It is in the Amazon Common Identifier format \&quot;amzn1.alexa.endpoint.did.{id}\&quot;. This identifier space is scoped to a vendor, therefore it will stay the same regardless of skill enablement.
+2026-12-09T16:26:21.776Z
+/var/task/ask_sdk_model/services/monetization/in_skill_product.py:40: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.776Z
+:param name: Name of the product in the language from the \&quot;Accept-Language\&quot; header
+2026-12-09T16:26:21.776Z
+/var/task/ask_sdk_model/services/monetization/in_skill_product.py:93: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.776Z
+:param name: Name of the product in the language from the \&quot;Accept-Language\&quot; header
+2026-12-09T16:26:21.813Z
+/var/task/ask_sdk_model/services/skill_messaging/send_skill_messaging_request.py:33: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.813Z
+:param data: The payload data to send with the message. The data must be in the form of JSON-formatted key-value pairs. Both keys and values must be of type String. The total size of the data cannot be greater than 6KB. For calculation purposes, this includes keys and values, the quotes that surround them, the \&quot;:\&quot; character that separates them, the commas that separate the pairs, and the opening and closing braces around the field. However, any whitespace between key/value pairs is not included in the calculation of the payload size. If the message does not include payload data, as in the case of a sync message, you can pass in an empty JSON object \&quot;{}\&quot;.
+2026-12-09T16:26:21.813Z
+/var/task/ask_sdk_model/services/skill_messaging/send_skill_messaging_request.py:54: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.813Z
+:param data: The payload data to send with the message. The data must be in the form of JSON-formatted key-value pairs. Both keys and values must be of type String. The total size of the data cannot be greater than 6KB. For calculation purposes, this includes keys and values, the quotes that surround them, the \&quot;:\&quot; character that separates them, the commas that separate the pairs, and the opening and closing braces around the field. However, any whitespace between key/value pairs is not included in the calculation of the payload size. If the message does not include payload data, as in the case of a sync message, you can pass in an empty JSON object \&quot;{}\&quot;.
+2026-12-09T16:26:21.814Z
+/var/task/ask_sdk_model/services/timer_management/visibility.py:30: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.814Z
+The default native Timer GUI \&quot;visible\&quot; is shown for 8-seconds upon Timer Creation. Otherwise, \&quot;hidden\&quot; will not show default native Timer GUI.
+2026-12-09T16:26:21.815Z
+/var/task/ask_sdk_model/services/timer_management/text_to_announce.py:30: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.815Z
+When the operation type is \&quot;ANNOUNCE\&quot;, announces a certain text that the developer wants to be read out at the expiration of the timer.
+2026-12-09T16:26:21.815Z
+/var/task/ask_sdk_model/services/timer_management/text_to_announce.py:52: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.815Z
+"""When the operation type is \&quot;ANNOUNCE\&quot;, announces a certain text that the developer wants to be read out at the expiration of the timer.
+2026-12-09T16:26:21.817Z
+/var/task/ask_sdk_model/services/timer_management/task.py:30: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.817Z
+Custom task passed by skill developers when the operation type is \&quot;LAUNCH_TASK\&quot;
+2026-12-09T16:26:21.817Z
+/var/task/ask_sdk_model/services/timer_management/task.py:56: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.817Z
+"""Custom task passed by skill developers when the operation type is \&quot;LAUNCH_TASK\&quot;
+2026-12-09T16:26:21.824Z
+/var/task/ask_sdk_model/services/timer_management/timer_request.py:35: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.824Z
+:param duration: An ISO-8601 representation of duration. E.g. for 2 minutes and 3 seconds - \&quot;PT2M3S\&quot;.
+2026-12-09T16:26:21.824Z
+/var/task/ask_sdk_model/services/timer_management/timer_request.py:64: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.824Z
+:param duration: An ISO-8601 representation of duration. E.g. for 2 minutes and 3 seconds - \&quot;PT2M3S\&quot;.
+2026-12-09T16:26:21.827Z
+/var/task/ask_sdk_model/services/timer_management/timer_response.py:38: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.827Z
+:param duration: An ISO-8601 representation of duration. E.g. for 2 minutes and 3 seconds - \&quot;PT2M3S\&quot;.
+2026-12-09T16:26:21.827Z
+/var/task/ask_sdk_model/services/timer_management/timer_response.py:83: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.827Z
+:param duration: An ISO-8601 representation of duration. E.g. for 2 minutes and 3 seconds - \&quot;PT2M3S\&quot;.
+2026-12-09T16:26:21.829Z
+/var/task/ask_sdk_model/services/timer_management/text_to_confirm.py:30: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.829Z
+When the operation type is \&quot;LAUNCH_TASK\&quot;, confirm with the customer at the expiration of the timer.
+2026-12-09T16:26:21.829Z
+/var/task/ask_sdk_model/services/timer_management/text_to_confirm.py:52: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:21.829Z
+"""When the operation type is \&quot;LAUNCH_TASK\&quot;, confirm with the customer at the expiration of the timer.
+2026-12-09T16:26:21.851Z
+/var/task/ask_sdk_core/serialize.py:191: SyntaxWarning: invalid escape sequence '\['
+2026-12-09T16:26:21.851Z
+'list\[(.*)\]', obj_type)
+2026-12-09T16:26:21.851Z
+/var/task/ask_sdk_core/serialize.py:212: SyntaxWarning: invalid escape sequence '\('
+2026-12-09T16:26:21.851Z
+'dict\(([^,]*), (.*)\)', obj_type)
+2026-12-09T16:26:21.934Z
+[INFO] 2026-12-09T16:26:21.934Z Found credentials in environment variables.
+2026-12-09T16:26:22.080Z
+START RequestId: c36b481e-9330-4537-b06b-b5eae333ad10 Version: $LATEST
+2026-12-09T16:26:22.086Z
+/var/task/ask_sdk_model/interfaces/system/system_state.py:48: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:22.086Z
+:param api_access_token: A bearer token string that can be used by the skill (during the skill session) to access Alexa APIs resources of the registered Alexa customer and/or person who is making the request. This token encapsulates the permissions authorized under the registered Alexa account and device, and (optionally) the recognized person. Some resources, such as name or email, require explicit customer consent.\&quot;
+2026-12-09T16:26:22.086Z
+/var/task/ask_sdk_model/interfaces/system/system_state.py:89: SyntaxWarning: invalid escape sequence '\&'
+2026-12-09T16:26:22.086Z
+:param api_access_token: A bearer token string that can be used by the skill (during the skill session) to access Alexa APIs resources of the registered Alexa customer and/or person who is making the request. This token encapsulates the permissions authorized under the registered Alexa account and device, and (optionally) the recognized person. Some resources, such as name or email, require explicit customer consent.\&quot;
+2026-12-09T16:26:22.434Z
+END RequestId: c36b481e-9330-4537-b06b-b5eae333ad10
+2026-12-09T16:26:22.434Z
+REPORT RequestId: c36b481e-9330-4537-b06b-b5eae333ad10 Duration: 353.66 ms Billed Duration: 1133 ms Memory Size: 256 MB Max Memory Used: 103 MB Init Duration: 779.04 ms
+2026-12-09T16:27:48.471Z
+START RequestId: 8e0d7a41-667b-428b-b26c-b38b7b43c98f Version: $LATEST
+2026-12-09T16:27:48.511Z
+[ERROR] 2026-12-09T16:27:48.510Z 8e0d7a41-667b-428b-b26c-b38b7b43c98f Unable to find a suitable request handler Traceback (most recent call last): File "/var/task/ask_sdk_runtime/dispatch.py", line 118, in dispatch output = self.__dispatch_request(handler_input) # type: Union[Output, None] File "/var/task/ask_sdk_runtime/dispatch.py", line 164, in __dispatch_request raise DispatchException( "Unable to find a suitable request handler") ask_sdk_runtime.exceptions.DispatchException: Unable to find a suitable request handler
+2026-12-09T16:27:48.514Z
+END RequestId: 8e0d7a41-667b-428b-b26c-b38b7b43c98f
+2026-12-09T16:27:48.514Z
+REPORT RequestId: 8e0d7a41-667b-428b-b26c-b38b7b43c98f Duration: 42.28 ms Billed Duration: 43 ms Memory Size: 256 MB Max Memory Used: 103 MB
+2026-12-09T16:27:55.826Z
+START RequestId: 1c2b1212-36a8-4725-a22b-9839d2a28c93 Version: $LATEST
+2026-12-09T16:27:55.831Z
+[ERROR] 2026-12-09T16:27:55.830Z 1c2b1212-36a8-4725-a22b-9839d2a28c93 Unable to find a suitable request handler Traceback (most recent call last): File "/var/task/ask_sdk_runtime/dispatch.py", line 118, in dispatch output = self.__dispatch_request(handler_input) # type: Union[Output, None] File "/var/task/ask_sdk_runtime/dispatch.py", line 164, in __dispatch_request raise DispatchException( "Unable to find a suitable request handler") ask_sdk_runtime.exceptions.DispatchException: Unable to find a suitable request handler
+2026-12-09T16:27:55.833Z
+END RequestId: 1c2b1212-36a8-4725-a22b-9839d2a28c93
+2026-12-09T16:27:55.833Z
+REPORT RequestId: 1c2b1212-36a8-4725-a22b-9839d2a28c93 Du

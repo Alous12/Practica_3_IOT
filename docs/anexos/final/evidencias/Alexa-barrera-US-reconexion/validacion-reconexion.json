@@ -1,0 +1,29 @@
+{
+  "fecha": "2026-12-09",
+  "fuente_captura": "Simulador Spanish (US), Development; captura compartida por la operadora.",
+  "respuesta_alexa_transcrita": "La barrera está activa y libre. En modo manual un corte solo se registra: no cierra la puerta ni enciende la alarma.",
+  "advertencia_desconexion_visible": false,
+  "sha256_captura": "c7b5337927929165e0e52429c62b54010c72e87c3dd792201b749bdf6296b6fe",
+  "verificacion_aws": {
+    "metodo": "GET publico de reportes, sin navegador, cookies ni credenciales AWS.",
+    "http_status": 200,
+    "parametros": {
+      "thing": "vigilante-123456",
+      "tipo": "lectura",
+      "desde": "2026-12-09T16:43:36",
+      "hasta": "2026-12-09T16:45:36"
+    },
+    "http_date_aws": "Wed, 09 Dec 2026 16:45:33 GMT",
+    "request_id": "da58311d-31f3-40ab-9fbb-3bb3fcd42964",
+    "ultima_lectura_fecha": "2026-12-09T16:44:50.368Z",
+    "seq": 64,
+    "uptime_s": 210,
+    "cortes": 0,
+    "laser": "encendido",
+    "barrera": "libre",
+    "modo": "manual",
+    "antiguedad_s_segun_http_date_aws": 42.632,
+    "reporte_reciente_150s": true
+  },
+  "limites": "La antiguedad compara fecha del dispositivo sincronizado con Date de AWS, sin usar la hora de recepcion del PC. Una lectura reciente no acredita estabilidad de 60 minutos, tiempos de reconexion ni efectos fisicos."
+}

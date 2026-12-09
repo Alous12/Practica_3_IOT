@@ -1,0 +1,13 @@
+{
+  "fecha": "2026-12-09",
+  "skill": "Vigilante Inteligente",
+  "locale_visible": "Spanish (US)",
+  "modo_prueba_visible": "Development",
+  "frase": "abre vigilante inteligente",
+  "respuesta_transcrita": "Bienvenido a Vigilante Inteligente. Puedes preguntarme si hay movimiento, pedirme que cierre o abra la puerta, encender o apagar la alarma, o cambiar el modo de operacion. Que deseas hacer?",
+  "resultado": "La skill se abre y devuelve una respuesta en el simulador.",
+  "observacion": "La bienvenida visible omite la frase sobre la barrera laser que si aparece en speech.WELCOME_LINKED del repositorio. Posible version anterior del backend; pendiente verificar EstadoBarreraIntent y el despliegue de vigilante-skill.",
+  "limites": "La apertura no demuestra que el ESP32 este en linea ni que se hayan desplegado los manejadores del laser.",
+  "fuente": "Captura compartida por la operadora; transcripcion visual sin acceso al navegador.",
+  "sha256_captura": "9b57046064e0b7f45fa9feede3b9c9a05c13c59c58df546609111c0488bffaf3"
+}

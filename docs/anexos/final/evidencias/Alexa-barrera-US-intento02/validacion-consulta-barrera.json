@@ -1,0 +1,13 @@
+{
+  "fecha": "2026-12-09",
+  "locale_visible": "Spanish (US)",
+  "modo_visible": "Development",
+  "frase": "cómo está la barrera",
+  "respuesta_transcrita": "La barrera está activa y libre. Se cortó 8 veces desde que se encendió el dispositivo. El último corte fue hace 3 horas. En modo manual un corte solo se registra: no cierra la puerta ni enciende la alarma. Ojo: el dispositivo no se comunica desde hace 2 horas, puede estar desconectado.",
+  "resultado": "Consulta de barrera resuelta tras la actualizacion manual indicada a la operadora; desaparece el error de despacho en esta respuesta.",
+  "alcance": "Respuesta de la skill y lectura de un estado almacenado con advertencia de antiguedad. No acredita que la barrera este fisicamente activa ahora ni conectividad actual del ESP32.",
+  "wifi": "La operadora esta en otro lugar/red; pendiente configurar o confirmar conexion a la red nueva.",
+  "limite_despliegue": "La captura prueba funcionalmente el manejador en la skill; no muestra pantalla AWS de carga, ARN/alias ni hash del codigo desplegado.",
+  "fuente": "Captura compartida por la operadora; transcripcion visual sin acceso al navegador.",
+  "sha256_captura": "4fea4c5da33da55fabb4640d058d0c74c831e278e1fab83504ca12bbb908cc1f"
+}

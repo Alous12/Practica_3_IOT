@@ -1,0 +1,87 @@
+{
+  "prueba": "RU-V01 apagar laser, muestra 1",
+  "locale": "es-MX",
+  "confirmacion_operadora": "se apago",
+  "apagado_fisico_observado": true,
+  "respuesta_alexa": "Envié la orden de apagar el láser, pero el dispositivo aún no la confirmó. Se aplicará en cuanto se conecte.",
+  "cloudwatch": {
+    "timestamp": "2026-12-09T16:50:31.378Z",
+    "request_id": "b776e0df-5c82-467a-a631-998cb9b82af3",
+    "evento": "comando_laser",
+    "thing": "vigilante-123456",
+    "objetivo": "apagado",
+    "confirmado": false,
+    "latencia_ms": 3213,
+    "inicio_request": "2026-12-09T16:50:28.008Z",
+    "duracion_request_ms": 3372.32,
+    "fuente": "Fragmento de CloudWatch copiado por la operadora en respuesta de chat; no es una exportacion original."
+  },
+  "delta_dispositivo_epoch_ms": 1796835028282,
+  "delta_dispositivo_utc": "2026-12-09T16:50:28.282000+00:00",
+  "delta_menos_inicio_lambda_ms": 274.0,
+  "primer_reportado_apagado_UART": {
+    "recepcion_pc_utc": "2026-12-09T16:50:31.918385+00:00",
+    "movimiento": false,
+    "detecciones": 94,
+    "ultima_deteccion": 1796835026,
+    "sensor_listo": true,
+    "barrera": "inactiva",
+    "cortes": 0,
+    "ultimo_corte": 0,
+    "puerta": "cerrada",
+    "alarma": "apagada",
+    "laser": "apagado",
+    "modo": "manual",
+    "max_detecciones": 3,
+    "ventana_min": 1,
+    "origen": "voz",
+    "seq": 192,
+    "uptime_s": 548,
+    "rssi": -74
+  },
+  "lecturas_guardadas_seq192": [
+    {
+      "puerta": "cerrada",
+      "uptime_s": 548,
+      "ventana_min": 1,
+      "origen": "voz",
+      "detecciones": 94,
+      "modo": "manual",
+      "movimiento": false,
+      "epoch": 1796835051,
+      "barrera": "inactiva",
+      "tipo": "lectura",
+      "sensor_listo": true,
+      "max_detecciones": 3,
+      "ultima_deteccion": 1796835026,
+      "ultimo_corte": 0,
+      "cortes": 0,
+      "rssi": -74,
+      "seq": 192,
+      "alarma": "apagada",
+      "fecha": "2026-12-09T16:50:51.429Z",
+      "laser": "apagado"
+    }
+  ],
+  "eventos_laser_guardados": [
+    {
+      "epoch": 1796835051,
+      "tipo": "laser",
+      "anterior": "encendido",
+      "origen": "voz",
+      "fecha": "2026-12-09T16:50:51Z",
+      "laser": "apagado"
+    }
+  ],
+  "http_date_aws": "Wed, 09 Dec 2026 16:53:08 GMT",
+  "truncado": {
+    "lectura": false,
+    "laser": false
+  },
+  "sha256_monitor_parcial": "c1f280122e702882e1c8850f31d2a32ee566101e6ddf0bb196c0da0598dec568",
+  "sha256_captura": "53d48e2ca1195953398df8b46e8b3a10ffcb430a21a226c39a8e8d8ff0c8cac3",
+  "estado": "Apagado fisico y cambio reportado observados; confirmacion de Lambda agotada sin exito. Muestra no aprobada como respuesta confirmada <=3 s.",
+  "limites": "3213 ms es la espera de confirmacion medida por la Lambda, no tiempo fisico del laser. Delta menos inicio de Lambda compara AWS y reloj NTP del dispositivo, sin caracterizacion del error de sincronizacion: dato diagnostico, no latencia de voz validada. No se resta el reloj de recepcion del PC.",
+  "reporte_seq192_ingreso_regla_despues_log_timeout_ms": 20051.0,
+  "interpretacion_demora": "timestamp() de la regla de lecturas para seq 192 es posterior en 20,051 s al log de confirmacion agotada. No equivale al instante de escritura en DynamoDB ni al tiempo fisico del actuador."
+}

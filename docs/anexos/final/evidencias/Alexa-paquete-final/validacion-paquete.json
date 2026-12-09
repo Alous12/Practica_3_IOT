@@ -1,0 +1,265 @@
+{
+  "fecha": "2026-12-09",
+  "archivo_zip": "vigilante-skill-final-20261209.zip",
+  "bytes": 1874980,
+  "sha256_zip": "d3b329004c1320a5411a98d870a13e2da5bf00de779de3d6bfd58043b15dc002",
+  "handler": "lambda_function.lambda_handler",
+  "raiz_correcta": true,
+  "rutas_posix": true,
+  "sin_binarios_de_Windows": true,
+  "boto3_y_botocore": "No incluidos: se usan los del runtime Lambda.",
+  "ask_sdk_core": "1.19.0",
+  "python_dateutil": "2.9.0.post0",
+  "pruebas_fuente": {
+    "resultado": "169 passed in 8.42s",
+    "descripcion": "Resultado de pytest local mostrado en la herramienta; no es una ejecucion en AWS."
+  },
+  "pruebas_desde_zip": {
+    "correctas": 46,
+    "casos": [
+      {
+        "locale": "es-US",
+        "intent": "AMAZON.CancelIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "AMAZON.HelpIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "AMAZON.StopIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "AMAZON.NavigateHomeIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "AMAZON.FallbackIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "VincularDispositivoIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "ConsultarVinculacionIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "DesvincularDispositivoIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "ConsultarMovimientoIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "CerrarPuertaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "AbrirPuertaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "EstadoPuertaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "CambiarModoIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "ConsultarModoIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "CambiarMaxDeteccionesIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "CambiarVentanaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "ConsultarParametrosIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "EncenderAlarmaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "ApagarAlarmaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "EstadoAlarmaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "EncenderLaserIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "ApagarLaserIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-US",
+        "intent": "EstadoBarreraIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "AMAZON.CancelIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "AMAZON.HelpIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "AMAZON.StopIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "AMAZON.NavigateHomeIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "AMAZON.FallbackIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "VincularDispositivoIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "ConsultarVinculacionIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "DesvincularDispositivoIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "ConsultarMovimientoIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "CerrarPuertaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "AbrirPuertaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "EstadoPuertaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "CambiarModoIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "ConsultarModoIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "CambiarMaxDeteccionesIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "CambiarVentanaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "ConsultarParametrosIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "EncenderAlarmaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "ApagarAlarmaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "EstadoAlarmaIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "EncenderLaserIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "ApagarLaserIntent",
+        "respuesta_valida": true
+      },
+      {
+        "locale": "es-MX",
+        "intent": "EstadoBarreraIntent",
+        "respuesta_valida": true
+      }
+    ]
+  },
+  "archivos_aplicacion": {
+    "lambda_function.py": "ebb6939673a706f4252b6845cc035c2e2508bc76d1a72d9ae1df85be9661a7ca",
+    "vigilante/config.py": "970e0924a3554b45e8cdf9b288d1c40002ff82ccf21a2abd4408d5cbae4eccfe",
+    "vigilante/device_gateway.py": "581274a0e3d0d74c6ae6ec4850793eecd3ca2bfe9b96e58755e1b36cfe7b7c96",
+    "vigilante/device_state.py": "0ed9d94647ad74ea5664e446e03b49e823570df16713aae8225b86329b1909be",
+    "vigilante/handlers.py": "9bbbbd689e6d7b54d75cd57ed381822be1a3568ae9b0d83c6be0c77b4a8b0965",
+    "vigilante/link_repository.py": "47d90075f72c1de42ab01f664739889a09d864d8207e6f8c326869c9e23cd2ec",
+    "vigilante/skill.py": "31abc51e7fe5139789c1d54264c10197db1ecc818dc7c836cde6a8078ca0c2de",
+    "vigilante/speech.py": "e8ba9b041e687e9a11cf2b916b2d73db861afe4deb0c523786cfdb6ad7f3d5e2",
+    "vigilante/__init__.py": "cf6a79a9c2807148545f5b53eac860442a868ab4443e495865545cb7a7309010"
+  },
+  "estado": "Paquete preparado y verificado localmente. Pendiente diagnostico CloudWatch y despliegue manual.",
+  "limites": "Los ensayos usan dobles de AWS; no acreditan permisos reales, reconocimiento de voz ni accionamiento del hardware."
+}
