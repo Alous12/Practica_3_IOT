@@ -1,61 +1,66 @@
-# Dashboard de reportes (RF17)
+# Dashboard de vigilancia (RF17)
 
-Responsable: Rubén.
+Responsable del componente: Rubén. Página estática en [`index.html`](index.html), con HTML, CSS y JavaScript en un archivo, sin dependencias en producción. Consulta el historial mediante [`vigilante-reportes`](../lambda-reportes/) (RF18).
 
-Página estática ([`index.html`](index.html), un solo archivo, sin dependencias) con las tres pantallas de los mockups de la P4 ([`tools/mockups-rf15/`](../tools/mockups-rf15/)) **con datos reales**, más una pantalla de la barrera láser y otra del dispositivo. Lee los datos **solo** a través de la Function URL de [`vigilante-reportes`](../lambda-reportes/) (RF18): el navegador nunca ve claves de AWS.
+El criterio del caso de uso es **puerta cerrada durante la vigilancia**. Lo esperado es cero aperturas; cada apertura reportada requiere revisión. Una orden con origen `voz` explica de dónde vino y no acredita autorización. Las interrupciones del haz y las detecciones del PIR son eventos para revisar, no intrusiones confirmadas.
 
-## Abrirlo
+## Abrir y consultar
 
-```bash
-cd reportes
-python3 -m http.server 8000
-# abrir http://localhost:8000
+Desde el repositorio:
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1 --directory reportes
 ```
 
-1. Pegar la **Function URL** de `vigilante-reportes` (se guarda en el navegador, no en el repositorio).
-2. Escribir el **Thing** (`vigilante-<código>`), elegir el rango (**Hoy**, **7 días**, **30 días** o fechas) y **Consultar**.
-3. Si el rango incluye hoy, la página vuelve a pedir los datos **cada 30 s** y muestra la hora de la última actualización y la latencia de la consulta.
+1. Abrir `http://localhost:8000/`.
+2. Desplegar **Conexión de datos** y pegar la Function URL de `vigilante-reportes`. La URL se conserva en el navegador y **no se versiona**.
+3. Elegir el dispositivo (Thing), **fecha y hora locales** de inicio y fin y pulsar **Consultar**. Los valores se convierten a UTC para la API.
+4. Los rangos rápidos **Hoy**, **7 días** y **30 días** terminan al final del día actual. Mientras ese extremo no haya pasado, se consulta cada 30 s. Un rango histórico cerrado no se refresca automáticamente.
 
-El origen `http://localhost:8000` es el que hay que poner en el CORS de la Function URL. Si se publica en otro lado (p. ej. GitHub Pages), se agrega ese origen.
+El origen permitido en CORS sigue siendo `http://localhost:8000`. La API admite hasta 31 días. Los enlaces anteriores con fechas sin hora siguen funcionando: `?thing=vigilante-482917&desde=2026-12-08&hasta=2026-12-08#barrera`. Los enlaces nuevos pueden delimitar una sesión: `?thing=vigilante-482917&desde=2026-12-09T13:05:00&hasta=2026-12-09T14:06:00#dispositivo` (horas locales).
 
-**Plan B** (sin Function URL): `python lambda-reportes/exportar_reportes.py vigilante-482917 --cada 30` y en la página **Abrir JSON** → `reportes/datos.json`. Con el servidor de arriba también sirve `http://localhost:8000/?datos=datos.json`. Se marca como "archivo exportado" y no se actualiza solo.
+**Plan B:** generar el JSON con `lambda-reportes/exportar_reportes.py` y usar **Abrir JSON**. El archivo conserva su rango y hora de generación; se marca como exportado y no se actualiza automáticamente.
 
-**Datos de ejemplo**: `index.html?demo=1` dibuja todo con datos generados en el navegador, para revisar la página sin AWS. Cada pantalla muestra el aviso "DATOS DE EJEMPLO: no son mediciones". **No usar esas capturas como evidencia.**
+**Ejemplos:** `?demo=1` muestra datos generados, identificados como ejemplos. Sirven para revisar el diseño y no son evidencia de mediciones.
 
-## Filtros
+## Cinco preguntas de vigilancia
 
-Una fila arriba de todo, que se aplica a todas las pantallas: Thing, fecha desde y hasta (en la zona horaria del navegador; la página los convierte a UTC para la consulta) y rangos rápidos. El máximo es de 31 días (lo valida la Lambda). También se pueden pasar en la URL: `?thing=vigilante-482917&desde=2026-12-08&hasta=2026-12-08#barrera`.
+| Pantalla | Indicadores | Decisión que permite tomar |
+|---|---|---|
+| Protección | Aperturas a revisar, tiempo con condiciones de vigilancia automática observadas, cobertura temporal, interrupciones del haz, contexto PIR | Identificar condiciones y periodos que requieren revisión antes de concluir sobre la protección |
+| Aperturas a revisar | Eventos de apertura (esperado: 0), tiempo abierto observado, origen de las órdenes, cierre posterior registrado | Investigar cada apertura y su contexto; también alerta si una lectura muestra puerta abierta aunque no haya un evento de apertura en el rango |
+| Respuesta del vigilante | Cortes con bloqueo, cierre y alarma reportados; respuestas incompletas; manuales y reconstruidos separados; bloqueos y alarmas por origen | Contrastar la respuesta registrada con el evento y con las pruebas físicas |
+| Barrera y exposición | Interrupciones por hora/día, tiempo observado con láser apagado, cortes manuales y reconstruidos | Localizar interrupciones y periodos de barrera desactivada sin confundir cantidad de cortes con riesgo demostrado |
+| Calidad de datos | Última lectura, cobertura temporal, identificadores ausentes/repetidos, posibles reinicios, orden dudoso, RSSI y uptime | Detectar límites del historial y de la conexión antes de confiar en sus conclusiones |
 
-## Pantallas e indicadores
+Los hashes anteriores (`#actividad`, `#puerta`, `#bloqueos`, `#barrera`, `#dispositivo`) se conservan. La barra superior describe el **último estado recibido**; una lectura antigua no confirma el estado físico actual. El estado de puerta reportado por el mecanismo no es una medición independiente de apertura física.
 
-Cada pantalla empieza con una **conclusión** calculada con los datos, y cada gráfico dice qué decisión apoya.
+## Interpretación de datos y tiempos
 
-| Pantalla | Indicador | Registros | Decisión que apoya |
-|---|---|---|---|
-| Actividad | Detecciones por hora del día y por día, por modo | `deteccion#` | Horas en que conviene vigilar más o pasar a automático (horas con detecciones en modo manual) |
-| Puerta y alarma | Aperturas y cierres por origen (voz / edge / nube / inicio) | `puerta#` | Si la puerta se abre por voz fuera de horario (horario configurable, por omisión 08–20 h) |
-| Puerta y alarma | Alarmas por origen y su duración; apagadas por voz en < 2 min | `alarma#` | Si el umbral o la ventana generan falsas alarmas |
-| Bloqueos y umbral | Bloqueos de la Nube contra los de la barrera, por día; bloqueos de la Nube levantados por voz en < 5 min | `modo#`, `corte#` | Si `max_detecciones` y `ventana_min` están bien elegidos |
-| Barrera láser | Cortes por hora y por día, % que terminó en bloqueo, cortes en modo manual | `corte#` | Cuándo la pieza está más expuesta |
-| Barrera láser | Tiempo con el láser apagado y sus tramos | `laser#` | Si la barrera queda desarmada demasiado tiempo |
-| Dispositivo | En línea / fuera de línea (última lectura hace más de 2 min), RSSI, uptime, reinicios y huecos sin lecturas | `lectura#` | Si hay que revisar la red o la alimentación |
+- **Cobertura temporal:** se consideran las lecturas del rango, sin extrapolar `ultima_lectura` desde fuera de él. Se enlazan lecturas separadas hasta 150 s. Los intervalos mayores y los extremos sin lecturas quedan sin evidencia. La última lectura solo se extiende hasta el final evaluado si está dentro de ese límite. El extremo futuro se limita a la generación de la respuesta.
+- **Campos ausentes:** si no existe información de un estado (por ejemplo, `laser`), su duración se muestra como desconocida y no como cero.
+- **Vigilancia automática observada:** puerta cerrada, láser encendido, barrera libre, sensor listo y modo `automatico` o `bloqueo`, según las lecturas disponibles. Es una condición reportada, no una certificación de seguridad física.
+- **Tiempos simultáneos:** puerta abierta, láser apagado y modo manual pueden coincidir; sus tarjetas no se suman. El gráfico reparte cada intervalo en una categoría, priorizando puerta abierta, láser apagado, manual, haz interrumpido, estado incompleto o vigilancia automática, y separa la falta de evidencia.
+- **Aperturas:** se cuentan los eventos `puerta#` con estado `abierta`. Un cierre posterior en el rango permite mostrar tiempo entre registros, no latencia física del servo. Si no aparece, se indica «sin cierre en el rango».
+- **Respuesta:** los cortes individuales con modo automático/bloqueo y campos suficientes se evalúan según bloqueo, puerta cerrada y alarma encendida. Los manuales no requieren esa respuesta. Los reconstruidos comparten el instante del reporte y se separan de la evaluación individual. La pantalla no convierte diferencias de timestamps en tiempos físicos de reacción.
+- **Alarmas y umbral:** una alarma apagada pronto o un bloqueo levantado por voz no demuestran una falsa alarma ni que el umbral sea correcto. Se muestra la cronología para revisarla.
+- **Secuencias:** se cuentan identificadores únicos, huecos y repeticiones entre los extremos observados de cada posible arranque. Se distinguen descensos pequeños compatibles con datos fuera de orden de reinicios aparentes del contador/uptime. Con orden dudoso, sin `seq` o con lecturas truncadas, el porcentaje no se evalúa automáticamente. El cruce UART → AWS del informe sigue siendo la referencia de RNF6.
+- **Fuentes parciales:** una categoría no solicitada se muestra como desconocida; una respuesta truncada avisa que los conteos son mínimos. Cero eventos registrados no demuestra cero incidentes físicos.
 
-Arriba de cada pantalla, el **estado actual** sale de la última lectura (conexión, modo, puerta, alarma, láser, barrera, RSSI).
+La vista de calidad no cuenta reconexiones MQTT: ese dato no se transmite en el historial. Para esa evidencia se utiliza el monitor serie.
 
-### Cómo se calcula cada uno
+## Accesibilidad y comprobaciones
 
-- **Alarmas y bloqueos**: cada `encendida` / `bloqueo` se empareja con el siguiente cambio que lo deshace; la duración es la diferencia y "levantado por" es el `origen` de ese cambio.
-- **Bloqueos por causa**: el `origen` del registro `modo#` que pasó a `bloqueo` (`nube` = regla de vigilante-logica, `edge` = `LaserTripRule` por un corte).
-- **Láser apagado**: se parte del estado `anterior` del primer `laser#` del rango (o de la primera lectura si no hubo cambios) y se suman los tramos en `apagado` hasta el final del rango (o hasta ahora).
-- **Reinicios**: veces que `uptime_s` baja entre dos lecturas seguidas. **Huecos**: dos lecturas separadas más de 150 s (el latido es de 60 s).
-- Con más de 300 lecturas, las líneas de RSSI y uptime se promedian en 300 tramos; los números (mediana, reinicios, huecos) usan todas las lecturas.
+Se conserva el origen por color (voz, objeto/Edge, nube, inicio) y se agrega «sin origen registrado». Las condiciones tienen texto y tablas, además de color; los gráficos mantienen tooltips con teclado. El formulario permite delimitar sesiones con segundos y el diseño se adapta a pantallas estrechas.
 
-## Accesibilidad y colores
+Pruebas de reglas y construcción de las cinco pantallas en un DOM mínimo, sin acceso al navegador:
 
-- Paleta categórica validada (contraste, daltonismo) con un orden fijo: **voz azul, edge naranja, nube verde agua, inicio amarillo**. El mismo origen tiene el mismo color en todas las pantallas.
-- Cada gráfico tiene leyenda (si hay más de una serie), tooltip con el mouse y con el teclado (Tab), y una **tabla** con los mismos números.
-- Los valores que piden atención (aperturas fuera de horario, posibles falsas alarmas, reinicios) se marcan con texto y fondo, no solo con color.
+```powershell
+node --test reportes/tests/seguridad.test.cjs
+```
 
-## Actualidad (medición)
+La CI ejecuta estas comprobaciones con Node 22. Cubren aperturas, periodos desconocidos, campos ausentes, manuales/reconstruidos, datos fuera de orden, reinicios aparentes, secuencias y filtros. No sustituyen la revisión visual en navegador ni una medición con hardware.
 
-Se declara **≤ 60 s** desde que el dato queda en DynamoDB hasta que se ve en la pantalla (refresco de 30 s + consulta). Para medirlo 10 veces: provocar un evento (p. ej. cortar el haz), anotar la `fecha` del registro en DynamoDB y la hora "Actualizado …" en que aparece en la tabla de cortes.
+## Actualidad de los reportes
+
+El objetivo es que un dato aparezca en el dashboard en ≤60 s desde su almacenamiento. El refresco es de 30 s para rangos abiertos; el cumplimiento se mide en diez repeticiones, contrastando el registro con la hora **Actualizado** en que aparece. La duración de una consulta o el refresco configurado no prueban por sí solos ese objetivo.

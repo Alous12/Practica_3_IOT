@@ -23,7 +23,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: flex; background: var(--bg); color: var(--ink);
-  font: 14px/1.4 Inter, "Segoe UI", Roboto, system-ui, sans-serif; }
+  font: 16px/1.45 Inter, "Segoe UI", Roboto, system-ui, sans-serif; }
 .icono { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 button, input, select { font: inherit; color: inherit; }
 
@@ -121,6 +121,31 @@ tr.marca td { background: var(--amb-bg); }
 .pie { font-size: 12px; color: var(--mut); }
 [hidden] { display: none !important; }
 @media (max-width: 900px) { body { flex-direction: column; } .lado { width: auto; height: auto; position: static; } }
+
+.criterio { padding: 12px 16px; border-left: 4px solid var(--ink2); background: #fff; border-radius: 6px; font-size: 14px; }
+.nota { margin: 4px 0; color: var(--ink2); font-size: 14px; }
+.decision { background: var(--card); border-color: var(--line); }
+.decision .ic { background: var(--ink2); }
+.decision.ok { background: var(--ok-bg); border-color: #bfe3cc; }
+.decision.ok .ic { background: var(--ok); }
+.decision.amb { background: var(--amb-bg); border-color: var(--amb-borde); }
+.decision.amb .ic { background: var(--amb); }
+.decision.rojo { background: var(--rojo-bg); border-color: var(--rojo-borde); }
+.decision.rojo .ic { background: var(--rojo-tx); }
+.filtros label, .filtros summary, .kpi .l, .card h3, th, td { font-size: 14px; }
+.filtros input[type=datetime-local] { width: 214px; }
+.conexion summary { cursor: pointer; padding: 8px 0; color: var(--ink2); }
+.conexion[open] { flex-basis: 100%; }
+.conexion input[type=url] { width: min(100%, 580px); }
+.estado-nota { grid-column: 1 / -1; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 13px; }
+.fig text { font-size: 12px; }
+.lado { width: 248px; }
+@media (max-width: 900px) {
+  .lado { width: auto; }
+  .main { padding: 16px; }
+  .fila.dos { grid-template-columns: minmax(0, 1fr); }
+  .filtros input[type=datetime-local], .filtros .thing { max-width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -131,11 +156,11 @@ tr.marca td { background: var(--amb-bg); }
   </div>
   <div class="nav-tit">Reportes</div>
   <nav id="nav">
-    <button class="nav" data-p="actividad"><svg class="icono" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Actividad</button>
-    <button class="nav" data-p="puerta"><svg class="icono" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M15 12h.01"/></svg>Puerta y alarma</button>
-    <button class="nav" data-p="bloqueos"><svg class="icono" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>Bloqueos y umbral</button>
-    <button class="nav" data-p="barrera"><svg class="icono" viewBox="0 0 24 24"><path d="M3 12h4M17 12h4M7 8v8M17 8v8M10 12h1M13 12h1"/></svg>Barrera láser</button>
-    <button class="nav" data-p="dispositivo"><svg class="icono" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Dispositivo</button>
+    <button class="nav" data-p="actividad"><svg class="icono" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Protección</button>
+    <button class="nav" data-p="puerta"><svg class="icono" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M15 12h.01"/></svg>Aperturas a revisar</button>
+    <button class="nav" data-p="bloqueos"><svg class="icono" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>Respuesta del vigilante</button>
+    <button class="nav" data-p="barrera"><svg class="icono" viewBox="0 0 24 24"><path d="M3 12h4M17 12h4M7 8v8M17 8v8M10 12h1M13 12h1"/></svg>Barrera y exposición</button>
+    <button class="nav" data-p="dispositivo"><svg class="icono" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Calidad de datos</button>
   </nav>
   <div class="relleno"></div>
   <div class="disp" id="disp"><b>Sin datos</b>Elegí un Thing y un rango.</div>
@@ -148,14 +173,17 @@ tr.marca td { background: var(--amb-bg); }
   </div>
 
   <form class="filtros" id="filtros">
-    <label>Function URL (vigilante-reportes)
-      <input type="url" id="api" placeholder="https://….lambda-url.us-east-2.on.aws/" autocomplete="off">
-    </label>
-    <label>Thing
+    <details class="conexion">
+      <summary>Conexión de datos</summary>
+      <label>URL de reportes
+        <input type="url" id="api" placeholder="https://….lambda-url.us-east-2.on.aws/" autocomplete="off">
+      </label>
+    </details>
+    <label>Dispositivo (Thing)
       <input class="thing" id="thing" placeholder="vigilante-482917" pattern="vigilante-\d{6}" required>
     </label>
-    <label>Desde <input type="date" id="desde" required></label>
-    <label>Hasta <input type="date" id="hasta" required></label>
+    <label>Desde · hora local <input type="datetime-local" step="1" id="desde" required></label>
+    <label>Hasta · hora local <input type="datetime-local" step="1" id="hasta" required></label>
     <div class="preset" role="group" aria-label="Rango rápido">
       <button type="button" class="btn" data-dias="1">Hoy</button>
       <button type="button" class="btn" data-dias="7">7 días</button>
@@ -170,7 +198,7 @@ tr.marca td { background: var(--amb-bg); }
   <div id="avisos"></div>
   <div class="estado" id="estado" hidden></div>
   <div id="pantalla"></div>
-  <div class="pie">Horas en la zona horaria de este navegador. Los datos vienen de vigilante_historico (retención 30 días) a través de vigilante-reportes; el dashboard no guarda nada.</div>
+  <div class="pie">Horas locales del navegador. Se muestran estados y eventos reportados, no una certificación de ausencia de intrusiones. Historial de vigilante_historico con retención de 30 días.</div>
 </div>
 <div id="tip" role="tooltip"></div>
 
@@ -180,15 +208,15 @@ tr.marca td { background: var(--amb-bg); }
 var REFRESCO_MS = 30000;        // el dashboard vuelve a pedir los datos cada 30 s
 var FUERA_DE_LINEA_S = 120;     // sin lecturas hace más de 2 min = fuera de línea
 var HUECO_S = 150;              // dos lecturas separadas más que esto = hueco (latido de 60 s)
-var COLOR_ORIGEN = { voz: "var(--s1)", edge: "var(--s2)", nube: "var(--s3)", inicio: "var(--s4)" };
-var ORIGENES = ["voz", "edge", "nube", "inicio"];
-var NOMBRE_ORIGEN = { voz: "Voz (Alexa)", edge: "Edge (ESP32)", nube: "Nube (Lambda)", inicio: "Inicio" };
+var COLOR_ORIGEN = { voz: "var(--s1)", edge: "var(--s2)", nube: "var(--s3)", inicio: "var(--s4)", desconocido: "var(--mut)" };
+var ORIGENES = ["voz", "edge", "nube", "inicio", "desconocido"];
+var NOMBRE_ORIGEN = { voz: "Voz (Alexa)", edge: "Objeto (Edge)", nube: "Regla de la nube", inicio: "Inicio", desconocido: "Sin origen registrado" };
 var PANTALLAS = {
-  actividad: { titulo: "Actividad", pregunta: "¿A qué hora hay más movimiento frente a la vitrina?" },
-  puerta: { titulo: "Puerta y alarma", pregunta: "¿Quién abre la puerta, a qué hora, y por qué suena la alarma?" },
-  bloqueos: { titulo: "Bloqueos y umbral", pregunta: "¿El umbral de la Nube está bien elegido frente a la barrera?" },
-  barrera: { titulo: "Barrera láser", pregunta: "¿Cuándo está más expuesta la pieza y cuánto tiempo queda desarmada la barrera?" },
-  dispositivo: { titulo: "Dispositivo", pregunta: "¿El objeto está en línea y la red y la alimentación son estables?" }
+  actividad: { titulo: "Protección de la pieza", pregunta: "¿Qué evidencia hay de vigilancia y qué condiciones requieren revisión en el rango?" },
+  puerta: { titulo: "Aperturas que requieren revisión", pregunta: "La puerta debe permanecer cerrada durante la vigilancia. ¿Cuándo se reportó abierta?" },
+  bloqueos: { titulo: "Respuesta del vigilante", pregunta: "¿Qué bloqueo, cierre y alarma quedaron registrados ante los cortes del haz?" },
+  barrera: { titulo: "Barrera y periodos de exposición", pregunta: "¿Cuándo se observó la barrera desactivada y qué interrupciones quedaron registradas?" },
+  dispositivo: { titulo: "Calidad y continuidad de los datos", pregunta: "¿Qué parte del periodo podemos evaluar y dónde falta información?" }
 };
 
 /* ---------- estado ---------- */
@@ -224,9 +252,9 @@ function duracion(s) {
   return Math.floor(s / 3600) + " h " + pad(Math.floor(s % 3600 / 60)) + " min";
 }
 function pct(a, b) { return b ? Math.round(100 * a / b) + " %" : "—"; }
-function reg(tipo) { return (S.datos && S.datos.registros && S.datos.registros[tipo]) || []; }
+function reg(tipo) { return listaRegistros(S.datos, tipo); }
 function epochISO(iso) { return Math.floor(Date.parse(iso) / 1000); }
-function rango() { return { desde: epochISO(S.datos.desde), hasta: Math.min(epochISO(S.datos.hasta), Math.floor(Date.now() / 1000)) }; }
+function rango() { return seguridad().rango; }
 function diasDelRango() {
   var r = rango(), dias = [], d = new Date(r.desde * 1000);
   d.setHours(0, 0, 0, 0);
@@ -298,13 +326,13 @@ function barras(cats, series, filas, opt) {
         y -= h;
       });
       if (i % paso === 0) { var t = svg("text", { x: x + ancho / 2, y: H - 6, "text-anchor": "middle" }); t.textContent = c; s.appendChild(t); }
-      if (i === iMax) { var tv = svg("text", { x: x + ancho / 2, y: y - 4, "text-anchor": "middle", class: "val" }); tv.textContent = total[i]; s.appendChild(tv); }
+      if (i === iMax) { var tv = svg("text", { x: x + ancho / 2, y: y - 4, "text-anchor": "middle", class: "val" }); tv.textContent = opt.fmt ? opt.fmt(total[i]) : total[i]; s.appendChild(tv); }
       var hit = svg("rect", { x: m.l + bw * i, y: m.t, width: bw, height: ph, class: "hit", tabindex: 0,
-        "aria-label": (opt.etiqueta ? opt.etiqueta(c) : c) + ": " + total[i] });
+        "aria-label": (opt.etiqueta ? opt.etiqueta(c) : c) + ": " + (opt.fmt ? opt.fmt(total[i]) : total[i]) });
       var verTip = function (ev) {
         mostrarTip(ev, opt.etiqueta ? opt.etiqueta(c) : c, series.length > 1 && !opt.soloTotal
-          ? series.map(function (se, j) { return { color: se.color, valor: filas[i][j], nombre: se.nombre }; }).concat([{ valor: total[i], nombre: "total" }])
-          : [{ valor: total[i], nombre: opt.unidad || series[0].nombre }]);
+          ? series.map(function (se, j) { return { color: se.color, valor: opt.fmt ? opt.fmt(filas[i][j]) : filas[i][j], nombre: se.nombre }; }).concat([{ valor: opt.fmt ? opt.fmt(total[i]) : total[i], nombre: "total" }])
+          : [{ valor: opt.fmt ? opt.fmt(total[i]) : total[i], nombre: opt.unidad || series[0].nombre }]);
       };
       hit.addEventListener("pointermove", verTip); hit.addEventListener("focus", verTip);
       hit.addEventListener("pointerleave", ocultarTip); hit.addEventListener("blur", ocultarTip);
@@ -418,242 +446,319 @@ function kpi(etiqueta, valor, unidad, comentario, alerta) {
   if (unidad) v.appendChild(el("small", { text: unidad }));
   return el("section", { class: "card kpi" + (alerta ? " alerta" : "") }, [el("div", { class: "l", text: etiqueta }), v, comentario ? el("div", { class: "c", text: comentario }) : null]);
 }
-function decision(t1, t2) {
+function decision(t1, t2, tono) {
   var ic = el("div", { class: "ic" });
   ic.innerHTML = '<svg class="icono" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
-  return el("div", { class: "decision" }, [ic, el("div", null, [el("div", { class: "t1", text: t1 }), el("div", { class: "t2", text: t2 })])]);
+  return el("div", { class: "decision " + (tono || "amb") }, [ic, el("div", null, [el("div", { class: "t1", text: t1 }), el("div", { class: "t2", text: t2 })])]);
 }
 function fila(hijos, clase) { return el("div", { class: "fila" + (clase ? " " + clase : "") }, hijos); }
 function porHora(lista, series, serieDe) {
   var filas = [];
   for (var h = 0; h < 24; h++) filas.push(series.map(function () { return 0; }));
-  lista.forEach(function (r) { var j = serieDe ? serieDe(r) : 0; if (j >= 0) filas[new Date(r.epoch * 1000).getHours()][j]++; });
+  lista.forEach(function (r) { var j = serieDe ? serieDe(r) : 0; if (j >= 0) filas[new Date(tiempoRegistro(r) * 1000).getHours()][j]++; });
   return filas;
 }
 function porDia(lista, series, serieDe) {
   var dias = diasDelRango(), idx = {};
   dias.forEach(function (d, i) { idx[d] = i; });
   var filas = dias.map(function () { return series.map(function () { return 0; }); });
-  lista.forEach(function (r) { var i = idx[diaClave(r.epoch)], j = serieDe ? serieDe(r) : 0; if (i != null && j >= 0) filas[i][j]++; });
+  lista.forEach(function (r) { var i = idx[diaClave(tiempoRegistro(r))], j = serieDe ? serieDe(r) : 0; if (i != null && j >= 0) filas[i][j]++; });
   return { cats: dias.map(diaCorto), filas: filas };
 }
 var HORAS = []; for (var hh = 0; hh < 24; hh++) HORAS.push(pad(hh));
 function etiquetaHora(c) { return c + ":00 – " + c + ":59"; }
 function origenSerie() { return ORIGENES.map(function (o) { return { nombre: NOMBRE_ORIGEN[o], color: COLOR_ORIGEN[o] }; }); }
-function indiceOrigen(r) { var i = ORIGENES.indexOf(r.origen); return i < 0 ? 3 : i; }
-function horarioVigilancia() {
-  var ini = parseInt(leer("horaIni") || "8", 10), fin = parseInt(leer("horaFin") || "20", 10);
-  return { ini: ini, fin: fin, dentro: function (epoch) { var h = new Date(epoch * 1000).getHours(); return ini <= fin ? h >= ini && h < fin : h >= ini || h < fin; } };
+function indiceOrigen(r) { var i = ORIGENES.indexOf(r.origen); return i < 0 ? ORIGENES.indexOf("desconocido") : i; }
+/* ---------- analisis de seguridad: solo evidencia del rango ---------- */
+function tiempoRegistro(r) {
+  if (!r || typeof r !== "object") return NaN;
+  var t = r.fecha ? Date.parse(r.fecha) / 1000 : NaN;
+  return isFinite(t) ? t : (typeof r.epoch === "number" && isFinite(r.epoch) ? r.epoch : NaN);
+}
+function listaRegistros(datos, tipo) {
+  var rows = datos && datos.registros && datos.registros[tipo];
+  return (Array.isArray(rows) ? rows : []).filter(function (r) { return isFinite(tiempoRegistro(r)); }).slice().sort(function (a, b) { return tiempoRegistro(a) - tiempoRegistro(b); });
+}
+function modoAutomatico(modo) { return modo === "automatico" || modo === "bloqueo"; }
+function origenNombre(r) { return NOMBRE_ORIGEN[r.origen] || "Sin origen registrado"; }
+function analizarSeguridad(datos) {
+  datos = datos || {};
+  var inicio = Date.parse(datos.desde) / 1000, solicitado = Date.parse(datos.hasta) / 1000;
+  var generado = Date.parse(datos.generado) / 1000;
+  var fin = Math.min(solicitado, isFinite(generado) ? generado : Date.now() / 1000);
+  if (!isFinite(inicio) || !isFinite(fin)) inicio = fin = 0;
+  fin = Math.max(inicio, fin);
+  var kinds = ["lectura", "deteccion", "puerta", "modo", "alarma", "laser", "corte"];
+  var events = {}, disponible = {}, recortado = {};
+  kinds.forEach(function (k) {
+    disponible[k] = !!(datos.registros && Array.isArray(datos.registros[k]));
+    recortado[k] = !!(datos.truncado && datos.truncado[k]);
+    events[k] = listaRegistros(datos, k).filter(function (r) { var t = tiempoRegistro(r); return t >= inicio && t <= fin; });
+  });
+  var le = events.lectura, tramos = [], sumas = { vigilancia: 0, abierta: 0, laser: 0, manual: 0, corte: 0, incompleto: 0, desconocido: 0 };
+  var tiempos = { abierta: 0, laser: 0, manual: 0, corte: 0 }, coberturaCampos = { abierta: 0, laser: 0, manual: 0, corte: 0 }, observados = 0;
+  function agregar(a, b, r) {
+    if (b <= a) return;
+    var flags = r ? { abierta: r.puerta === "abierta", laser: r.laser === "apagado", manual: r.modo === "manual", corte: r.barrera === "cortada" } : {};
+    var completo = r && ["abierta", "cerrada"].indexOf(r.puerta) >= 0 && ["encendido", "apagado"].indexOf(r.laser) >= 0 &&
+      ["manual", "automatico", "bloqueo"].indexOf(r.modo) >= 0 && ["libre", "cortada", "inactiva"].indexOf(r.barrera) >= 0 && r.sensor_listo === true;
+    var cat = !r ? "desconocido" : flags.abierta ? "abierta" : flags.laser ? "laser" : flags.manual ? "manual" : flags.corte ? "corte" :
+      completo && r.laser === "encendido" && r.barrera === "libre" && modoAutomatico(r.modo) ? "vigilancia" : "incompleto";
+    sumas[cat] += b - a;
+    if (r) {
+      observados += b - a;
+      var conocidos = { abierta: ["abierta", "cerrada"].indexOf(r.puerta) >= 0, laser: ["encendido", "apagado"].indexOf(r.laser) >= 0,
+        manual: ["manual", "automatico", "bloqueo"].indexOf(r.modo) >= 0, corte: ["libre", "cortada", "inactiva"].indexOf(r.barrera) >= 0 };
+      Object.keys(tiempos).forEach(function (k) { if (flags[k]) tiempos[k] += b - a; if (conocidos[k]) coberturaCampos[k] += b - a; });
+    }
+    var last = tramos[tramos.length - 1];
+    if (last && last.categoria === cat && last.hasta === a && JSON.stringify(last.flags) === JSON.stringify(flags)) last.hasta = b;
+    else tramos.push({ desde: a, hasta: b, categoria: cat, flags: flags });
+  }
+  var cursor = inicio;
+  le.forEach(function (r, i) {
+    var t = tiempoRegistro(r), hasta = i + 1 < le.length ? tiempoRegistro(le[i + 1]) : fin;
+    if (t > cursor) agregar(cursor, t, null);
+    // Un hueco largo se deja sin evidencia; tampoco se extrapola una lectura vieja hasta hoy.
+    agregar(t, hasta, hasta - t <= HUECO_S ? r : null);
+    cursor = hasta;
+  });
+  if (!le.length) agregar(inicio, fin, null);
+  else if (cursor < fin) agregar(cursor, fin, null);
+
+  var sesiones = [], actual = null, anterior = null, ordenDudoso = 0, reinicios = 0;
+  le.forEach(function (r) {
+    var seqValido = Number.isSafeInteger(r.seq) && r.seq > 0, upValido = typeof r.uptime_s === "number" && r.uptime_s >= 0;
+    if (!seqValido || !upValido) { anterior = null; actual = null; return; }
+    if (!actual) { actual = { ids: [], desde: tiempoRegistro(r), hasta: tiempoRegistro(r) }; sesiones.push(actual); }
+    else if (anterior && r.seq < anterior.seq && r.uptime_s < anterior.uptime_s && (r.seq <= 10 || anterior.uptime_s - r.uptime_s > HUECO_S)) {
+      reinicios++;
+      actual = { ids: [], desde: tiempoRegistro(r), hasta: tiempoRegistro(r) }; sesiones.push(actual);
+    } else if (anterior && (r.seq < anterior.seq || r.uptime_s < anterior.uptime_s)) ordenDudoso++;
+    actual.ids.push(r.seq); actual.hasta = tiempoRegistro(r); anterior = r;
+  });
+  var faltantes = 0, repetidos = 0, presentes = 0;
+  sesiones.forEach(function (s) {
+    var ids = Array.from(new Set(s.ids)).sort(function (a, b) { return a - b; });
+    s.min = ids[0]; s.max = ids[ids.length - 1]; s.presentes = ids.length;
+    s.faltantes = s.max - s.min + 1 - ids.length; s.repetidos = s.ids.length - ids.length;
+    presentes += s.presentes; faltantes += s.faltantes; repetidos += s.repetidos;
+  });
+  var secuenciasCompletas = le.length > 0 && le.every(function (r) { return Number.isSafeInteger(r.seq) && r.seq > 0 && typeof r.uptime_s === "number"; });
+  var evaluableSeq = secuenciasCompletas && !recortado.lectura && !ordenDudoso;
+  var huecos = [];
+  for (var h = 1; h < le.length; h++) if (tiempoRegistro(le[h]) - tiempoRegistro(le[h - 1]) > HUECO_S) huecos.push([tiempoRegistro(le[h - 1]), tiempoRegistro(le[h])]);
+  var aperturas = events.puerta.filter(function (r) { return r.puerta === "abierta"; }).map(function (r) {
+    var cierre = events.puerta.find(function (x) { return x.puerta === "cerrada" && tiempoRegistro(x) > tiempoRegistro(r); });
+    return { registro: r, cierre: cierre || null };
+  });
+  var cortes = events.corte.map(function (r) {
+    var categoria = r.reconstruido === true ? "agrupado" : r.modo === "manual" ? "manual" : !modoAutomatico(r.modo) ||
+      ["abierta", "cerrada"].indexOf(r.puerta) < 0 || ["encendida", "apagada"].indexOf(r.alarma) < 0 ? "desconocido" :
+      (r.modo === "bloqueo" || r.bloqueo === true) && r.puerta === "cerrada" && r.alarma === "encendida" ? "completa" : "revisar";
+    return { registro: r, categoria: categoria };
+  });
+  var alarmas = [];
+  events.alarma.forEach(function (r) {
+    if (r.alarma === "encendida") alarmas.push({ inicio: r, fin: null });
+    else if (r.alarma === "apagada" && alarmas.length && !alarmas[alarmas.length - 1].fin) alarmas[alarmas.length - 1].fin = r;
+  });
+  return { rango: { desde: inicio, hasta: fin }, total: fin - inicio, eventos: events, disponible: disponible, recortado: recortado,
+    lecturas: le, tramos: tramos, sumas: sumas, tiempos: tiempos, coberturaCampos: coberturaCampos, observados: observados,
+    sinEvidencia: Math.max(0, fin - inicio - observados), cobertura: fin > inicio ? 100 * observados / (fin - inicio) : null,
+    aperturas: aperturas, abiertaEnLecturas: le.some(function (r) { return r.puerta === "abierta"; }), cortes: cortes, alarmas: alarmas,
+    calidad: { sesiones: sesiones, reinicios: reinicios, ordenDudoso: ordenDudoso, faltantes: faltantes, repetidos: repetidos,
+      presentes: presentes, evaluable: evaluableSeq, cobertura: evaluableSeq && presentes + faltantes ? 100 * presentes / (presentes + faltantes) : null, huecos: huecos } };
+}
+var ANALISIS_DATOS = null, ANALISIS_RESULTADO = null;
+function seguridad() {
+  if (S.datos !== ANALISIS_DATOS || !ANALISIS_RESULTADO) { ANALISIS_DATOS = S.datos; ANALISIS_RESULTADO = analizarSeguridad(S.datos); }
+  return ANALISIS_RESULTADO;
+}
+function cantidad(a, tipo, n) { return !a.disponible[tipo] ? "—" : (a.recortado[tipo] ? "≥ " : "") + n; }
+function tiempoObservado(a, segundos, campo) { return (campo ? a.coberturaCampos[campo] > 0 : a.observados > a.sumas.incompleto) ? duracion(segundos) : "—"; }
+function fuenteParcial(a, tipos) { return tipos.some(function (k) { return !a.disponible[k] || a.recortado[k]; }); }
+var ESTADOS_VIGILANCIA = [
+  { key: "vigilancia", nombre: "Vigilancia automática observada", color: "var(--s3)" },
+  { key: "abierta", nombre: "Puerta reportada abierta", color: "var(--rojo-tx)" },
+  { key: "laser", nombre: "Láser apagado", color: "var(--s4)" },
+  { key: "manual", nombre: "Modo manual", color: "var(--s1)" },
+  { key: "corte", nombre: "Haz interrumpido", color: "var(--s2)" },
+  { key: "incompleto", nombre: "Estado incompleto", color: "#737b8a" },
+  { key: "desconocido", nombre: "Sin evidencia temporal", color: "#b5bbc5" }
+];
+function nombreEstado(key) { return ESTADOS_VIGILANCIA.find(function (s) { return s.key === key; }).nombre; }
+function evidenciaTemporal(a) {
+  return card("Cómo leer los tiempos", "", [el("p", { class: "nota", text: "Se calculan entre lecturas separadas por un máximo de " + HUECO_S + " s. Los intervalos más largos y los extremos sin lecturas quedan sin evidencia. El estado reportado de la puerta no es una medición independiente de su apertura física." })]);
+}
+function estadoDiario(a) {
+  var dias = diasDelRango(), index = {}, values = dias.map(function () { return ESTADOS_VIGILANCIA.map(function () { return 0; }); });
+  dias.forEach(function (d, i) { index[d] = i; });
+  a.tramos.forEach(function (tramo) {
+    var t = tramo.desde;
+    while (t < tramo.hasta) {
+      var next = new Date(t * 1000); next.setHours(24, 0, 0, 0);
+      var end = Math.min(tramo.hasta, next.getTime() / 1000), i = index[diaClave(t)];
+      if (end <= t) break;
+      if (i != null) values[i][ESTADOS_VIGILANCIA.findIndex(function (s) { return s.key === tramo.categoria; })] += (end - t) / 3600;
+      t = end;
+    }
+  });
+  return { cats: dias.map(diaCorto), filas: values };
 }
 
-/* ---------- pantallas ---------- */
+/* ---------- pantallas orientadas a vigilancia ---------- */
 var P = {};
-
 P.actividad = function () {
-  var det = reg("deteccion"), dias = diasDelRango().length;
-  var modos = [{ nombre: "Manual", color: "var(--s1)" }, { nombre: "Automático", color: "var(--s2)" }, { nombre: "Bloqueo", color: "var(--s3)" }];
-  var modoIdx = function (r) { return r.modo === "automatico" ? 1 : r.modo === "bloqueo" ? 2 : 0; };
-  var ph = porHora(det, modos, modoIdx), totH = ph.map(function (f) { return f[0] + f[1] + f[2]; });
-  var pico = totH.indexOf(Math.max.apply(null, totH));
-  // Horas con detecciones en modo manual: ahí nadie cerraba la puerta automáticamente.
-  var manualH = ph.map(function (f, h) { return { h: h, n: f[0] }; }).filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3).sort(function (a, b) { return a.h - b.h; });
-  var pd = porDia(det, modos, modoIdx);
-  var out = [];
-  out.push(det.length
-    ? decision(manualH.length
-        ? "Conviene pasar a automático entre las " + manualH.map(function (x) { return pad(x.h) + ":00"; }).join(", ")
-        : "Todas las detecciones ocurrieron con el cierre automático activo",
-      "La hora con más movimiento es " + pad(pico) + ":00 – " + pad(pico) + ":59 (" + totH[pico] + " detecciones). " +
-      (manualH.length ? "En esas horas hubo detecciones en modo manual: nadie cerraba la puerta si la dejaban abierta." : "No hace falta cambiar el horario del modo."))
-    : decision("No hubo detecciones en el rango", "Elegí otro rango o revisá en Dispositivo si el objeto estaba en línea."));
+  var a = seguridad(), dias = estadoDiario(a), titulo, texto, tono;
+  if (a.aperturas.length || a.abiertaEnLecturas) {
+    titulo = "Se reportó la puerta abierta: requiere revisión";
+    texto = "Durante la vigilancia se esperan cero aperturas. Hay " + cantidad(a, "puerta", a.aperturas.length) + " eventos de apertura y " + tiempoObservado(a, a.tiempos.abierta, "abierta") + " de apertura observada entre lecturas."; tono = "rojo";
+  } else if (!a.observados) {
+    titulo = "No hay evidencia temporal suficiente para evaluar la protección";
+    texto = "Los ceros de eventos no demuestran que la pieza estuvo protegida. Revisa el rango y las lecturas disponibles."; tono = "amb";
+  } else if (a.tiempos.laser || a.tiempos.manual || a.eventos.corte.length) {
+    titulo = "Hay condiciones o eventos que requieren revisión";
+    texto = "Revisa el tiempo con el láser apagado, el modo manual y las interrupciones del haz. No son una confirmación de intrusión."; tono = "amb";
+  } else if (a.sinEvidencia > 1 || a.sumas.incompleto || fuenteParcial(a, ["lectura", "puerta", "corte"])) {
+    titulo = "La evidencia del rango está incompleta";
+    texto = "Las lecturas disponibles no muestran una apertura, pero falta cobertura para concluir sobre todo el periodo."; tono = "amb";
+  } else {
+    titulo = "Las lecturas disponibles cumplen las condiciones de vigilancia";
+    texto = "Puerta reportada cerrada, láser encendido y respuesta automática habilitada. Revisa también los eventos y la calidad del historial."; tono = "ok";
+  }
+  var out = [decision(titulo, texto, tono), el("div", { class: "criterio", text: "Condición esperada: puerta cerrada durante la vigilancia. Cada apertura reportada requiere explicación, incluso si la orden vino de Alexa." })];
   out.push(fila([
-    kpi("Detecciones", det.length, "", "en " + dias + (dias === 1 ? " día" : " días")),
-    kpi("Promedio por día", dias ? (det.length / dias).toFixed(1) : "—", "", "detecciones / día"),
-    kpi("Hora con más movimiento", det.length ? pad(pico) + ":00" : "—", "", det.length ? totH[pico] + " detecciones" : ""),
-    kpi("En modo manual", pct(det.filter(function (r) { return modoIdx(r) === 0; }).length, det.length), "", "sin cierre automático")
+    kpi("Aperturas a revisar", cantidad(a, "puerta", a.aperturas.length), "", "Esperado: 0 en el periodo", a.aperturas.length > 0 || a.abiertaEnLecturas),
+    kpi("Vigilancia automática observada", tiempoObservado(a, a.sumas.vigilancia), "", "puerta cerrada · láser activo · modo automático/bloqueo"),
+    kpi("Sin evidencia temporal", a.total ? duracion(a.sinEvidencia) : "—", "", a.cobertura != null ? a.cobertura.toFixed(1) + " % del rango cubierto por lecturas" : "sin intervalo evaluable", a.sinEvidencia > 1),
+    kpi("Interrupciones del haz", cantidad(a, "corte", a.eventos.corte.length), "", "eventos para revisar, no intrusiones confirmadas", a.eventos.corte.length > 0)
   ]));
+  out.push(card("Condiciones de vigilancia por día", "Horas con evidencia; los estados se muestran sin sumar periodos que coinciden", [
+    barras(dias.cats, ESTADOS_VIGILANCIA, dias.filas, { titulo: "Horas por condición de vigilancia", unidad: "h", fmt: function (v) { return v.toFixed(1) + " h"; } }),
+    tabla(["Día"].concat(ESTADOS_VIGILANCIA.map(function (s) { return { t: s.nombre + " (h)", n: 1 }; })), dias.cats.map(function (c, i) { return [c].concat(dias.filas[i].map(function (v) { return v.toFixed(2); })); }))
+  ], "localizar periodos con puerta abierta, vigilancia manual o ausencia de información."));
   out.push(fila([
-    card("Detecciones por hora del día", "Suma del rango, por modo en que ocurrió", [barras(HORAS, modos, ph, { etiqueta: etiquetaHora, vacio: "Sin detecciones." }),
-      tabla(["Hora", { t: "Manual", n: 1 }, { t: "Automático", n: 1 }, { t: "Bloqueo", n: 1 }], ph.map(function (f, h) { return [pad(h) + ":00"].concat(f); }).filter(function (f) { return f[1] + f[2] + f[3]; }))],
-      "horas en que conviene vigilar más o pasar a automático."),
-    card("Detecciones por día", "Por modo", [barras(pd.cats, modos, pd.filas, { vacio: "Sin detecciones." }),
-      tabla(["Día", { t: "Manual", n: 1 }, { t: "Automático", n: 1 }, { t: "Bloqueo", n: 1 }], pd.cats.map(function (c, i) { return [c].concat(pd.filas[i]); }))],
-      "si un día con más visitas necesita otro modo.")
+    card("Condiciones que necesitan atención", "Los tiempos siguientes pueden coincidir: no se suman", [tabla(["Condición", { t: "Tiempo observado", n: 1 }], [
+      ["Puerta reportada abierta", tiempoObservado(a, a.tiempos.abierta, "abierta")], ["Láser apagado", tiempoObservado(a, a.tiempos.laser, "laser")], ["Modo manual: respuesta automática desactivada", tiempoObservado(a, a.tiempos.manual, "manual")], ["Haz interrumpido", tiempoObservado(a, a.tiempos.corte, "corte")]
+    ], { abierta: true })]),
+    card("Movimiento detectado: contexto", "El PIR detecta movimiento; no identifica personas ni confirma una intrusión", [
+      barras(HORAS, [{ nombre: "Detecciones PIR", color: "var(--s1)" }], porHora(a.eventos.deteccion, [0]), { etiqueta: etiquetaHora, vacio: "Sin detecciones registradas en este rango." })
+    ], "contrastar el movimiento con aperturas, cortes y respuestas registradas.")
   ], "dos"));
+  out.push(evidenciaTemporal(a));
   return out;
 };
 
 P.puerta = function () {
-  var pu = reg("puerta"), al = reg("alarma"), hv = horarioVigilancia();
-  var acciones = ["Abrir", "Cerrar"];
-  var filas = acciones.map(function (a) {
-    var v = a === "Abrir" ? "abierta" : "cerrada";
-    return ORIGENES.map(function (o) { return pu.filter(function (r) { return r.puerta === v && (r.origen || "inicio") === o; }).length; });
-  });
-  var fuera = pu.filter(function (r) { return r.puerta === "abierta" && r.origen === "voz" && !hv.dentro(r.epoch); });
-  // Alarmas: cada "encendida" con su siguiente "apagada".
-  var alarmas = [];
-  al.forEach(function (r) {
-    if (r.alarma === "encendida") alarmas.push({ ini: r.epoch, origen: r.origen || "inicio", fin: null, apago: null });
-    else if (alarmas.length && alarmas[alarmas.length - 1].fin == null) { var a = alarmas[alarmas.length - 1]; a.fin = r.epoch; a.apago = r.origen || "inicio"; }
-  });
-  var durs = alarmas.filter(function (a) { return a.fin != null; }).map(function (a) { return a.fin - a.ini; }).sort(function (a, b) { return a - b; });
-  var cortas = alarmas.filter(function (a) { return a.fin != null && a.apago === "voz" && a.fin - a.ini < 120; });
-  // Una barra por origen, con el color de ese origen (el mismo en todas las pantallas).
-  var alOrigen = ORIGENES.map(function (o, i) { var n = alarmas.filter(function (a) { return a.origen === o; }).length; return ORIGENES.map(function (x, j) { return i === j ? n : 0; }); });
-  var out = [];
-  out.push(decision(
-    fuera.length ? fuera.length + (fuera.length === 1 ? " apertura por voz" : " aperturas por voz") + " fuera del horario " + pad(hv.ini) + ":00–" + pad(hv.fin) + ":00"
-                 : "Ninguna apertura por voz fuera del horario " + pad(hv.ini) + ":00–" + pad(hv.fin) + ":00",
-    (fuera.length ? "Revisá quién tiene la skill vinculada o pasá a bloqueo fuera de horario. " : "") +
-    (cortas.length ? cortas.length + " alarma(s) se apagaron por voz en menos de 2 min: posible falsa alarma, revisá el umbral o la ventana." : "Ninguna alarma se apagó por voz en menos de 2 min.")));
-  var ctrl = el("div", { class: "ley" }, [
-    el("label", null, ["Horario de vigilancia de ", (function () { var i = el("input", { type: "number", min: 0, max: 23, value: hv.ini, style: "width:56px" }); i.onchange = function () { guardar("horaIni", i.value); pintar(); }; return i; })()]),
-    el("label", null, [" a ", (function () { var i = el("input", { type: "number", min: 0, max: 24, value: hv.fin, style: "width:56px" }); i.onchange = function () { guardar("horaFin", i.value); pintar(); }; return i; })(), " h"])
-  ]);
+  var a = seguridad(), openings = a.aperturas, voz = openings.filter(function (x) { return x.registro.origen === "voz"; }).length;
+  var ultimo = openings.length ? openings[openings.length - 1].registro : null;
+  var title = openings.length ? openings.length + " aperturas reportadas para revisar" : a.abiertaEnLecturas ? "Hay lecturas con la puerta abierta" : "No hay aperturas registradas en el rango";
+  var out = [decision(title, "La condición esperada durante la vigilancia es puerta cerrada. El origen de una orden explica de dónde llegó; no demuestra que estuviera autorizada. Consulta la cobertura antes de interpretar un cero.", openings.length || a.abiertaEnLecturas ? "rojo" : "amb")];
   out.push(fila([
-    kpi("Aperturas", pu.filter(function (r) { return r.puerta === "abierta"; }).length, "", "cierres: " + pu.filter(function (r) { return r.puerta === "cerrada"; }).length),
-    kpi("Aperturas por voz fuera de horario", fuera.length, "", pad(hv.ini) + ":00–" + pad(hv.fin) + ":00 es el horario", fuera.length > 0),
-    kpi("Alarmas", alarmas.length, "", "duración mediana " + duracion(durs.length ? durs[Math.floor(durs.length / 2)] : null)),
-    kpi("Apagadas por voz en < 2 min", cortas.length, "", "posibles falsas alarmas", cortas.length > 0)
+    kpi("Aperturas reportadas", cantidad(a, "puerta", openings.length), "", "Esperado: 0; todas requieren revisión", openings.length > 0),
+    kpi("Tiempo abierto observado", tiempoObservado(a, a.tiempos.abierta, "abierta"), "", "calculado entre lecturas con cobertura", a.tiempos.abierta > 0),
+    kpi("Aperturas por voz", a.disponible.puerta ? voz : "—", "", "origen reportado: Alexa; revisar el contexto", voz > 0),
+    kpi("Última apertura del rango", ultimo ? fecha(tiempoRegistro(ultimo)) : "—", "", ultimo ? origenNombre(ultimo) : "sin evento de apertura disponible")
   ]));
+  var filas = ORIGENES.map(function (o) { return [openings.filter(function (x) { return (ORIGENES.indexOf(x.registro.origen) >= 0 ? x.registro.origen : "desconocido") === o; }).length]; });
   out.push(fila([
-    card("Aperturas y cierres por origen", "Quién movió la puerta", [barras(acciones, origenSerie(), filas, { alto: 170 }),
-      tabla(["Acción"].concat(ORIGENES.map(function (o) { return { t: NOMBRE_ORIGEN[o], n: 1 }; })), acciones.map(function (a, i) { return [a].concat(filas[i]); }), { abierta: true })],
-      "si la puerta se abre por voz fuera de horario."),
-    card("Alarmas por origen", "Quién la encendió", [barras(ORIGENES.map(function (o) { return NOMBRE_ORIGEN[o]; }), origenSerie(), alOrigen, { alto: 170, vacio: "Sin alarmas.", sinLeyenda: true, soloTotal: true, unidad: "alarmas" })],
-      "si el umbral o la ventana generan falsas alarmas.")
+    card("Aperturas a revisar por origen", "Cantidad de eventos de apertura; no es un objetivo de uso", [barras(ORIGENES.map(function (o) { return NOMBRE_ORIGEN[o]; }), [{ nombre: "Aperturas", color: "var(--rojo-tx)" }], filas, { vacio: "Sin eventos de apertura disponibles." })], "priorizar la revisión de cada apertura y de su orden de origen."),
+    card("Lecturas con la puerta abierta", "Tramos observados, limitados por la cobertura de lecturas", [tabla(["Desde", "Hasta", { t: "Duración", n: 1 }], a.tramos.filter(function (t) { return t.flags.abierta; }).map(function (t) { return [fecha(t.desde), fecha(t.hasta), duracion(t.hasta - t.desde)]; }), { abierta: true })])
   ], "dos"));
-  out.push(card("Movimientos de la puerta", "Marcadas: aperturas por voz fuera de horario", [ctrl,
-    tabla(["Fecha", "Puerta", "Antes", "Origen"], pu.slice().reverse().map(function (r) { return [fecha(r.epoch), r.puerta, r.anterior, NOMBRE_ORIGEN[r.origen] || r.origen]; }),
-      { marcar: function (f) { return f[1] === "abierta" && f[3] === NOMBRE_ORIGEN.voz && fuera.some(function (r) { return fecha(r.epoch) === f[0]; }); } })]));
-  out.push(card("Alarmas y su duración", "Marcadas: apagadas por voz en menos de 2 min", [
-    tabla(["Encendida", "Por", { t: "Duración", n: 1 }, "Apagada por"], alarmas.slice().reverse().map(function (a) {
-      return [fecha(a.ini), NOMBRE_ORIGEN[a.origen] || a.origen, a.fin != null ? duracion(a.fin - a.ini) : "sigue encendida", a.apago ? NOMBRE_ORIGEN[a.apago] || a.apago : null];
-    }), { abierta: true, marcar: function (f) { return cortas.some(function (a) { return fecha(a.ini) === f[0]; }); } })]));
+  out.push(card("Registro de aperturas que requieren explicación", "Un cierre posterior no confirma por sí solo la respuesta física de la cerradura", [
+    tabla(["Apertura reportada", "Origen de la orden", "Estado anterior", "Siguiente cierre registrado", "Tiempo entre registros"], openings.slice().reverse().map(function (x) {
+      return [fecha(tiempoRegistro(x.registro)), origenNombre(x.registro), x.registro.anterior || "no registrado", x.cierre ? fecha(tiempoRegistro(x.cierre)) : "sin cierre en el rango", x.cierre ? duracion(tiempoRegistro(x.cierre) - tiempoRegistro(x.registro)) : "—"];
+    }), { abierta: true, marcar: function () { return true; } })
+  ], "revisar cuándo se reportó una apertura y si existe un cierre posterior en el historial."));
+  out.push(evidenciaTemporal(a));
   return out;
 };
 
+var NOMBRE_RESPUESTA = { completa: "Bloqueo, cierre y alarma reportados", revisar: "Respuesta no completa en el registro", manual: "Modo manual: solo registro", agrupado: "Cortes agrupados: revisar el reporte", desconocido: "Información insuficiente" };
 P.bloqueos = function () {
-  var mo = reg("modo"), co = reg("corte"), ul = S.datos.ultima_lectura || {};
-  // Cada entrada a bloqueo, con quién la causó y quién la levantó.
-  var bloqueos = [];
-  mo.forEach(function (r) {
-    if (r.modo === "bloqueo") bloqueos.push({ ini: r.epoch, origen: r.origen || "inicio", fin: null, salio: null, a: null });
-    else if (bloqueos.length && bloqueos[bloqueos.length - 1].fin == null) { var b = bloqueos[bloqueos.length - 1]; b.fin = r.epoch; b.salio = r.origen; b.a = r.modo; }
-  });
-  var cortesConBloqueo = co.filter(function (r) { return r.bloqueo; });
-  var nube = bloqueos.filter(function (b) { return b.origen === "nube"; });
-  var edge = bloqueos.filter(function (b) { return b.origen === "edge"; });
-  // Bloqueo de la Nube levantado por voz en menos de 5 min: el umbral probablemente es muy bajo.
-  var nubeRapidos = nube.filter(function (b) { return b.fin != null && b.salio === "voz" && b.fin - b.ini < 300; });
-  var series = [{ nombre: "Nube (exceso de detecciones)", color: "var(--s3)" }, { nombre: "Barrera (corte en el Edge)", color: "var(--s2)" }, { nombre: "Voz", color: "var(--s1)" }];
-  var serieDe = function (b) { return b.origen === "nube" ? 0 : b.origen === "edge" ? 1 : b.origen === "voz" ? 2 : -1; };
-  var pd = porDia(bloqueos.map(function (b) { return { epoch: b.ini, origen: b.origen }; }), series, serieDe);
-  var t1, t2;
-  if (!nube.length) { t1 = "La regla de la Nube no bloqueó en el rango"; t2 = edge.length ? "Los bloqueos vinieron de la barrera. Si hubo movimiento sospechoso sin bloqueo, bajá max_detecciones o alargá ventana_min." : "Sin bloqueos que analizar."; }
-  else if (nubeRapidos.length * 2 >= nube.length) { t1 = "El umbral de la Nube parece demasiado sensible"; t2 = nubeRapidos.length + " de " + nube.length + " bloqueos de la Nube se levantaron por voz en menos de 5 min. Subí max_detecciones (hoy " + (ul.max_detecciones || "?") + ") o acortá ventana_min (hoy " + (ul.ventana_min || "?") + " min)."; }
-  else { t1 = "El umbral de la Nube está bien elegido"; t2 = "La mayoría de los bloqueos de la Nube no se revirtieron enseguida. Parámetros actuales: " + (ul.max_detecciones || "?") + " detecciones en " + (ul.ventana_min || "?") + " min."; }
-  var out = [decision(t1, t2)];
+  var a = seguridad(), full = a.cortes.filter(function (x) { return x.categoria === "completa"; }).length;
+  var revisar = a.cortes.filter(function (x) { return x.categoria === "revisar"; }).length;
+  var manual = a.cortes.filter(function (x) { return x.categoria === "manual"; }).length;
+  var inciertos = a.cortes.length - full - revisar - manual;
+  var blocks = a.eventos.modo.filter(function (r) { return r.modo === "bloqueo"; });
+  var out = [decision(revisar ? "Hay respuestas registradas que requieren revisión" : full ? "Hay respuestas automáticas respaldadas por registros" : "No hay cortes evaluables con respuesta automática completa",
+    (full + revisar ? full + " de " + (full + revisar) + " cortes evaluables muestran bloqueo, puerta cerrada y alarma encendida. " : "No hay cortes individuales evaluables con respuesta automática. ") + manual + " ocurrieron en modo manual y " + inciertos + " no permiten una evaluación individual. Los registros no miden el tiempo físico de reacción.", revisar ? "rojo" : full ? "ok" : "amb")];
   out.push(fila([
-    kpi("Bloqueos de la Nube", nube.length, "", "regla vigilante-logica"),
-    kpi("Bloqueos por la barrera", edge.length, "", cortesConBloqueo.length + " cortes terminaron en bloqueo"),
-    kpi("Nube levantados en < 5 min", nubeRapidos.length, "", "por voz: posible falso positivo", nubeRapidos.length > 0),
-    kpi("Umbral actual", ul.max_detecciones != null ? ul.max_detecciones : "—", ul.ventana_min != null ? "en " + ul.ventana_min + " min" : "", "max_detecciones / ventana_min")
+    kpi("Respuesta completa reportada", full + revisar ? full + " / " + (full + revisar) : "—", "", "solo cortes evaluables con respuesta automática"),
+    kpi("Respuestas a revisar", cantidad(a, "corte", revisar), "", "falta bloqueo, cierre o alarma en ese registro", revisar > 0),
+    kpi("Cortes en modo manual", cantidad(a, "corte", manual), "", "se registran; no se exige respuesta automática", manual > 0),
+    kpi("Sin evaluación individual", cantidad(a, "corte", inciertos), "", "datos incompletos o cortes reconstruidos", inciertos > 0)
   ]));
-  out.push(card("Bloqueos por día y por causa", "Nube = exceso de detecciones (RF13) · Barrera = corte del láser (RF21)", [barras(pd.cats, series, pd.filas, { vacio: "Sin bloqueos." })],
-    "si max_detecciones y ventana_min están bien elegidos frente a lo que ya detecta la barrera."));
-  out.push(card("Detalle de bloqueos", "Marcados: de la Nube y levantados por voz en menos de 5 min", [
-    tabla(["Inicio", "Causa", { t: "Duración", n: 1 }, "Levantado por", "Pasó a"], bloqueos.slice().reverse().map(function (b) {
-      return [fecha(b.ini), NOMBRE_ORIGEN[b.origen] || b.origen, b.fin != null ? duracion(b.fin - b.ini) : "sigue", b.salio ? NOMBRE_ORIGEN[b.salio] || b.salio : null, b.a];
-    }), { abierta: true, marcar: function (f) { return nubeRapidos.some(function (b) { return fecha(b.ini) === f[0]; }); } })]));
+  var origins = ORIGENES.map(function (o) { return [blocks.filter(function (r) { return (ORIGENES.indexOf(r.origen) >= 0 ? r.origen : "desconocido") === o; }).length]; });
+  out.push(fila([
+    card("Bloqueos reportados por origen", "Separados de la evaluación de respuesta por corte", [barras(ORIGENES.map(function (o) { return NOMBRE_ORIGEN[o]; }), [{ nombre: "Bloqueos", color: "var(--s3)" }], origins, { vacio: "Sin entradas a bloqueo registradas." })], "identificar qué capa inició el bloqueo; no inferir que un umbral es correcto solo por cuántas veces actuó."),
+    card("Alarmas registradas", "Encendido y siguiente apagado: no se clasifican como falsas por su duración", [tabla(["Encendido", "Origen", "Apagado registrado", "Tiempo entre registros", "Apagado por"], a.alarmas.slice().reverse().map(function (x) {
+      return [fecha(tiempoRegistro(x.inicio)), origenNombre(x.inicio), x.fin ? fecha(tiempoRegistro(x.fin)) : "sin apagado en el rango", x.fin ? duracion(tiempoRegistro(x.fin) - tiempoRegistro(x.inicio)) : "—", x.fin ? origenNombre(x.fin) : "—"];
+    }), { abierta: true })])
+  ], "dos"));
+  out.push(card("Evidencia de respuesta por interrupción del haz", "La evaluación usa el estado guardado con cada corte. Los cortes reconstruidos no tienen tiempos individuales de actuación", [
+    tabla(["Fecha", "Corte", "Modo", "Puerta", "Alarma", "Evaluación del registro"], a.cortes.slice().reverse().map(function (x) {
+      var r = x.registro; return [fecha(tiempoRegistro(r)), r.cortes, r.modo || "no registrado", r.puerta || "no registrada", r.alarma || "no registrada", NOMBRE_RESPUESTA[x.categoria]];
+    }), { abierta: true, marcar: function (r) { return r[5] === NOMBRE_RESPUESTA.revisar; } })
+  ], "investigar respuestas incompletas y contrastarlas con la evidencia física de las pruebas."));
   return out;
 };
-
-/** Segundos con el láser apagado dentro del rango, a partir de los registros laser#. */
-function laserApagado() {
-  var la = reg("laser"), r = rango(), ul = S.datos.ultima_lectura;
-  var estado = la.length ? la[0].anterior : (reg("lectura")[0] || {}).laser || (ul && ul.laser);
-  if (!estado) return null;
-  var t = r.desde, off = 0, tramos = [];
-  la.forEach(function (x) {
-    if (x.epoch < r.desde || x.epoch > r.hasta) return;
-    if (estado === "apagado") { off += x.epoch - t; tramos.push([t, x.epoch, x.origen]); }
-    estado = x.laser; t = x.epoch;
-  });
-  if (estado === "apagado") { off += r.hasta - t; tramos.push([t, null, null]); }
-  return { segundos: off, total: r.hasta - r.desde, tramos: tramos };
-}
 
 P.barrera = function () {
-  var co = reg("corte"), la = reg("laser"), dias = diasDelRango().length;
-  var series = [{ nombre: "Terminó en bloqueo", color: "var(--s2)" }, { nombre: "Sin bloqueo", color: "var(--s1)" }];
-  var serieDe = function (r) { return r.bloqueo ? 0 : 1; };
-  var ph = porHora(co, series, serieDe), pd = porDia(co, series, serieDe);
-  var totH = ph.map(function (f) { return f[0] + f[1]; }), pico = totH.indexOf(Math.max.apply(null, totH));
-  var conBloqueo = co.filter(function (r) { return r.bloqueo; }).length;
+  var a = seguridad(), co = a.eventos.corte;
   var manual = co.filter(function (r) { return r.modo === "manual"; }).length;
-  var off = laserApagado();
-  var offPct = off && off.total ? off.segundos / off.total : 0;
-  var out = [];
-  out.push(decision(
-    co.length ? "La pieza está más expuesta entre " + pad(pico) + ":00 y " + pad(pico) + ":59" : "No hubo cortes de la barrera en el rango",
-    (co.length ? totH[pico] + " de " + co.length + " cortes ocurrieron en esa hora; " + pct(conBloqueo, co.length) + " terminaron en bloqueo. " : "") +
-    (off ? "El láser estuvo apagado " + duracion(off.segundos) + " (" + Math.round(offPct * 100) + " % del rango)" + (offPct > 0.2 ? ": la barrera queda desarmada demasiado tiempo." : ".") : "Sin datos del láser.") +
-    (manual ? " " + manual + " corte(s) en modo manual solo se registraron." : "")));
+  var grouped = co.filter(function (r) { return r.reconstruido === true; }).length;
+  var series = [{ nombre: "Interrupciones registradas", color: "var(--s2)" }];
+  var pd = porDia(co, series);
+  var out = [decision(a.tiempos.laser ? "Se observaron periodos con la barrera desactivada" : co.length ? "Hay interrupciones del haz para revisar" : "No hay interrupciones registradas en el rango",
+    "El láser apagado desactiva la detección de la barrera. Los cortes señalan una interrupción del haz; su cantidad no confirma intrusiones ni permite afirmar a qué hora la pieza estuvo más expuesta. Revisa los periodos sin evidencia.", a.tiempos.laser || co.length || a.sinEvidencia || fuenteParcial(a, ["lectura", "corte"]) ? "amb" : "ok")];
   out.push(fila([
-    kpi("Cortes", co.length, "", dias ? (co.length / dias).toFixed(1) + " por día" : ""),
-    kpi("Terminaron en bloqueo", pct(conBloqueo, co.length), "", conBloqueo + " de " + co.length),
-    kpi("Láser apagado", off ? duracion(off.segundos) : "—", "", off ? Math.round(offPct * 100) + " % del rango" : "sin registros laser#", offPct > 0.2),
-    kpi("Cortes en modo manual", manual, "", "se registran pero no bloquean")
+    kpi("Interrupciones del haz", cantidad(a, "corte", co.length), "", "eventos registrados, no robos confirmados", co.length > 0),
+    kpi("Láser apagado observado", tiempoObservado(a, a.tiempos.laser, "laser"), "", "tiempo con lectura de estado apagado", a.tiempos.laser > 0),
+    kpi("Cortes en modo manual", a.disponible.corte ? manual : "—", "", "sin respuesta automática exigida"),
+    kpi("Cortes reconstruidos", a.disponible.corte ? grouped : "—", "", "comparten la hora del reporte; no la del cruce individual", grouped > 0)
   ]));
   out.push(fila([
-    card("Cortes por hora del día", "Suma del rango", [barras(HORAS, series, ph, { etiqueta: etiquetaHora, vacio: "Sin cortes." })], "cuándo la pieza está más expuesta."),
-    card("Cortes por día", "Y cuántos terminaron en bloqueo", [barras(pd.cats, series, pd.filas, { vacio: "Sin cortes." }),
-      tabla(["Día", { t: "Con bloqueo", n: 1 }, { t: "Sin bloqueo", n: 1 }], pd.cats.map(function (c, i) { return [c].concat(pd.filas[i]); }))],
-      "si el % que termina en bloqueo es el esperado para el modo elegido.")
+    card("Interrupciones por hora", "Hora del registro; agrupaciones pendientes de revisión no describen la hora exacta de cada cruce", [barras(HORAS, series, porHora(co, series), { etiqueta: etiquetaHora, vacio: "Sin interrupciones registradas." })], "localizar eventos en el historial y contrastarlos con lo ocurrido en la vitrina."),
+    card("Interrupciones por día", "Cantidad registrada en el rango", [barras(pd.cats, series, pd.filas, { vacio: "Sin interrupciones registradas." }), tabla(["Día", { t: "Interrupciones", n: 1 }], pd.cats.map(function (d, i) { return [d, pd.filas[i][0]]; }))])
   ], "dos"));
   out.push(fila([
-    card("Cortes", "Del más reciente al más viejo", [tabla(["Fecha", { t: "N.º", n: 1 }, "Modo", "Bloqueo", "Puerta", "Alarma"],
-      co.slice().reverse().map(function (r) { return [fecha(r.epoch), r.cortes, r.modo, r.bloqueo ? "sí" : "no", r.puerta, r.alarma]; }), { abierta: true })]),
-    card("Láser apagado", "Tramos dentro del rango", [tabla(["Desde", "Hasta", { t: "Duración", n: 1 }, "Encendido por"],
-      (off ? off.tramos : []).slice().reverse().map(function (t) { return [fecha(t[0]), t[1] ? fecha(t[1]) : "sigue apagado", duracion((t[1] || rango().hasta) - t[0]), t[2] ? NOMBRE_ORIGEN[t[2]] || t[2] : null]; }), { abierta: true })],
-      "si la barrera queda desarmada demasiado tiempo.")
+    card("Periodos con el láser apagado", "Derivados de lecturas con cobertura, no de extrapolar el último estado a todo el rango", [tabla(["Desde", "Hasta", "Tiempo observado"], a.tramos.filter(function (t) { return t.flags.laser; }).map(function (t) { return [fecha(t.desde), fecha(t.hasta), duracion(t.hasta - t.desde)]; }), { abierta: true })]),
+    card("Detalle de interrupciones", "Modo y respuesta registrados con el corte", [tabla(["Fecha", "Corte", "Modo", "Bloqueo nuevo", "Reconstruido"], co.slice().reverse().map(function (r) { return [fecha(tiempoRegistro(r)), r.cortes, r.modo || "no registrado", r.bloqueo == null ? "no registrado" : r.bloqueo ? "sí" : "no", r.reconstruido === true ? "sí" : "no"]; }), { abierta: true })])
   ], "dos"));
-  if (la.length) out.push(card("Encendidos y apagados del láser", "", [tabla(["Fecha", "Láser", "Origen"], la.slice().reverse().map(function (r) { return [fecha(r.epoch), r.laser, NOMBRE_ORIGEN[r.origen] || r.origen]; }))]));
+  out.push(evidenciaTemporal(a));
   return out;
 };
 
 P.dispositivo = function () {
-  var le = reg("lectura"), ul = S.datos.ultima_lectura, ahora = Date.now() / 1000;
-  var reinicios = 0, huecos = [];
-  for (var i = 1; i < le.length; i++) {
-    if (le[i].uptime_s != null && le[i - 1].uptime_s != null && le[i].uptime_s < le[i - 1].uptime_s) reinicios++;
-    if (le[i].epoch - le[i - 1].epoch > HUECO_S) huecos.push([le[i - 1].epoch, le[i].epoch]);
-  }
-  var rssi = le.filter(function (r) { return r.rssi != null; });
-  var rssiMed = rssi.length ? rssi.map(function (r) { return r.rssi; }).sort(function (a, b) { return a - b; })[Math.floor(rssi.length / 2)] : null;
-  var hace = ul ? ahora - ul.epoch : null, enLinea = hace != null && hace <= FUERA_DE_LINEA_S;
-  var out = [];
-  var t1 = !ul ? "No hay lecturas de este Thing" : enLinea ? "El objeto está en línea" : "El objeto está fuera de línea";
-  var t2 = (ul ? "Última lectura hace " + duracion(hace) + ". " : "") +
-    (reinicios ? reinicios + " reinicio(s) en el rango: revisá la alimentación. " : "Sin reinicios en el rango. ") +
-    (huecos.length ? huecos.length + " hueco(s) sin lecturas de más de " + HUECO_S + " s: revisá la red." : "") +
-    (rssiMed != null && rssiMed < -75 ? " Señal débil (mediana " + rssiMed + " dBm): acercá el router." : "");
-  out.push(decision(t1, t2));
+  var a = seguridad(), q = a.calidad, ul = S.datos.ultima_lectura;
+  var age = ul ? Date.now() / 1000 - tiempoRegistro(ul) : null;
+  var online = age != null && age >= -5 && age <= FUERA_DE_LINEA_S;
+  var rssi = a.lecturas.filter(function (r) { return typeof r.rssi === "number"; });
+  var sorted = rssi.map(function (r) { return r.rssi; }).sort(function (x, y) { return x - y; });
+  var median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : null;
+  var title = !a.lecturas.length ? "Sin lecturas en el rango: no se puede evaluar la continuidad" : !q.evaluable || q.faltantes || q.repetidos || q.ordenDudoso || a.sinEvidencia > 1 || a.recortado.lectura ? "El historial tiene límites que requieren revisión" : "Hay lecturas continuas en el rango observado";
+  var out = [decision(title, "La conexión actual y la calidad histórica son medidas distintas. Los huecos de seq se cuentan entre los identificadores visibles de cada posible arranque; el cruce UART → AWS del informe es la referencia para RNF6.", !q.evaluable || q.faltantes || q.ordenDudoso || a.sinEvidencia > 1 || !a.lecturas.length ? "amb" : "ok")];
   out.push(fila([
-    kpi("Última lectura", ul ? duracion(hace) : "—", ul ? "atrás" : "", ul ? fecha(ul.epoch) : "", !enLinea),
-    kpi("Reinicios", reinicios, "", "uptime_s que vuelve a empezar", reinicios > 0),
-    kpi("Huecos sin lecturas", huecos.length, "", "más de " + HUECO_S + " s entre lecturas", huecos.length > 0),
-    kpi("RSSI mediano", rssiMed != null ? rssiMed : "—", rssiMed != null ? "dBm" : "", rssi.length + " lecturas", rssiMed != null && rssiMed < -75)
+    kpi("Última lectura recibida", ul ? duracion(Math.max(0, age)) : "—", ul ? "atrás" : "", ul ? fecha(tiempoRegistro(ul)) + (online ? " · reciente" : " · estado actual sin confirmar") : "sin lecturas", !online),
+    kpi("Cobertura temporal", a.cobertura != null ? a.cobertura.toFixed(1) + " %" : "—", "", duracion(a.sinEvidencia) + " del rango sin evidencia", a.sinEvidencia > 1),
+    kpi("Identificadores ausentes", q.evaluable ? q.faltantes : "—", "", q.evaluable ? "entre el primer y último seq de cada arranque observado" : "lecturas recortadas, sin seq o con orden dudoso", q.faltantes > 0),
+    kpi("Posibles reinicios", a.lecturas.length > 1 ? q.reinicios : "—", "", "descenso de uptime y reinicio aparente de la secuencia", q.reinicios > 0)
   ]));
   out.push(fila([
-    card("Señal Wi-Fi (RSSI)", "dBm por lectura; la línea se corta en los huecos", [linea(rssi.map(function (r) { return { t: r.epoch, v: r.rssi }; }), { nombre: "dBm", fmt: function (v) { return Math.round(v); } })],
-      "si hay que revisar la red."),
-    card("Tiempo encendido (uptime)", "Horas desde el último arranque; cada caída es un reinicio", [linea(le.filter(function (r) { return r.uptime_s != null; }).map(function (r) { return { t: r.epoch, v: r.uptime_s / 3600 }; }), { nombre: "h", color: "var(--s2)", min: 0, fmt: function (v) { return v.toFixed(1); } })],
-      "si hay que revisar la alimentación.")
+    kpi("Secuencias presentes", q.cobertura != null ? q.cobertura.toFixed(2) + " %" : "—", "", "solo entre extremos observados; no certifica la integridad completa", q.cobertura != null && q.cobertura < 99),
+    kpi("Seq repetidos", q.evaluable ? q.repetidos : "—", "", "contados dentro de cada posible arranque", q.repetidos > 0),
+    kpi("Huecos entre lecturas", a.disponible.lectura ? q.huecos.length : "—", "", "más de " + HUECO_S + " s; los extremos sin datos cuentan en cobertura", q.huecos.length > 0),
+    kpi("RSSI mediano", median == null ? "—" : median, median == null ? "" : "dBm", "señal reportada en las lecturas disponibles")
+  ]));
+  out.push(fila([
+    card("Señal reportada", "RSSI por lectura; las líneas no unen huecos largos", [linea(rssi.map(function (r) { return { t: tiempoRegistro(r), v: r.rssi }; }), { nombre: "dBm", fmt: function (v) { return Math.round(v); } })]),
+    card("Continuidad del tiempo encendido", "Horas de uptime; una caída requiere revisar arranque y orden de llegada", [linea(a.lecturas.filter(function (r) { return typeof r.uptime_s === "number"; }).map(function (r) { return { t: tiempoRegistro(r), v: r.uptime_s / 3600 }; }), { nombre: "h", color: "var(--s2)", min: 0, fmt: function (v) { return v.toFixed(1); } })])
   ], "dos"));
-  out.push(card("Huecos sin lecturas", "", [tabla(["Desde", "Hasta", { t: "Duración", n: 1 }], huecos.slice().reverse().map(function (h) { return [fecha(h[0]), fecha(h[1]), duracion(h[1] - h[0])]; }), { abierta: true })]));
+  out.push(card("Secuencias por posible arranque", "No se suman como pérdidas los reinicios del contador entre sesiones", [tabla(["Desde", "Hasta", "Seq inicial", "Seq final", "Presentes únicos", "Ausentes", "Repetidos"], q.sesiones.map(function (s) { return [fecha(s.desde), fecha(s.hasta), s.min, s.max, s.presentes, s.faltantes, s.repetidos]; }), { abierta: true })]));
+  out.push(card("Intervalos sin evidencia temporal", "Incluye el inicio y final del rango; ausencia de lecturas no significa ausencia de incidentes", [tabla(["Desde", "Hasta", "Duración"], a.tramos.filter(function (t) { return t.categoria === "desconocido"; }).map(function (t) { return [fecha(t.desde), fecha(t.hasta), duracion(t.hasta - t.desde)]; }), { abierta: true })]));
+  if (q.ordenDudoso) out.push(el("div", { class: "aviso amb", text: "Se detectaron " + q.ordenDudoso + " descensos de seq/uptime que pueden corresponder a datos fuera de orden. La cobertura de secuencias no se evalúa automáticamente." }));
   return out;
 };
 
@@ -664,7 +769,7 @@ function pintarEstado() {
   e.textContent = ""; d.textContent = "";
   if (!S.datos) { e.hidden = true; d.appendChild(el("b", { text: "Sin datos" })); d.appendChild(document.createTextNode("Elegí un Thing y un rango.")); return; }
   d.appendChild(el("b", { text: S.datos.thing }));
-  var hace = ul ? Date.now() / 1000 - ul.epoch : null, enLinea = hace != null && hace <= FUERA_DE_LINEA_S;
+  var hace = ul ? Date.now() / 1000 - tiempoRegistro(ul) : null, enLinea = hace != null && hace >= -5 && hace <= FUERA_DE_LINEA_S;
   var st = el("div", { class: "st" }); var pt = el("i", { class: "punto" }); pt.style.background = enLinea ? "#7fd69c" : "#f08a8a";
   st.appendChild(pt); st.appendChild(document.createTextNode(enLinea ? "En línea" : ul ? "Fuera de línea" : "Sin lecturas"));
   d.appendChild(st);
@@ -678,6 +783,7 @@ function pintarEstado() {
    ["RSSI", ul.rssi != null ? ul.rssi + " dBm" : "—", "var(--axis)"]].forEach(function (x) {
     e.appendChild(el("div", { class: "est" }, [el("div", { class: "l", text: x[0] }), pill(x[1], x[2])]));
   });
+  e.appendChild(el("div", { class: "estado-nota", text: "Último estado recibido: " + fecha(tiempoRegistro(ul)) + (enLinea ? ". Valores reportados por el dispositivo." : ". La lectura es antigua o su fecha no es válida: el estado físico actual no está confirmado.") }));
 }
 
 function pintarAvisos() {
@@ -711,19 +817,22 @@ function pintarCarga() {
 
 /* ---------- carga de datos ---------- */
 function valorFecha(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function valorFechaHora(d) { return valorFecha(d) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); }
+function fechaLocalEntrada(value, finDelDia) { return value.indexOf("T") >= 0 ? value.slice(0, 19) : value + (finDelDia ? "T23:59:59" : "T00:00:00"); }
 function aUTC(fechaLocal, finDelDia) {
-  var p = fechaLocal.split("-").map(Number);
-  var d = finDelDia ? new Date(p[0], p[1] - 1, p[2], 23, 59, 59) : new Date(p[0], p[1] - 1, p[2], 0, 0, 0);
+  var d = new Date(fechaLocalEntrada(fechaLocal, finDelDia));
+  if (!isFinite(d.getTime())) throw new Error("fecha u hora inválida");
   return d.toISOString().slice(0, 19);
 }
 function programar() {
   clearTimeout(S.timer); S.timer = null;
-  // Solo se refresca si el rango incluye hoy (si no, los datos no cambian).
-  if (S.fuente === "api" && $("hasta").value >= valorFecha(new Date())) S.timer = setTimeout(function () { consultar(true); }, REFRESCO_MS);
+  // Refrescar solo un rango cuyo extremo final aún no haya pasado (p. ej., Hoy).
+  if (S.fuente === "api" && new Date($("hasta").value).getTime() >= Date.now()) S.timer = setTimeout(function () { consultar(true); }, REFRESCO_MS);
 }
 function consultar(automatico) {
   var api = $("api").value.trim(), thing = $("thing").value.trim();
-  if (!api) { S.error = "Falta la Function URL de vigilante-reportes (o usá Abrir JSON)."; pintar(); return; }
+  if (!api) { document.querySelector(".conexion").open = true; S.error = "Configura la URL en Conexión de datos o usa Abrir JSON."; pintar(); return; }
+  if (new Date($("desde").value) > new Date($("hasta").value)) { S.error = "Desde debe ser anterior o igual a Hasta."; pintar(); return; }
   guardar("api", api); guardar("thing", thing);
   var url = new URL(api);
   url.searchParams.set("thing", thing);
@@ -743,14 +852,15 @@ function usarArchivo(j) {
   clearTimeout(S.timer); S.timer = null;
   S.datos = j; S.fuente = "archivo"; S.error = null; S.latencia = null; S.ultimaCarga = Date.now();
   $("thing").value = j.thing;
-  $("desde").value = valorFecha(new Date(epochISO(j.desde) * 1000));
-  $("hasta").value = valorFecha(new Date(epochISO(j.hasta) * 1000));
+  $("desde").value = valorFechaHora(new Date(Date.parse(j.desde)));
+  $("hasta").value = valorFechaHora(new Date(Date.parse(j.hasta)));
 }
 $("filtros").addEventListener("submit", function (e) { e.preventDefault(); consultar(false); });
 Array.prototype.forEach.call(document.querySelectorAll("[data-dias]"), function (b) {
   b.addEventListener("click", function () {
     var n = parseInt(b.dataset.dias, 10), h = new Date(), d = new Date(); d.setDate(h.getDate() - (n - 1));
-    $("desde").value = valorFecha(d); $("hasta").value = valorFecha(h);
+    d.setHours(0, 0, 0, 0); h.setHours(23, 59, 59, 0);
+    $("desde").value = valorFechaHora(d); $("hasta").value = valorFechaHora(h);
     Array.prototype.forEach.call(document.querySelectorAll("[data-dias]"), function (o) { o.classList.toggle("sel", o === b); });
     if ($("api").value.trim() && $("thing").checkValidity()) consultar(false);
   });
@@ -774,11 +884,11 @@ $("nav").addEventListener("click", function (e) {
 function datosDeEjemplo() {
   var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   var fin = Math.floor(Date.now() / 1000), ini = fin - 7 * 86400, R = { lectura: [], deteccion: [], puerta: [], modo: [], alarma: [], laser: [], corte: [] };
-  var up = 0, modo = "manual", laser = "encendido", cortes = 0, det = 0;
+  var up = 0, seq = 0, modo = "manual", laser = "encendido", cortes = 0, det = 0;
   for (var t = ini; t <= fin; t += 60) {
     var h = new Date(t * 1000).getHours(), visita = h >= 9 && h < 19;
-    up = rnd() < 0.0004 ? 0 : up + 60;
-    if (rnd() > 0.002) R.lectura.push({ tipo: "lectura", epoch: t, rssi: Math.round(-58 - 8 * rnd() - (h > 20 ? 6 : 0)), uptime_s: up, modo: modo, laser: laser, puerta: "cerrada", barrera: laser === "encendido" ? "libre" : "inactiva", max_detecciones: 3, ventana_min: 10 });
+    up = rnd() < 0.0004 ? 0 : up + 60; if (up === 0) seq = 0; seq++;
+    if (rnd() > 0.002) R.lectura.push({ tipo: "lectura", epoch: t, seq: seq, sensor_listo: true, alarma: "apagada", rssi: Math.round(-58 - 8 * rnd() - (h > 20 ? 6 : 0)), uptime_s: up, modo: modo, laser: laser, puerta: "cerrada", barrera: laser === "encendido" ? "libre" : "inactiva", max_detecciones: 3, ventana_min: 10 });
     if (rnd() < (visita ? 0.06 : 0.008)) { det++; R.deteccion.push({ tipo: "deteccion", epoch: t, detecciones: det, modo: modo, puerta: "cerrada" }); }
     if (h === 9 && new Date(t * 1000).getMinutes() === 0) { R.modo.push({ tipo: "modo", epoch: t, modo: "automatico", anterior: modo, origen: "voz" }); modo = "automatico"; }
     if (h === 20 && new Date(t * 1000).getMinutes() === 0) { R.modo.push({ tipo: "modo", epoch: t, modo: "manual", anterior: modo, origen: "voz" }); modo = "manual"; }
@@ -794,7 +904,13 @@ function datosDeEjemplo() {
     if (h === 13 && new Date(t * 1000).getMinutes() === 0 && rnd() < 0.6) { R.laser.push({ tipo: "laser", epoch: t, laser: "apagado", anterior: "encendido", origen: "voz" }); laser = "apagado"; }
     if (h === 14 && laser === "apagado" && new Date(t * 1000).getMinutes() === 30) { R.laser.push({ tipo: "laser", epoch: t, laser: "encendido", anterior: "apagado", origen: "voz" }); laser = "encendido"; }
   }
-  Object.keys(R).forEach(function (k) { R[k].sort(function (a, b) { return a.epoch - b.epoch; }); });
+  Object.keys(R).forEach(function (k) { R[k] = R[k].filter(function (r) { return r.epoch <= fin; }).sort(function (a, b) { return a.epoch - b.epoch; }); });
+  // Las lecturas de ejemplo reflejan los mismos cambios de estado que sus eventos.
+  ["modo", "laser", "puerta", "alarma"].forEach(function (key) {
+    var cursor = 0, value = { modo: "manual", laser: "encendido", puerta: "cerrada", alarma: "apagada" }[key];
+    R.lectura.forEach(function (r) { while (cursor < R[key].length && R[key][cursor].epoch <= r.epoch) { value = R[key][cursor][key]; cursor++; } r[key] = value; });
+  });
+  R.lectura.forEach(function (r) { r.barrera = r.laser === "encendido" ? "libre" : "inactiva"; });
   var iso = function (e) { return new Date(e * 1000).toISOString().slice(0, 19) + "Z"; };
   return { thing: "vigilante-000000", desde: iso(ini), hasta: iso(fin), generado: iso(fin), tipos: Object.keys(R), registros: R,
     truncado: {}, ultima_lectura: R.lectura[R.lectura.length - 1] };
@@ -806,10 +922,10 @@ function datosDeEjemplo() {
   semana.setDate(hoy.getDate() - 6);
   $("api").value = q.get("api") || leer("api") || "";
   $("thing").value = q.get("thing") || leer("thing") || "";
-  $("desde").value = q.get("desde") || valorFecha(semana);
-  $("hasta").value = q.get("hasta") || valorFecha(hoy);
+  $("desde").value = fechaLocalEntrada(q.get("desde") || valorFecha(semana), false);
+  $("hasta").value = fechaLocalEntrada(q.get("hasta") || valorFecha(hoy), true);
   if (PANTALLAS[location.hash.slice(1)]) S.pantalla = location.hash.slice(1);
-  if (q.get("demo")) { S.datos = datosDeEjemplo(); S.fuente = "demo"; S.ultimaCarga = Date.now(); }
+  if (q.get("demo")) { S.datos = datosDeEjemplo(); S.fuente = "demo"; S.ultimaCarga = Date.now(); $("desde").value = valorFechaHora(new Date(S.datos.desde)); $("hasta").value = valorFechaHora(new Date(S.datos.hasta)); }
   else if (q.get("datos")) {  // plan B servido junto a la página: ?datos=datos.json
     fetch(q.get("datos"), { cache: "no-store" }).then(function (r) { return r.json(); })
       .then(usarArchivo)
