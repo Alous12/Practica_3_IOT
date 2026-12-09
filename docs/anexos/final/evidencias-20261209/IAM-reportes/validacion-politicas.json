@@ -1,0 +1,42 @@
+{
+  "funcion": "vigilante-reportes",
+  "rol": "vigilante-reportes-role",
+  "arn_rol_visible": "arn:aws:iam::468375341981:role/vigilante-reportes-role",
+  "creacion_rol_visible": "December 09, 2026, 11:11 (UTC-04:00), precisión de minutos",
+  "fuente": "Capturas de Lambda, lista IAM y política JSON adjuntas por la operadora; transcripción visual, sin acceso al navegador ni modificación de IAM.",
+  "politicas_visibles": [
+    {
+      "nombre": "AWSLambdaBasicExecutionRole",
+      "tipo": "Administrada por AWS",
+      "alcance_logs_observado": "CreateLogGroup, CreateLogStream y PutLogEvents para todos los recursos"
+    },
+    {
+      "nombre": "vigilante-reportes-rolePolicy",
+      "tipo": "Administrada por el cliente",
+      "arn_visible": "arn:aws:iam::468375341981:policy/vigilante-reportes-rolePolicy",
+      "documento_transcrito": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "SoloLeerElHistorico",
+            "Effect": "Allow",
+            "Action": "dynamodb:Query",
+            "Resource": "arn:aws:dynamodb:us-east-2:468375341981:table/vigilante_historico"
+          }
+        ]
+      }
+    }
+  ],
+  "cantidad_politicas_visible": 2,
+  "limite_de_permisos": "No legible en las capturas aportadas; no se presupone su valor.",
+  "coincide_politica_repositorio": true,
+  "conclusion": "Permiso funcional DynamoDB limitado a Query sobre vigilante_historico, conforme al código y a la política prevista; además de permisos de logs.",
+  "estado": "Rol y alcance funcional documentados. Backend ya verificado con consulta real 200 y cortes 51–54; acceso del dashboard pendiente.",
+  "limites": "Inspección de configuración visible y comparación local; no simulación IAM ni auditoría de políticas organizacionales.",
+  "sha256_capturas": {
+    "lambda-configuracion-permisos.png": "4f70c7a2bae18a4f346d43c593013c0cd4c6891b615c5c0709373c754118d576",
+    "iam-lista-politicas.png": "4aff9077539ec0451cc12392ea01c55ef77b3a77c74dc9c9f7d32da1492e2df9",
+    "iam-politica-resumen.png": "704681c6003bae3f6e1ade2ba24e977a8db212a591e03748cbce17f59a746ac4",
+    "iam-politica-query-json.png": "a714cbb6752133bb6cde8965ceb2177d0c7a991c2429743490d60ff3dcb76030"
+  }
+}

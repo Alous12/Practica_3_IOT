@@ -1,0 +1,25 @@
+{
+  "prueba": "LU-colisiones",
+  "sesion": "LU-colisiones-20261209-intento01",
+  "funcion": "vigilante-almacenamiento",
+  "thingName": "vigilante-654321",
+  "evento_prueba_visible": "LU-dos-cortes",
+  "respuesta": {
+    "guardados": 2,
+    "descartado": false,
+    "claves": [
+      "corte#2026-12-09T14:37:25Z#0000001",
+      "corte#2026-12-09T14:37:25Z#0000002"
+    ]
+  },
+  "request_id": "e09cb7da-6f69-48db-a6ad-6da32832272c",
+  "estado": "Respuesta verificada: dos claves distintas del mismo segundo. Pendiente exportar y comprobar las dos filas de DynamoDB.",
+  "fuente": "Captura adjunta por la operadora; sin acceso al navegador.",
+  "alcance": "Mensaje sintético tipo cambio con incremento de cortes 0 a 2 enviado a la Lambda desplegada. No es una prueba física de dos interrupciones del haz ni la ruta completa por Shadow/reglas.",
+  "consulta_siguiente": {
+    "tabla": "vigilante_historico",
+    "thingName": "vigilante-654321",
+    "tipo_ts_comienza_por": "corte#2026-12-09T14:37:25Z#"
+  },
+  "sha256_captura": "321a15932bac7bc464306d36271356096628e061849798087d0da3a841127432"
+}

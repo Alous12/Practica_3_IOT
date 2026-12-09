@@ -1,0 +1,40 @@
+{
+  "funcion": "vigilante-reportes",
+  "tipo_prueba": "GET HTTP público a Function URL con Origin del dashboard; sin cookies ni credenciales AWS.",
+  "parametros": {
+    "thing": "vigilante-123456",
+    "desde": "2026-12-09T07:41:15",
+    "hasta": "2026-12-09T07:42:30",
+    "tipo": "corte"
+  },
+  "origen_enviado": "http://localhost:8000",
+  "http_status": 200,
+  "cabeceras_observadas": {
+    "Date": "Wed, 09 Dec 2026 15:39:48 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "x-amzn-RequestId": "8a101942-3a33-4008-91b2-71705be23b78",
+    "Access-Control-Allow-Origin": "http://localhost:8000"
+  },
+  "duracion_cliente_ms": 1488.175,
+  "momento_recepcion_pc_utc": "2026-12-09T15:39:51.898538+00:00",
+  "nota_tiempo": "Duración monotónica del GET de este cliente, no latencia de almacenamiento ni ESP32 → IoT.",
+  "endpoint": "Conservado solo en configuración local fuera del repositorio; no se incluye en esta evidencia.",
+  "sha256_respuesta": "45217e6756ab706d2726ea188e6113795b4ba334a9d4bff307e5c328c369cec6",
+  "estado": "Verificado: HTTP 200, CORS admite localhost:8000 y 4/4 cortes coinciden con DynamoDB.",
+  "cortes": [
+    51,
+    52,
+    53,
+    54
+  ],
+  "seq": [
+    135,
+    137,
+    139,
+    141
+  ],
+  "atributos_coinciden_con_csv": true,
+  "cors_origin_coincide": true,
+  "generado_aws": "2026-12-09T15:39:47Z",
+  "limites": "GET verificado por cliente HTTP, sin abrir navegador; falta comprobar render y actualización desde el dashboard."
+}

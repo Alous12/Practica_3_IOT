@@ -1,0 +1,53 @@
+{
+  "prueba": "LU-L03-postdeploy",
+  "thingName": "vigilante-123456",
+  "inicio_utc": "2026-12-09T07:39:55.690531+00:00",
+  "fin_utc": "2026-12-09T07:42:26.258266+00:00",
+  "contador_base_declarado": 50,
+  "cortes_observados": [
+    {
+      "utc": "2026-12-09T07:41:27.376187+00:00",
+      "cortes": 51
+    },
+    {
+      "utc": "2026-12-09T07:42:07.309117+00:00",
+      "cortes": 52
+    },
+    {
+      "utc": "2026-12-09T07:42:09.571321+00:00",
+      "cortes": 53
+    },
+    {
+      "utc": "2026-12-09T07:42:12.286679+00:00",
+      "cortes": 54
+    }
+  ],
+  "cantidad_cortes_observados": 4,
+  "numeros_consecutivos": true,
+  "ultimo_reportado": {
+    "utc": "2026-12-09T07:42:12.929024+00:00",
+    "movimiento": false,
+    "detecciones": 0,
+    "ultima_deteccion": 0,
+    "sensor_listo": true,
+    "barrera": "libre",
+    "cortes": 54,
+    "ultimo_corte": 1796802129,
+    "puerta": "cerrada",
+    "alarma": "apagada",
+    "laser": "encendido",
+    "modo": "manual",
+    "max_detecciones": 3,
+    "ventana_min": 1,
+    "origen": "voz",
+    "seq": 142,
+    "uptime_s": 3602,
+    "rssi": -52
+  },
+  "reinicios_o_fallos": [],
+  "fin_solicitado": true,
+  "estado": "Requiere confirmacion humana de 3 cruces y evidencia visual",
+  "cantidad_cruces_solicitada": 3,
+  "sha256_monitor": "9911d390b0e8823b57fa515e1b4e6e38852006ceed9ecbef08b307b16fcffa7c",
+  "nota": "Los tiempos UTC son recepcion por PC; no miden latencia fisica del Edge ni persistencia DynamoDB."
+}

@@ -1,0 +1,30 @@
+{
+  "funcion": "vigilante-logica",
+  "rol_observado": "PowerUserRole",
+  "fuentes_cuenta": "Capturas enviadas por la operadora de Lambda → Configuración → Permisos y de IAM → PowerUserRole → Permisos; sin acceso al navegador.",
+  "politicas_visibles": [
+    {
+      "nombre": "PowerUserAccess",
+      "tipo": "Administrada por AWS: función de trabajo"
+    }
+  ],
+  "cantidad_politicas_visible": 1,
+  "limite_de_permisos_visible": "No establecido",
+  "referencia_publica": {
+    "url": "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/PowerUserAccess.html",
+    "version_publicada_consultada": "v12 (default)",
+    "fecha_consulta": "2026-12-09",
+    "alcance": "Política administrada de acceso amplio a servicios y recursos; su documento no se limita a Query en la tabla del proyecto ni a UpdateThingShadow."
+  },
+  "permisos_necesarios_segun_codigo": [
+    "dynamodb:Query en vigilante_historico",
+    "iot:UpdateThingShadow sobre thing/vigilante-*"
+  ],
+  "conclusion": "El rol y su política están documentados. El alcance de PowerUserAccess es más amplio que el requerido por la función; no se presenta como mínimo privilegio.",
+  "justificacion_del_uso": "Pendiente confirmar. Las capturas no acreditan la afirmación previa del borrador de que el curso prohíbe crear roles IAM.",
+  "limites": "No se modificó IAM, no se inspeccionaron restricciones organizacionales y la referencia pública del documento se distingue de las capturas de la cuenta.",
+  "sha256_capturas": {
+    "lambda-configuracion-permisos.png": "03c2f329f68ba254fb0a80504a9fed8e75d92edede37c514fcbc61a5d62067a2",
+    "iam-lista-politicas.png": "cbf5d0c3786fa2fa6919285ed67310e26aafcee519b46b89609915e4b1d1ac56"
+  }
+}

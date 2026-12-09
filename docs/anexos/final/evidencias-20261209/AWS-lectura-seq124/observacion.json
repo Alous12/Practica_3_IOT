@@ -1,0 +1,19 @@
+{
+  "fuente": "Transcripción de las capturas adjuntas por la usuaria, sin acceso al navegador; ambas se presentan como partes del mismo registro.",
+  "thingName": "vigilante-123456",
+  "tipo_ts": "lectura#2026-12-09T07:30:28.762Z#00000000000000000124",
+  "fecha": "2026-12-09T07:30:28.762Z",
+  "seq": 124,
+  "cortes": 50,
+  "barrera": "libre",
+  "uptime_s": 2901,
+  "puerta": "cerrada",
+  "alarma": "apagada",
+  "rssi": -55,
+  "estado": "Observada una lectura persistida con seq y sufijo de clave coincidentes.",
+  "limite": "Una lectura confirma el formato nuevo; no demuestra integridad >=99 %, latencia, ausencia de duplicados o estabilidad de 60 min.",
+  "pendientes": [
+    "Cruzar una cohorte completa publicada por el ESP32 con la exportación de lecturas de DynamoDB.",
+    "Verificar claves de cortes nuevos después de actualizar."
+  ]
+}

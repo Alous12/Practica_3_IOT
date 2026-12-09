@@ -1,0 +1,43 @@
+{
+  "prueba": "LU-L03-postdeploy",
+  "sesion": "LU-L03-postdeploy-20261209-intento02",
+  "thingName": "vigilante-123456",
+  "confirmacion_tres_cruces": "Hice los 3 cruces",
+  "aclaracion_operadora": "Sí, lo tapé o ajusté antes de los tres",
+  "corte_preparacion": {
+    "utc": "2026-12-09T07:41:27.376187+00:00",
+    "cortes": 51
+  },
+  "cortes_ensayo": [
+    {
+      "utc": "2026-12-09T07:42:07.309117+00:00",
+      "cortes": 52
+    },
+    {
+      "utc": "2026-12-09T07:42:09.571321+00:00",
+      "cortes": 53
+    },
+    {
+      "utc": "2026-12-09T07:42:12.286679+00:00",
+      "cortes": 54
+    }
+  ],
+  "criterio_clasificacion": "La operadora confirmó una interrupción o ajuste previo. El corte 51 precede en unos 40 s al grupo de tres cortes 52, 53 y 54. Se conserva todo el registro, incluido el evento previo.",
+  "estado": "Tres cruces de ensayo detectados; cuatro eventos totales incluyendo preparación.",
+  "reinicios_observados": 0,
+  "contador_final": 54,
+  "barrera_final": "libre",
+  "persistenciaDynamoDB": "Pendiente de consultar; no se declara integridad ni prueba de colisiones superada.",
+  "consulta_sugerida": {
+    "thingName": "vigilante-123456",
+    "tipo_ts_desde": "corte#2026-12-09T07:41:15",
+    "tipo_ts_hasta": "corte#2026-12-09T07:42:30~",
+    "identificadores_a_cruzar": [
+      51,
+      52,
+      53,
+      54
+    ]
+  },
+  "sha256_monitor": "9911d390b0e8823b57fa515e1b4e6e38852006ceed9ecbef08b307b16fcffa7c"
+}

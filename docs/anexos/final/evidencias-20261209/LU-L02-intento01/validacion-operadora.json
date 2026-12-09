@@ -1,0 +1,15 @@
+{
+  "prueba": "LU-L02",
+  "filas": 20,
+  "incrementos": 20,
+  "inicial": 23,
+  "final": 43,
+  "confirmacion_operadora": "Terminé los 20 y dejé el haz libre",
+  "estado": "Medido: 20 incrementos consecutivos en 20 cruces declarados",
+  "motivo": "La operadora confirmo el punto llegando a la LDR antes del ensayo y confirmo exactamente 20 cruces al terminar. El registro muestra 20 incrementos, modo manual y final libre, sin reinicios. Despues del ensayo se reviso visibilidad del emisor antes de la siguiente prueba; la operadora confirmo nuevamente que ve el punto rojo.",
+  "sourcePath": "C:/Users/ACER/Desktop/UCB/Internet de las Cosas/Practica 3/Practica_3_IOT/docs/anexos/final/mediciones.csv",
+  "sourceHash": "5b9a9b623a6613df7d4a992e48d9686bbc5375969305edd60b25f64087689859",
+  "video": "No proporcionado",
+  "persistenciaDynamoDB": "No verificada",
+  "evidenciaSHA256": "611ac6b2b81dfa47947eb58e3c5e085ce341f3562999e4f6119fe9eb990b6194"
+}

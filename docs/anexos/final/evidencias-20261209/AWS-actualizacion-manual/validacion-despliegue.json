@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-09",
+  "funcion": "vigilante-almacenamiento",
+  "operacion": "Actualización manual realizada por la usuaria en AWS Lambda",
+  "evidencia": "Capturas adjuntas por la usuaria; no se accedió al navegador.",
+  "observado_antes": "event_records producía una sola fila por incremento y no añadía el número de corte a tipo_ts.",
+  "observado_despues": "iter_cut_records recorre todos los números y añade #{:07d}; conserva origen y seq. El editor muestra Current.",
+  "archivo_entregado_sha256": "695101efea52b7ca27c522b03452661dfc0a63cfa45e4f4096619aaf6f6856ff",
+  "limite": "La captura acredita el estado Current del editor y el bloque visible; no verifica por sí sola escrituras nuevas ni todos los bytes desplegados.",
+  "pendiente": "Verificar lecturas nuevas con seq y cortes nuevos con sufijo; comprobar colisiones y reportes agregados en la nube.",
+  "sha256_capturas": {
+    "lambda-resumen-antes.png": "e1599e02b939a3b8c9fd8119a004c18f1e8542f648193c0fd3d6d4357abfe456",
+    "lambda-cortes-antes.png": "351e0b44aae9bad99d5f6aca039778d18f7e79868d1ab4a20dd8c0da444e19c6",
+    "lambda-codigo-sin-desplegar.png": "e86e99c795995936c2335e2ce5e02eb4e09860d806b0b5073a7e669b9da10096",
+    "lambda-codigo-current.png": "e2a6d940f25e5ee642d8bccf51599cdf16d4bb2628b5c522db59b6149beae67e"
+  }
+}

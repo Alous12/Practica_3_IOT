@@ -1,0 +1,28 @@
+{
+  "prueba": "LU-L04",
+  "sesion": "LU-L04-20261209-intento01",
+  "thingName": "vigilante-123456",
+  "inicio_utc": "2026-12-09T06:47:31.607654+00:00",
+  "ultimo_reporte_utc": "2026-12-09T06:57:31.602594+00:00",
+  "duracion_monotona_s": 600.0,
+  "duracion_uptime_s": 600,
+  "intervalo_recepcion_utc_s": 599.99494,
+  "reportes": 11,
+  "seq_inicial": 81,
+  "seq_final": 91,
+  "contador_inicial": 50,
+  "contador_final": 50,
+  "cortes_nuevos": 0,
+  "confirmacion_operadora": "Sí, se mantuvieron esas condiciones",
+  "condiciones_confirmadas": "Luz de sala encendida; láser y LDR quietos; nadie tapó el haz durante los 10 minutos.",
+  "estado": "Medido: 0 cortes en 600 s",
+  "criterio_temporal": "600 s del reloj monotónico de captura, corroborados por 600 s de uptime del ESP32; UTC se usa para localizar los registros.",
+  "discrepancia_resumen_original": {
+    "periodo_completo_original": false,
+    "estado_original": "No verificado",
+    "explicacion": "El capturador terminó al cumplir 600 s monotónicos, pero su validación posterior exigía además 600 s entre marcas de recepción UTC. Ese intervalo fue 599.99494 s (5.06 ms menos). La condición redundante produjo un falso No verificado. Se conserva intacto observaciones.json; esta revisión usa el tiempo monotónico y el uptime, no redondea las marcas UTC."
+  },
+  "video": "No proporcionado",
+  "persistenciaDynamoDB": "No evaluada en LU-L04",
+  "sha256_monitor": "caa0fb8dcbbd30ffeb14a7f0c04660ba861fb06f726d91652a66e5b9593b219c"
+}

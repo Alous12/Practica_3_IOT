@@ -1,0 +1,55 @@
+{
+  "funcion": "vigilante-skill",
+  "rol": "vigilante-lambda-role",
+  "fuente": "Capturas de Lambda, lista IAM y editor JSON adjuntas por la operadora; transcripción visual, sin acceso al navegador ni modificación de IAM.",
+  "politicas_visibles": [
+    {
+      "nombre": "AWSLambdaBasicExecutionRole",
+      "tipo": "Administrada por AWS",
+      "alcance_logs_observado": "CreateLogGroup, CreateLogStream, PutLogEvents; todos los recursos"
+    },
+    {
+      "nombre": "vigilante-lambda-minimo",
+      "tipo": "En línea / Cliente insertado",
+      "documento_transcrito": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "ShadowYRegistroDeLosVigilantes",
+            "Effect": "Allow",
+            "Action": [
+              "iot:GetThingShadow",
+              "iot:UpdateThingShadow",
+              "iot:DescribeThing"
+            ],
+            "Resource": "arn:aws:iot:us-east-2:468375341981:thing/vigilante-*"
+          },
+          {
+            "Sid": "TablaDeVinculaciones",
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:GetItem",
+              "dynamodb:PutItem",
+              "dynamodb:DeleteItem"
+            ],
+            "Resource": "arn:aws:dynamodb:us-east-2:468375341981:table/vigilante_vinculaciones"
+          }
+        ]
+      }
+    }
+  ],
+  "cantidad_politicas_visible": 2,
+  "limite_de_permisos_visible": "No establecido",
+  "comparacion_repositorio": {
+    "archivo": "aws/lambda-role-policy.json",
+    "sustitucion": "<ACCOUNT_ID> → 468375341981",
+    "coincidencia_exacta_documento_transcrito": true
+  },
+  "estado": "Rol y alcance funcional documentados: tres acciones IoT sobre thing/vigilante-* y tres acciones de ítems sobre vigilante_vinculaciones; coincide con la política del repositorio.",
+  "alcance": "Inspección de configuración visible y comparación con el repositorio; no simulación IAM ni revisión del resto de políticas de la cuenta. El editor JSON se abrió para lectura de la política existente.",
+  "sha256_capturas": {
+    "lambda-configuracion-permisos.png": "7d4320e31bbdf14ec3c7df87df494e3cc9ced42b4e81e6f8a276b90b8da77154",
+    "iam-lista-politicas.png": "732e0270a600af3ef3264ea22fedae3fb09b69f32b980589b438d362423ee8c7",
+    "iam-politica-funcional.png": "74c76e170b9bd79d198d8f333d72534c0c52560e9601e54de57963c73bc7d4e8"
+  }
+}

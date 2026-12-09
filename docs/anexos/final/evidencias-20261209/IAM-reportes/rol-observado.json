@@ -1,0 +1,13 @@
+{
+  "funcion": "vigilante-reportes",
+  "rol_observado": "vigilante-reportes-role",
+  "servicio_visible": "Amazon CloudWatch Logs",
+  "acciones_visibles": [
+    "logs:CreateLogGroup",
+    "logs:CreateLogStream",
+    "logs:PutLogEvents"
+  ],
+  "recurso_logs_visible": "Todos los recursos",
+  "estado": "Nombre del rol acreditado. Falta lista IAM y documento de la política DynamoDB.",
+  "limite": "No se concluye ausencia de DynamoDB a partir del servicio seleccionado en el resumen."
+}

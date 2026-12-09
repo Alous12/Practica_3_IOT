@@ -1,0 +1,75 @@
+{
+  "prueba": "LU-L03-postdeploy",
+  "sesion": "LU-L03-postdeploy-20261209-intento02",
+  "thingName": "vigilante-123456",
+  "cortes": {
+    "esperados": 4,
+    "almacenados": 4,
+    "faltantes": [],
+    "inesperados": [],
+    "duplicados_publicados": [],
+    "duplicados_almacenados": []
+  },
+  "correspondencias": [
+    {
+      "cortes": 51,
+      "seq": 135,
+      "tipo_ts": "corte#2026-12-09T07:41:24Z#0000051",
+      "clasificacion": "preparación"
+    },
+    {
+      "cortes": 52,
+      "seq": 137,
+      "tipo_ts": "corte#2026-12-09T07:42:04Z#0000052",
+      "clasificacion": "ensayo"
+    },
+    {
+      "cortes": 53,
+      "seq": 139,
+      "tipo_ts": "corte#2026-12-09T07:42:06Z#0000053",
+      "clasificacion": "ensayo"
+    },
+    {
+      "cortes": 54,
+      "seq": 141,
+      "tipo_ts": "corte#2026-12-09T07:42:09Z#0000054",
+      "clasificacion": "ensayo"
+    }
+  ],
+  "estado": "Medido: 4/4 eventos persistidos, 0 faltantes, 0 inesperados, 0 duplicados.",
+  "ensayo_fisico": "3 cruces declarados y detectados (52–54); el 51 fue una interrupción de preparación confirmada por la operadora.",
+  "formato_clave": "Los cuatro registros usan corte#<fecha>#<número de 7 dígitos>. seq coincide con la publicación cortada del monitor serie.",
+  "consulta": {
+    "tabla": "vigilante_historico",
+    "tipo_ts_desde": "corte#2026-12-09T07:41:15",
+    "tipo_ts_hasta": "corte#2026-12-09T07:42:30~"
+  },
+  "fuentes": {
+    "monitor": "monitor-serie.log",
+    "exportacion": "dynamodb-cortes.csv",
+    "aclaracion": "validacion-operadora.json"
+  },
+  "sha256_monitor": "9911d390b0e8823b57fa515e1b4e6e38852006ceed9ecbef08b307b16fcffa7c",
+  "sha256_exportacion": "8ef762de5ff0cbd2326150e85ca7a51f321d7ab2da338684cf3da428c5acb915",
+  "limites": [
+    "No se observaron cortes en el mismo segundo en este ensayo; la prueba de colisiones en la nube sigue pendiente.",
+    "Esta exportación solo contiene eventos corte; no mide el porcentaje de lecturas guardadas ni la latencia.",
+    "Las marcas de recepción del PC y del dispositivo tienen desfase; no se restan para calcular latencia."
+  ],
+  "siguiente_cruce": {
+    "seq_esperados": [
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142
+    ],
+    "cantidad": 9,
+    "tipo_ts_desde": "lectura#2026-12-09T07:40:00",
+    "tipo_ts_hasta": "lectura#2026-12-09T07:42:25~"
+  }
+}

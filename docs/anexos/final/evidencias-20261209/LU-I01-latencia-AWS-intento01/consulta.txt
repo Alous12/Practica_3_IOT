@@ -1,0 +1,4 @@
+fields @timestamp, @message, @logStream
+| filter @message like /guardado/ and @message like /lectura#/ and @message like /vigilante-123456/
+| sort @timestamp asc
+| limit 1000

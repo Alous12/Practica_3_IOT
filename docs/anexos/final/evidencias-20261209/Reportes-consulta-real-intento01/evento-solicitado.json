@@ -1,0 +1,13 @@
+{
+  "requestContext": {
+    "http": {
+      "method": "GET"
+    }
+  },
+  "queryStringParameters": {
+    "thing": "vigilante-123456",
+    "desde": "2026-12-09T07:41:15",
+    "hasta": "2026-12-09T07:42:30",
+    "tipo": "corte"
+  }
+}

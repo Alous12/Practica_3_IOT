@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-12-09",
+  "region": "us-east-2",
+  "fuente_inventario": "La operadora indicó en el chat que solo existen vigilante-skill, vigilante-almacenamiento y vigilante-logica, y proporcionó sus enlaces de consola. No se consultó el navegador ni la API de AWS.",
+  "funciones_informadas": [
+    "vigilante-skill",
+    "vigilante-almacenamiento",
+    "vigilante-logica"
+  ],
+  "vigilante_reportes": "Pendiente de crear; la operadora decidió realizar la creación manual.",
+  "reparto_documentado": {
+    "codigo_y_dashboard": "Rubén",
+    "creacion_en_consola_rol_function_url_cors": "Alejandro",
+    "fuente_repositorio": "lambda-reportes/README.md, línea 3; docs/INFORME_FINAL.md, tabla de integrantes"
+  },
+  "codigo_existente": "lambda-reportes/lambda_function.py",
+  "preparado_localmente": {
+    "zip": "vigilante-reportes.zip",
+    "handler_en_raiz": "lambda_function.lambda_handler",
+    "codigo_sha256": "4a27677e90e9360fdd6295d1142a7d5521b69764b2c67f59431ee1f40759a2f1",
+    "politica": "vigilante-reportes-politica-rol.json",
+    "permiso": "dynamodb:Query",
+    "tabla": "vigilante_historico"
+  },
+  "pendientes": [
+    "Crear la función y configurar su rol de ejecución.",
+    "Cargar el código y comprobar una consulta GET con el Thing real.",
+    "Configurar el acceso del dashboard y verificar los reportes con datos reales."
+  ],
+  "limite": "La existencia de código, tests y configuración prevista en el repositorio no acredita un despliegue en AWS."
+}

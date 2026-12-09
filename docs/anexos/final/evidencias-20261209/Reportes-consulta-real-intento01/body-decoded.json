@@ -1,0 +1,90 @@
+{
+  "thing": "vigilante-123456",
+  "desde": "2026-12-09T07:41:15Z",
+  "hasta": "2026-12-09T07:42:30Z",
+  "generado": "2026-12-09T15:22:24Z",
+  "tipos": [
+    "corte"
+  ],
+  "registros": {
+    "corte": [
+      {
+        "puerta": "cerrada",
+        "reconstruido": false,
+        "origen": "voz",
+        "modo": "manual",
+        "epoch": 1796802084,
+        "tipo": "corte",
+        "bloqueo": false,
+        "cortes": 51,
+        "seq": 135,
+        "fecha": "2026-12-09T07:41:24Z",
+        "alarma": "apagada"
+      },
+      {
+        "puerta": "cerrada",
+        "reconstruido": false,
+        "origen": "voz",
+        "modo": "manual",
+        "epoch": 1796802124,
+        "tipo": "corte",
+        "bloqueo": false,
+        "cortes": 52,
+        "seq": 137,
+        "alarma": "apagada",
+        "fecha": "2026-12-09T07:42:04Z"
+      },
+      {
+        "puerta": "cerrada",
+        "reconstruido": false,
+        "origen": "voz",
+        "modo": "manual",
+        "epoch": 1796802126,
+        "tipo": "corte",
+        "bloqueo": false,
+        "cortes": 53,
+        "seq": 139,
+        "alarma": "apagada",
+        "fecha": "2026-12-09T07:42:06Z"
+      },
+      {
+        "puerta": "cerrada",
+        "reconstruido": false,
+        "origen": "voz",
+        "modo": "manual",
+        "epoch": 1796802129,
+        "tipo": "corte",
+        "bloqueo": false,
+        "cortes": 54,
+        "seq": 141,
+        "alarma": "apagada",
+        "fecha": "2026-12-09T07:42:09Z"
+      }
+    ]
+  },
+  "truncado": {
+    "corte": false
+  },
+  "ultima_lectura": {
+    "puerta": "cerrada",
+    "uptime_s": 3300,
+    "ventana_min": 1,
+    "origen": "voz",
+    "detecciones": 0,
+    "modo": "manual",
+    "movimiento": false,
+    "epoch": 1796825128,
+    "barrera": "libre",
+    "tipo": "lectura",
+    "sensor_listo": true,
+    "max_detecciones": 3,
+    "ultima_deteccion": 0,
+    "ultimo_corte": 1796821845,
+    "cortes": 8,
+    "rssi": -45,
+    "seq": 70,
+    "fecha": "2026-12-09T14:05:28.537Z",
+    "alarma": "apagada",
+    "laser": "encendido"
+  }
+}

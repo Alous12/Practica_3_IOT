@@ -1,0 +1,20 @@
+{
+  "funcion": "vigilante-reportes",
+  "auth_type": "NONE",
+  "invoke_mode": "BUFFERED",
+  "cors": {
+    "allow_origins": [
+      "http://localhost:8000"
+    ],
+    "allow_methods": [
+      "GET"
+    ],
+    "allow_headers": [],
+    "expose_headers": [],
+    "allow_credentials": false,
+    "max_age": 300
+  },
+  "fuente": "Lectura de la captura enviada por la operadora. La imagen original contiene la URL y se conserva solo fuera del repositorio.",
+  "sha256_captura_original_local": "f287695a90ccbb86cef1d7a642315d83280959c5ebe5f46df58b921865a01ef7",
+  "decision_publica": "Autorizada explícitamente por la operadora para la demo; quien tenga la URL puede invocar lecturas de los Things válidos."
+}

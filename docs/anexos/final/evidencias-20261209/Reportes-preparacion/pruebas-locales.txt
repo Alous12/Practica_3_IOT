@@ -1,0 +1,15 @@
+Verificación local del código del paquete vigilante-reportes.zip
+Fecha: 2026-12-09
+Origen: lambda-reportes/ del repositorio compartido; código sin modificar.
+SHA256 de lambda_function.py: 4a27677e90e9360fdd6295d1142a7d5521b69764b2c67f59431ee1f40759a2f1
+
+Comando ejecutado desde lambda-reportes:
+python -m pytest -q -p no:cacheprovider
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+PYTHONPATH apunta a las dependencias boto3 de la carpeta de trabajo de este chat.
+
+Salida observada:
+.......................                                                  [100%]
+23 passed in 0.91s
+
+Alcance: pruebas locales con dobles de AWS, no acreditan despliegue o acceso real desde el dashboard.

@@ -1,0 +1,16 @@
+{
+  "funcion": "vigilante-almacenamiento",
+  "rol_observado": "vigilante-almacenamiento-role",
+  "fuente": "Captura Lambda → Configuración → Permisos adjunta por la operadora; sin acceso al navegador.",
+  "servicio_mostrado": "Amazon CloudWatch Logs",
+  "politica_identificada_en_resumen": "AWSLambdaBasicExecutionRole",
+  "acciones_logs_visibles": [
+    "logs:CreateLogGroup",
+    "logs:CreateLogStream",
+    "logs:PutLogEvents"
+  ],
+  "recurso_mostrado_para_logs": "Todos los recursos",
+  "estado": "Nombre del rol acreditado. Pendiente revisar las políticas IAM y alcance de DynamoDB.",
+  "limite": "El resumen visible corresponde a CloudWatch Logs. No permite concluir que sea la única política ni acreditar o descartar permisos de DynamoDB.",
+  "sha256_captura": "6998633f08cc5f46642011b898b977a6ebb5c35293a34b72b6c2fc925f0eeae6"
+}

@@ -1,0 +1,33 @@
+{
+  "prueba": "LU-colisiones",
+  "sesion": "LU-colisiones-20261209-intento01",
+  "thingName": "vigilante-654321",
+  "evento_prueba": "LU-dos-cortes",
+  "request_id": "e09cb7da-6f69-48db-a6ad-6da32832272c",
+  "estado": "Medido: dos cortes agregados en el mismo segundo producen dos filas diferentes en DynamoDB.",
+  "esperados": 2,
+  "almacenados": 2,
+  "faltantes": [],
+  "inesperados": [],
+  "duplicados": [],
+  "fecha_evento": "2026-12-09T14:37:25Z",
+  "numeros_corte": [
+    1,
+    2
+  ],
+  "claves": [
+    "corte#2026-12-09T14:37:25Z#0000001",
+    "corte#2026-12-09T14:37:25Z#0000002"
+  ],
+  "reconstruido_en_ambos": true,
+  "seq_en_ambos": 2,
+  "bloqueo_en_ambos": false,
+  "metodo": "Comparación de claves y todos los atributos exportados contra el evento solicitado y el resultado esperado del código local, además de la respuesta de la Lambda desplegada.",
+  "alcance": "Prueba sintética en la Lambda desplegada y DynamoDB del Thing de prueba; acredita expansión de un incremento +2 y ausencia de colisión de clave en ese segundo. No sustituye los cruces físicos ni el paso por Shadow/reglas.",
+  "fuentes": {
+    "entrada": "evento-solicitado.json",
+    "respuesta": "respuesta-lambda.png",
+    "exportacion": "dynamodb-dos-cortes.csv"
+  },
+  "sha256_exportacion": "182cc0a00cfbec7479544dd0720c93bbf50982f1500da9e203199bd5ac153c89"
+}

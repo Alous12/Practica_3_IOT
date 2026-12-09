@@ -1,0 +1,116 @@
+{
+  "prueba": "LU-L02",
+  "thingName": "vigilante-123456",
+  "inicio_utc": "2026-12-09T06:35:05.035138+00:00",
+  "fin_utc": "2026-12-09T06:36:50.851791+00:00",
+  "contador_base_declarado": 23,
+  "cortes_observados": [
+    {
+      "utc": "2026-12-09T06:35:37.965661+00:00",
+      "cortes": 24
+    },
+    {
+      "utc": "2026-12-09T06:35:40.052604+00:00",
+      "cortes": 25
+    },
+    {
+      "utc": "2026-12-09T06:35:42.020824+00:00",
+      "cortes": 26
+    },
+    {
+      "utc": "2026-12-09T06:35:44.161797+00:00",
+      "cortes": 27
+    },
+    {
+      "utc": "2026-12-09T06:35:46.348584+00:00",
+      "cortes": 28
+    },
+    {
+      "utc": "2026-12-09T06:35:48.824270+00:00",
+      "cortes": 29
+    },
+    {
+      "utc": "2026-12-09T06:35:51.076926+00:00",
+      "cortes": 30
+    },
+    {
+      "utc": "2026-12-09T06:35:53.429784+00:00",
+      "cortes": 31
+    },
+    {
+      "utc": "2026-12-09T06:35:55.723682+00:00",
+      "cortes": 32
+    },
+    {
+      "utc": "2026-12-09T06:35:57.952738+00:00",
+      "cortes": 33
+    },
+    {
+      "utc": "2026-12-09T06:36:00.096167+00:00",
+      "cortes": 34
+    },
+    {
+      "utc": "2026-12-09T06:36:02.119612+00:00",
+      "cortes": 35
+    },
+    {
+      "utc": "2026-12-09T06:36:04.287977+00:00",
+      "cortes": 36
+    },
+    {
+      "utc": "2026-12-09T06:36:06.619927+00:00",
+      "cortes": 37
+    },
+    {
+      "utc": "2026-12-09T06:36:09.055214+00:00",
+      "cortes": 38
+    },
+    {
+      "utc": "2026-12-09T06:36:11.272344+00:00",
+      "cortes": 39
+    },
+    {
+      "utc": "2026-12-09T06:36:13.445762+00:00",
+      "cortes": 40
+    },
+    {
+      "utc": "2026-12-09T06:36:15.664925+00:00",
+      "cortes": 41
+    },
+    {
+      "utc": "2026-12-09T06:36:17.781217+00:00",
+      "cortes": 42
+    },
+    {
+      "utc": "2026-12-09T06:36:20.074184+00:00",
+      "cortes": 43
+    }
+  ],
+  "cantidad_cortes_observados": 20,
+  "numeros_consecutivos": true,
+  "ultimo_reportado": {
+    "utc": "2026-12-09T06:36:20.606988+00:00",
+    "movimiento": false,
+    "detecciones": 0,
+    "ultima_deteccion": 0,
+    "sensor_listo": true,
+    "barrera": "libre",
+    "cortes": 43,
+    "ultimo_corte": 1796798177,
+    "puerta": "cerrada",
+    "alarma": "apagada",
+    "laser": "encendido",
+    "modo": "manual",
+    "max_detecciones": 3,
+    "ventana_min": 1,
+    "origen": "voz",
+    "seq": 79,
+    "uptime_s": 715,
+    "rssi": -55
+  },
+  "reinicios_o_fallos": [],
+  "fin_solicitado": true,
+  "estado": "Requiere confirmacion humana de 20 cruces y evidencia visual",
+  "sha256_monitor": "611ac6b2b81dfa47947eb58e3c5e085ce341f3562999e4f6119fe9eb990b6194",
+  "nota": "Los tiempos UTC son recepcion por PC; no miden latencia fisica del Edge ni persistencia DynamoDB."
+}

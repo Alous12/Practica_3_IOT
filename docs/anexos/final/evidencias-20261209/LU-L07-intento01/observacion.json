@@ -1,0 +1,17 @@
+{
+  "estado": "No acreditado: la respuesta corresponde a un evento que generó alarma y detección",
+  "prueba": "LU-L07",
+  "siguiente_paso": "Seleccionar el evento de lectura con barrera rota y volver a ejecutar",
+  "request_id": "5f897599-6322-4385-86aa-eef66475893d",
+  "entrada": "No visible en la captura; verificar el evento seleccionado antes de concluir que falló la validación",
+  "fuente": "Captura adjunta por la usuaria",
+  "duracion_lambda_ms": 94.77,
+  "respuesta": {
+    "guardados": 2,
+    "descartado": false,
+    "claves": [
+      "alarma#2026-11-20T10:15:42Z",
+      "deteccion#2026-11-20T10:15:42Z"
+    ]
+  }
+}

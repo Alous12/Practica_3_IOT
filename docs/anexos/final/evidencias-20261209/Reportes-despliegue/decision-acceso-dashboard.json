@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-12-09",
+  "funcion": "vigilante-reportes",
+  "decision_usuario": "Habilitar URL pública de solo lectura para la demo",
+  "informacion_presentada": "Quien tenga la URL puede consultar el historial indicando un Thing válido; se ofreció mantener privada la función y usar JSON local como alternativa.",
+  "auth_type_elegido": "NONE",
+  "estado": "Autorizado por la operadora; pendiente de configurar y verificar en AWS.",
+  "url": "No incluida; se conservará fuera del repositorio según las instrucciones del proyecto."
+}

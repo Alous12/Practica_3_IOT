@@ -1,0 +1,80 @@
+{
+  "prueba": "LU-L03",
+  "thingName": "vigilante-123456",
+  "sesion": "LU-L02-20261209-intento01",
+  "consulta": {
+    "tabla": "vigilante_historico",
+    "region": "us-east-2",
+    "particion": "vigilante-123456",
+    "tipo_ts_desde": "corte#2026-12-09T06:35:30",
+    "tipo_ts_hasta": "corte#2026-12-09T06:36:30~",
+    "obtencion": "Consola AWS, Query y Descargar los resultados en CSV; 20 resultados y paginación agotada.",
+    "descargado_hora_local": "2026-12-09T03:11:20-04:00"
+  },
+  "criterio_cohorte": "Mismo Thing y arranque de LU-L02; números 24 a 43. El rango incluye margen por el desfase entre reloj del ESP32 y recepción del PC; excluye los cortes de calibración 44 y 45 posteriores.",
+  "cortes": {
+    "esperados": 20,
+    "almacenados": 20,
+    "faltantes": [],
+    "inesperados": [],
+    "duplicados_publicados": [],
+    "duplicados_almacenados": []
+  },
+  "identificadores_esperados": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "identificadores_almacenados": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "estado": "Medido: 20/20, 0 faltantes, 0 inesperados, 0 duplicados",
+  "algoritmo": "compare de tools/validar_integridad_final.py, aplicado exclusivamente a cortes; LU-I01 no evaluado.",
+  "limitaciones": [
+    "Este ensayo usa cruces separados; no demuestra la corrección de colisiones de dos cortes en el mismo segundo.",
+    "Las 20 claves exportadas carecen del sufijo de número de corte que genera el código local actual. No declarar desplegada esa corrección sin revisar la Lambda.",
+    "No mide latencia de almacenamiento; las marcas PC y dispositivo tienen desfase."
+  ],
+  "fuentes": {
+    "monitor": "../LU-L02-intento01/monitor-serie.log",
+    "exportacion": "dynamodb-cortes.csv"
+  },
+  "sha256_monitor": "611ac6b2b81dfa47947eb58e3c5e085ce341f3562999e4f6119fe9eb990b6194",
+  "sha256_exportacion": "e5c9959469b6e31029f14d1d1069f44b34083c472db1277b06f25d31da82855c"
+}

@@ -1,0 +1,45 @@
+{
+  "prueba": "LU-L07",
+  "sesion": "LU-L07-20261209-intento02",
+  "thingName": "vigilante-654321",
+  "funcion": "vigilante-almacenamiento",
+  "request_id": "2771f01d-d74c-4564-bf67-76b6ff743f3f",
+  "fecha_log_utc": "2026-12-09T13:22:38.508Z",
+  "fuente": "Transcripción visual de la captura del Resultado de registro enviada por la operadora; sin acceso al navegador.",
+  "evento_log": "descartado",
+  "motivo": "barrera inválido: 'rota'",
+  "mensaje_log": {
+    "tipo": "lectura",
+    "thingName": "vigilante-654321",
+    "ts": 1795169742123,
+    "reported": {
+      "movimiento": false,
+      "detecciones": 5,
+      "puerta": "abierta",
+      "modo": "automatico",
+      "alarma": "apagada",
+      "laser": "encendido",
+      "barrera": "rota",
+      "cortes": 0,
+      "ultimo_corte": 0,
+      "origen": "inicio"
+    }
+  },
+  "respuesta": {
+    "guardados": 0,
+    "descartado": true,
+    "motivo": "barrera inválido: 'rota'"
+  },
+  "request_id_coincide_en_respuesta_start_info_end_report": true,
+  "estado": "Medido: 1 mensaje con barrera rota rechazado; guardados 0; respuesta y log coincidentes.",
+  "duracion_lambda_ms": 12.46,
+  "limites": [
+    "Es una invocación sintética de validación en la Lambda desplegada, no una medición del sensor físico.",
+    "Cero escrituras es el resultado reportado por la Lambda y coherente con su descarte antes de PutItem; no es una exportación de auditoría de DynamoDB.",
+    "No mide la latencia extremo a extremo de almacenamiento."
+  ],
+  "sha256_capturas": {
+    "respuesta-lambda.png": "537364d2e61f7c6336a539b65c91def0880c85517dcf85c8dafe1a9cfc20f51e",
+    "log-descartado.png": "908ca98b149903b8056e5bfab91e631730850c5be23dd91ea0f3df978d080675"
+  }
+}

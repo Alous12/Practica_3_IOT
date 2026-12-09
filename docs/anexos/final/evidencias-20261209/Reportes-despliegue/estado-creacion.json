@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-09",
+  "funcion": "vigilante-reportes",
+  "region": "us-east-2",
+  "arn_visible": "arn:aws:lambda:us-east-2:468375341981:function:vigilante-reportes",
+  "fuente": "Captura adjunta por la operadora con el mensaje de creación correcta de la función; sin acceso al navegador.",
+  "estado": "Función creada. Pendientes carga del código funcional, comprobación del rol y configuración de acceso del dashboard.",
+  "rol": "Nombre vigilante-reportes-role indicado para la creación; falta confirmarlo en Configuración → Permisos y revisar su política.",
+  "codigo_preparado": {
+    "zip": "vigilante-reportes.zip",
+    "handler": "lambda_function.lambda_handler",
+    "sha256_codigo": "4a27677e90e9360fdd6295d1142a7d5521b69764b2c67f59431ee1f40759a2f1",
+    "pruebas_locales": 23
+  },
+  "alcance": "La creación de la función no acredita todavía el despliegue del código preparado ni funcionamiento del dashboard.",
+  "sha256_captura": "38aa5deea28717e78bb1338d9276115c57bc94c44e47dbee1e6ccb9669b4839d"
+}

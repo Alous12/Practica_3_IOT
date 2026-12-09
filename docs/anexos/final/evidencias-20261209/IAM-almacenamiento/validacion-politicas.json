@@ -1,0 +1,36 @@
+{
+  "funcion": "vigilante-almacenamiento",
+  "rol": "vigilante-almacenamiento-role",
+  "fuente": "Lectura visual de las capturas de Configuración → Permisos, lista IAM de políticas y editor JSON enviadas por la operadora; sin acceso al navegador ni modificación de IAM.",
+  "politicas_visibles": [
+    {
+      "nombre": "AWSLambdaBasicExecutionRole",
+      "tipo": "Administrada por AWS",
+      "alcance_observado": "CloudWatch Logs: CreateLogGroup, CreateLogStream, PutLogEvents; resumen para todos los recursos."
+    },
+    {
+      "nombre": "vigilante-almacenamiento-minimo",
+      "tipo": "En línea / Cliente insertado",
+      "documento_transcrito": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "SoloEscribirEnElHistorico",
+            "Effect": "Allow",
+            "Action": "dynamodb:PutItem",
+            "Resource": "arn:aws:dynamodb:us-east-2:468375341981:table/vigilante_historico"
+          }
+        ]
+      }
+    }
+  ],
+  "limite_de_permisos_visible": "No establecido",
+  "conclusion": "El permiso DynamoDB mostrado coincide con la necesidad de almacenamiento: PutItem limitado a vigilante_historico, us-east-2, cuenta 468375341981. La otra política identificada se usa para logs.",
+  "estado": "Nombre del rol y alcance de DynamoDB documentados. RF19 para el conjunto de funciones sigue pendiente.",
+  "alcance": "Inspección de configuración visible, no simulación IAM ni auditoría de políticas de recursos o del resto de la cuenta. La captura JSON fue tomada en el editor de la política existente; no se solicitó ningún cambio.",
+  "sha256_capturas": {
+    "lambda-configuracion-permisos.png": "6998633f08cc5f46642011b898b977a6ebb5c35293a34b72b6c2fc925f0eeae6",
+    "iam-lista-politicas.png": "88240eada29a98384f7fff542616e6d1eda79a5076a6572ce48191edc0279a2c",
+    "iam-politica-dynamodb.png": "b6e71a5960b5f3749b803d6120e755def240f916bdc51279df3973a0bd9ce5b6"
+  }
+}

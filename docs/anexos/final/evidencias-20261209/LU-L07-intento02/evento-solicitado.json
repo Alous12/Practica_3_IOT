@@ -1,0 +1,17 @@
+{
+  "tipo": "lectura",
+  "thingName": "vigilante-654321",
+  "ts": 1795169742123,
+  "reported": {
+    "movimiento": false,
+    "detecciones": 5,
+    "puerta": "abierta",
+    "modo": "automatico",
+    "alarma": "apagada",
+    "laser": "encendido",
+    "barrera": "rota",
+    "cortes": 0,
+    "ultimo_corte": 0,
+    "origen": "inicio"
+  }
+}

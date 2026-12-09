@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-09",
+  "funcion": "vigilante-reportes",
+  "fuente": "Captura adjunta por la operadora; mensaje de actualización correcta, estado Current y cabecera visible de lambda_function.py de reportes. Sin acceso al navegador.",
+  "estado": "Carga manual del código acreditada por la consola. Pendientes configurar/verificar recursos, rol, consulta real y acceso del dashboard.",
+  "hash_codigo_preparado": "4a27677e90e9360fdd6295d1142a7d5521b69764b2c67f59431ee1f40759a2f1",
+  "pruebas_locales": 23,
+  "hash_bytes_aws": "No leído desde AWS; la captura no permite comprobar todos los bytes del paquete.",
+  "sha256_captura": "c6345cf5d2a0a3ae04f8d86f0d05b8ad22f36a82485cae926361e586409c552b"
+}

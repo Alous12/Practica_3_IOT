@@ -1,0 +1,50 @@
+{
+  "prueba": "Reportes: consulta real de cortes desde Test de Lambda",
+  "funcion": "vigilante-reportes",
+  "fecha_generacion_utc": "2026-12-09T15:22:24Z",
+  "request_id_log": "6980284f-53b8-4d62-abb9-b05415436b31",
+  "fuente_respuesta": "JSON pegado por la operadora en el chat, transcrito con formato normalizado en respuesta-transcrita.json.",
+  "fuente_log": "Captura adjunta por la operadora; INFO 2026-12-09T15:22:24.698Z, evento consulta, Thing y rango coincidentes.",
+  "tipo_invocacion": "Test de Lambda con evento que representa GET; consulta real a DynamoDB. No es aún una petición externa a la Function URL.",
+  "statusCode": 200,
+  "cortes_esperados": [
+    51,
+    52,
+    53,
+    54
+  ],
+  "cortes_devuelto": [
+    51,
+    52,
+    53,
+    54
+  ],
+  "seq_de_los_cortes": [
+    135,
+    137,
+    139,
+    141
+  ],
+  "atributos_coinciden_con_csv": true,
+  "sin_truncamiento": true,
+  "claves_internas_ocultas": [
+    "expira",
+    "thingName",
+    "tipo_ts"
+  ],
+  "latencia_backend_log_ms": 171,
+  "duracion_lambda_ms": 191.68,
+  "init_duration_ms": 332.85,
+  "memoria_mb": 256,
+  "max_memory_used_mb": 95,
+  "estado": "Medido: consulta de datos reales devuelve 200 y 4/4 cortes, con atributos coincidentes con DynamoDB.",
+  "ultima_lectura": "Se conserva la devuelta en body-decoded.json. Está fuera del rango de cortes, como establece last_reading(); sus contadores no se mezclan con los de la cohorte anterior.",
+  "limites": [
+    "Una consulta no acredita las diez repeticiones de actualidad del dashboard (RU-R01).",
+    "No demuestra todavía la configuración de Function URL/CORS ni acceso desde el navegador.",
+    "El éxito confirma acceso de consulta; no acredita por sí solo que el rol tenga únicamente el permiso mínimo. Falta revisar el JSON IAM."
+  ],
+  "sha256_respuesta_normalizada": "954e9dd8b73b7854026c97b83fd22386cf9479aeb51bbc308ee0605642238b7a",
+  "sha256_csv_referencia": "8ef762de5ff0cbd2326150e85ca7a51f321d7ab2da338684cf3da428c5acb915",
+  "sha256_captura": "eabf9b2a81ceb2f33b89371c045f77f5486819392475044b9fdd6ef905b3affd"
+}

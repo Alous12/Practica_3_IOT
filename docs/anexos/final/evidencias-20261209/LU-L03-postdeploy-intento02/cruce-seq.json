@@ -1,0 +1,63 @@
+{
+  "thingName": "vigilante-123456",
+  "sesion": "LU-L03-postdeploy-20261209-intento02",
+  "lecturas": {
+    "esperados": 9,
+    "almacenados": 9,
+    "faltantes": [],
+    "inesperados": [],
+    "duplicados_publicados": [],
+    "duplicados_almacenados": []
+  },
+  "cortes": {
+    "esperados": 4,
+    "almacenados": 4,
+    "faltantes": [],
+    "inesperados": [],
+    "duplicados_publicados": [],
+    "duplicados_almacenados": []
+  },
+  "cruce_completo": true,
+  "nota": "Cruce de archivos suministrados; verificar cohorte y evidencia fisica por separado",
+  "prueba": "LU-I01 (integridad) y LU-L03",
+  "seq_esperados": [
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142
+  ],
+  "porcentaje_lecturas_guardadas": 100.0,
+  "contenido": "Todos los atributos reported de las nueve publicaciones coinciden con la exportación; el apóstrofo de protección del CSV en RSSI negativo se elimina solo para comparar el número.",
+  "formato_claves": "Nueve lecturas con seq de 20 dígitos y cuatro cortes con número de 7 dígitos; sin claves repetidas en los archivos.",
+  "cohorte": {
+    "lecturas_desde": "lectura#2026-12-09T07:40:00",
+    "lecturas_hasta": "lectura#2026-12-09T07:42:25~",
+    "cortes_desde": "corte#2026-12-09T07:41:15",
+    "cortes_hasta": "corte#2026-12-09T07:42:30~",
+    "arranque": "Mismo arranque del registro serie; uptime 3501 a 3602, sin reinicios observados en esta captura."
+  },
+  "clasificacion_cortes": "51 de preparación confirmado por la operadora; 52–54 de los tres cruces del ensayo.",
+  "fuentes": {
+    "serial": "monitor-serie.log",
+    "lecturas": "dynamodb-lecturas.csv",
+    "cortes": "dynamodb-cortes.csv",
+    "operadora": "validacion-operadora.json"
+  },
+  "sha256_fuentes": {
+    "monitor-serie.log": "9911d390b0e8823b57fa515e1b4e6e38852006ceed9ecbef08b307b16fcffa7c",
+    "dynamodb-lecturas.csv": "691721ce6011b587195b25581609d1adde0982fd0769930c0a4c894666129bd0",
+    "dynamodb-cortes.csv": "8ef762de5ff0cbd2326150e85ca7a51f321d7ab2da338684cf3da428c5acb915"
+  },
+  "estado": "Medido: integridad 9/9 lecturas y 4/4 cortes en esta cohorte.",
+  "limites": [
+    "La cohorte es corta: nueve publicaciones; no demuestra estabilidad de 60 minutos.",
+    "No mide latencia de almacenamiento. Falta el cruce timestamp de regla con log guardado; no restar reloj del PC contra AWS.",
+    "No incluye cortes en el mismo segundo ni mensajes inválidos. Esas verificaciones siguen pendientes.",
+    "LU-I01 agrupa integridad y latencia en mediciones.csv; esa fila seguirá pendiente hasta completar el tramo de latencia. El informe separa ambos resultados."
+  ]
+}

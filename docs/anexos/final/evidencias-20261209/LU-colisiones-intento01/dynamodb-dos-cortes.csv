@@ -1,0 +1,3 @@
+"thingName","tipo_ts","alarma","bloqueo","cortes","epoch","expira","fecha","modo","origen","puerta","reconstruido","seq","tipo"
+"vigilante-654321","corte#2026-12-09T14:37:25Z#0000001","apagada","false","1","1796827045","1799419045","2026-12-09T14:37:25Z","manual","inicio","cerrada","true","2","corte"
+"vigilante-654321","corte#2026-12-09T14:37:25Z#0000002","apagada","false","2","1796827045","1799419045","2026-12-09T14:37:25Z","manual","inicio","cerrada","true","2","corte"

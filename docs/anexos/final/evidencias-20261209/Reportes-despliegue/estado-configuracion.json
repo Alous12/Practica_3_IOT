@@ -1,0 +1,16 @@
+{
+  "funcion": "vigilante-reportes",
+  "fecha": "2026-12-09",
+  "memoria_mb": 256,
+  "timeout_s": 10,
+  "almacenamiento_efimero_mb": 512,
+  "snapstart_visible": "None",
+  "rol": "vigilante-reportes-role",
+  "fuente": "Capturas de Configuración general y Permisos adjuntas por la operadora; sin acceso al navegador.",
+  "estado": "Memoria, timeout y nombre del rol confirmados. Consulta real y acceso del dashboard pendientes.",
+  "limites": "Las capturas no muestran el runtime ni el documento DynamoDB del rol; el resumen de permisos visible corresponde a CloudWatch Logs.",
+  "sha256_capturas": {
+    "configuracion-general.png": "fc5adf5aab7122d7d267963c70571f8e8bbd8e4c4bca3e2fab4c48c655fd085d",
+    "lambda-configuracion-permisos.png": "4f70c7a2bae18a4f346d43c593013c0cd4c6891b615c5c0709373c754118d576"
+  }
+}

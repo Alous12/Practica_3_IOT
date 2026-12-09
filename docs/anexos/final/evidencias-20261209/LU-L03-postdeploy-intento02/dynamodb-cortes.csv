@@ -1,0 +1,5 @@
+"thingName","tipo_ts","alarma","bloqueo","cortes","epoch","expira","fecha","modo","origen","puerta","reconstruido","seq","tipo"
+"vigilante-123456","corte#2026-12-09T07:42:09Z#0000054","apagada","false","54","1796802129","1799394129","2026-12-09T07:42:09Z","manual","voz","cerrada","false","141","corte"
+"vigilante-123456","corte#2026-12-09T07:42:06Z#0000053","apagada","false","53","1796802126","1799394126","2026-12-09T07:42:06Z","manual","voz","cerrada","false","139","corte"
+"vigilante-123456","corte#2026-12-09T07:42:04Z#0000052","apagada","false","52","1796802124","1799394124","2026-12-09T07:42:04Z","manual","voz","cerrada","false","137","corte"
+"vigilante-123456","corte#2026-12-09T07:41:24Z#0000051","apagada","false","51","1796802084","1799394084","2026-12-09T07:41:24Z","manual","voz","cerrada","false","135","corte"

@@ -1,0 +1,21 @@
+{
+  "prueba": "LU-L07",
+  "funcion": "vigilante-almacenamiento",
+  "version": "$LATEST",
+  "fuente": "Captura adjunta por la usuaria; transcripción de respuesta y metadatos visibles. No se accedió al navegador.",
+  "respuesta": {
+    "guardados": 0,
+    "descartado": true,
+    "motivo": "barrera inválido: 'rota'"
+  },
+  "request_id": "2771f01d-d74c-4564-bf67-76b6ff743f3f",
+  "duracion_lambda_ms": 12.46,
+  "duracion_facturada_ms": 13,
+  "estado": "Respuesta de rechazo observada; pendiente la captura del mensaje descartado en el log de esta invocación.",
+  "entrada": "evento-solicitado.json conserva el fixture indicado; el cuerpo del evento seleccionado no es visible en la captura de respuesta.",
+  "limites": [
+    "El listado adjunto contiene nombres y fechas de flujos, no el mensaje de log de la invocación.",
+    "La duración Lambda no es una medida extremo a extremo de almacenamiento."
+  ],
+  "sha256_captura": "537364d2e61f7c6336a539b65c91def0880c85517dcf85c8dafe1a9cfc20f51e"
+}
