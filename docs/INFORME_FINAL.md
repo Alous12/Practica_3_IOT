@@ -152,7 +152,7 @@ Cada tiempo se mide **al menos 10 veces con el objeto físico** y se informan la
 | RNF5 | Reconexión ≤ 30 s desde que vuelve la red, con el `desired` pendiente aplicado | Cortar el hotspot 60 s, dar una orden por voz durante el corte y reconectar | LU-R01 |
 | RNF6 | Integridad del almacenamiento: ≥ 99 % de las publicaciones guardadas, cruzando `seq` uno a uno; **100 %** de los cortes (`corte#`) sin faltantes ni duplicados; 100 % de los valores inválidos descartados | [`tools/validar_integridad_final.py`](../tools/validar_integridad_final.py) sobre el monitor serie y la exportación de DynamoDB de la misma sesión | LU-I01, LU-L03, LU-L07 |
 | RNF7 | Latencia de almacenamiento ≤ 5 s desde la publicación hasta el log `guardado` | `timestamp()` de la regla frente al log posterior a `PutItem`, más el tramo ESP32 → IoT Core | LU-I01 |
-| RNF8 | Respuesta del Edge ≤ 1 s: PIR → cierre o primer pitido; **corte del haz → primer pitido e inicio del giro del servo** | Video a 60 fps (un cuadro = 16,7 ms) y monitor serie | ALE-E01, ALE-E02, ALE-L01, ALE-L02 |
+| RNF8 | Respuesta del Edge ≤ 1 s: PIR → cierre o primer pitido; **corte del haz → primer pitido e inicio del giro del servo** | Monitor serie con la hora del PC en cada línea (milisegundos): del estímulo (`[Barrera] Corte detectado` o `[PIR] Movimiento detectado`) a la orden del firmware (`[Puerta] Cerrando` o `[Alarma] Encendida`). Mide el momento de la orden, no el recorrido físico del actuador | ALE-E01, ALE-E02, ALE-L01, ALE-L02 |
 | RNF9 | Respuesta de la Nube ≤ 5 s de la detección que completa el umbral al primer pitido | Monitor serie y CloudWatch de `vigilante-logica` | RU-N01 |
 | RNF10 | **Operación sin conexión:** cierre, alarma, bloqueo por la barrera y apagado a los 30 s funcionan sin red; al volver se reporta el estado local con `origen: edge` | Apagar el hotspot y provocar cada efecto | LU-A01, LU-L05 |
 | RNF11 | **Costo** < USD 1 al mes por objeto, **incluidos el acceso a datos y la herramienta de reportes** | Cálculo con precios de lista y captura de facturación (§4.8) | ALE-C01 |
@@ -1555,11 +1555,11 @@ Las pruebas siguen las condiciones del §2.2 del enunciado, aprendidas de la rev
 1. **Objeto físico.** Todas las mediciones de §4.3 a §4.6 se hacen con `vigilante-123456` y el montaje final, con el firmware `esp32dev-aws` cargado, el `.zip` nuevo de la skill, las Lambdas desplegadas y la LDR calibrada. El *Thing* de prueba solo se usa para ALE-PA3.
 2. **Al menos 10 repeticiones** por tiempo medido; se informan la **media y el máximo**. Una sola corrida no verifica un requerimiento.
 3. **Integridad por identificador:** cada publicación lleva `seq` y cada corte su número; se cruzan uno a uno con las filas de DynamoDB de la misma sesión, con [`tools/validar_integridad_final.py`](../tools/validar_integridad_final.py), que informa faltantes, inesperados y duplicados aunque los totales coincidan.
-4. **Evidencias en el repositorio:** monitor serie completo con marca de tiempo (`monitor_filters = time`), exportaciones de CloudWatch y DynamoDB, fotos y videos en [`docs/anexos/final/`](anexos/final/) (o enlazados desde allí con acceso verificado).
+4. **Evidencias en el repositorio:** monitor serie completo con marca de tiempo (`monitor_filters = time`), exportaciones de CloudWatch y DynamoDB, fotos y el video de la maqueta final en [`docs/anexos/final/`](anexos/final/) (o enlazados desde allí con acceso verificado).
 5. **Sesiones fechadas:** las mediciones se hacen el martes 8 de diciembre, dos días antes de la entrega; cada registro anota fecha, hora, *Thing*, sesión (arranque) y versión del firmware.
 6. Lo que no se mida se declara **No verificado**, nunca "Aprobado".
 
-**Cómo medir con video.** Se graba a 60 fps con el estímulo (la mano que corta el haz o entra al campo del PIR) y la reacción en el mismo cuadro. El tiempo es (cuadro de la reacción − cuadro del estímulo) × 16,7 ms. El retardo propio del PIR se informa aparte del tiempo de reacción del firmware.
+**Cómo medir con el monitor serie.** El monitor de PlatformIO antepone a cada línea la hora del PC (`time`), con milisegundos. El tiempo es la hora de la línea de la acción menos la de la línea del estímulo, ambas del mismo reloj. Mide el momento en que el firmware da la orden, no el movimiento físico del actuador. El retardo propio del PIR se informa aparte del tiempo de reacción del firmware.
 
 ## 4.2 Pruebas automáticas
 
@@ -1604,10 +1604,10 @@ Registro de cada repetición: [`mediciones.csv`](anexos/final/mediciones.csv), u
 
 | ID | RF / RNF | Procedimiento | Valor declarado | Resp. | Fila en el registro |
 |---|---|---|---|---|---|
-| ALE-L01 | RF21, RNF8 | `automatico`, la mano corta el haz; video a 60 fps hasta el primer pitido. 10 veces | ≤ 1 s | Alejandro | `ALE-L01` |
-| ALE-L02 | RF21, RNF8 | Mismo video, hasta el inicio del giro del servo. 10 veces | ≤ 1 s | Alejandro | `ALE-L02` |
-| ALE-E01 | RF13, RNF8 | `automatico`, pasada frente al PIR; video hasta el inicio del cierre. 10 veces | ≤ 1 s | Alejandro | `ALE-E01` |
-| ALE-E02 | RF13, RNF8 | `bloqueo`, pasada frente al PIR; video hasta el primer pitido. 10 veces | ≤ 1 s | Alejandro | `ALE-E02` |
+| ALE-L01 | RF21, RNF8 | `automatico`, la mano corta el haz; monitor serie, de `[Barrera] Corte detectado` a `[Alarma] Encendida`. 10 veces | ≤ 1 s | Alejandro | `ALE-L01` |
+| ALE-L02 | RF21, RNF8 | Mismo registro del monitor serie, hasta `[Puerta] Cerrando`. 10 veces | ≤ 1 s | Alejandro | `ALE-L02` |
+| ALE-E01 | RF13, RNF8 | `automatico`, pasada frente al PIR; monitor serie, de `[PIR] Movimiento detectado` a `[Puerta] Cerrando`. 10 veces | ≤ 1 s | Alejandro | `ALE-E01` |
+| ALE-E02 | RF13, RNF8 | `bloqueo`, pasada frente al PIR; monitor serie, de `[PIR] Movimiento detectado` a `[Alarma] Encendida`. 10 veces | ≤ 1 s | Alejandro | `ALE-E02` |
 | ALE-W01 | RF16, RNF12 | Red nueva desde el teléfono: `[Portal] Abierto` → `[WiFi] Conectado`. 10 veces | ≤ 2 min | Alejandro | `ALE-W01` |
 | ALE-W02 | RF16, RNF12 | Contraseña incorrecta 3 veces; luego la correcta | El portal sigue disponible | Alejandro | `ALE-W02` |
 | ALE-W03 | RF16, RNF12 | Hotspot apagado al encender: reinicio → `[Portal] Abierto`; cortar el haz con el portal abierto. 10 veces | ≤ 15 s; la barrera bloquea igual | Alejandro | `ALE-W03` |
@@ -1638,13 +1638,13 @@ Fecha de la sesión de mediciones: ⟦COMPLETAR: fecha y horas⟧. Firmware: com
 
 | ID | n | Media | Máximo | Valor declarado | Estado | Evidencia |
 |---|---:|---:|---:|---|---|---|
-| ALE-L01 corte → primer pitido | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Video y `mediciones.csv` |
+| ALE-L01 corte → primer pitido | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Monitor serie y `mediciones.csv` |
 | ALE-L02 corte → giro del servo | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
 | ALE-E01 PIR → cierre | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
 | ALE-E02 PIR → primer pitido | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
 | LU-L02 20 cruces | 20 | — | — | 20 cortes de 1 en 1 | Medido: 20/20 | [Monitor serie](anexos/final/evidencias/LU-L02-intento01/monitor-serie.log), [validación](anexos/final/evidencias/LU-L02-intento01/validacion-operadora.json); contador 23 → 43, 9/12/2026 |
 | LU-L04 10 min sin cruzar | 1 | — | — | 0 cortes | Medido: 0 en 600 s | [Monitor serie](anexos/final/evidencias/LU-L04-intento01/monitor-serie.log), [validación y criterio temporal](anexos/final/evidencias/LU-L04-intento01/validacion-operadora.json); contador 50 → 50, `uptime_s` 321 → 921; condiciones confirmadas por la operadora, 9/12/2026 |
-| LU-L05 corte sin red | ⟦COMPLETAR⟧ | — | — | Bloquea; `origen: edge` al reconectar | No verificado | Video y monitor serie |
+| LU-L05 corte sin red | ⟦COMPLETAR⟧ | — | — | Bloquea; `origen: edge` al reconectar | No verificado | Monitor serie |
 | LU-A01 alarma sin red | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | Suena y se apaga a los 30 ± 1 s | No verificado | Monitor serie |
 
 ### Configuración de red (portal cautivo)
@@ -1873,7 +1873,7 @@ El Proyecto Final cerró el sistema que empezó en la P3: un objeto que **decide
 |---|---|
 | Informes anteriores | [`INFORME_P3.md`](INFORME_P3.md), [`INFORME_P4.md`](INFORME_P4.md) |
 | Circuito final y fotos del prototipo y la maqueta | [`anexos/final/circuito-final.png`](anexos/final/circuito-final.png), [`anexos/final/montaje-final.jpg`](anexos/final/montaje-final.jpg), ⟦COMPLETAR: fotos de la maqueta⟧ |
-| Videos de las mediciones (60 fps) | ⟦COMPLETAR: enlace con acceso verificado⟧ |
+| Video de la maqueta final | ⟦COMPLETAR: enlace con acceso verificado⟧ |
 | Registros de mediciones | [`mediciones.csv`](anexos/final/mediciones.csv) |
 | Monitor serie y exportaciones | [`final-monitor-serie.txt`](anexos/final/final-monitor-serie.txt), [`historico-sesion.csv`](anexos/final/historico-sesion.csv), exportaciones de CloudWatch |
 | Cruces de integridad | [`cruce-seq.json`](anexos/final/cruce-seq.json), [`cruce-cortes.json`](anexos/final/cruce-cortes.json) |

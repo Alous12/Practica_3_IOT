@@ -1,44 +1,44 @@
 prueba,responsable,descripcion,repeticion,fecha,thingName,sesion,valor_ms,valor_conteo,resultado,evidencia,estado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",1,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",2,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",3,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",4,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",5,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",6,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",7,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",8,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",9,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, video 60 fps)",10,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),1,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),2,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),3,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),4,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),5,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),6,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),7,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),8,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),9,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo video),10,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",1,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",2,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",3,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",4,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",5,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",6,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",7,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",8,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",9,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, video 60 fps)",10,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",1,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",2,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",3,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",4,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",5,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",6,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",7,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",8,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",9,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, video 60 fps)",10,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",1,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",2,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",3,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",4,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",5,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",6,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",7,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",8,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",9,,,,,,,,No verificado
+ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",10,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),1,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),2,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),3,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),4,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),5,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),6,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),7,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),8,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),9,,,,,,,,No verificado
+ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),10,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",1,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",2,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",3,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",4,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",5,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",6,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",7,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",8,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",9,,,,,,,,No verificado
+ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",10,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",1,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",2,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",3,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",4,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",5,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",6,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",7,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",8,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",9,,,,,,,,No verificado
+ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",10,,,,,,,,No verificado
 ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",1,,,,,,,,No verificado
 ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",2,,,,,,,,No verificado
 ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",3,,,,,,,,No verificado
