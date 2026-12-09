@@ -1,0 +1,23 @@
+{
+  "recepcion_pc_utc": "2026-12-09T21:04:57.820266+00:00",
+  "transcurrido_monotonico_s": 503.9530000000086,
+  "reported": {
+    "movimiento": true,
+    "detecciones": 143,
+    "ultima_deteccion": 1796850294,
+    "sensor_listo": true,
+    "barrera": "libre",
+    "cortes": 0,
+    "ultimo_corte": 0,
+    "puerta": "cerrada",
+    "alarma": "apagada",
+    "laser": "encendido",
+    "modo": "manual",
+    "max_detecciones": 3,
+    "ventana_min": 1,
+    "origen": "voz",
+    "seq": 347,
+    "uptime_s": 1904,
+    "rssi": -47
+  }
+}

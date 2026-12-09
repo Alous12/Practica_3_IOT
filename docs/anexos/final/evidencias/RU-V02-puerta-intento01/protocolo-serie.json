@@ -1,0 +1,37 @@
+{
+  "prueba": "RU-V02-puerta-intento01",
+  "condicion_solicitada": "Diez ensayos de puerta por Alexa sin video",
+  "ciclos_previstos": 10,
+  "aperturas_previstas": 10,
+  "cierres_previstos": 10,
+  "comandos_previstos": 20,
+  "procedimiento": "Cada ensayo es un ciclo: abre la puerta, espera respuesta y movimiento fisico, cierra la puerta, espera respuesta y movimiento fisico",
+  "modo_requerido": "manual",
+  "baseline": {
+    "recepcion_pc_utc": "2026-12-09T16:57:14.122608-04:00",
+    "transcurrido_monotonico_s": 40.25,
+    "reported": {
+      "movimiento": true,
+      "detecciones": 91,
+      "ultima_deteccion": 1796849830,
+      "sensor_listo": true,
+      "barrera": "libre",
+      "cortes": 0,
+      "ultimo_corte": 0,
+      "puerta": "cerrada",
+      "alarma": "apagada",
+      "laser": "encendido",
+      "modo": "manual",
+      "max_detecciones": 3,
+      "ventana_min": 1,
+      "origen": "voz",
+      "seq": 219,
+      "uptime_s": 1441,
+      "rssi": -64
+    }
+  },
+  "video": false,
+  "observaciones_fisicas": "Por confirmacion de la operadora despues de cada ciclo o al terminar",
+  "tiempo_a_medir": "latencia_ms de comando_puerta, sondeo de confirmacion reported en Shadow",
+  "limites": "Sin video sincronizado no se mide el tiempo exacto voz al inicio del giro del servo. Reported.puerta representa el estado del actuador, sin sensor de contacto independiente."
+}

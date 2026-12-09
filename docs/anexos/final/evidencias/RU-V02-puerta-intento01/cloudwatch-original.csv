@@ -1,0 +1,41 @@
+@timestamp,@message
+2026-12-09 21:00:18.609,"[INFO]	2026-12-09T21:00:18.609Z	6e33fee7-54a2-4e04-a448-3b4755616428	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""abierta"", ""confirmado"": true, ""latencia_ms"": 1130}
+"
+2026-12-09 21:00:28.564,"[INFO]	2026-12-09T21:00:28.564Z	608bf0c7-1a36-4e2b-b128-4f0c3d44539e	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""cerrada"", ""confirmado"": true, ""latencia_ms"": 860}
+"
+2026-12-09 21:00:40.570,"[INFO]	2026-12-09T21:00:40.570Z	5533ae42-39ec-47dc-b77e-37d1a9111b50	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""abierta"", ""confirmado"": true, ""latencia_ms"": 597}
+"
+2026-12-09 21:00:50.139,"[INFO]	2026-12-09T21:00:50.139Z	accdba28-fb1a-4802-a938-9a0585e2e565	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""cerrada"", ""confirmado"": true, ""latencia_ms"": 1381}
+"
+2026-12-09 21:00:58.308,"[INFO]	2026-12-09T21:00:58.308Z	0af12464-90b6-431e-8bf8-20e594b64a3b	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""abierta"", ""confirmado"": true, ""latencia_ms"": 1121}
+"
+2026-12-09 21:01:04.924,"[INFO]	2026-12-09T21:01:04.924Z	b024276b-8e33-4334-9e2e-3925a92482f4	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""cerrada"", ""confirmado"": true, ""latencia_ms"": 864}
+"
+2026-12-09 21:01:15.108,"[INFO]	2026-12-09T21:01:15.108Z	45d5ad70-e481-447f-90b0-7f9f36731dc3	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""abierta"", ""confirmado"": true, ""latencia_ms"": 1397}
+"
+2026-12-09 21:01:23.928,"[INFO]	2026-12-09T21:01:23.928Z	1ecd0a52-e866-49d2-a612-0d09ca4ea2ee	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""cerrada"", ""confirmado"": true, ""latencia_ms"": 1141}
+"
+2026-12-09 21:01:45.193,"[INFO]	2026-12-09T21:01:45.193Z	c49af3b9-6e15-4abd-8fe6-56c3fce80f76	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""abierta"", ""confirmado"": true, ""latencia_ms"": 886}
+"
+2026-12-09 21:01:54.386,"[INFO]	2026-12-09T21:01:54.386Z	170806d8-aa10-4596-b2c9-a2aec16d3623	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""cerrada"", ""confirmado"": true, ""latencia_ms"": 615}
+"
+2026-12-09 21:02:03.783,"[INFO]	2026-12-09T21:02:03.783Z	2e65d5e5-c60a-40cb-8588-f75d51560a99	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""abierta"", ""confirmado"": true, ""latencia_ms"": 1146}
+"
+2026-12-09 21:02:13.234,"[INFO]	2026-12-09T21:02:13.234Z	31c6bd82-abd1-4c24-9506-6b1f967897af	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""cerrada"", ""confirmado"": true, ""latencia_ms"": 1471}
+"
+2026-12-09 21:02:20.915,"[INFO]	2026-12-09T21:02:20.915Z	bc1ce19c-2a54-4458-8daf-16f4c93bb627	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""abierta"", ""confirmado"": true, ""latencia_ms"": 909}
+"
+2026-12-09 21:02:26.683,"[INFO]	2026-12-09T21:02:26.683Z	11f3e6c8-8d2b-4881-a0b5-0662d521d9a7	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""cerrada"", ""confirmado"": true, ""latencia_ms"": 604}
+"
+2026-12-09 21:02:47.544,"[INFO]	2026-12-09T21:02:47.544Z	648546a6-b922-44ec-855d-3755a9f78e03	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""abierta"", ""confirmado"": true, ""latencia_ms"": 1386}
+"
+2026-12-09 21:02:53.326,"[INFO]	2026-12-09T21:02:53.325Z	18c16be5-4bd8-4552-9d89-7f12ecf7f338	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""cerrada"", ""confirmado"": true, ""latencia_ms"": 866}
+"
+2026-12-09 21:02:59.689,"[INFO]	2026-12-09T21:02:59.689Z	2a6a210c-49c8-4139-ad38-c4c5e9deabd3	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""abierta"", ""confirmado"": true, ""latencia_ms"": 1169}
+"
+2026-12-09 21:03:06.801,"[INFO]	2026-12-09T21:03:06.801Z	aaa6aa31-ac41-442b-a33f-e2a0608603e8	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""cerrada"", ""confirmado"": true, ""latencia_ms"": 2430}
+"
+2026-12-09 21:03:30.420,"[INFO]	2026-12-09T21:03:30.420Z	2d9b1825-e778-420c-b2cb-e51752dda5dd	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""abierta"", ""confirmado"": true, ""latencia_ms"": 1172}
+"
+2026-12-09 21:03:38.117,"[INFO]	2026-12-09T21:03:38.117Z	ee6f52c8-a083-4987-afcb-b12d41ae927c	{""evento"": ""comando_puerta"", ""thing"": ""vigilante-123456"", ""objetivo"": ""cerrada"", ""confirmado"": true, ""latencia_ms"": 2159}
+"

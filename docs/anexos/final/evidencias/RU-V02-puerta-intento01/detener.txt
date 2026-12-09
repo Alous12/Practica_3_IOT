@@ -1,0 +1,1 @@
+Operadora confirma diez aperturas y diez cierres fisicos; cruce CloudWatch pendiente.

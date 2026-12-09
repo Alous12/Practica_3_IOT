@@ -1,0 +1,10 @@
+{
+  "fuente": "Texto suministrado por la operadora al finalizar los diez ciclos",
+  "confirmacion_general_literal": "se cerro y abrio bien en todas",
+  "ciclos": 10,
+  "aperturas_fisicas_confirmadas": 10,
+  "cierres_fisicos_confirmados": 10,
+  "respuestas_listo_abierta": 10,
+  "respuestas_listo_cerrada": 10,
+  "metodo": "Observacion fisica de la operadora, monitor UART y confirmacion de estado en CloudWatch. Tiempo exacto voz al movimiento del servo no medido."
+}

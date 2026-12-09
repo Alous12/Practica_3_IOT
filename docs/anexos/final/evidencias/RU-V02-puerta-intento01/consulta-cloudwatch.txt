@@ -1,0 +1,7 @@
+Grupo: /aws/lambda/vigilante-skill
+Rango: 2026-12-09 20:59:00 a 21:05:00 UTC
+
+fields @timestamp, @message
+| filter @message like /comando_puerta/
+| sort @timestamp asc
+| limit 100
