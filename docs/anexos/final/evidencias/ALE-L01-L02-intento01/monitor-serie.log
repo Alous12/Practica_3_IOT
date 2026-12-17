@@ -1,0 +1,233 @@
+2026-12-17T03:22:48.008257+00:00 | [PIR] Movimiento detectado (#14)
+2026-12-17T03:22:48.044910+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":14,"ultima_deteccion":1797477764,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":50,"uptime_s":586,"rssi":-61}}}
+2026-12-17T03:22:49.209512+00:00 | [PIR] Sin movimiento
+2026-12-17T03:22:49.246296+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":14,"ultima_deteccion":1797477764,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":51,"uptime_s":587,"rssi":-59}}}
+2026-12-17T03:22:55.241937+00:00 | [PIR] Movimiento detectado (#15)
+2026-12-17T03:22:55.276799+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":15,"ultima_deteccion":1797477771,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":52,"uptime_s":593,"rssi":-57}}}
+2026-12-17T03:22:56.441937+00:00 | [PIR] Sin movimiento
+2026-12-17T03:22:56.478843+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":15,"ultima_deteccion":1797477771,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":53,"uptime_s":594,"rssi":-56}}}
+2026-12-17T03:23:02.333883+00:00 | [PIR] Movimiento detectado (#16)
+2026-12-17T03:23:02.370050+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":16,"ultima_deteccion":1797477778,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":54,"uptime_s":600,"rssi":-61}}}
+2026-12-17T03:23:03.533630+00:00 | [PIR] Sin movimiento
+2026-12-17T03:23:03.569670+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":16,"ultima_deteccion":1797477778,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":55,"uptime_s":601,"rssi":-58}}}
+2026-12-17T03:23:07.348556+00:00 | [PIR] Movimiento detectado (#17)
+2026-12-17T03:23:07.383666+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":56,"uptime_s":605,"rssi":-60}}}
+2026-12-17T03:23:08.550351+00:00 | [PIR] Sin movimiento
+2026-12-17T03:23:08.585908+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":57,"uptime_s":606,"rssi":-61}}}
+2026-12-17T03:24:08.586629+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":58,"uptime_s":666,"rssi":-66}}}
+2026-12-17T03:25:08.585434+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":59,"uptime_s":726,"rssi":-63}}}
+2026-12-17T03:25:27.976598+00:00 | [Shadow] delta recibido epoch_ms=1797477923966 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:25:27.979138+00:00 | [Puerta] Abriendo
+2026-12-17T03:25:27.981679+00:00 | [Origen] voz
+2026-12-17T03:25:28.009798+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":60,"uptime_s":746,"rssi":-62}}}
+2026-12-17T03:25:35.963659+00:00 | [Shadow] delta recibido epoch_ms=1797477931954 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:25:35.967189+00:00 | [Modo] Cambiado a automatico
+2026-12-17T03:25:35.996425+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1797477656,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"automatico","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":61,"uptime_s":754,"rssi":-62}}}
+2026-12-17T03:25:49.765941+00:00 | [Barrera] Corte detectado (#6)
+2026-12-17T03:25:49.769961+00:00 | [Modo] bloqueo por la barrera
+2026-12-17T03:25:49.776496+00:00 | [Puerta] Cerrando
+2026-12-17T03:25:49.778484+00:00 | [Alarma] Encendida
+2026-12-17T03:25:49.812360+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"cortada","cortes":6,"ultimo_corte":1797477945,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":62,"uptime_s":767,"rssi":-61},"desired":{"modo":null,"puerta":null,"alarma":null,"origen":null}}}
+2026-12-17T03:25:50.072363+00:00 | [Barrera] Libre
+2026-12-17T03:25:50.303451+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":63,"uptime_s":768,"rssi":-59}}}
+2026-12-17T03:26:19.767908+00:00 | [Alarma] Apagada
+2026-12-17T03:26:19.810073+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":64,"uptime_s":797,"rssi":-62},"desired":{"alarma":null,"origen":null}}}
+2026-12-17T03:27:19.802706+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":65,"uptime_s":857,"rssi":-63}}}
+2026-12-17T03:28:19.802446+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":66,"uptime_s":917,"rssi":-60}}}
+2026-12-17T03:29:19.803376+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":67,"uptime_s":977,"rssi":-61}}}
+2026-12-17T03:30:19.802389+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":68,"uptime_s":1037,"rssi":-61}}}
+2026-12-17T03:31:19.801077+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":69,"uptime_s":1097,"rssi":-61}}}
+2026-12-17T03:32:19.801953+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":70,"uptime_s":1157,"rssi":-64}}}
+2026-12-17T03:32:21.880255+00:00 | [Shadow] delta recibido epoch_ms=1797478337874 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:32:21.883269+00:00 | [Modo] Cambiado a manual
+2026-12-17T03:32:21.885802+00:00 | [Origen] voz
+2026-12-17T03:32:21.923096+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":71,"uptime_s":1160,"rssi":-65}}}
+2026-12-17T03:32:41.541635+00:00 | [Shadow] delta recibido epoch_ms=1797478357535 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:32:41.544636+00:00 | [Puerta] Abriendo
+2026-12-17T03:32:41.574848+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":72,"uptime_s":1179,"rssi":-64}}}
+2026-12-17T03:32:53.933558+00:00 | [Shadow] delta recibido epoch_ms=1797478369928 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:32:53.937876+00:00 | [Modo] Cambiado a automatico
+2026-12-17T03:32:53.965881+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1797477945,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"automatico","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":73,"uptime_s":1192,"rssi":-64}}}
+2026-12-17T03:32:59.775734+00:00 | [Barrera] Corte detectado (#7)
+2026-12-17T03:32:59.780383+00:00 | [Modo] bloqueo por la barrera
+2026-12-17T03:32:59.783380+00:00 | [Puerta] Cerrando
+2026-12-17T03:32:59.785666+00:00 | [Alarma] Encendida
+2026-12-17T03:32:59.820350+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1797477783,"sensor_listo":true,"barrera":"cortada","cortes":7,"ultimo_corte":1797478375,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":74,"uptime_s":1197,"rssi":-65},"desired":{"modo":null,"puerta":null,"alarma":null,"origen":null}}}
+2026-12-17T03:33:00.032562+00:00 | [PIR] Movimiento detectado (#18)
+2026-12-17T03:33:00.098765+00:00 | [Barrera] Libre
+2026-12-17T03:33:00.308752+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"libre","cortes":7,"ultimo_corte":1797478375,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":75,"uptime_s":1198,"rssi":-58}}}
+2026-12-17T03:33:01.239801+00:00 | [PIR] Sin movimiento
+2026-12-17T03:33:01.276151+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"libre","cortes":7,"ultimo_corte":1797478375,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":76,"uptime_s":1199,"rssi":-59}}}
+2026-12-17T03:33:26.495610+00:00 | [Shadow] delta recibido epoch_ms=1797478402490 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:33:26.499638+00:00 | [Alarma] Apagada
+2026-12-17T03:33:26.501081+00:00 | [Modo] Cambiado a manual
+2026-12-17T03:33:26.504597+00:00 | [Origen] voz
+2026-12-17T03:33:26.537988+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"libre","cortes":7,"ultimo_corte":1797478375,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":77,"uptime_s":1224,"rssi":-64}}}
+2026-12-17T03:33:38.066110+00:00 | [Shadow] delta recibido epoch_ms=1797478414061 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:33:38.068120+00:00 | [Puerta] Abriendo
+2026-12-17T03:33:38.100097+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"libre","cortes":7,"ultimo_corte":1797478375,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":78,"uptime_s":1236,"rssi":-66}}}
+2026-12-17T03:33:47.281729+00:00 | [Shadow] delta recibido epoch_ms=1797478423277 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:33:47.286250+00:00 | [Modo] Cambiado a automatico
+2026-12-17T03:33:47.315427+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"libre","cortes":7,"ultimo_corte":1797478375,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"automatico","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":79,"uptime_s":1245,"rssi":-63}}}
+2026-12-17T03:33:51.036883+00:00 | [Barrera] Corte detectado (#8)
+2026-12-17T03:33:51.041903+00:00 | [Modo] bloqueo por la barrera
+2026-12-17T03:33:51.044170+00:00 | [Puerta] Cerrando
+2026-12-17T03:33:51.048867+00:00 | [Alarma] Encendida
+2026-12-17T03:33:51.081472+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"cortada","cortes":8,"ultimo_corte":1797478427,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":80,"uptime_s":1249,"rssi":-62},"desired":{"modo":null,"puerta":null,"alarma":null,"origen":null}}}
+2026-12-17T03:33:51.195523+00:00 | [Barrera] Libre
+2026-12-17T03:33:51.571868+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"libre","cortes":8,"ultimo_corte":1797478427,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":81,"uptime_s":1249,"rssi":-58}}}
+2026-12-17T03:34:08.788876+00:00 | [Shadow] delta recibido epoch_ms=1797478444783 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:34:08.791884+00:00 | [Alarma] Apagada
+2026-12-17T03:34:08.795531+00:00 | [Modo] Cambiado a manual
+2026-12-17T03:34:08.798544+00:00 | [Origen] voz
+2026-12-17T03:34:08.830357+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"libre","cortes":8,"ultimo_corte":1797478427,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":82,"uptime_s":1266,"rssi":-65}}}
+2026-12-17T03:34:21.176153+00:00 | [Shadow] delta recibido epoch_ms=1797478457172 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:34:21.180184+00:00 | [Puerta] Abriendo
+2026-12-17T03:34:21.211176+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"libre","cortes":8,"ultimo_corte":1797478427,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":83,"uptime_s":1279,"rssi":-67}}}
+2026-12-17T03:34:27.526408+00:00 | [Shadow] delta recibido epoch_ms=1797478463522 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:34:27.528393+00:00 | [Modo] Cambiado a automatico
+2026-12-17T03:34:27.559100+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"libre","cortes":8,"ultimo_corte":1797478427,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"automatico","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":84,"uptime_s":1285,"rssi":-68}}}
+2026-12-17T03:34:33.175619+00:00 | [Barrera] Corte detectado (#9)
+2026-12-17T03:34:33.180971+00:00 | [Modo] bloqueo por la barrera
+2026-12-17T03:34:33.184586+00:00 | [Puerta] Cerrando
+2026-12-17T03:34:33.187641+00:00 | [Alarma] Encendida
+2026-12-17T03:34:33.220729+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1797478376,"sensor_listo":true,"barrera":"cortada","cortes":9,"ultimo_corte":1797478469,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":85,"uptime_s":1291,"rssi":-61},"desired":{"modo":null,"puerta":null,"alarma":null,"origen":null}}}
+2026-12-17T03:34:33.334397+00:00 | [Barrera] Libre
+2026-12-17T03:34:33.418445+00:00 | [PIR] Movimiento detectado (#19)
+2026-12-17T03:34:33.711406+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":19,"ultima_deteccion":1797478469,"sensor_listo":true,"barrera":"libre","cortes":9,"ultimo_corte":1797478469,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":86,"uptime_s":1291,"rssi":-61}}}
+2026-12-17T03:34:34.623406+00:00 | [PIR] Sin movimiento
+2026-12-17T03:34:34.660866+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":19,"ultima_deteccion":1797478469,"sensor_listo":true,"barrera":"libre","cortes":9,"ultimo_corte":1797478469,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":87,"uptime_s":1292,"rssi":-62}}}
+2026-12-17T03:34:48.726449+00:00 | [Shadow] delta recibido epoch_ms=1797478484721 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:34:48.730452+00:00 | [Alarma] Apagada
+2026-12-17T03:34:48.734455+00:00 | [Modo] Cambiado a manual
+2026-12-17T03:34:48.738992+00:00 | [Origen] voz
+2026-12-17T03:34:48.768151+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":19,"ultima_deteccion":1797478469,"sensor_listo":true,"barrera":"libre","cortes":9,"ultimo_corte":1797478469,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":88,"uptime_s":1306,"rssi":-64}}}
+2026-12-17T03:35:04.185759+00:00 | [Shadow] delta recibido epoch_ms=1797478500181 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:35:04.188811+00:00 | [Puerta] Abriendo
+2026-12-17T03:35:04.218405+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":19,"ultima_deteccion":1797478469,"sensor_listo":true,"barrera":"libre","cortes":9,"ultimo_corte":1797478469,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":89,"uptime_s":1322,"rssi":-64}}}
+2026-12-17T03:35:10.226622+00:00 | [Shadow] delta recibido epoch_ms=1797478506223 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:35:10.230625+00:00 | [Modo] Cambiado a automatico
+2026-12-17T03:35:10.259442+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":19,"ultima_deteccion":1797478469,"sensor_listo":true,"barrera":"libre","cortes":9,"ultimo_corte":1797478469,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"automatico","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":90,"uptime_s":1328,"rssi":-63}}}
+2026-12-17T03:35:21.536862+00:00 | [Barrera] Corte detectado (#10)
+2026-12-17T03:35:21.543364+00:00 | [Modo] bloqueo por la barrera
+2026-12-17T03:35:21.547573+00:00 | [Puerta] Cerrando
+2026-12-17T03:35:21.552672+00:00 | [Alarma] Encendida
+2026-12-17T03:35:21.581089+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":19,"ultima_deteccion":1797478469,"sensor_listo":true,"barrera":"cortada","cortes":10,"ultimo_corte":1797478517,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":91,"uptime_s":1339,"rssi":-60},"desired":{"modo":null,"puerta":null,"alarma":null,"origen":null}}}
+2026-12-17T03:35:21.679423+00:00 | [Barrera] Libre
+2026-12-17T03:35:21.800930+00:00 | [PIR] Movimiento detectado (#20)
+2026-12-17T03:35:22.073923+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":20,"ultima_deteccion":1797478517,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1797478517,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":92,"uptime_s":1340,"rssi":-61}}}
+2026-12-17T03:35:23.006330+00:00 | [PIR] Sin movimiento
+2026-12-17T03:35:23.046269+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":20,"ultima_deteccion":1797478517,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1797478517,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":93,"uptime_s":1341,"rssi":-59}}}
+2026-12-17T03:35:32.857999+00:00 | [Shadow] delta recibido epoch_ms=1797478528854 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:35:32.861948+00:00 | [Alarma] Apagada
+2026-12-17T03:35:32.866738+00:00 | [Modo] Cambiado a manual
+2026-12-17T03:35:32.872272+00:00 | [Origen] voz
+2026-12-17T03:35:32.901190+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":20,"ultima_deteccion":1797478517,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1797478517,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":94,"uptime_s":1350,"rssi":-63}}}
+2026-12-17T03:35:46.476238+00:00 | [Shadow] delta recibido epoch_ms=1797478542472 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:35:46.480306+00:00 | [Puerta] Abriendo
+2026-12-17T03:35:46.510148+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":20,"ultima_deteccion":1797478517,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1797478517,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":95,"uptime_s":1364,"rssi":-63}}}
+2026-12-17T03:35:46.705765+00:00 | [PIR] Movimiento detectado (#21)
+2026-12-17T03:35:47.011777+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":21,"ultima_deteccion":1797478542,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1797478517,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":96,"uptime_s":1365,"rssi":-62}}}
+2026-12-17T03:35:47.913127+00:00 | [PIR] Sin movimiento
+2026-12-17T03:35:47.948389+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":21,"ultima_deteccion":1797478542,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1797478517,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":97,"uptime_s":1366,"rssi":-61}}}
+2026-12-17T03:35:53.235345+00:00 | [Shadow] delta recibido epoch_ms=1797478549231 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:35:53.240382+00:00 | [Modo] Cambiado a automatico
+2026-12-17T03:35:53.267991+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":21,"ultima_deteccion":1797478542,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1797478517,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"automatico","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":98,"uptime_s":1371,"rssi":-65}}}
+2026-12-17T03:35:58.571113+00:00 | [Barrera] Corte detectado (#11)
+2026-12-17T03:35:58.577617+00:00 | [Modo] bloqueo por la barrera
+2026-12-17T03:35:58.581050+00:00 | [Puerta] Cerrando
+2026-12-17T03:35:58.585374+00:00 | [Alarma] Encendida
+2026-12-17T03:35:58.615929+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":21,"ultima_deteccion":1797478542,"sensor_listo":true,"barrera":"cortada","cortes":11,"ultimo_corte":1797478554,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":99,"uptime_s":1376,"rssi":-56},"desired":{"modo":null,"puerta":null,"alarma":null,"origen":null}}}
+2026-12-17T03:35:58.746861+00:00 | [Barrera] Libre
+2026-12-17T03:35:58.797786+00:00 | [PIR] Movimiento detectado (#22)
+2026-12-17T03:35:59.106662+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":22,"ultima_deteccion":1797478554,"sensor_listo":true,"barrera":"libre","cortes":11,"ultimo_corte":1797478554,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":100,"uptime_s":1377,"rssi":-58}}}
+2026-12-17T03:36:00.004779+00:00 | [PIR] Sin movimiento
+2026-12-17T03:36:00.042347+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":22,"ultima_deteccion":1797478554,"sensor_listo":true,"barrera":"libre","cortes":11,"ultimo_corte":1797478554,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":101,"uptime_s":1378,"rssi":-59}}}
+2026-12-17T03:36:10.541925+00:00 | [Shadow] delta recibido epoch_ms=1797478566538 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:36:10.543930+00:00 | [Alarma] Apagada
+2026-12-17T03:36:10.546926+00:00 | [Modo] Cambiado a manual
+2026-12-17T03:36:10.550926+00:00 | [Origen] voz
+2026-12-17T03:36:10.585550+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":22,"ultima_deteccion":1797478554,"sensor_listo":true,"barrera":"libre","cortes":11,"ultimo_corte":1797478554,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":102,"uptime_s":1388,"rssi":-59}}}
+2026-12-17T03:36:23.241551+00:00 | [Shadow] delta recibido epoch_ms=1797478579238 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:36:23.244826+00:00 | [Puerta] Abriendo
+2026-12-17T03:36:23.274090+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":22,"ultima_deteccion":1797478554,"sensor_listo":true,"barrera":"libre","cortes":11,"ultimo_corte":1797478554,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":103,"uptime_s":1401,"rssi":-60}}}
+2026-12-17T03:36:29.075640+00:00 | [Shadow] delta recibido epoch_ms=1797478585072 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:36:29.080856+00:00 | [Modo] Cambiado a automatico
+2026-12-17T03:36:29.109565+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":22,"ultima_deteccion":1797478554,"sensor_listo":true,"barrera":"libre","cortes":11,"ultimo_corte":1797478554,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"automatico","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":104,"uptime_s":1407,"rssi":-62}}}
+2026-12-17T03:36:31.675278+00:00 | [Barrera] Corte detectado (#12)
+2026-12-17T03:36:31.679831+00:00 | [Modo] bloqueo por la barrera
+2026-12-17T03:36:31.683836+00:00 | [Puerta] Cerrando
+2026-12-17T03:36:31.688005+00:00 | [Alarma] Encendida
+2026-12-17T03:36:31.719610+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":22,"ultima_deteccion":1797478554,"sensor_listo":true,"barrera":"cortada","cortes":12,"ultimo_corte":1797478587,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":105,"uptime_s":1409,"rssi":-57},"desired":{"modo":null,"puerta":null,"alarma":null,"origen":null}}}
+2026-12-17T03:36:31.839710+00:00 | [Barrera] Libre
+2026-12-17T03:36:31.951126+00:00 | [PIR] Movimiento detectado (#23)
+2026-12-17T03:36:32.209177+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":23,"ultima_deteccion":1797478587,"sensor_listo":true,"barrera":"libre","cortes":12,"ultimo_corte":1797478587,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":106,"uptime_s":1410,"rssi":-55}}}
+2026-12-17T03:36:33.159248+00:00 | [PIR] Sin movimiento
+2026-12-17T03:36:33.194172+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":23,"ultima_deteccion":1797478587,"sensor_listo":true,"barrera":"libre","cortes":12,"ultimo_corte":1797478587,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":107,"uptime_s":1411,"rssi":-64}}}
+2026-12-17T03:37:01.674657+00:00 | [Alarma] Apagada
+2026-12-17T03:37:01.715632+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":23,"ultima_deteccion":1797478587,"sensor_listo":true,"barrera":"libre","cortes":12,"ultimo_corte":1797478587,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":108,"uptime_s":1439,"rssi":-61},"desired":{"alarma":null,"origen":null}}}
+2026-12-17T03:37:13.927721+00:00 | [Shadow] delta recibido epoch_ms=1797478629924 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:37:13.931723+00:00 | [Modo] Cambiado a manual
+2026-12-17T03:37:13.935717+00:00 | [Origen] voz
+2026-12-17T03:37:13.970299+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":23,"ultima_deteccion":1797478587,"sensor_listo":true,"barrera":"libre","cortes":12,"ultimo_corte":1797478587,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":109,"uptime_s":1452,"rssi":-64}}}
+2026-12-17T03:37:25.703617+00:00 | [Shadow] delta recibido epoch_ms=1797478641700 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:37:25.707070+00:00 | [Puerta] Abriendo
+2026-12-17T03:37:25.737183+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":23,"ultima_deteccion":1797478587,"sensor_listo":true,"barrera":"libre","cortes":12,"ultimo_corte":1797478587,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":110,"uptime_s":1463,"rssi":-63}}}
+2026-12-17T03:37:25.973770+00:00 | [PIR] Movimiento detectado (#24)
+2026-12-17T03:37:26.238891+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":24,"ultima_deteccion":1797478641,"sensor_listo":true,"barrera":"libre","cortes":12,"ultimo_corte":1797478587,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":111,"uptime_s":1464,"rssi":-60}}}
+2026-12-17T03:37:27.180875+00:00 | [PIR] Sin movimiento
+2026-12-17T03:37:27.216744+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":24,"ultima_deteccion":1797478641,"sensor_listo":true,"barrera":"libre","cortes":12,"ultimo_corte":1797478587,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":112,"uptime_s":1465,"rssi":-61}}}
+2026-12-17T03:37:30.413646+00:00 | [Shadow] delta recibido epoch_ms=1797478646410 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:37:30.417167+00:00 | [Modo] Cambiado a automatico
+2026-12-17T03:37:30.448622+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":24,"ultima_deteccion":1797478641,"sensor_listo":true,"barrera":"libre","cortes":12,"ultimo_corte":1797478587,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"automatico","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":113,"uptime_s":1468,"rssi":-60}}}
+2026-12-17T03:37:33.965723+00:00 | [Barrera] Corte detectado (#13)
+2026-12-17T03:37:33.970404+00:00 | [Modo] bloqueo por la barrera
+2026-12-17T03:37:33.973398+00:00 | [Puerta] Cerrando
+2026-12-17T03:37:33.977925+00:00 | [Alarma] Encendida
+2026-12-17T03:37:34.010580+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":24,"ultima_deteccion":1797478641,"sensor_listo":true,"barrera":"cortada","cortes":13,"ultimo_corte":1797478649,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":114,"uptime_s":1472,"rssi":-56},"desired":{"modo":null,"puerta":null,"alarma":null,"origen":null}}}
+2026-12-17T03:37:34.109831+00:00 | [Barrera] Libre
+2026-12-17T03:37:34.261031+00:00 | [PIR] Movimiento detectado (#25)
+2026-12-17T03:37:34.502566+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":25,"ultima_deteccion":1797478650,"sensor_listo":true,"barrera":"libre","cortes":13,"ultimo_corte":1797478649,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":115,"uptime_s":1472,"rssi":-62}}}
+2026-12-17T03:37:35.468659+00:00 | [PIR] Sin movimiento
+2026-12-17T03:37:35.505538+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":25,"ultima_deteccion":1797478650,"sensor_listo":true,"barrera":"libre","cortes":13,"ultimo_corte":1797478649,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":116,"uptime_s":1473,"rssi":-61}}}
+2026-12-17T03:37:44.442657+00:00 | [Shadow] delta recibido epoch_ms=1797478660440 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:37:44.445661+00:00 | [Alarma] Apagada
+2026-12-17T03:37:44.449199+00:00 | [Modo] Cambiado a manual
+2026-12-17T03:37:44.453466+00:00 | [Origen] voz
+2026-12-17T03:37:44.486783+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":25,"ultima_deteccion":1797478650,"sensor_listo":true,"barrera":"libre","cortes":13,"ultimo_corte":1797478649,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":117,"uptime_s":1482,"rssi":-63}}}
+2026-12-17T03:37:55.603817+00:00 | [Shadow] delta recibido epoch_ms=1797478671601 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:37:55.607334+00:00 | [Puerta] Abriendo
+2026-12-17T03:37:55.637556+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":25,"ultima_deteccion":1797478650,"sensor_listo":true,"barrera":"libre","cortes":13,"ultimo_corte":1797478649,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":118,"uptime_s":1493,"rssi":-64}}}
+2026-12-17T03:38:01.853140+00:00 | [Shadow] delta recibido epoch_ms=1797478677851 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:38:01.858696+00:00 | [Modo] Cambiado a automatico
+2026-12-17T03:38:01.886568+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":25,"ultima_deteccion":1797478650,"sensor_listo":true,"barrera":"libre","cortes":13,"ultimo_corte":1797478649,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"automatico","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":119,"uptime_s":1499,"rssi":-61}}}
+2026-12-17T03:38:04.174631+00:00 | [Barrera] Corte detectado (#14)
+2026-12-17T03:38:04.179792+00:00 | [Modo] bloqueo por la barrera
+2026-12-17T03:38:04.184263+00:00 | [Puerta] Cerrando
+2026-12-17T03:38:04.189907+00:00 | [Alarma] Encendida
+2026-12-17T03:38:04.218953+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":25,"ultima_deteccion":1797478650,"sensor_listo":true,"barrera":"cortada","cortes":14,"ultimo_corte":1797478680,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":120,"uptime_s":1502,"rssi":-58},"desired":{"modo":null,"puerta":null,"alarma":null,"origen":null}}}
+2026-12-17T03:38:04.299505+00:00 | [Barrera] Libre
+2026-12-17T03:38:04.451658+00:00 | [PIR] Movimiento detectado (#26)
+2026-12-17T03:38:04.709881+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":26,"ultima_deteccion":1797478680,"sensor_listo":true,"barrera":"libre","cortes":14,"ultimo_corte":1797478680,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":121,"uptime_s":1502,"rssi":-57}}}
+2026-12-17T03:38:05.658562+00:00 | [PIR] Sin movimiento
+2026-12-17T03:38:05.695776+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":26,"ultima_deteccion":1797478680,"sensor_listo":true,"barrera":"libre","cortes":14,"ultimo_corte":1797478680,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":122,"uptime_s":1503,"rssi":-60}}}
+2026-12-17T03:38:12.910008+00:00 | [Shadow] delta recibido epoch_ms=1797478688908 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:38:12.915582+00:00 | [Alarma] Apagada
+2026-12-17T03:38:12.920671+00:00 | [Modo] Cambiado a manual
+2026-12-17T03:38:12.925692+00:00 | [Origen] voz
+2026-12-17T03:38:12.953887+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":26,"ultima_deteccion":1797478680,"sensor_listo":true,"barrera":"libre","cortes":14,"ultimo_corte":1797478680,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":123,"uptime_s":1511,"rssi":-60}}}
+2026-12-17T03:38:27.041091+00:00 | [Shadow] delta recibido epoch_ms=1797478703038 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:38:27.047383+00:00 | [Puerta] Abriendo
+2026-12-17T03:38:27.074267+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":26,"ultima_deteccion":1797478680,"sensor_listo":true,"barrera":"libre","cortes":14,"ultimo_corte":1797478680,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":124,"uptime_s":1525,"rssi":-60}}}
+2026-12-17T03:38:34.516877+00:00 | [Shadow] delta recibido epoch_ms=1797478710514 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-17T03:38:34.522894+00:00 | [Modo] Cambiado a automatico
+2026-12-17T03:38:34.549685+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":26,"ultima_deteccion":1797478680,"sensor_listo":true,"barrera":"libre","cortes":14,"ultimo_corte":1797478680,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"automatico","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":125,"uptime_s":1532,"rssi":-57}}}
+2026-12-17T03:38:37.266253+00:00 | [Barrera] Corte detectado (#15)
+2026-12-17T03:38:37.272270+00:00 | [Modo] bloqueo por la barrera
+2026-12-17T03:38:37.276809+00:00 | [Puerta] Cerrando
+2026-12-17T03:38:37.282265+00:00 | [Alarma] Encendida
+2026-12-17T03:38:37.312665+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":26,"ultima_deteccion":1797478680,"sensor_listo":true,"barrera":"cortada","cortes":15,"ultimo_corte":1797478713,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":126,"uptime_s":1535,"rssi":-56},"desired":{"modo":null,"puerta":null,"alarma":null,"origen":null}}}
+2026-12-17T03:38:37.527814+00:00 | [Barrera] Libre
+2026-12-17T03:38:37.801229+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":26,"ultima_deteccion":1797478680,"sensor_listo":true,"barrera":"libre","cortes":15,"ultimo_corte":1797478713,"puerta":"cerrada","alarma":"encendida","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":127,"uptime_s":1535,"rssi":-61}}}
+2026-12-17T03:39:07.267632+00:00 | [Alarma] Apagada
+2026-12-17T03:39:07.310902+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":26,"ultima_deteccion":1797478680,"sensor_listo":true,"barrera":"libre","cortes":15,"ultimo_corte":1797478713,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":128,"uptime_s":1565,"rssi":-63},"desired":{"alarma":null,"origen":null}}}

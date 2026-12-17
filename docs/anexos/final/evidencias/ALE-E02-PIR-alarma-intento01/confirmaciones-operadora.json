@@ -1,0 +1,22 @@
+{
+  "fuente": "Confirmaciones explicitas de la operadora en el chat",
+  "confirmaciones": [
+    {
+      "prueba": "ALE-E02",
+      "ensayo": 1,
+      "numero_captura": 1,
+      "deteccion_pir": 53,
+      "estimulo_recepcion_pc_utc": "2026-12-17T04:00:17.217485+00:00",
+      "buzzer_escuchado": true,
+      "respuesta_operadora": "si sono el buzzer",
+      "alcance": "Confirmacion auditiva. Intervalo UART de 2.383 ms registrado por separado."
+    }
+  ],
+  "confirmacion_serie": {
+    "prueba": "ALE-E02",
+    "confirmados": 10,
+    "fuente": "Confirmacion explicita de la operadora tras la ultima pasada",
+    "respuesta": "sono todas las veces",
+    "alcance": "Buzzer escuchado en los diez ensayos registrados, detecciones PIR 53 a 62."
+  }
+}

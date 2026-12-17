@@ -1,0 +1,36 @@
+{
+  "pruebas": [
+    "ALE-L01",
+    "ALE-L02"
+  ],
+  "fuente": "Confirmacion explicita de la operadora en el chat",
+  "confirmaciones": [
+    {
+      "ensayo": 1,
+      "corte_uart": 6,
+      "corte_recepcion_pc_utc": "2026-12-17T03:25:49.765941+00:00",
+      "puerta_cerrada_observada": true,
+      "buzzer_escuchado": true,
+      "respuesta_operadora": "si vi toto eso",
+      "alcance": "Confirmacion de los efectos fisicos. Los intervalos UART constan por separado; no miden el tiempo fisico del actuador."
+    }
+  ],
+  "confirmacion_serie": {
+    "ensayos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "cierres_fisicos_observados": 10,
+    "alarmas_escuchadas": 10,
+    "fuente": "Respuesta explicita en el chat a la pregunta sobre los diez cortes",
+    "respuesta": "Sí, ocurrió en los diez"
+  }
+}

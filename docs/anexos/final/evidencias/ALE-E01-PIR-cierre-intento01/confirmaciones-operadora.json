@@ -1,0 +1,23 @@
+{
+  "fuente": "Confirmaciones explicitas de la operadora en el chat",
+  "confirmaciones": [
+    {
+      "prueba": "ALE-E01",
+      "ensayo": 1,
+      "numero_captura": 1,
+      "deteccion_pir": 31,
+      "estimulo_recepcion_pc_utc": "2026-12-17T03:50:00.942111+00:00",
+      "cierre_fisico_observado": true,
+      "respuesta_operadora": "si",
+      "alcance": "Confirmacion visual del cierre. El intervalo UART de 4.975 ms se registra por separado y no mide el giro completo."
+    }
+  ],
+  "confirmacion_serie": {
+    "prueba": "ALE-E01",
+    "confirmados": 10,
+    "fuente": "Confirmacion explicita en el chat tras contar diez cierres UART",
+    "pregunta": "Confirmas que viste cerrarse la puerta en los nueve adicionales?",
+    "respuesta": "si, todo paso",
+    "alcance": "El primer cierre y los nueve adicionales fueron confirmados visualmente."
+  }
+}
