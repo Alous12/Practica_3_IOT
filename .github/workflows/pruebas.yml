@@ -89,6 +89,9 @@ jobs:
           g++ -std=c++17 -Wall -Wextra $INC test/luciana/test_firmware.cpp $HW \
               src/app/SmartObject.cpp -o test_firmware
           ./test_firmware
+          g++ -std=c++17 -Wall -Wextra $INC test/luciana/test_usb_door.cpp $HW \
+              src/app/SmartObject.cpp src/settings/OperatingMode.cpp -o test_usb_door
+          ./test_usb_door
           g++ -std=c++17 -Wall -Wextra $INC test/ruben/test_hardware.cpp $HW -o test_hardware
           ./test_hardware
 

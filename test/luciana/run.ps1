@@ -12,6 +12,7 @@ try {
     $hardwareSources = @('src/sensors/PirSensor.cpp', 'src/actuators/DoorLock.cpp')
     $tests = @(
         @{ Source = 'test/luciana/test_firmware.cpp'; Extra = @('src/app/SmartObject.cpp') },
+        @{ Source = 'test/luciana/test_usb_door.cpp'; Extra = @('src/app/SmartObject.cpp', 'src/settings/OperatingMode.cpp') },
         @{ Source = 'test/ruben/test_hardware.cpp'; Extra = @() },
         @{ Source = 'test/ruben/test_beam.cpp'; NoHardware = $true;
            Extra = @('src/actuators/LaserEmitter.cpp', 'src/sensors/BeamSensor.cpp') },

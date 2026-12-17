@@ -15,6 +15,7 @@
 #include "rules/AlarmRule.h"
 #include "rules/AutoLockRule.h"
 #include "rules/LaserTripRule.h"
+#include "rules/UsbDoorRule.h"
 #include "settings/IntSetting.h"
 #include "settings/OperatingMode.h"
 
@@ -134,6 +135,9 @@ SmartObject smartObject(channel, REPORT_MIN_GAP_MS, REPORT_PERIOD_MS);
 AutoLockRule autoLock(pir, door);
 LaserTripRule laserTrip(beam, mode, door, buzzer);
 AlarmRule alarmRule(pir, buzzer);
+#if !FIRMWARE_LOCAL_TEST
+UsbDoorRule usbDoor(door);
+#endif
 }  // namespace
 
 void setup() {
@@ -152,6 +156,9 @@ void setup() {
   // Antes de AlarmRule: el corte enciende la alarma y AlarmRule solo cuenta sus 30 s.
   smartObject.addRule(&laserTrip);
   smartObject.addRule(&alarmRule);
+#if !FIRMWARE_LOCAL_TEST
+  smartObject.addRule(&usbDoor);
+#endif
   smartObject.begin();
 #if FIRMWARE_LOCAL_TEST
   Serial.println("[LOCAL] Sin AWS ni Alexa. a=abrir; c=cerrar; l=láser; u=automático; "
@@ -166,6 +173,7 @@ void setup() {
   Serial.printf(" Código de vinculación:  %s\n", linkingCode());
   Serial.printf(" Portal WiFi: mantener el pulsador %lu s al encender\n", PORTAL_HOLD_MS / 1000);
   Serial.println("==============================================");
+  Serial.println("[USB] a=abrir (modo manual); c=cerrar. Disponible sin WiFi.");
   wifi.begin(portalRequestedAtBoot());
   shadow.begin(MQTT_BUFFER_SIZE);
 #endif
@@ -175,6 +183,7 @@ void loop() {
 #if FIRMWARE_LOCAL_TEST
   channel.loop();
 #else
+  if (Serial.available()) usbDoor.submit(static_cast<char>(Serial.read()));
   const unsigned long now = millis();
   const bool wifiOk = wifi.ensure(now);
   if (wifi.justConnected()) {
