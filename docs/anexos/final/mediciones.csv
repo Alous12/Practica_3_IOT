@@ -1,44 +1,44 @@
 prueba,responsable,descripcion,repeticion,fecha,thingName,sesion,valor_ms,valor_conteo,resultado,evidencia,estado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",1,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",2,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",3,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",4,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",5,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",6,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",7,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",8,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",9,,,,,,,,No verificado
-ALE-L01,Alejandro,"Corte del haz -> primer pitido (automatico, monitor serie)",10,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),1,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),2,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),3,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),4,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),5,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),6,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),7,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),8,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),9,,,,,,,,No verificado
-ALE-L02,Alejandro,Corte del haz -> inicio del giro del servo (mismo registro del monitor serie),10,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",1,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",2,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",3,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",4,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",5,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",6,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",7,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",8,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",9,,,,,,,,No verificado
-ALE-E01,Alejandro,"Pasada frente al PIR -> inicio del cierre (automatico, monitor serie)",10,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",1,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",2,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",3,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",4,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",5,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",6,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",7,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",8,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",9,,,,,,,,No verificado
-ALE-E02,Alejandro,"Pasada frente al PIR -> primer pitido (bloqueo, monitor serie)",10,,,,,,,,No verificado
+ALE-L01,Alejandro,Corte del haz registrado a orden de alarma; recepcion UART del PC,1,2026-12-16T23:25:49.765941-04:00,vigilante-123456,ALE-L01-L02-intento01,12.543,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L01,Alejandro,Corte del haz registrado a orden de alarma; recepcion UART del PC,2,2026-12-16T23:32:59.775734-04:00,vigilante-123456,ALE-L01-L02-intento01,9.932,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L01,Alejandro,Corte del haz registrado a orden de alarma; recepcion UART del PC,3,2026-12-16T23:33:51.036883-04:00,vigilante-123456,ALE-L01-L02-intento01,11.984,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L01,Alejandro,Corte del haz registrado a orden de alarma; recepcion UART del PC,4,2026-12-16T23:34:33.175619-04:00,vigilante-123456,ALE-L01-L02-intento01,12.022,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L01,Alejandro,Corte del haz registrado a orden de alarma; recepcion UART del PC,5,2026-12-16T23:35:21.536862-04:00,vigilante-123456,ALE-L01-L02-intento01,15.81,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L01,Alejandro,Corte del haz registrado a orden de alarma; recepcion UART del PC,6,2026-12-16T23:35:58.571113-04:00,vigilante-123456,ALE-L01-L02-intento01,14.261,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L01,Alejandro,Corte del haz registrado a orden de alarma; recepcion UART del PC,7,2026-12-16T23:36:31.675278-04:00,vigilante-123456,ALE-L01-L02-intento01,12.727,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L01,Alejandro,Corte del haz registrado a orden de alarma; recepcion UART del PC,8,2026-12-16T23:37:33.965723-04:00,vigilante-123456,ALE-L01-L02-intento01,12.202,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L01,Alejandro,Corte del haz registrado a orden de alarma; recepcion UART del PC,9,2026-12-16T23:38:04.174631-04:00,vigilante-123456,ALE-L01-L02-intento01,15.276,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L01,Alejandro,Corte del haz registrado a orden de alarma; recepcion UART del PC,10,2026-12-16T23:38:37.266253-04:00,vigilante-123456,ALE-L01-L02-intento01,16.012,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L02,Alejandro,Corte del haz registrado a orden de cierre; recepcion UART del PC,1,2026-12-16T23:25:49.765941-04:00,vigilante-123456,ALE-L01-L02-intento01,10.555,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L02,Alejandro,Corte del haz registrado a orden de cierre; recepcion UART del PC,2,2026-12-16T23:32:59.775734-04:00,vigilante-123456,ALE-L01-L02-intento01,7.646,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L02,Alejandro,Corte del haz registrado a orden de cierre; recepcion UART del PC,3,2026-12-16T23:33:51.036883-04:00,vigilante-123456,ALE-L01-L02-intento01,7.287,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L02,Alejandro,Corte del haz registrado a orden de cierre; recepcion UART del PC,4,2026-12-16T23:34:33.175619-04:00,vigilante-123456,ALE-L01-L02-intento01,8.967,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L02,Alejandro,Corte del haz registrado a orden de cierre; recepcion UART del PC,5,2026-12-16T23:35:21.536862-04:00,vigilante-123456,ALE-L01-L02-intento01,10.711,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L02,Alejandro,Corte del haz registrado a orden de cierre; recepcion UART del PC,6,2026-12-16T23:35:58.571113-04:00,vigilante-123456,ALE-L01-L02-intento01,9.937,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L02,Alejandro,Corte del haz registrado a orden de cierre; recepcion UART del PC,7,2026-12-16T23:36:31.675278-04:00,vigilante-123456,ALE-L01-L02-intento01,8.558,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L02,Alejandro,Corte del haz registrado a orden de cierre; recepcion UART del PC,8,2026-12-16T23:37:33.965723-04:00,vigilante-123456,ALE-L01-L02-intento01,7.675,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L02,Alejandro,Corte del haz registrado a orden de cierre; recepcion UART del PC,9,2026-12-16T23:38:04.174631-04:00,vigilante-123456,ALE-L01-L02-intento01,9.632,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-L02,Alejandro,Corte del haz registrado a orden de cierre; recepcion UART del PC,10,2026-12-16T23:38:37.266253-04:00,vigilante-123456,ALE-L01-L02-intento01,10.556,,ok; orden UART <= 1 s; cierre y sonido observados,docs/anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json,Medido
+ALE-E01,Alejandro,PIR registrado a orden de cierre en automatico; recepcion UART del PC,1,2026-12-16T23:50:00.942111-04:00,vigilante-123456,ALE-E01-PIR-cierre-intento01,4.975,,ok; orden UART <= 1 s; cierre observado,docs/anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/analisis-final.json,Medido
+ALE-E01,Alejandro,PIR registrado a orden de cierre en automatico; recepcion UART del PC,2,2026-12-16T23:53:29.502700-04:00,vigilante-123456,ALE-E01-PIR-cierre-intento01,3.002,,ok; orden UART <= 1 s; cierre observado,docs/anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/analisis-final.json,Medido
+ALE-E01,Alejandro,PIR registrado a orden de cierre en automatico; recepcion UART del PC,3,2026-12-16T23:53:59.940498-04:00,vigilante-123456,ALE-E01-PIR-cierre-intento01,5.021,,ok; orden UART <= 1 s; cierre observado,docs/anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/analisis-final.json,Medido
+ALE-E01,Alejandro,PIR registrado a orden de cierre en automatico; recepcion UART del PC,4,2026-12-16T23:54:26.739142-04:00,vigilante-123456,ALE-E01-PIR-cierre-intento01,5.182,,ok; orden UART <= 1 s; cierre observado,docs/anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/analisis-final.json,Medido
+ALE-E01,Alejandro,PIR registrado a orden de cierre en automatico; recepcion UART del PC,5,2026-12-16T23:54:49.346930-04:00,vigilante-123456,ALE-E01-PIR-cierre-intento01,6.542,,ok; orden UART <= 1 s; cierre observado,docs/anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/analisis-final.json,Medido
+ALE-E01,Alejandro,PIR registrado a orden de cierre en automatico; recepcion UART del PC,6,2026-12-16T23:55:12.671732-04:00,vigilante-123456,ALE-E01-PIR-cierre-intento01,5.979,,ok; orden UART <= 1 s; cierre observado,docs/anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/analisis-final.json,Medido
+ALE-E01,Alejandro,PIR registrado a orden de cierre en automatico; recepcion UART del PC,7,2026-12-16T23:55:42.364872-04:00,vigilante-123456,ALE-E01-PIR-cierre-intento01,6.534,,ok; orden UART <= 1 s; cierre observado,docs/anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/analisis-final.json,Medido
+ALE-E01,Alejandro,PIR registrado a orden de cierre en automatico; recepcion UART del PC,8,2026-12-16T23:56:25.626742-04:00,vigilante-123456,ALE-E01-PIR-cierre-intento01,7.635,,ok; orden UART <= 1 s; cierre observado,docs/anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/analisis-final.json,Medido
+ALE-E01,Alejandro,PIR registrado a orden de cierre en automatico; recepcion UART del PC,9,2026-12-16T23:57:00.807971-04:00,vigilante-123456,ALE-E01-PIR-cierre-intento01,7.641,,ok; orden UART <= 1 s; cierre observado,docs/anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/analisis-final.json,Medido
+ALE-E01,Alejandro,PIR registrado a orden de cierre en automatico; recepcion UART del PC,10,2026-12-16T23:57:25.279433-04:00,vigilante-123456,ALE-E01-PIR-cierre-intento01,5.806,,ok; orden UART <= 1 s; cierre observado,docs/anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/analisis-final.json,Medido
+ALE-E02,Alejandro,PIR registrado a orden de alarma en bloqueo; recepcion UART del PC,1,2026-12-17T00:00:17.217485-04:00,vigilante-123456,ALE-E02-PIR-alarma-intento01,2.383,,ok; orden UART <= 1 s; sonido observado,docs/anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/analisis-final.json,Medido
+ALE-E02,Alejandro,PIR registrado a orden de alarma en bloqueo; recepcion UART del PC,2,2026-12-17T00:01:22.127939-04:00,vigilante-123456,ALE-E02-PIR-alarma-intento01,4.563,,ok; orden UART <= 1 s; sonido observado,docs/anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/analisis-final.json,Medido
+ALE-E02,Alejandro,PIR registrado a orden de alarma en bloqueo; recepcion UART del PC,3,2026-12-17T00:01:48.089776-04:00,vigilante-123456,ALE-E02-PIR-alarma-intento01,7.566,,ok; orden UART <= 1 s; sonido observado,docs/anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/analisis-final.json,Medido
+ALE-E02,Alejandro,PIR registrado a orden de alarma en bloqueo; recepcion UART del PC,4,2026-12-17T00:02:09.668761-04:00,vigilante-123456,ALE-E02-PIR-alarma-intento01,4.528,,ok; orden UART <= 1 s; sonido observado,docs/anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/analisis-final.json,Medido
+ALE-E02,Alejandro,PIR registrado a orden de alarma en bloqueo; recepcion UART del PC,5,2026-12-17T00:02:33.592817-04:00,vigilante-123456,ALE-E02-PIR-alarma-intento01,5.996,,ok; orden UART <= 1 s; sonido observado,docs/anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/analisis-final.json,Medido
+ALE-E02,Alejandro,PIR registrado a orden de alarma en bloqueo; recepcion UART del PC,6,2026-12-17T00:02:59.431863-04:00,vigilante-123456,ALE-E02-PIR-alarma-intento01,4.459,,ok; orden UART <= 1 s; sonido observado,docs/anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/analisis-final.json,Medido
+ALE-E02,Alejandro,PIR registrado a orden de alarma en bloqueo; recepcion UART del PC,7,2026-12-17T00:03:34.971424-04:00,vigilante-123456,ALE-E02-PIR-alarma-intento01,3.007,,ok; orden UART <= 1 s; sonido observado,docs/anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/analisis-final.json,Medido
+ALE-E02,Alejandro,PIR registrado a orden de alarma en bloqueo; recepcion UART del PC,8,2026-12-17T00:04:15.790292-04:00,vigilante-123456,ALE-E02-PIR-alarma-intento01,5.477,,ok; orden UART <= 1 s; sonido observado,docs/anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/analisis-final.json,Medido
+ALE-E02,Alejandro,PIR registrado a orden de alarma en bloqueo; recepcion UART del PC,9,2026-12-17T00:04:40.849602-04:00,vigilante-123456,ALE-E02-PIR-alarma-intento01,5.043,,ok; orden UART <= 1 s; sonido observado,docs/anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/analisis-final.json,Medido
+ALE-E02,Alejandro,PIR registrado a orden de alarma en bloqueo; recepcion UART del PC,10,2026-12-17T00:05:16.230012-04:00,vigilante-123456,ALE-E02-PIR-alarma-intento01,5.546,,ok; orden UART <= 1 s; sonido observado,docs/anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/analisis-final.json,Medido
 ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",1,,,,,,,,No verificado
 ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",2,,,,,,,,No verificado
 ALE-W01,Alejandro,"Portal: red nueva, [Portal] Abierto -> [WiFi] Conectado",3,,,,,,,,No verificado

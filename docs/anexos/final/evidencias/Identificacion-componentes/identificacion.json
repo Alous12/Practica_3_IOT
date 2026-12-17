@@ -1,0 +1,20 @@
+{
+  "fecha_observacion": "2026-12-16",
+  "fuente": "Fotografias proporcionadas por la operadora en el chat",
+  "servo": {
+    "etiqueta_visible": "Tower Pro MG90S",
+    "tipo_modelo": "Microservo posicional con engranajes metalicos",
+    "referencia_ficha": "https://www.electronicoscaldas.com/datasheet/MG90S_Tower-Pro.pdf"
+  },
+  "zumbador": {
+    "observado": "Cuerpo cilindrico, dos terminales, simbolo positivo y sello de proteccion",
+    "tipo_configurado_en_firmware": "Activo (BUZZER_ACTIVE = 1)",
+    "alimentacion_prevista_en_diseno_v": 5,
+    "marca_modelo_y_voltaje_nominal_de_la_unidad": "No legibles en la fotografia"
+  },
+  "sha256_fotos": {
+    "servo-MG90S.png": "7b4466e212cac84622423b4d9d0899bd29391ef6a94982e2020cff7b91b60e96",
+    "zumbador-dos-terminales.png": "537ef64b40d1572f472669a7204ae456582e601dd77679551161c29555d10b26"
+  },
+  "alcance": "Identificacion de componentes; la fotografia no diagnostica averias ni valida el cableado o la tension realmente aplicada."
+}

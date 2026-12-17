@@ -20,7 +20,7 @@ Las secciones 4 (plan de pruebas), 5, 7 y 8 son compartidas: cada integrante mid
 | Dato | Valor |
 |---|---|
 | Región de AWS | `us-east-2` (Ohio) |
-| Objeto inteligente | Un ESP32 DevKit por vitrina: PIR HC-SR501 (GPIO 27), módulo LDR con LM393 (GPIO 34), servo SG90 (GPIO 25), buzzer activo con transistor 2N2222 (GPIO 26), láser KY-008 (GPIO 32), pulsador del portal (GPIO 33) y LED de estado de la placa (GPIO 2) |
+| Objeto inteligente | Un ESP32 DevKit por vitrina: PIR HC-SR501 (GPIO 27), módulo LDR con LM393 (GPIO 34), servo MG90S (GPIO 25), buzzer activo con transistor 2N2222 (GPIO 26), láser KY-008 (GPIO 32), pulsador del portal (GPIO 33) y LED de estado de la placa (GPIO 2) |
 | Things | `vigilante-123456` (objeto real) y `vigilante-654321` (Thing de prueba, sin hardware) |
 | Configuración de red | Portal cautivo con WiFiManager 2.0.17: punto de acceso `Vigilante-<código>` |
 | Tablas de DynamoDB | `vigilante_vinculaciones` (P3) y `vigilante_historico` (P4, con TTL de 30 días) |
@@ -86,7 +86,7 @@ Se usa **un objeto inteligente por vitrina**. Todos los sensores y actuadores es
 |---|---|:-:|---|---|
 | Sensor | PIR HC-SR501 | 1 | `movimiento`, `detecciones`, `ultima_deteccion`, `sensor_listo` | Detecta personas a 3 m sin contacto y en un cono de ~110° (P3) |
 | Sensor | Módulo LDR con comparador LM393 | 1 | `barrera`, `cortes`, `ultimo_corte` | Salida digital con umbral ajustable por potenciómetro: el ESP32 no calibra nada en software |
-| Actuador | Servo SG90 (pestillo) | 1 | `puerta` | Cierra la vitrina; dos estados estables (P3) |
+| Actuador | Servo MG90S (pestillo) | 1 | `puerta` | Cierra la vitrina; dos estados estables (P3) |
 | Actuador | Buzzer activo con transistor | 1 | `alarma` | Alarma audible intermitente, se apaga sola a los 30 s (P4) |
 | Actuador | Láser KY-008 | 1 | `laser` | Emisor de la barrera; se arma y desarma por voz |
 | Entrada local | Pulsador NA | 1 | — | Reabrir el portal cautivo sin reprogramar (RF16) |
@@ -199,7 +199,7 @@ flowchart LR
     end
 
     subgraph OUT["Salidas"]
-        SERVO["Servo SG90<br/>GPIO 25"]
+        SERVO["Servo MG90S<br/>GPIO 25"]
         BUZ["Buzzer activo vía 2N2222<br/>GPIO 26"]
         LAS["Láser KY-008<br/>GPIO 32"]
         LED["LED de estado<br/>GPIO 2"]
@@ -297,8 +297,8 @@ flowchart LR
 |---|---|---|
 | 1 | ESP32 DevKit (30 pines) | Lógica de 3,3 V; alimentado por USB |
 | 1 | PIR HC-SR501 | 4,5–20 V; salida digital de 3,3 V; jumper en L; Tx al mínimo |
-| 1 | Servo SG90 | 4,8–6 V; picos de cientos de mA al arrancar |
-| 1 | Buzzer activo de 12 mm | Oscilador interno: suena con un nivel alto continuo |
+| 1 | Microservo posicional MG90S, etiqueta Tower Pro | Engranajes metálicos; 4,8–6 V según la [ficha del modelo](https://www.electronicoscaldas.com/datasheet/MG90S_Tower-Pro.pdf). Identificación por la etiqueta del componente fotografiado |
+| 1 | Buzzer activo de dos terminales | El diseño usa 5 V y oscilador interno. Marca, modelo y voltaje nominal de la unidad fotografiada no legibles |
 | 1 | Transistor NPN 2N2222 + resistencia de 1 kΩ | Conmuta el buzzer desde el GPIO 26 |
 | 1 | Láser KY-008 (HW-493) | Módulo con su resistencia; pin S = alimentación del diodo |
 | 1 | Módulo LDR con comparador LM393 | 3,3–5 V; salida DO digital; potenciómetro de umbral |
@@ -306,6 +306,8 @@ flowchart LR
 | 1 | Porta pilas 4 × AA | 6 V para el servo y el PIR |
 | 2 | Espejos pequeños | Desvían el haz 45° alrededor de la pieza |
 | 1 | Protoboard de 830 puntos y cables Dupont | — |
+
+Identificación fotográfica del 16/12/2026: en el [servo del montaje](anexos/final/evidencias/Identificacion-componentes/servo-MG90S.png) se lee **Tower Pro MG90S**. El [zumbador fotografiado](anexos/final/evidencias/Identificacion-componentes/zumbador-dos-terminales.png) tiene dos terminales y marca de polaridad positiva; su etiqueta no permite confirmar marca, modelo ni voltaje nominal. El tipo activo corresponde a la configuración `BUZZER_ACTIVE = 1` de [`include/config.h`](../include/config.h).
 
 ### Conexiones
 
@@ -1638,14 +1640,21 @@ Fecha de la sesión de mediciones: ⟦COMPLETAR: fecha y horas⟧. Firmware: com
 
 | ID | n | Media | Máximo | Valor declarado | Estado | Evidencia |
 |---|---:|---:|---:|---|---|---|
-| ALE-L01 corte → primer pitido | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Monitor serie y `mediciones.csv` |
-| ALE-L02 corte → giro del servo | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
-| ALE-E01 PIR → cierre | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
-| ALE-E02 PIR → primer pitido | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 1 s | No verificado | Ídem |
+| ALE-L01 corte registrado → orden de alarma | 10 | 13,3 ms | 16,0 ms | ≤ 1 s | 10/10 órdenes registradas dentro del umbral; sonido confirmado por la operadora | [Monitor, análisis y alcance](anexos/final/evidencias/ALE-L01-L02-intento01/README.md) |
+| ALE-L02 corte registrado → orden de cierre | 10 | 9,2 ms | 10,7 ms | ≤ 1 s | 10/10 órdenes registradas dentro del umbral; cierre físico confirmado por la operadora | [Monitor y diez muestras](anexos/final/evidencias/ALE-L01-L02-intento01/analisis-final.json) |
+| ALE-E01 PIR registrado → orden de cierre | 10 | 5,8 ms | 7,6 ms | ≤ 1 s | 10/10 órdenes registradas dentro del umbral; cierre físico confirmado por la operadora | [Monitor y muestras](anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/README.md) |
+| ALE-E02 PIR registrado → orden de alarma | 10 | 4,9 ms | 7,6 ms | ≤ 1 s | 10/10 órdenes registradas dentro del umbral; sonido confirmado por la operadora | [Monitor y muestras](anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/README.md) |
 | LU-L02 20 cruces | 20 | — | — | 20 cortes de 1 en 1 | Medido: 20/20 | [Monitor serie](anexos/final/evidencias/LU-L02-intento01/monitor-serie.log), [validación](anexos/final/evidencias/LU-L02-intento01/validacion-operadora.json); contador 23 → 43, 9/12/2026 |
 | LU-L04 10 min sin cruzar | 1 | — | — | 0 cortes | Medido: 0 en 600 s | [Monitor serie](anexos/final/evidencias/LU-L04-intento01/monitor-serie.log), [validación y criterio temporal](anexos/final/evidencias/LU-L04-intento01/validacion-operadora.json); contador 50 → 50, `uptime_s` 321 → 921; condiciones confirmadas por la operadora, 9/12/2026 |
 | LU-L05 corte sin red | ⟦COMPLETAR⟧ | — | — | Bloquea; `origen: edge` al reconectar | No verificado | Monitor serie |
 | LU-A01 alarma sin red | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | Suena y se apaga a los 30 ± 1 s | No verificado | Monitor serie |
+
+
+**Sesión de barrera del 16/12/2026 (UTC−04:00).** ALE-L01 y ALE-L02 comparten diez cortes físicos, contadores 6–15, con la puerta abierta, alarma apagada y modo automático antes de cada corte. Los diez pasaron a bloqueo con `origen: edge`, orden de cierre y orden de alarma; la operadora confirmó los diez cierres y sonidos. Se restaron las marcas UTC de recepción de las líneas del monitor en el mismo PC. Los intervalos incluyen transporte USB y planificación del PC; no cuantifican el giro completo del servo ni el instante físico del primer sonido. Las detecciones PIR cercanas registradas ocurrieron después de ambas órdenes, como se detalla en la revisión de causalidad por ensayo. [Evidencias y método](anexos/final/evidencias/ALE-L01-L02-intento01/README.md).
+
+**ALE-E01, 2026-12-16 (UTC−04:00).** Diez detecciones con las condiciones iniciales del protocolo y diez órdenes de cierre registradas en ≤ 1 s. La operadora confirmó los diez efectos físicos. No hubo corte de barrera ni delta durante el intervalo de respuesta. Los tiempos se obtienen de las marcas UTC de recepción UART del PC y no incluyen una medición del retardo del PIR desde la pasada física ni de la actuación física completa. [Trazabilidad, eventos adicionales y límites](anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/README.md).
+
+**ALE-E02, 2026-12-17 (UTC−04:00).** Diez detecciones con las condiciones iniciales del protocolo y diez órdenes de alarma registradas en ≤ 1 s. La operadora confirmó los diez efectos físicos. No hubo corte de barrera ni delta durante el intervalo de respuesta. Los tiempos se obtienen de las marcas UTC de recepción UART del PC y no incluyen una medición del retardo del PIR desde la pasada física ni de la actuación física completa. [Trazabilidad, eventos adicionales y límites](anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/README.md).
 
 ### Configuración de red (portal cautivo)
 
@@ -1751,7 +1760,7 @@ La columna "Antecedente P4" es la medición del montaje anterior (24/11/2026); s
 | RNF5 Reconexión | ≤ 30 s con el `desired` pendiente aplicado | ≤ 8,2 s (1 corte; sin orden pendiente) | ⟦COMPLETAR⟧ | No verificado | LU-R01 |
 | RNF6 Integridad | ≥ 99 % por `seq`; 100 % de cortes; inválidos descartados | 132/132 (por atributos) | Sesion de una hora: 1077/1121 lecturas (96,07%), 44 identificadores ausentes y sin duplicados. Cohortes anteriores: 9/9 lecturas, 4/4 cortes y 1/1 mensaje invalido descartado | No alcanza el 99% en la cohorte de una hora; resultados anteriores conservados | [Hora](anexos/final/evidencias/LU-L08-hora-intento01/validacion-hora.json), [cohorte corta](anexos/final/evidencias/LU-L03-postdeploy-intento02/cruce-seq.json), [invalido](anexos/final/evidencias/LU-L07-intento02/validacion-final.json). La hora no contiene nuevos cortes del haz; no reemplaza los ensayos de cortes anteriores. |
 | RNF7 Latencia de almacenamiento | ≤ 5 s | Tramo AWS: media 161 ms, máx. 378 ms | Tramo AWS final, n = 31: media 161,65 ms, máx. 964 ms; falta medir ESP32 → IoT | Parcial: tramo AWS medido | [LU-I01](anexos/final/evidencias/LU-I01-latencia-AWS-intento01/analisis-latencia.json) |
-| RNF8 Respuesta del Edge | ≤ 1 s (PIR y barrera) | 0,002–0,003 s (4 muestras, monitor serie) | ⟦COMPLETAR⟧ | No verificado | ALE-E01/E02, ALE-L01/L02 |
+| RNF8 Respuesta del Edge | ≤ 1 s (PIR y barrera) | 0,002–0,003 s (4 muestras, monitor serie) | Barrera: cierre, media 9,2 ms y máximo 10,7 ms; alarma, media 13,3 ms y máximo 16,0 ms. PIR en automático: cierre, media 5,8 ms y máximo 7,6 ms. PIR en bloqueo: alarma, media 4,9 ms y máximo 7,6 ms. Diez muestras por caso; intervalos de recepción UART | Medido según el protocolo UART en los cuatro casos; efectos físicos confirmados por la operadora | [Barrera](anexos/final/evidencias/ALE-L01-L02-intento01/README.md), [PIR/cierre](anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/README.md), [PIR/alarma](anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/README.md) |
 | RNF9 Respuesta de la Nube | ≤ 5 s | Media 0,574 s, máx. 0,603 s (3 ensayos) | ⟦COMPLETAR⟧ | No verificado | RU-N01 |
 | RNF10 Sin conexión | Cierre, alarma, bloqueo por la barrera y apagado a los 30 s sin red | Cierre sin red; alarma sin red no ensayada | ⟦COMPLETAR⟧ | No verificado | LU-A01, LU-L05 |
 | RNF11 Costo | < USD 1 al mes por objeto, con reportes | ≈ USD 0,19 | ≈ USD 0,28 (estimación, §4.6) | ⟦COMPLETAR: Cumple con la captura de facturación⟧ | ALE-C01 |
@@ -1787,7 +1796,7 @@ Exportación de la sesión de mediciones: [`historico-sesion.csv`](anexos/final/
 
 | Criterio | Reglas del Edge (PIR y barrera) | Regla de la Nube (exceso de detecciones) |
 |---|---|---|
-| Latencia | Sin viaje de red. Antecedente P4: 0,002–0,003 s del flanco a la orden. Final, del corte al primer pitido: ⟦COMPLETAR: media / máx. de ALE-L01⟧ | MQTT + regla + Lambda + `Query` + `delta`. Antecedente P4: 0,525–0,603 s. Final: ⟦COMPLETAR: RU-N01⟧ |
+| Latencia | Sin viaje de red. Antecedente P4: 0,002–0,003 s del flanco a la orden. Final, del corte registrado a la orden de alarma: media 13,3 ms y máximo 16,0 ms por recepción UART (ALE-L01, n = 10) | MQTT + regla + Lambda + `Query` + `delta`. Antecedente P4: 0,525–0,603 s. Final: ⟦COMPLETAR: RU-N01⟧ |
 | Sin conexión | Siguen funcionando; el bloqueo por la barrera se mantiene al reconectar gracias a la protección de los ajustes (LU-L05) | No funciona: depende de que el reporte llegue a AWS |
 | Datos que necesita | Estado local: modo, flanco del PIR o corte del haz | Histórico de detecciones de una ventana, que el ESP32 pierde al reiniciar |
 | Costo | Ningún mensaje adicional | Una invocación por detección en `automatico` |
