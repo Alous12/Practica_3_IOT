@@ -72,10 +72,10 @@ ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto
 ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",8,,,,,,,,No verificado
 ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",9,,,,,,,,No verificado
 ALE-W04,Alejandro,"Portal: pulsador 3 s al encender, soltar EN -> portal abierto",10,,,,,,,,No verificado
-ALE-PA3,Alejandro,Paso 1: estado inicial -> lectura#,1,,,,,,,,No verificado
-ALE-PA3,Alejandro,Paso 2: corte que bloquea -> corte# con bloqueo true,2,,,,,,,,No verificado
-ALE-PA3,Alejandro,Paso 3: apagar el laser -> laser# con origen voz,3,,,,,,,,No verificado
-ALE-PA3,Alejandro,Paso 4: barrera rota -> descartado,4,,,,,,,,No verificado
+ALE-PA3,Alejandro,Paso 1: estado inicial -> lectura#,1,2026-12-18T20:26:51.037Z,vigilante-654321,ALE-PA3-thing-prueba-20261218-202622,,1,"Lectura valida guardada, atributos coincidentes",docs/anexos/final/evidencias/ALE-PA3-thing-prueba/analisis-final.json,Medido
+ALE-PA3,Alejandro,Paso 2: corte que bloquea -> corte# con bloqueo true,2,2026-12-18T20:28:34.379Z,vigilante-654321,ALE-PA3-thing-prueba-20261218-202622,,1,"Corte 2 guardado, bloqueo true, origen edge; lectura y cambios modo/alarma tambien guardados",docs/anexos/final/evidencias/ALE-PA3-thing-prueba/analisis-final.json,Medido
+ALE-PA3,Alejandro,Paso 3: apagar el laser -> laser# con origen voz,3,2026-12-18T20:29:53.223Z,vigilante-654321,ALE-PA3-thing-prueba-20261218-202622,,1,"Evento laser apagado desde encendido, origen voz; lectura valida guardada",docs/anexos/final/evidencias/ALE-PA3-thing-prueba/analisis-final.json,Medido
+ALE-PA3,Alejandro,Paso 4: barrera rota -> descartado,4,2026-12-18T20:30:57.878Z,vigilante-654321,ALE-PA3-thing-prueba-20261218-202622,,0,"Lectura con barrera rota descartada, sin escritura seq1004 en historico",docs/anexos/final/evidencias/ALE-PA3-thing-prueba/analisis-final.json,Medido
 ALE-C01,Alejandro,Costo mensual: calculo con precios de lista y captura de facturacion,1,,,,,,,,No verificado
 LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,1,2026-12-09T02:35:37.965-04:00,vigilante-123456,LU-L02-20261209-intento01,,1,ok,docs/anexos/final/evidencias/LU-L02-intento01/monitor-serie.log,Medido
 LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,2,2026-12-09T02:35:40.052-04:00,vigilante-123456,LU-L02-20261209-intento01,,1,ok,docs/anexos/final/evidencias/LU-L02-intento01/monitor-serie.log,Medido
@@ -182,17 +182,17 @@ RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),7,
 RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),8,,,,,,,,No verificado
 RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),9,,,,,,,,No verificado
 RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),10,,,,,,,,No verificado
-RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",1,,,,,,,,No verificado
-RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",2,,,,,,,,No verificado
-RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",3,,,,,,,,No verificado
-RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",4,,,,,,,,No verificado
-RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",5,,,,,,,,No verificado
-RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",6,,,,,,,,No verificado
-RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",7,,,,,,,,No verificado
-RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",8,,,,,,,,No verificado
-RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",9,,,,,,,,No verificado
-RU-N01,Ruben,"3 pasadas en automatico, max 3, ventana 1 min: 3.a deteccion -> [Alarma] Encendida",10,,,,,,,,No verificado
-RU-N01,Ruben,Prueba negativa: 2 detecciones -> sin_accion,11,,,,,,,,No verificado
+RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,1,2026-12-18T17:58:10.743961+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,612.025,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
+RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,2,2026-12-18T18:01:55.670394+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,659.234,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
+RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,3,2026-12-18T18:04:15.305469+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,588.43,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
+RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,4,2026-12-18T18:05:53.414787+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,611.675,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
+RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,5,2026-12-18T18:07:38.111171+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,640.519,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
+RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,6,2026-12-18T18:09:17.020839+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,587.666,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
+RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,7,2026-12-18T18:10:44.325819+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,587.513,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
+RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,8,2026-12-18T18:12:09.681709+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,644.576,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
+RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,9,2026-12-18T18:13:39.139240+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,582.55,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
+RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,10,2026-12-18T18:15:09.883952+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,762.064,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
+RU-N01,Ruben,Negativa: dos detecciones en automatico; dos sin_accion y ninguna alarma,11,2026-12-18T17:54:49.908045+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,,2,ok; sin_accion con 1 y 2; no bloqueo ni sonido,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
 RU-P01,Ruben,20 pasadas a 1 m (valor_conteo = detectadas),1,,,,,,,,No verificado
 RU-P01,Ruben,20 pasadas a 2 m (valor_conteo = detectadas),2,,,,,,,,No verificado
 RU-P01,Ruben,20 pasadas a 3 m (valor_conteo = detectadas),3,,,,,,,,No verificado
