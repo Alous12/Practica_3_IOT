@@ -1,0 +1,15 @@
+{
+  "prueba": "RU-P01-reposo",
+  "sesion": "RU-P01-reposo-PIR-20261218-144756324",
+  "duracion_s": 600.063,
+  "inicio_utc": "2026-12-18T18:49:13.521825+00:00",
+  "fin_utc": "2026-12-18T18:59:13.580291+00:00",
+  "detecciones": 0,
+  "fallos": [],
+  "sha256_monitor": "1b6b93c7c806b8eff315b374ecc68435e1991edbd49c61a3b5c279e3c2a7eb94",
+  "ausencia_confirmada": {
+    "pregunta": "¿Durante esos 10 minutos permanecieron fuera del alcance del PIR todas las personas y mascotas, y el montaje quedó sin mover?",
+    "respuesta": "Sí, no hubo presencia ni moví el montaje"
+  },
+  "resultado": "Cero falsos positivos observados en esta ventana de 600 segundos; no acredita sensibilidad a 1/2/3 metros."
+}

@@ -1,0 +1,10 @@
+{
+  "estado": "finalizado",
+  "aviso_utc": "2026-12-18T18:48:53.478454+00:00",
+  "flancos": [],
+  "inicio_utc": "2026-12-18T18:49:13.521825+00:00",
+  "inicio_monotonico_s": 57.344,
+  "fin_utc": "2026-12-18T18:59:13.580291+00:00",
+  "duracion_monotonica_s": 600.063,
+  "cantidad_flancos": 0
+}

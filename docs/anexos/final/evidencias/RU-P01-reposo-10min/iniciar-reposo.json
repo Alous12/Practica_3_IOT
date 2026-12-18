@@ -1,0 +1,32 @@
+{
+  "prueba": "RU-P01-reposo",
+  "preparado_utc": "2026-12-18T18:48:53.3543747Z",
+  "duracion_objetivo_s": 600,
+  "preparacion_minima_s": 20,
+  "silencio_PIR_previo_s": 5,
+  "baseline": {
+    "recepcion_pc_utc": "2026-12-18T14:48:33.738578-04:00",
+    "monotonico_s": 17.563,
+    "reported": {
+      "movimiento": false,
+      "detecciones": 70,
+      "ultima_deteccion": 1797619651,
+      "sensor_listo": true,
+      "barrera": "inactiva",
+      "cortes": 0,
+      "ultimo_corte": 0,
+      "puerta": "cerrada",
+      "alarma": "apagada",
+      "laser": "apagado",
+      "modo": "manual",
+      "max_detecciones": 3,
+      "ventana_min": 1,
+      "origen": "voz",
+      "seq": 263,
+      "uptime_s": 4329,
+      "rssi": -55,
+      "publicado_ms": 1797619713047
+    }
+  },
+  "protocolo": "Retirar personas y mascotas; mantener montaje y ambiente estables; registrar todos los flancos durante 600 segundos monotonicos; confirmacion de ausencia fisica pendiente al finalizar."
+}
