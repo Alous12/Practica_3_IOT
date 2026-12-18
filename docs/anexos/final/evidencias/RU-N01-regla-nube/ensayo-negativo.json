@@ -1,0 +1,37 @@
+{
+  "prueba": "RU-N01-negativa",
+  "estado": "preparada; pendiente cambio a automatico y dos pasadas",
+  "preparada_utc": "2026-12-18T17:54:14.7798697Z",
+  "baseline": {
+    "recepcion_pc_utc": "2026-12-18T13:53:38.17767-04:00",
+    "monotonico_s": 19.781,
+    "clientToken": "p1797616417457-s47",
+    "reported": {
+      "movimiento": false,
+      "detecciones": 0,
+      "ultima_deteccion": 0,
+      "sensor_listo": true,
+      "barrera": "inactiva",
+      "cortes": 0,
+      "ultimo_corte": 0,
+      "puerta": "cerrada",
+      "alarma": "apagada",
+      "laser": "apagado",
+      "modo": "manual",
+      "max_detecciones": 3,
+      "ventana_min": 1,
+      "origen": "voz",
+      "seq": 47,
+      "uptime_s": 1033,
+      "rssi": -54,
+      "publicado_ms": 1797616417457
+    }
+  },
+  "criterio": "Dos detecciones en automatico dentro de un minuto; sin bloqueo ni alarma; contrastar sin_accion en CloudWatch",
+  "observacion_inicial": "detecciones=0, ultima_deteccion=0: no hay detecciones previas del arranque que contaminen la ventana",
+  "instruccion": "Esperar Sin movimiento y al menos tres segundos entre las dos pasadas; despues retirarse sin hacer una tercera.",
+  "confirmacion_operadora": "ya hice las dos pasadas y la alarma no sono",
+  "revision_uart": "Dos detecciones en automatico: 17:54:49.908 y 17:55:02.258 UTC; seq 49 y 51. Reporte seq52: automatico, alarma apagada, movimiento false. Sin cortes de barrera.",
+  "pendiente": "Contrastar dos decisiones sin_accion en CloudWatch antes de declarar validacion completa.",
+  "siguiente_ensayo_desde_utc": "2026-12-18T17:56:10Z"
+}

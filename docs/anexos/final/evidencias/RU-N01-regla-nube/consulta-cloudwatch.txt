@@ -1,0 +1,6 @@
+fields @timestamp, @message, @logStream
+| filter @message like /"thing":\s*"vigilante-123456"/
+    and (@message like /"evento":\s*"sin_accion"/
+         or @message like /"evento":\s*"bloqueo_activado"/)
+| sort @timestamp asc
+| limit 1000

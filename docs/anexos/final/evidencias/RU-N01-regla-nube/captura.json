@@ -1,0 +1,3533 @@
+{
+  "sesion": "RU-N01-regla-nube-20261218-135237508",
+  "thingName": "vigilante-123456",
+  "inicio_utc": "2026-12-18T17:53:18.369120+00:00",
+  "fin_utc": "2026-12-18T18:16:11.877540+00:00",
+  "motivo_fin": "detenida_por_solicitud",
+  "publicaciones": [
+    {
+      "recepcion_pc_utc": "2026-12-18T17:53:23.841162+00:00",
+      "monotonico_s": 5.281,
+      "clientToken": "p1797616403122-s46",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 0,
+        "ultima_deteccion": 0,
+        "sensor_listo": true,
+        "barrera": "cortada",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 46,
+        "uptime_s": 1019,
+        "rssi": -53,
+        "publicado_ms": 1797616403122
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:53:38.177670+00:00",
+      "monotonico_s": 19.781,
+      "clientToken": "p1797616417457-s47",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 0,
+        "ultima_deteccion": 0,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 47,
+        "uptime_s": 1033,
+        "rssi": -54,
+        "publicado_ms": 1797616417457
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:54:31.840617+00:00",
+      "monotonico_s": 73.437,
+      "clientToken": "p1797616471120-s48",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 0,
+        "ultima_deteccion": 0,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 48,
+        "uptime_s": 1087,
+        "rssi": -53,
+        "publicado_ms": 1797616471120
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:54:49.949011+00:00",
+      "monotonico_s": 91.547,
+      "clientToken": "p1797616489227-s49",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 1,
+        "ultima_deteccion": 1797616489,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 49,
+        "uptime_s": 1105,
+        "rssi": -54,
+        "publicado_ms": 1797616489227
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:54:51.158629+00:00",
+      "monotonico_s": 92.75,
+      "clientToken": "p1797616490437-s50",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 1,
+        "ultima_deteccion": 1797616489,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 50,
+        "uptime_s": 1106,
+        "rssi": -53,
+        "publicado_ms": 1797616490437
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:55:02.298463+00:00",
+      "monotonico_s": 103.891,
+      "clientToken": "p1797616501578-s51",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 2,
+        "ultima_deteccion": 1797616501,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 51,
+        "uptime_s": 1118,
+        "rssi": -54,
+        "publicado_ms": 1797616501578
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:55:03.509768+00:00",
+      "monotonico_s": 105.109,
+      "clientToken": "p1797616502789-s52",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 2,
+        "ultima_deteccion": 1797616501,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 52,
+        "uptime_s": 1119,
+        "rssi": -53,
+        "publicado_ms": 1797616502789
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:55:57.753558+00:00",
+      "monotonico_s": 159.359,
+      "clientToken": "p1797616557036-s53",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 2,
+        "ultima_deteccion": 1797616501,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 53,
+        "uptime_s": 1173,
+        "rssi": -54,
+        "publicado_ms": 1797616557036
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:56:58.062842+00:00",
+      "monotonico_s": 219.422,
+      "clientToken": "p1797616617344-s54",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 2,
+        "ultima_deteccion": 1797616501,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 54,
+        "uptime_s": 1233,
+        "rssi": -54,
+        "publicado_ms": 1797616617344
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:57:51.218063+00:00",
+      "monotonico_s": 272.828,
+      "clientToken": "p1797616670499-s55",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 2,
+        "ultima_deteccion": 1797616501,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 55,
+        "uptime_s": 1287,
+        "rssi": -54,
+        "publicado_ms": 1797616670499
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:58:00.381230+00:00",
+      "monotonico_s": 281.984,
+      "clientToken": "p1797616679662-s56",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 3,
+        "ultima_deteccion": 1797616679,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 56,
+        "uptime_s": 1296,
+        "rssi": -54,
+        "publicado_ms": 1797616679662
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:58:01.592205+00:00",
+      "monotonico_s": 283.187,
+      "clientToken": "p1797616680873-s57",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 3,
+        "ultima_deteccion": 1797616679,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 57,
+        "uptime_s": 1297,
+        "rssi": -55,
+        "publicado_ms": 1797616680873
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:58:05.718022+00:00",
+      "monotonico_s": 287.312,
+      "clientToken": "p1797616684998-s58",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 4,
+        "ultima_deteccion": 1797616684,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 58,
+        "uptime_s": 1301,
+        "rssi": -51,
+        "publicado_ms": 1797616684998
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:58:06.927013+00:00",
+      "monotonico_s": 288.531,
+      "clientToken": "p1797616686208-s59",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 4,
+        "ultima_deteccion": 1797616684,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 59,
+        "uptime_s": 1302,
+        "rssi": -57,
+        "publicado_ms": 1797616686208
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:58:10.784960+00:00",
+      "monotonico_s": 292.391,
+      "clientToken": "p1797616690066-s60",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 5,
+        "ultima_deteccion": 1797616690,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 60,
+        "uptime_s": 1306,
+        "rssi": -52,
+        "publicado_ms": 1797616690066
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:58:11.401355+00:00",
+      "monotonico_s": 293.0,
+      "clientToken": "p1797616690684-s61",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 5,
+        "ultima_deteccion": 1797616690,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 61,
+        "uptime_s": 1307,
+        "rssi": -52,
+        "publicado_ms": 1797616690684
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:58:12.200959+00:00",
+      "monotonico_s": 293.594,
+      "clientToken": "p1797616691482-s62",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 5,
+        "ultima_deteccion": 1797616690,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 62,
+        "uptime_s": 1308,
+        "rssi": -53,
+        "publicado_ms": 1797616691482
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:58:41.394242+00:00",
+      "monotonico_s": 322.984,
+      "clientToken": "p1797616720672-s63",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 5,
+        "ultima_deteccion": 1797616690,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 63,
+        "uptime_s": 1337,
+        "rssi": -56,
+        "publicado_ms": 1797616720672
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T17:59:41.698250+00:00",
+      "monotonico_s": 383.266,
+      "clientToken": "p1797616780981-s64",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 5,
+        "ultima_deteccion": 1797616690,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 64,
+        "uptime_s": 1397,
+        "rssi": -55,
+        "publicado_ms": 1797616780981
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:00:42.015812+00:00",
+      "monotonico_s": 443.609,
+      "clientToken": "p1797616841299-s65",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 5,
+        "ultima_deteccion": 1797616690,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 65,
+        "uptime_s": 1457,
+        "rssi": -55,
+        "publicado_ms": 1797616841299
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:01:00.974595+00:00",
+      "monotonico_s": 462.562,
+      "clientToken": "p1797616860259-s66",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 5,
+        "ultima_deteccion": 1797616690,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 66,
+        "uptime_s": 1476,
+        "rssi": -55,
+        "publicado_ms": 1797616860259
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:01:38.852571+00:00",
+      "monotonico_s": 500.453,
+      "clientToken": "p1797616898136-s67",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 5,
+        "ultima_deteccion": 1797616690,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 67,
+        "uptime_s": 1514,
+        "rssi": -53,
+        "publicado_ms": 1797616898136
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:01:45.067647+00:00",
+      "monotonico_s": 506.672,
+      "clientToken": "p1797616904351-s68",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 6,
+        "ultima_deteccion": 1797616904,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 68,
+        "uptime_s": 1520,
+        "rssi": -54,
+        "publicado_ms": 1797616904351
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:01:46.279528+00:00",
+      "monotonico_s": 507.875,
+      "clientToken": "p1797616905562-s69",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 6,
+        "ultima_deteccion": 1797616904,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 69,
+        "uptime_s": 1522,
+        "rssi": -52,
+        "publicado_ms": 1797616905562
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:01:50.184919+00:00",
+      "monotonico_s": 511.781,
+      "clientToken": "p1797616909466-s70",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 7,
+        "ultima_deteccion": 1797616909,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 70,
+        "uptime_s": 1525,
+        "rssi": -54,
+        "publicado_ms": 1797616909466
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:01:51.394592+00:00",
+      "monotonico_s": 512.984,
+      "clientToken": "p1797616910677-s71",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 7,
+        "ultima_deteccion": 1797616909,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 71,
+        "uptime_s": 1527,
+        "rssi": -54,
+        "publicado_ms": 1797616910677
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:01:55.711611+00:00",
+      "monotonico_s": 517.312,
+      "clientToken": "p1797616914994-s72",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 8,
+        "ultima_deteccion": 1797616914,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 72,
+        "uptime_s": 1531,
+        "rssi": -54,
+        "publicado_ms": 1797616914994
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:01:56.375484+00:00",
+      "monotonico_s": 517.969,
+      "clientToken": "p1797616915660-s73",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 8,
+        "ultima_deteccion": 1797616914,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 73,
+        "uptime_s": 1532,
+        "rssi": -53,
+        "publicado_ms": 1797616915660
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:01:57.172557+00:00",
+      "monotonico_s": 518.516,
+      "clientToken": "p1797616916455-s74",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 8,
+        "ultima_deteccion": 1797616914,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 74,
+        "uptime_s": 1532,
+        "rssi": -56,
+        "publicado_ms": 1797616916455
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:02:26.366310+00:00",
+      "monotonico_s": 547.953,
+      "clientToken": "p1797616945645-s75",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 8,
+        "ultima_deteccion": 1797616914,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 75,
+        "uptime_s": 1562,
+        "rssi": -52,
+        "publicado_ms": 1797616945645
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:02:34.158408+00:00",
+      "monotonico_s": 555.75,
+      "clientToken": "p1797616953443-s76",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 8,
+        "ultima_deteccion": 1797616914,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 76,
+        "uptime_s": 1569,
+        "rssi": -52,
+        "publicado_ms": 1797616953443
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:03:34.455881+00:00",
+      "monotonico_s": 615.937,
+      "clientToken": "p1797617013741-s77",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 8,
+        "ultima_deteccion": 1797616914,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 77,
+        "uptime_s": 1630,
+        "rssi": -52,
+        "publicado_ms": 1797617013741
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:03:52.994408+00:00",
+      "monotonico_s": 634.594,
+      "clientToken": "p1797617032280-s78",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 8,
+        "ultima_deteccion": 1797616914,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 78,
+        "uptime_s": 1648,
+        "rssi": -52,
+        "publicado_ms": 1797617032280
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:03:58.721295+00:00",
+      "monotonico_s": 640.312,
+      "clientToken": "p1797617038005-s79",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 9,
+        "ultima_deteccion": 1797617038,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 79,
+        "uptime_s": 1654,
+        "rssi": -52,
+        "publicado_ms": 1797617038005
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:03:59.936252+00:00",
+      "monotonico_s": 641.531,
+      "clientToken": "p1797617039217-s80",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 9,
+        "ultima_deteccion": 1797617038,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 80,
+        "uptime_s": 1655,
+        "rssi": -52,
+        "publicado_ms": 1797617039217
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:04:10.286380+00:00",
+      "monotonico_s": 651.891,
+      "clientToken": "p1797617049570-s81",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 10,
+        "ultima_deteccion": 1797617049,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 81,
+        "uptime_s": 1666,
+        "rssi": -51,
+        "publicado_ms": 1797617049570
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:04:11.499518+00:00",
+      "monotonico_s": 653.094,
+      "clientToken": "p1797617050782-s82",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 10,
+        "ultima_deteccion": 1797617049,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 82,
+        "uptime_s": 1667,
+        "rssi": -51,
+        "publicado_ms": 1797617050782
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:04:15.346474+00:00",
+      "monotonico_s": 656.937,
+      "clientToken": "p1797617054630-s83",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 11,
+        "ultima_deteccion": 1797617054,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 83,
+        "uptime_s": 1671,
+        "rssi": -50,
+        "publicado_ms": 1797617054630
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:04:15.941646+00:00",
+      "monotonico_s": 657.531,
+      "clientToken": "p1797617055227-s84",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 11,
+        "ultima_deteccion": 1797617054,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 84,
+        "uptime_s": 1671,
+        "rssi": -51,
+        "publicado_ms": 1797617055227
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:04:16.745234+00:00",
+      "monotonico_s": 658.156,
+      "clientToken": "p1797617056028-s85",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 11,
+        "ultima_deteccion": 1797617054,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 85,
+        "uptime_s": 1672,
+        "rssi": -51,
+        "publicado_ms": 1797617056028
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:04:45.931130+00:00",
+      "monotonico_s": 687.516,
+      "clientToken": "p1797617085212-s86",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 11,
+        "ultima_deteccion": 1797617054,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 86,
+        "uptime_s": 1701,
+        "rssi": -51,
+        "publicado_ms": 1797617085212
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:04:49.430870+00:00",
+      "monotonico_s": 691.031,
+      "clientToken": "p1797617088716-s87",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 11,
+        "ultima_deteccion": 1797617054,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 87,
+        "uptime_s": 1705,
+        "rssi": -50,
+        "publicado_ms": 1797617088716
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:05:36.722990+00:00",
+      "monotonico_s": 738.328,
+      "clientToken": "p1797617136009-s88",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 11,
+        "ultima_deteccion": 1797617054,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 88,
+        "uptime_s": 1752,
+        "rssi": -54,
+        "publicado_ms": 1797617136009
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:05:42.403916+00:00",
+      "monotonico_s": 744.0,
+      "clientToken": "p1797617141689-s89",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 12,
+        "ultima_deteccion": 1797617141,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 89,
+        "uptime_s": 1758,
+        "rssi": -53,
+        "publicado_ms": 1797617141689
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:05:43.616364+00:00",
+      "monotonico_s": 745.219,
+      "clientToken": "p1797617142900-s90",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 12,
+        "ultima_deteccion": 1797617141,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 90,
+        "uptime_s": 1759,
+        "rssi": -52,
+        "publicado_ms": 1797617142900
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:05:47.879384+00:00",
+      "monotonico_s": 749.484,
+      "clientToken": "p1797617147165-s91",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 13,
+        "ultima_deteccion": 1797617147,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 91,
+        "uptime_s": 1763,
+        "rssi": -52,
+        "publicado_ms": 1797617147165
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:05:49.090394+00:00",
+      "monotonico_s": 750.687,
+      "clientToken": "p1797617148375-s92",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 13,
+        "ultima_deteccion": 1797617147,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 92,
+        "uptime_s": 1764,
+        "rssi": -51,
+        "publicado_ms": 1797617148375
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:05:53.454936+00:00",
+      "monotonico_s": 755.047,
+      "clientToken": "p1797617152740-s93",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 14,
+        "ultima_deteccion": 1797617152,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 93,
+        "uptime_s": 1769,
+        "rssi": -51,
+        "publicado_ms": 1797617152740
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:05:54.073945+00:00",
+      "monotonico_s": 755.672,
+      "clientToken": "p1797617153360-s94",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 14,
+        "ultima_deteccion": 1797617152,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 94,
+        "uptime_s": 1769,
+        "rssi": -52,
+        "publicado_ms": 1797617153360
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:05:54.872663+00:00",
+      "monotonico_s": 756.266,
+      "clientToken": "p1797617154156-s95",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 14,
+        "ultima_deteccion": 1797617152,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 95,
+        "uptime_s": 1770,
+        "rssi": -52,
+        "publicado_ms": 1797617154156
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:06:24.064663+00:00",
+      "monotonico_s": 785.656,
+      "clientToken": "p1797617183345-s96",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 14,
+        "ultima_deteccion": 1797617152,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 96,
+        "uptime_s": 1799,
+        "rssi": -52,
+        "publicado_ms": 1797617183345
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:07:10.233473+00:00",
+      "monotonico_s": 831.828,
+      "clientToken": "p1797617229521-s97",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 14,
+        "ultima_deteccion": 1797617152,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 97,
+        "uptime_s": 1846,
+        "rssi": -53,
+        "publicado_ms": 1797617229521
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:07:15.539444+00:00",
+      "monotonico_s": 837.141,
+      "clientToken": "p1797617234827-s98",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 14,
+        "ultima_deteccion": 1797617152,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 98,
+        "uptime_s": 1851,
+        "rssi": -50,
+        "publicado_ms": 1797617234827
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:07:23.296668+00:00",
+      "monotonico_s": 844.891,
+      "clientToken": "p1797617242582-s99",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 15,
+        "ultima_deteccion": 1797617242,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 99,
+        "uptime_s": 1859,
+        "rssi": -55,
+        "publicado_ms": 1797617242582
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:07:24.506943+00:00",
+      "monotonico_s": 846.109,
+      "clientToken": "p1797617243793-s100",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 15,
+        "ultima_deteccion": 1797617242,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 100,
+        "uptime_s": 1860,
+        "rssi": -54,
+        "publicado_ms": 1797617243793
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:07:28.628282+00:00",
+      "monotonico_s": 850.219,
+      "clientToken": "p1797617247911-s101",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 16,
+        "ultima_deteccion": 1797617247,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 101,
+        "uptime_s": 1864,
+        "rssi": -54,
+        "publicado_ms": 1797617247911
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:07:29.837896+00:00",
+      "monotonico_s": 851.437,
+      "clientToken": "p1797617249123-s102",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 16,
+        "ultima_deteccion": 1797617247,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 102,
+        "uptime_s": 1865,
+        "rssi": -53,
+        "publicado_ms": 1797617249123
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:07:38.153571+00:00",
+      "monotonico_s": 859.75,
+      "clientToken": "p1797617257437-s103",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 17,
+        "ultima_deteccion": 1797617257,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 103,
+        "uptime_s": 1873,
+        "rssi": -53,
+        "publicado_ms": 1797617257437
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:07:38.798456+00:00",
+      "monotonico_s": 860.391,
+      "clientToken": "p1797617258086-s104",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 17,
+        "ultima_deteccion": 1797617257,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 104,
+        "uptime_s": 1874,
+        "rssi": -53,
+        "publicado_ms": 1797617258086
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:07:39.600229+00:00",
+      "monotonico_s": 860.953,
+      "clientToken": "p1797617258885-s105",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 17,
+        "ultima_deteccion": 1797617257,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 105,
+        "uptime_s": 1875,
+        "rssi": -53,
+        "publicado_ms": 1797617258885
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:08:08.789508+00:00",
+      "monotonico_s": 890.375,
+      "clientToken": "p1797617288071-s106",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 17,
+        "ultima_deteccion": 1797617257,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 106,
+        "uptime_s": 1904,
+        "rssi": -54,
+        "publicado_ms": 1797617288071
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:08:28.052607+00:00",
+      "monotonico_s": 909.641,
+      "clientToken": "p1797617307340-s107",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 17,
+        "ultima_deteccion": 1797617257,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 107,
+        "uptime_s": 1923,
+        "rssi": -53,
+        "publicado_ms": 1797617307340
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:08:53.743564+00:00",
+      "monotonico_s": 935.344,
+      "clientToken": "p1797617333032-s108",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 17,
+        "ultima_deteccion": 1797617257,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 108,
+        "uptime_s": 1949,
+        "rssi": -52,
+        "publicado_ms": 1797617333032
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:08:59.878533+00:00",
+      "monotonico_s": 941.469,
+      "clientToken": "p1797617339165-s109",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 18,
+        "ultima_deteccion": 1797617339,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 109,
+        "uptime_s": 1955,
+        "rssi": -52,
+        "publicado_ms": 1797617339165
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:09:01.089671+00:00",
+      "monotonico_s": 942.687,
+      "clientToken": "p1797617340376-s110",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 18,
+        "ultima_deteccion": 1797617339,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 110,
+        "uptime_s": 1956,
+        "rssi": -52,
+        "publicado_ms": 1797617340376
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:09:04.950482+00:00",
+      "monotonico_s": 946.547,
+      "clientToken": "p1797617344236-s111",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 19,
+        "ultima_deteccion": 1797617344,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 111,
+        "uptime_s": 1960,
+        "rssi": -51,
+        "publicado_ms": 1797617344236
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:09:06.162397+00:00",
+      "monotonico_s": 947.766,
+      "clientToken": "p1797617345448-s112",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 19,
+        "ultima_deteccion": 1797617344,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 112,
+        "uptime_s": 1961,
+        "rssi": -51,
+        "publicado_ms": 1797617345448
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:09:17.062658+00:00",
+      "monotonico_s": 958.656,
+      "clientToken": "p1797617356348-s113",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 20,
+        "ultima_deteccion": 1797617356,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 113,
+        "uptime_s": 1972,
+        "rssi": -52,
+        "publicado_ms": 1797617356348
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:09:17.655636+00:00",
+      "monotonico_s": 959.25,
+      "clientToken": "p1797617356943-s114",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 20,
+        "ultima_deteccion": 1797617356,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 114,
+        "uptime_s": 1973,
+        "rssi": -53,
+        "publicado_ms": 1797617356943
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:09:18.442330+00:00",
+      "monotonico_s": 959.875,
+      "clientToken": "p1797617357729-s115",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 20,
+        "ultima_deteccion": 1797617356,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 115,
+        "uptime_s": 1974,
+        "rssi": -53,
+        "publicado_ms": 1797617357729
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:09:47.646719+00:00",
+      "monotonico_s": 989.234,
+      "clientToken": "p1797617386929-s116",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 20,
+        "ultima_deteccion": 1797617356,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 116,
+        "uptime_s": 2003,
+        "rssi": -54,
+        "publicado_ms": 1797617386929
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:09:53.248953+00:00",
+      "monotonico_s": 994.844,
+      "clientToken": "p1797617392538-s117",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 20,
+        "ultima_deteccion": 1797617356,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 117,
+        "uptime_s": 2009,
+        "rssi": -54,
+        "publicado_ms": 1797617392538
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:10:26.619704+00:00",
+      "monotonico_s": 1028.219,
+      "clientToken": "p1797617425908-s118",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 20,
+        "ultima_deteccion": 1797617356,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 118,
+        "uptime_s": 2042,
+        "rssi": -53,
+        "publicado_ms": 1797617425908
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:10:33.892034+00:00",
+      "monotonico_s": 1035.484,
+      "clientToken": "p1797617433179-s119",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 21,
+        "ultima_deteccion": 1797617433,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 119,
+        "uptime_s": 2049,
+        "rssi": -52,
+        "publicado_ms": 1797617433179
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:10:35.106214+00:00",
+      "monotonico_s": 1036.703,
+      "clientToken": "p1797617434393-s120",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 21,
+        "ultima_deteccion": 1797617433,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 120,
+        "uptime_s": 2050,
+        "rssi": -51,
+        "publicado_ms": 1797617434393
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:10:39.176223+00:00",
+      "monotonico_s": 1040.781,
+      "clientToken": "p1797617438463-s121",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 22,
+        "ultima_deteccion": 1797617438,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 121,
+        "uptime_s": 2054,
+        "rssi": -51,
+        "publicado_ms": 1797617438463
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:10:40.387990+00:00",
+      "monotonico_s": 1041.984,
+      "clientToken": "p1797617439676-s122",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 22,
+        "ultima_deteccion": 1797617438,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 122,
+        "uptime_s": 2056,
+        "rssi": -51,
+        "publicado_ms": 1797617439676
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:10:44.367783+00:00",
+      "monotonico_s": 1045.969,
+      "clientToken": "p1797617443654-s123",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 23,
+        "ultima_deteccion": 1797617443,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 123,
+        "uptime_s": 2060,
+        "rssi": -51,
+        "publicado_ms": 1797617443654
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:10:44.961260+00:00",
+      "monotonico_s": 1046.562,
+      "clientToken": "p1797617444250-s124",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 23,
+        "ultima_deteccion": 1797617443,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 124,
+        "uptime_s": 2060,
+        "rssi": -52,
+        "publicado_ms": 1797617444250
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:10:45.777946+00:00",
+      "monotonico_s": 1047.172,
+      "clientToken": "p1797617445065-s125",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 23,
+        "ultima_deteccion": 1797617443,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 125,
+        "uptime_s": 2061,
+        "rssi": -50,
+        "publicado_ms": 1797617445065
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:11:14.951432+00:00",
+      "monotonico_s": 1076.547,
+      "clientToken": "p1797617474235-s126",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 23,
+        "ultima_deteccion": 1797617443,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 126,
+        "uptime_s": 2090,
+        "rssi": -53,
+        "publicado_ms": 1797617474235
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:11:32.213628+00:00",
+      "monotonico_s": 1093.812,
+      "clientToken": "p1797617491503-s127",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 23,
+        "ultima_deteccion": 1797617443,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 127,
+        "uptime_s": 2108,
+        "rssi": -51,
+        "publicado_ms": 1797617491503
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:11:53.769039+00:00",
+      "monotonico_s": 1115.375,
+      "clientToken": "p1797617513058-s128",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 23,
+        "ultima_deteccion": 1797617443,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 128,
+        "uptime_s": 2129,
+        "rssi": -52,
+        "publicado_ms": 1797617513058
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:11:59.505383+00:00",
+      "monotonico_s": 1121.109,
+      "clientToken": "p1797617518792-s129",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 24,
+        "ultima_deteccion": 1797617518,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 129,
+        "uptime_s": 2135,
+        "rssi": -53,
+        "publicado_ms": 1797617518792
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:12:00.717455+00:00",
+      "monotonico_s": 1122.312,
+      "clientToken": "p1797617520004-s130",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 24,
+        "ultima_deteccion": 1797617518,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 130,
+        "uptime_s": 2136,
+        "rssi": -53,
+        "publicado_ms": 1797617520004
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:12:04.738412+00:00",
+      "monotonico_s": 1126.328,
+      "clientToken": "p1797617524026-s131",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 25,
+        "ultima_deteccion": 1797617524,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 131,
+        "uptime_s": 2140,
+        "rssi": -52,
+        "publicado_ms": 1797617524026
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:12:05.950149+00:00",
+      "monotonico_s": 1127.547,
+      "clientToken": "p1797617525238-s132",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 25,
+        "ultima_deteccion": 1797617524,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 132,
+        "uptime_s": 2141,
+        "rssi": -53,
+        "publicado_ms": 1797617525238
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:12:09.725624+00:00",
+      "monotonico_s": 1131.312,
+      "clientToken": "p1797617529013-s133",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 26,
+        "ultima_deteccion": 1797617529,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 133,
+        "uptime_s": 2145,
+        "rssi": -53,
+        "publicado_ms": 1797617529013
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:12:10.371627+00:00",
+      "monotonico_s": 1131.969,
+      "clientToken": "p1797617529661-s134",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 26,
+        "ultima_deteccion": 1797617529,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 134,
+        "uptime_s": 2146,
+        "rssi": -52,
+        "publicado_ms": 1797617529661
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:12:11.167258+00:00",
+      "monotonico_s": 1132.531,
+      "clientToken": "p1797617530455-s135",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 26,
+        "ultima_deteccion": 1797617529,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 135,
+        "uptime_s": 2146,
+        "rssi": -53,
+        "publicado_ms": 1797617530455
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:12:40.363549+00:00",
+      "monotonico_s": 1161.953,
+      "clientToken": "p1797617559647-s136",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 26,
+        "ultima_deteccion": 1797617529,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 136,
+        "uptime_s": 2176,
+        "rssi": -52,
+        "publicado_ms": 1797617559647
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:12:47.436905+00:00",
+      "monotonico_s": 1169.031,
+      "clientToken": "p1797617566727-s137",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 26,
+        "ultima_deteccion": 1797617529,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 137,
+        "uptime_s": 2183,
+        "rssi": -52,
+        "publicado_ms": 1797617566727
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:13:21.322752+00:00",
+      "monotonico_s": 1202.922,
+      "clientToken": "p1797617600612-s138",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 26,
+        "ultima_deteccion": 1797617529,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 138,
+        "uptime_s": 2217,
+        "rssi": -52,
+        "publicado_ms": 1797617600612
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:13:27.990941+00:00",
+      "monotonico_s": 1209.594,
+      "clientToken": "p1797617607279-s139",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 27,
+        "ultima_deteccion": 1797617607,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 139,
+        "uptime_s": 2223,
+        "rssi": -52,
+        "publicado_ms": 1797617607279
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:13:29.203924+00:00",
+      "monotonico_s": 1210.797,
+      "clientToken": "p1797617608491-s140",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 27,
+        "ultima_deteccion": 1797617607,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 140,
+        "uptime_s": 2225,
+        "rssi": -53,
+        "publicado_ms": 1797617608491
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:13:33.884551+00:00",
+      "monotonico_s": 1215.484,
+      "clientToken": "p1797617613172-s141",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 28,
+        "ultima_deteccion": 1797617613,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 141,
+        "uptime_s": 2229,
+        "rssi": -52,
+        "publicado_ms": 1797617613172
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:13:35.094858+00:00",
+      "monotonico_s": 1216.687,
+      "clientToken": "p1797617614384-s142",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 28,
+        "ultima_deteccion": 1797617613,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 142,
+        "uptime_s": 2230,
+        "rssi": -53,
+        "publicado_ms": 1797617614384
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:13:39.181410+00:00",
+      "monotonico_s": 1220.781,
+      "clientToken": "p1797617618470-s143",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 29,
+        "ultima_deteccion": 1797617618,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 143,
+        "uptime_s": 2234,
+        "rssi": -53,
+        "publicado_ms": 1797617618470
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:13:39.766072+00:00",
+      "monotonico_s": 1221.359,
+      "clientToken": "p1797617619057-s144",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 29,
+        "ultima_deteccion": 1797617618,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 144,
+        "uptime_s": 2235,
+        "rssi": -54,
+        "publicado_ms": 1797617619057
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:13:40.564386+00:00",
+      "monotonico_s": 1221.984,
+      "clientToken": "p1797617619852-s145",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 29,
+        "ultima_deteccion": 1797617618,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 145,
+        "uptime_s": 2236,
+        "rssi": -53,
+        "publicado_ms": 1797617619852
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:14:09.757926+00:00",
+      "monotonico_s": 1251.359,
+      "clientToken": "p1797617649043-s146",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 29,
+        "ultima_deteccion": 1797617618,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 146,
+        "uptime_s": 2265,
+        "rssi": -52,
+        "publicado_ms": 1797617649043
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:14:18.575031+00:00",
+      "monotonico_s": 1260.172,
+      "clientToken": "p1797617657867-s147",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 29,
+        "ultima_deteccion": 1797617618,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "manual",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 147,
+        "uptime_s": 2274,
+        "rssi": -52,
+        "publicado_ms": 1797617657867
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:14:52.766125+00:00",
+      "monotonico_s": 1294.375,
+      "clientToken": "p1797617692057-s148",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 29,
+        "ultima_deteccion": 1797617618,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 148,
+        "uptime_s": 2308,
+        "rssi": -52,
+        "publicado_ms": 1797617692057
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:14:59.178472+00:00",
+      "monotonico_s": 1300.781,
+      "clientToken": "p1797617698467-s149",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 30,
+        "ultima_deteccion": 1797617698,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 149,
+        "uptime_s": 2314,
+        "rssi": -53,
+        "publicado_ms": 1797617698467
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:15:00.390642+00:00",
+      "monotonico_s": 1301.984,
+      "clientToken": "p1797617699679-s150",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 30,
+        "ultima_deteccion": 1797617698,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 150,
+        "uptime_s": 2316,
+        "rssi": -52,
+        "publicado_ms": 1797617699679
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:15:04.273181+00:00",
+      "monotonico_s": 1305.875,
+      "clientToken": "p1797617703563-s151",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 31,
+        "ultima_deteccion": 1797617703,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 151,
+        "uptime_s": 2320,
+        "rssi": -52,
+        "publicado_ms": 1797617703563
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:15:05.486876+00:00",
+      "monotonico_s": 1307.078,
+      "clientToken": "p1797617704775-s152",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 31,
+        "ultima_deteccion": 1797617703,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 152,
+        "uptime_s": 2321,
+        "rssi": -52,
+        "publicado_ms": 1797617704775
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:15:09.924064+00:00",
+      "monotonico_s": 1311.516,
+      "clientToken": "p1797617709214-s153",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 32,
+        "ultima_deteccion": 1797617709,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 153,
+        "uptime_s": 2325,
+        "rssi": -53,
+        "publicado_ms": 1797617709214
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:15:10.693219+00:00",
+      "monotonico_s": 1312.281,
+      "clientToken": "p1797617709985-s154",
+      "reported": {
+        "movimiento": true,
+        "detecciones": 32,
+        "ultima_deteccion": 1797617709,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 154,
+        "uptime_s": 2326,
+        "rssi": -52,
+        "publicado_ms": 1797617709985
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:15:11.500216+00:00",
+      "monotonico_s": 1312.984,
+      "clientToken": "p1797617710790-s155",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 32,
+        "ultima_deteccion": 1797617709,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "nube",
+        "seq": 155,
+        "uptime_s": 2327,
+        "rssi": -52,
+        "publicado_ms": 1797617710790
+      }
+    },
+    {
+      "recepcion_pc_utc": "2026-12-18T18:15:40.684315+00:00",
+      "monotonico_s": 1342.281,
+      "clientToken": "p1797617739970-s156",
+      "reported": {
+        "movimiento": false,
+        "detecciones": 32,
+        "ultima_deteccion": 1797617709,
+        "sensor_listo": true,
+        "barrera": "inactiva",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "apagado",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 156,
+        "uptime_s": 2356,
+        "rssi": -50,
+        "publicado_ms": 1797617739970
+      }
+    }
+  ],
+  "eventos": [
+    {
+      "utc": "2026-12-18T17:53:38.138552+00:00",
+      "monotonico_s": 19.641,
+      "linea": "[Shadow] delta recibido epoch_ms=1797616417450 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T17:53:38.140558+00:00",
+      "monotonico_s": 19.781,
+      "linea": "[Laser] Apagado"
+    },
+    {
+      "utc": "2026-12-18T17:53:38.143555+00:00",
+      "monotonico_s": 19.781,
+      "linea": "[Barrera] Inactiva (láser apagado)"
+    },
+    {
+      "utc": "2026-12-18T17:54:31.803038+00:00",
+      "monotonico_s": 73.281,
+      "linea": "[Shadow] delta recibido epoch_ms=1797616471115 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T17:54:31.805533+00:00",
+      "monotonico_s": 73.437,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T17:54:49.908045+00:00",
+      "monotonico_s": 91.5,
+      "linea": "[PIR] Movimiento detectado (#1)"
+    },
+    {
+      "utc": "2026-12-18T17:54:51.116848+00:00",
+      "monotonico_s": 92.656,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T17:55:02.257876+00:00",
+      "monotonico_s": 103.719,
+      "linea": "[PIR] Movimiento detectado (#2)"
+    },
+    {
+      "utc": "2026-12-18T17:55:03.467971+00:00",
+      "monotonico_s": 105.031,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T17:55:57.717481+00:00",
+      "monotonico_s": 159.172,
+      "linea": "[Shadow] delta recibido epoch_ms=1797616557030 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T17:55:57.719474+00:00",
+      "monotonico_s": 159.359,
+      "linea": "[Modo] Cambiado a manual"
+    },
+    {
+      "utc": "2026-12-18T17:57:51.179475+00:00",
+      "monotonico_s": 272.703,
+      "linea": "[Shadow] delta recibido epoch_ms=1797616670494 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T17:57:51.182390+00:00",
+      "monotonico_s": 272.812,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T17:58:00.340131+00:00",
+      "monotonico_s": 281.734,
+      "linea": "[PIR] Movimiento detectado (#3)"
+    },
+    {
+      "utc": "2026-12-18T17:58:01.550466+00:00",
+      "monotonico_s": 283.125,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T17:58:05.676017+00:00",
+      "monotonico_s": 287.141,
+      "linea": "[PIR] Movimiento detectado (#4)"
+    },
+    {
+      "utc": "2026-12-18T17:58:06.885402+00:00",
+      "monotonico_s": 288.375,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T17:58:10.743961+00:00",
+      "monotonico_s": 292.172,
+      "linea": "[PIR] Movimiento detectado (#5)"
+    },
+    {
+      "utc": "2026-12-18T17:58:11.353982+00:00",
+      "monotonico_s": 292.937,
+      "linea": "[Shadow] delta recibido epoch_ms=1797616690668 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T17:58:11.355986+00:00",
+      "monotonico_s": 293.0,
+      "linea": "[Alarma] Encendida"
+    },
+    {
+      "utc": "2026-12-18T17:58:11.357980+00:00",
+      "monotonico_s": 293.0,
+      "linea": "[Modo] Cambiado a bloqueo"
+    },
+    {
+      "utc": "2026-12-18T17:58:11.952890+00:00",
+      "monotonico_s": 293.562,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T17:58:41.348614+00:00",
+      "monotonico_s": 322.797,
+      "linea": "[Alarma] Apagada"
+    },
+    {
+      "utc": "2026-12-18T18:01:00.927476+00:00",
+      "monotonico_s": 462.547,
+      "linea": "[Shadow] delta recibido epoch_ms=1797616860243 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:01:00.928465+00:00",
+      "monotonico_s": 462.562,
+      "linea": "[Modo] Cambiado a manual"
+    },
+    {
+      "utc": "2026-12-18T18:01:38.815477+00:00",
+      "monotonico_s": 500.328,
+      "linea": "[Shadow] delta recibido epoch_ms=1797616898131 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:01:38.817476+00:00",
+      "monotonico_s": 500.453,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T18:01:45.027026+00:00",
+      "monotonico_s": 506.547,
+      "linea": "[PIR] Movimiento detectado (#6)"
+    },
+    {
+      "utc": "2026-12-18T18:01:46.236712+00:00",
+      "monotonico_s": 507.719,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:01:50.142079+00:00",
+      "monotonico_s": 511.547,
+      "linea": "[PIR] Movimiento detectado (#7)"
+    },
+    {
+      "utc": "2026-12-18T18:01:51.352642+00:00",
+      "monotonico_s": 512.906,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:01:55.670394+00:00",
+      "monotonico_s": 517.203,
+      "linea": "[PIR] Movimiento detectado (#8)"
+    },
+    {
+      "utc": "2026-12-18T18:01:56.327062+00:00",
+      "monotonico_s": 517.906,
+      "linea": "[Shadow] delta recibido epoch_ms=1797616915644 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:01:56.329628+00:00",
+      "monotonico_s": 517.969,
+      "linea": "[Alarma] Encendida"
+    },
+    {
+      "utc": "2026-12-18T18:01:56.331620+00:00",
+      "monotonico_s": 517.969,
+      "linea": "[Modo] Cambiado a bloqueo"
+    },
+    {
+      "utc": "2026-12-18T18:01:56.880961+00:00",
+      "monotonico_s": 518.266,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:02:26.320330+00:00",
+      "monotonico_s": 547.906,
+      "linea": "[Alarma] Apagada"
+    },
+    {
+      "utc": "2026-12-18T18:02:34.111712+00:00",
+      "monotonico_s": 555.578,
+      "linea": "[Shadow] delta recibido epoch_ms=1797616953428 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:02:34.113723+00:00",
+      "monotonico_s": 555.75,
+      "linea": "[Modo] Cambiado a manual"
+    },
+    {
+      "utc": "2026-12-18T18:03:52.956409+00:00",
+      "monotonico_s": 634.422,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617032273 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:03:52.958851+00:00",
+      "monotonico_s": 634.594,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T18:03:58.680448+00:00",
+      "monotonico_s": 640.125,
+      "linea": "[PIR] Movimiento detectado (#9)"
+    },
+    {
+      "utc": "2026-12-18T18:03:59.891346+00:00",
+      "monotonico_s": 641.422,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:04:10.245118+00:00",
+      "monotonico_s": 651.766,
+      "linea": "[PIR] Movimiento detectado (#10)"
+    },
+    {
+      "utc": "2026-12-18T18:04:11.456793+00:00",
+      "monotonico_s": 652.984,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:04:15.305469+00:00",
+      "monotonico_s": 656.828,
+      "linea": "[PIR] Movimiento detectado (#11)"
+    },
+    {
+      "utc": "2026-12-18T18:04:15.892899+00:00",
+      "monotonico_s": 657.484,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617055209 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:04:15.893899+00:00",
+      "monotonico_s": 657.531,
+      "linea": "[Alarma] Encendida"
+    },
+    {
+      "utc": "2026-12-18T18:04:15.895899+00:00",
+      "monotonico_s": 657.531,
+      "linea": "[Modo] Cambiado a bloqueo"
+    },
+    {
+      "utc": "2026-12-18T18:04:16.515149+00:00",
+      "monotonico_s": 658.094,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:04:45.885374+00:00",
+      "monotonico_s": 687.281,
+      "linea": "[Alarma] Apagada"
+    },
+    {
+      "utc": "2026-12-18T18:04:49.382946+00:00",
+      "monotonico_s": 691.0,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617088701 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:04:49.385945+00:00",
+      "monotonico_s": 691.016,
+      "linea": "[Modo] Cambiado a manual"
+    },
+    {
+      "utc": "2026-12-18T18:05:36.684875+00:00",
+      "monotonico_s": 738.078,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617136002 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:05:36.686867+00:00",
+      "monotonico_s": 738.328,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T18:05:42.362812+00:00",
+      "monotonico_s": 743.859,
+      "linea": "[PIR] Movimiento detectado (#12)"
+    },
+    {
+      "utc": "2026-12-18T18:05:43.573934+00:00",
+      "monotonico_s": 745.062,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:05:47.839079+00:00",
+      "monotonico_s": 749.422,
+      "linea": "[PIR] Movimiento detectado (#13)"
+    },
+    {
+      "utc": "2026-12-18T18:05:49.048877+00:00",
+      "monotonico_s": 750.578,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:05:53.414787+00:00",
+      "monotonico_s": 754.937,
+      "linea": "[PIR] Movimiento detectado (#14)"
+    },
+    {
+      "utc": "2026-12-18T18:05:54.024524+00:00",
+      "monotonico_s": 755.578,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617153343 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:05:54.026462+00:00",
+      "monotonico_s": 755.656,
+      "linea": "[Alarma] Encendida"
+    },
+    {
+      "utc": "2026-12-18T18:05:54.028449+00:00",
+      "monotonico_s": 755.672,
+      "linea": "[Modo] Cambiado a bloqueo"
+    },
+    {
+      "utc": "2026-12-18T18:05:54.623580+00:00",
+      "monotonico_s": 756.219,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:06:24.017412+00:00",
+      "monotonico_s": 785.453,
+      "linea": "[Alarma] Apagada"
+    },
+    {
+      "utc": "2026-12-18T18:07:10.186305+00:00",
+      "monotonico_s": 831.578,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617229505 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:07:10.188320+00:00",
+      "monotonico_s": 831.828,
+      "linea": "[Modo] Cambiado a manual"
+    },
+    {
+      "utc": "2026-12-18T18:07:15.501851+00:00",
+      "monotonico_s": 837.109,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617234820 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:07:15.502851+00:00",
+      "monotonico_s": 837.141,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T18:07:23.255583+00:00",
+      "monotonico_s": 844.797,
+      "linea": "[PIR] Movimiento detectado (#15)"
+    },
+    {
+      "utc": "2026-12-18T18:07:24.466317+00:00",
+      "monotonico_s": 846.016,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:07:28.584396+00:00",
+      "monotonico_s": 850.031,
+      "linea": "[PIR] Movimiento detectado (#16)"
+    },
+    {
+      "utc": "2026-12-18T18:07:29.795600+00:00",
+      "monotonico_s": 851.344,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:07:38.111171+00:00",
+      "monotonico_s": 859.547,
+      "linea": "[PIR] Movimiento detectado (#17)"
+    },
+    {
+      "utc": "2026-12-18T18:07:38.749686+00:00",
+      "monotonico_s": 860.344,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617258068 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:07:38.751690+00:00",
+      "monotonico_s": 860.391,
+      "linea": "[Alarma] Encendida"
+    },
+    {
+      "utc": "2026-12-18T18:07:38.752685+00:00",
+      "monotonico_s": 860.391,
+      "linea": "[Modo] Cambiado a bloqueo"
+    },
+    {
+      "utc": "2026-12-18T18:07:39.321779+00:00",
+      "monotonico_s": 860.703,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:08:08.742660+00:00",
+      "monotonico_s": 890.344,
+      "linea": "[Alarma] Apagada"
+    },
+    {
+      "utc": "2026-12-18T18:08:28.004517+00:00",
+      "monotonico_s": 909.578,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617307323 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:08:28.006528+00:00",
+      "monotonico_s": 909.641,
+      "linea": "[Modo] Cambiado a manual"
+    },
+    {
+      "utc": "2026-12-18T18:08:53.705497+00:00",
+      "monotonico_s": 935.328,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617333025 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:08:53.708496+00:00",
+      "monotonico_s": 935.344,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T18:08:59.836868+00:00",
+      "monotonico_s": 941.406,
+      "linea": "[PIR] Movimiento detectado (#18)"
+    },
+    {
+      "utc": "2026-12-18T18:09:01.047812+00:00",
+      "monotonico_s": 942.578,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:09:04.908481+00:00",
+      "monotonico_s": 946.422,
+      "linea": "[PIR] Movimiento detectado (#19)"
+    },
+    {
+      "utc": "2026-12-18T18:09:06.119402+00:00",
+      "monotonico_s": 947.594,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:09:17.020839+00:00",
+      "monotonico_s": 958.531,
+      "linea": "[PIR] Movimiento detectado (#20)"
+    },
+    {
+      "utc": "2026-12-18T18:09:17.607496+00:00",
+      "monotonico_s": 959.172,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617356927 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:09:17.608505+00:00",
+      "monotonico_s": 959.25,
+      "linea": "[Alarma] Encendida"
+    },
+    {
+      "utc": "2026-12-18T18:09:17.611527+00:00",
+      "monotonico_s": 959.25,
+      "linea": "[Modo] Cambiado a bloqueo"
+    },
+    {
+      "utc": "2026-12-18T18:09:18.232179+00:00",
+      "monotonico_s": 959.797,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:09:47.600596+00:00",
+      "monotonico_s": 989.187,
+      "linea": "[Alarma] Apagada"
+    },
+    {
+      "utc": "2026-12-18T18:09:53.200409+00:00",
+      "monotonico_s": 994.75,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617392521 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:09:53.203404+00:00",
+      "monotonico_s": 994.844,
+      "linea": "[Modo] Cambiado a manual"
+    },
+    {
+      "utc": "2026-12-18T18:10:26.581593+00:00",
+      "monotonico_s": 1028.109,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617425902 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:10:26.584105+00:00",
+      "monotonico_s": 1028.219,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T18:10:33.850591+00:00",
+      "monotonico_s": 1035.375,
+      "linea": "[PIR] Movimiento detectado (#21)"
+    },
+    {
+      "utc": "2026-12-18T18:10:35.061527+00:00",
+      "monotonico_s": 1036.578,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:10:39.134430+00:00",
+      "monotonico_s": 1040.703,
+      "linea": "[PIR] Movimiento detectado (#22)"
+    },
+    {
+      "utc": "2026-12-18T18:10:40.346647+00:00",
+      "monotonico_s": 1041.828,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:10:44.325819+00:00",
+      "monotonico_s": 1045.906,
+      "linea": "[PIR] Movimiento detectado (#23)"
+    },
+    {
+      "utc": "2026-12-18T18:10:44.911332+00:00",
+      "monotonico_s": 1046.5,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617444232 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:10:44.913332+00:00",
+      "monotonico_s": 1046.547,
+      "linea": "[Alarma] Encendida"
+    },
+    {
+      "utc": "2026-12-18T18:10:44.915506+00:00",
+      "monotonico_s": 1046.547,
+      "linea": "[Modo] Cambiado a bloqueo"
+    },
+    {
+      "utc": "2026-12-18T18:10:45.535317+00:00",
+      "monotonico_s": 1047.141,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:11:14.904583+00:00",
+      "monotonico_s": 1076.516,
+      "linea": "[Alarma] Apagada"
+    },
+    {
+      "utc": "2026-12-18T18:11:32.165882+00:00",
+      "monotonico_s": 1093.656,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617491487 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:11:32.167876+00:00",
+      "monotonico_s": 1093.797,
+      "linea": "[Modo] Cambiado a manual"
+    },
+    {
+      "utc": "2026-12-18T18:11:53.731445+00:00",
+      "monotonico_s": 1115.172,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617513053 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:11:53.734488+00:00",
+      "monotonico_s": 1115.375,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T18:11:59.463659+00:00",
+      "monotonico_s": 1120.906,
+      "linea": "[PIR] Movimiento detectado (#24)"
+    },
+    {
+      "utc": "2026-12-18T18:12:00.674288+00:00",
+      "monotonico_s": 1122.187,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:12:04.696869+00:00",
+      "monotonico_s": 1126.312,
+      "linea": "[PIR] Movimiento detectado (#25)"
+    },
+    {
+      "utc": "2026-12-18T18:12:05.908724+00:00",
+      "monotonico_s": 1127.406,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:12:09.681709+00:00",
+      "monotonico_s": 1131.234,
+      "linea": "[PIR] Movimiento detectado (#26)"
+    },
+    {
+      "utc": "2026-12-18T18:12:10.324294+00:00",
+      "monotonico_s": 1131.906,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617529646 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:12:10.326285+00:00",
+      "monotonico_s": 1131.969,
+      "linea": "[Alarma] Encendida"
+    },
+    {
+      "utc": "2026-12-18T18:12:10.328282+00:00",
+      "monotonico_s": 1131.969,
+      "linea": "[Modo] Cambiado a bloqueo"
+    },
+    {
+      "utc": "2026-12-18T18:12:10.891466+00:00",
+      "monotonico_s": 1132.516,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:12:40.316674+00:00",
+      "monotonico_s": 1161.859,
+      "linea": "[Alarma] Apagada"
+    },
+    {
+      "utc": "2026-12-18T18:12:47.389734+00:00",
+      "monotonico_s": 1168.828,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617566711 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:12:47.392726+00:00",
+      "monotonico_s": 1169.031,
+      "linea": "[Modo] Cambiado a manual"
+    },
+    {
+      "utc": "2026-12-18T18:13:21.284173+00:00",
+      "monotonico_s": 1202.891,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617600606 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:13:21.287686+00:00",
+      "monotonico_s": 1202.922,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T18:13:27.949434+00:00",
+      "monotonico_s": 1209.5,
+      "linea": "[PIR] Movimiento detectado (#27)"
+    },
+    {
+      "utc": "2026-12-18T18:13:29.160500+00:00",
+      "monotonico_s": 1210.672,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:13:33.843078+00:00",
+      "monotonico_s": 1215.281,
+      "linea": "[PIR] Movimiento detectado (#28)"
+    },
+    {
+      "utc": "2026-12-18T18:13:35.053154+00:00",
+      "monotonico_s": 1216.531,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:13:39.139240+00:00",
+      "monotonico_s": 1220.625,
+      "linea": "[PIR] Movimiento detectado (#29)"
+    },
+    {
+      "utc": "2026-12-18T18:13:39.719790+00:00",
+      "monotonico_s": 1221.297,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617619042 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:13:39.721790+00:00",
+      "monotonico_s": 1221.359,
+      "linea": "[Alarma] Encendida"
+    },
+    {
+      "utc": "2026-12-18T18:13:39.723780+00:00",
+      "monotonico_s": 1221.359,
+      "linea": "[Modo] Cambiado a bloqueo"
+    },
+    {
+      "utc": "2026-12-18T18:13:40.349661+00:00",
+      "monotonico_s": 1221.922,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:14:09.712719+00:00",
+      "monotonico_s": 1251.281,
+      "linea": "[Alarma] Apagada"
+    },
+    {
+      "utc": "2026-12-18T18:14:18.528164+00:00",
+      "monotonico_s": 1260.031,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617657851 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:14:18.530172+00:00",
+      "monotonico_s": 1260.172,
+      "linea": "[Modo] Cambiado a manual"
+    },
+    {
+      "utc": "2026-12-18T18:14:52.728338+00:00",
+      "monotonico_s": 1294.281,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617692052 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:14:52.731325+00:00",
+      "monotonico_s": 1294.359,
+      "linea": "[Modo] Cambiado a automatico"
+    },
+    {
+      "utc": "2026-12-18T18:14:59.136382+00:00",
+      "monotonico_s": 1300.703,
+      "linea": "[PIR] Movimiento detectado (#30)"
+    },
+    {
+      "utc": "2026-12-18T18:15:00.347509+00:00",
+      "monotonico_s": 1301.828,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:15:04.232087+00:00",
+      "monotonico_s": 1305.672,
+      "linea": "[PIR] Movimiento detectado (#31)"
+    },
+    {
+      "utc": "2026-12-18T18:15:05.443141+00:00",
+      "monotonico_s": 1306.937,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:15:09.883952+00:00",
+      "monotonico_s": 1311.297,
+      "linea": "[PIR] Movimiento detectado (#32)"
+    },
+    {
+      "utc": "2026-12-18T18:15:10.644006+00:00",
+      "monotonico_s": 1312.062,
+      "linea": "[Shadow] delta recibido epoch_ms=1797617709968 ($aws/things/vigilante-123456/shadow/update/delta)"
+    },
+    {
+      "utc": "2026-12-18T18:15:10.646016+00:00",
+      "monotonico_s": 1312.281,
+      "linea": "[Alarma] Encendida"
+    },
+    {
+      "utc": "2026-12-18T18:15:10.648004+00:00",
+      "monotonico_s": 1312.281,
+      "linea": "[Modo] Cambiado a bloqueo"
+    },
+    {
+      "utc": "2026-12-18T18:15:11.093294+00:00",
+      "monotonico_s": 1312.594,
+      "linea": "[PIR] Sin movimiento"
+    },
+    {
+      "utc": "2026-12-18T18:15:40.637409+00:00",
+      "monotonico_s": 1342.219,
+      "linea": "[Alarma] Apagada"
+    }
+  ],
+  "fallos": [],
+  "sha256_monitor": "59c528704a41fa565f45c520c6e8fbfa442df033705547cbfa65fccbcd63738c"
+}

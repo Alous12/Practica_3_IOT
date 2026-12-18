@@ -1,0 +1,15 @@
+{
+  "analisis-final.json": "c554326d6f12c9ce5906c248ffa26a9848172e2b49a92404135a910be2a07df0",
+  "analisis-uart.json": "d9e441f0403af910a8ebfa999cf4e64b95aba3ad0ee376d07d027ebc2072703f",
+  "analizar-uart.py": "776ba1117b8a2e5ec97c08ae6e232bc9e3101c194fb98857dedc72089b9b95ab",
+  "captura.json": "746bc9b5f60081f40dfeaae3c2edef0a054721f18fdb8a22f32216250d03fbe7",
+  "cloudwatch-original.csv": "561fbc49ede462d28873dc5d32a72fa7c73d3f1464a902f65a77789583776091",
+  "confirmacion-operadora.json": "e105b1f3412471d41ed535bed6da163b52b71f43902bf814395204cb56799b9f",
+  "consulta-cloudwatch.txt": "13811c61b9185f7051f8485265607a3203a59eb8796b834a1b068588968a8989",
+  "cruzar-cloudwatch.py": "503cc2b32c758048cf788744b3b5a46f2bf86c517a4815a5eb12a141986456ba",
+  "ensayo-01.json": "165c444b47470545eb9d39b47f97de28992485fdaec9370d5c82d953abfdcf6d",
+  "ensayo-02.json": "1b89eef5a0ad8543f7774f54c0c686d66034c652b3c7511c6a776834ec20a165",
+  "ensayo-negativo.json": "d46503ea2ab4d1258762697ad76341e160cd02851f164ebb1ccfd698c7ea0566",
+  "monitor-serie.log": "59c528704a41fa565f45c520c6e8fbfa442df033705547cbfa65fccbcd63738c",
+  "README.md": "db1a1dff4c73c2b48a5d4c48d9c74bff1e60bfdd3db4a1922b49b01af75f67bd"
+}

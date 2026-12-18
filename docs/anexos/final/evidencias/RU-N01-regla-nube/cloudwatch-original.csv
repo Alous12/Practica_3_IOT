@@ -1,0 +1,65 @@
+@timestamp,@message,@logStream
+2026-12-18 17:54:50.479,"[INFO]	2026-12-18T17:54:50.479Z	4fcd70ce-431f-4f66-9e20-8605b77d0089	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 17:55:01.901,"[INFO]	2026-12-18T17:55:01.901Z	55544799-12e1-4da2-8692-6e0e29b3d45c	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 17:58:00.201,"[INFO]	2026-12-18T17:58:00.201Z	0f7afdcf-ea21-44b1-8470-52cbb7130b28	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 17:58:05.321,"[INFO]	2026-12-18T17:58:05.321Z	5d857bbf-31f7-4ef4-bcfa-7be7dadc2f12	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 17:58:10.594,"[INFO]	2026-12-18T17:58:10.594Z	3da1bf6f-65c8-41a8-91ee-ab7c33908f71	{""evento"": ""bloqueo_activado"", ""desired"": {""modo"": ""bloqueo"", ""puerta"": ""cerrada"", ""alarma"": ""encendida"", ""origen"": ""nube""}, ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 3, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:01:44.883,"[INFO]	2026-12-18T18:01:44.883Z	8b71786a-2e66-4d35-884f-50a7d90241b8	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:01:49.823,"[INFO]	2026-12-18T18:01:49.823Z	04d686b2-e6b0-48e2-bfb1-90f96b1fb35a	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:01:55.543,"[INFO]	2026-12-18T18:01:55.543Z	ad6a0a53-c2d3-45f2-a5d6-dcf7be9930c8	{""evento"": ""bloqueo_activado"", ""desired"": {""modo"": ""bloqueo"", ""puerta"": ""cerrada"", ""alarma"": ""encendida"", ""origen"": ""nube""}, ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 3, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:03:58.525,"[INFO]	2026-12-18T18:03:58.525Z	ba9dc06f-5efa-46a2-af6a-d69f46e389d5	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:04:09.945,"[INFO]	2026-12-18T18:04:09.945Z	9f43cbb6-5515-4017-bd7f-7569a1b03100	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:04:15.176,"[INFO]	2026-12-18T18:04:15.176Z	e54f28e9-7405-4f57-9c26-a133321d5205	{""evento"": ""bloqueo_activado"", ""desired"": {""modo"": ""bloqueo"", ""puerta"": ""cerrada"", ""alarma"": ""encendida"", ""origen"": ""nube""}, ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 3, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:05:42.107,"[INFO]	2026-12-18T18:05:42.106Z	e5b19872-f912-45fd-964f-f9840476df9c	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:05:47.466,"[INFO]	2026-12-18T18:05:47.466Z	71e169d5-6795-4eed-96cc-69e5c40c0c28	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:05:53.321,"[INFO]	2026-12-18T18:05:53.321Z	88debfb1-2f0a-4fc4-af83-3ce5f73605ea	{""evento"": ""bloqueo_activado"", ""desired"": {""modo"": ""bloqueo"", ""puerta"": ""cerrada"", ""alarma"": ""encendida"", ""origen"": ""nube""}, ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 3, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:07:22.947,"[INFO]	2026-12-18T18:07:22.947Z	40a10b82-fe65-44cc-bbcc-c138687c160d	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:07:28.247,"[INFO]	2026-12-18T18:07:28.247Z	734469b4-d177-4b51-8b48-6254d57ac85e	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:07:37.936,"[INFO]	2026-12-18T18:07:37.936Z	0e0c56d7-ced0-4f05-bf84-cb18d9acedb3	{""evento"": ""bloqueo_activado"", ""desired"": {""modo"": ""bloqueo"", ""puerta"": ""cerrada"", ""alarma"": ""encendida"", ""origen"": ""nube""}, ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 3, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:08:59.548,"[INFO]	2026-12-18T18:08:59.548Z	92129d82-647f-43c1-adc2-d909e9a97a3c	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:09:04.568,"[INFO]	2026-12-18T18:09:04.568Z	a558b7bd-0336-41e6-a0ce-4407e0d7002f	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:09:16.882,"[INFO]	2026-12-18T18:09:16.882Z	1a341be8-93b7-42a3-ac6b-c7fbb951092d	{""evento"": ""bloqueo_activado"", ""desired"": {""modo"": ""bloqueo"", ""puerta"": ""cerrada"", ""alarma"": ""encendida"", ""origen"": ""nube""}, ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 3, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:10:33.549,"[INFO]	2026-12-18T18:10:33.549Z	136e56fe-56c2-45a4-962b-6b6479f500f3	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:10:38.789,"[INFO]	2026-12-18T18:10:38.789Z	24cd54ed-7e3e-4d18-b2ee-a41bebef62d3	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:10:44.187,"[INFO]	2026-12-18T18:10:44.187Z	fe64b5d7-5b6c-4ec5-831c-4e778da57fcb	{""evento"": ""bloqueo_activado"", ""desired"": {""modo"": ""bloqueo"", ""puerta"": ""cerrada"", ""alarma"": ""encendida"", ""origen"": ""nube""}, ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 3, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:11:59.150,"[INFO]	2026-12-18T18:11:59.150Z	7ac9ff67-3486-4a93-8e7e-190453d296d5	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:12:04.430,"[INFO]	2026-12-18T18:12:04.430Z	c0fa81e3-feb9-4c77-9bb0-d1564d481291	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:12:09.543,"[INFO]	2026-12-18T18:12:09.543Z	93e354f6-6e19-4e6a-90ee-7d769271f487	{""evento"": ""bloqueo_activado"", ""desired"": {""modo"": ""bloqueo"", ""puerta"": ""cerrada"", ""alarma"": ""encendida"", ""origen"": ""nube""}, ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 3, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:13:27.611,"[INFO]	2026-12-18T18:13:27.611Z	d4a6cdea-2c08-4026-9b13-2cedf00c4b5d	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:13:33.491,"[INFO]	2026-12-18T18:13:33.491Z	9169d167-996c-4ecc-9957-ba256b42aff5	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:13:38.985,"[INFO]	2026-12-18T18:13:38.985Z	6103f38b-d2bb-465b-9eec-2df8ba2394d2	{""evento"": ""bloqueo_activado"", ""desired"": {""modo"": ""bloqueo"", ""puerta"": ""cerrada"", ""alarma"": ""encendida"", ""origen"": ""nube""}, ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 3, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:14:58.812,"[INFO]	2026-12-18T18:14:58.812Z	f8634061-5c81-43f4-a282-8beff428c57d	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 1, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:15:03.872,"[INFO]	2026-12-18T18:15:03.872Z	7afadcf8-e8c2-4efa-8fba-958c2f85c941	{""evento"": ""sin_accion"", ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 2, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0
+2026-12-18 18:15:09.864,"[INFO]	2026-12-18T18:15:09.864Z	a4b87124-a4af-4c4a-88e2-7c82e683fba8	{""evento"": ""bloqueo_activado"", ""desired"": {""modo"": ""bloqueo"", ""puerta"": ""cerrada"", ""alarma"": ""encendida"", ""origen"": ""nube""}, ""thing"": ""vigilante-123456"", ""detecciones_en_ventana"": 3, ""max_detecciones"": 3, ""ventana_min"": 1}
+",2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0

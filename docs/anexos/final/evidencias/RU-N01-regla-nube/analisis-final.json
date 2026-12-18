@@ -1,0 +1,2079 @@
+{
+  "prueba": "RU-N01",
+  "sesion": "RU-N01-regla-nube-20261218-135237508",
+  "thingName": "vigilante-123456",
+  "resumen": {
+    "n": 10,
+    "media_ms": 627.6252,
+    "minimo_ms": 582.55,
+    "maximo_ms": 762.064,
+    "dentro_limite": 10,
+    "limite_ms": 5000
+  },
+  "conteo_decisiones": {
+    "sin_accion": 22,
+    "bloqueo_activado": 10
+  },
+  "logs": 32,
+  "request_id_distintos": 32,
+  "muestras": [
+    {
+      "numero": 1,
+      "tercera_deteccion_utc": "2026-12-18T17:58:10.743961+00:00",
+      "alarma_utc": "2026-12-18T17:58:11.355986+00:00",
+      "valor_uart_ms": 612.025,
+      "dentro_5000_ms": true,
+      "seq_tercera_deteccion": 60,
+      "seq_respuesta": 61,
+      "origen": "nube",
+      "duracion_tres_pasadas_s": 10.40383,
+      "grupo": {
+        "inicio_utc": "2026-12-18T17:57:51.182390+00:00",
+        "baseline": {
+          "movimiento": false,
+          "detecciones": 2,
+          "ultima_deteccion": 1797616501,
+          "sensor_listo": true,
+          "barrera": "inactiva",
+          "cortes": 0,
+          "ultimo_corte": 0,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "apagado",
+          "modo": "manual",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 54,
+          "uptime_s": 1233,
+          "rssi": -54,
+          "publicado_ms": 1797616617344
+        },
+        "detecciones": [
+          {
+            "numero_acumulado": 3,
+            "utc": "2026-12-18T17:58:00.340131+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T17:58:00.381230+00:00",
+              "seq": 56,
+              "publicado_ms": 1797616679662,
+              "ultima_deteccion": 1797616679,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 4,
+            "utc": "2026-12-18T17:58:05.676017+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T17:58:05.718022+00:00",
+              "seq": 58,
+              "publicado_ms": 1797616684998,
+              "ultima_deteccion": 1797616684,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 5,
+            "utc": "2026-12-18T17:58:10.743961+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T17:58:10.784960+00:00",
+              "seq": 60,
+              "publicado_ms": 1797616690066,
+              "ultima_deteccion": 1797616690,
+              "modo": "automatico"
+            }
+          }
+        ],
+        "alarmas": [
+          "2026-12-18T17:58:11.355986+00:00"
+        ],
+        "respuesta_nube": {
+          "recepcion_pc_utc": "2026-12-18T17:58:11.401355+00:00",
+          "reported": {
+            "movimiento": true,
+            "detecciones": 5,
+            "ultima_deteccion": 1797616690,
+            "sensor_listo": true,
+            "barrera": "inactiva",
+            "cortes": 0,
+            "ultimo_corte": 0,
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "nube",
+            "seq": 61,
+            "uptime_s": 1307,
+            "rssi": -52,
+            "publicado_ms": 1797616690684
+          }
+        },
+        "separacion_desde_deteccion_previa_s": 168.924514,
+        "cortes_barrera": []
+      },
+      "valor_ms": 612.025,
+      "decision_cloudwatch": {
+        "fila_cloudwatch": 5,
+        "grupo": 1,
+        "deteccion_en_grupo": 3,
+        "contador_acumulado_PIR": 5,
+        "seq_publicacion": 60,
+        "publicado_ms": 1797616690066,
+        "log_utc": "2026-12-18T17:58:10.594000+00:00",
+        "fecha_INFO": "2026-12-18T17:58:10.594Z",
+        "request_id": "3da1bf6f-65c8-41a8-91ee-ab7c33908f71",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "bloqueo_activado",
+          "desired": {
+            "modo": "bloqueo",
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "origen": "nube"
+          },
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 3,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 528
+      },
+      "confirmacion_fisica": "La operadora confirmo sonido despues de la tercera pasada en los diez ensayos."
+    },
+    {
+      "numero": 2,
+      "tercera_deteccion_utc": "2026-12-18T18:01:55.670394+00:00",
+      "alarma_utc": "2026-12-18T18:01:56.329628+00:00",
+      "valor_uart_ms": 659.234,
+      "dentro_5000_ms": true,
+      "seq_tercera_deteccion": 72,
+      "seq_respuesta": 73,
+      "origen": "nube",
+      "duracion_tres_pasadas_s": 10.643368,
+      "grupo": {
+        "inicio_utc": "2026-12-18T18:01:38.817476+00:00",
+        "baseline": {
+          "movimiento": false,
+          "detecciones": 5,
+          "ultima_deteccion": 1797616690,
+          "sensor_listo": true,
+          "barrera": "inactiva",
+          "cortes": 0,
+          "ultimo_corte": 0,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "apagado",
+          "modo": "manual",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 66,
+          "uptime_s": 1476,
+          "rssi": -55,
+          "publicado_ms": 1797616860259
+        },
+        "detecciones": [
+          {
+            "numero_acumulado": 6,
+            "utc": "2026-12-18T18:01:45.027026+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:01:45.067647+00:00",
+              "seq": 68,
+              "publicado_ms": 1797616904351,
+              "ultima_deteccion": 1797616904,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 7,
+            "utc": "2026-12-18T18:01:50.142079+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:01:50.184919+00:00",
+              "seq": 70,
+              "publicado_ms": 1797616909466,
+              "ultima_deteccion": 1797616909,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 8,
+            "utc": "2026-12-18T18:01:55.670394+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:01:55.711611+00:00",
+              "seq": 72,
+              "publicado_ms": 1797616914994,
+              "ultima_deteccion": 1797616914,
+              "modo": "automatico"
+            }
+          }
+        ],
+        "alarmas": [
+          "2026-12-18T18:01:56.329628+00:00"
+        ],
+        "respuesta_nube": {
+          "recepcion_pc_utc": "2026-12-18T18:01:56.375484+00:00",
+          "reported": {
+            "movimiento": true,
+            "detecciones": 8,
+            "ultima_deteccion": 1797616914,
+            "sensor_listo": true,
+            "barrera": "inactiva",
+            "cortes": 0,
+            "ultimo_corte": 0,
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "nube",
+            "seq": 73,
+            "uptime_s": 1532,
+            "rssi": -53,
+            "publicado_ms": 1797616915660
+          }
+        },
+        "separacion_desde_deteccion_previa_s": 208.073515,
+        "cortes_barrera": []
+      },
+      "valor_ms": 659.234,
+      "decision_cloudwatch": {
+        "fila_cloudwatch": 8,
+        "grupo": 2,
+        "deteccion_en_grupo": 3,
+        "contador_acumulado_PIR": 8,
+        "seq_publicacion": 72,
+        "publicado_ms": 1797616914994,
+        "log_utc": "2026-12-18T18:01:55.543000+00:00",
+        "fecha_INFO": "2026-12-18T18:01:55.543Z",
+        "request_id": "ad6a0a53-c2d3-45f2-a5d6-dcf7be9930c8",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "bloqueo_activado",
+          "desired": {
+            "modo": "bloqueo",
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "origen": "nube"
+          },
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 3,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 549
+      },
+      "confirmacion_fisica": "La operadora confirmo sonido despues de la tercera pasada en los diez ensayos."
+    },
+    {
+      "numero": 3,
+      "tercera_deteccion_utc": "2026-12-18T18:04:15.305469+00:00",
+      "alarma_utc": "2026-12-18T18:04:15.893899+00:00",
+      "valor_uart_ms": 588.43,
+      "dentro_5000_ms": true,
+      "seq_tercera_deteccion": 83,
+      "seq_respuesta": 84,
+      "origen": "nube",
+      "duracion_tres_pasadas_s": 16.625021,
+      "grupo": {
+        "inicio_utc": "2026-12-18T18:03:52.958851+00:00",
+        "baseline": {
+          "movimiento": false,
+          "detecciones": 8,
+          "ultima_deteccion": 1797616914,
+          "sensor_listo": true,
+          "barrera": "inactiva",
+          "cortes": 0,
+          "ultimo_corte": 0,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "apagado",
+          "modo": "manual",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 77,
+          "uptime_s": 1630,
+          "rssi": -52,
+          "publicado_ms": 1797617013741
+        },
+        "detecciones": [
+          {
+            "numero_acumulado": 9,
+            "utc": "2026-12-18T18:03:58.680448+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:03:58.721295+00:00",
+              "seq": 79,
+              "publicado_ms": 1797617038005,
+              "ultima_deteccion": 1797617038,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 10,
+            "utc": "2026-12-18T18:04:10.245118+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:04:10.286380+00:00",
+              "seq": 81,
+              "publicado_ms": 1797617049570,
+              "ultima_deteccion": 1797617049,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 11,
+            "utc": "2026-12-18T18:04:15.305469+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:04:15.346474+00:00",
+              "seq": 83,
+              "publicado_ms": 1797617054630,
+              "ultima_deteccion": 1797617054,
+              "modo": "automatico"
+            }
+          }
+        ],
+        "alarmas": [
+          "2026-12-18T18:04:15.893899+00:00"
+        ],
+        "respuesta_nube": {
+          "recepcion_pc_utc": "2026-12-18T18:04:15.941646+00:00",
+          "reported": {
+            "movimiento": true,
+            "detecciones": 11,
+            "ultima_deteccion": 1797617054,
+            "sensor_listo": true,
+            "barrera": "inactiva",
+            "cortes": 0,
+            "ultimo_corte": 0,
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "nube",
+            "seq": 84,
+            "uptime_s": 1671,
+            "rssi": -51,
+            "publicado_ms": 1797617055227
+          }
+        },
+        "separacion_desde_deteccion_previa_s": 117.288457,
+        "cortes_barrera": []
+      },
+      "valor_ms": 588.43,
+      "decision_cloudwatch": {
+        "fila_cloudwatch": 11,
+        "grupo": 3,
+        "deteccion_en_grupo": 3,
+        "contador_acumulado_PIR": 11,
+        "seq_publicacion": 83,
+        "publicado_ms": 1797617054630,
+        "log_utc": "2026-12-18T18:04:15.176000+00:00",
+        "fecha_INFO": "2026-12-18T18:04:15.176Z",
+        "request_id": "e54f28e9-7405-4f57-9c26-a133321d5205",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "bloqueo_activado",
+          "desired": {
+            "modo": "bloqueo",
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "origen": "nube"
+          },
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 3,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 546
+      },
+      "confirmacion_fisica": "La operadora confirmo sonido despues de la tercera pasada en los diez ensayos."
+    },
+    {
+      "numero": 4,
+      "tercera_deteccion_utc": "2026-12-18T18:05:53.414787+00:00",
+      "alarma_utc": "2026-12-18T18:05:54.026462+00:00",
+      "valor_uart_ms": 611.675,
+      "dentro_5000_ms": true,
+      "seq_tercera_deteccion": 93,
+      "seq_respuesta": 94,
+      "origen": "nube",
+      "duracion_tres_pasadas_s": 11.051975,
+      "grupo": {
+        "inicio_utc": "2026-12-18T18:05:36.686867+00:00",
+        "baseline": {
+          "movimiento": false,
+          "detecciones": 11,
+          "ultima_deteccion": 1797617054,
+          "sensor_listo": true,
+          "barrera": "inactiva",
+          "cortes": 0,
+          "ultimo_corte": 0,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "apagado",
+          "modo": "manual",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 87,
+          "uptime_s": 1705,
+          "rssi": -50,
+          "publicado_ms": 1797617088716
+        },
+        "detecciones": [
+          {
+            "numero_acumulado": 12,
+            "utc": "2026-12-18T18:05:42.362812+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:05:42.403916+00:00",
+              "seq": 89,
+              "publicado_ms": 1797617141689,
+              "ultima_deteccion": 1797617141,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 13,
+            "utc": "2026-12-18T18:05:47.839079+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:05:47.879384+00:00",
+              "seq": 91,
+              "publicado_ms": 1797617147165,
+              "ultima_deteccion": 1797617147,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 14,
+            "utc": "2026-12-18T18:05:53.414787+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:05:53.454936+00:00",
+              "seq": 93,
+              "publicado_ms": 1797617152740,
+              "ultima_deteccion": 1797617152,
+              "modo": "automatico"
+            }
+          }
+        ],
+        "alarmas": [
+          "2026-12-18T18:05:54.026462+00:00"
+        ],
+        "respuesta_nube": {
+          "recepcion_pc_utc": "2026-12-18T18:05:54.073945+00:00",
+          "reported": {
+            "movimiento": true,
+            "detecciones": 14,
+            "ultima_deteccion": 1797617152,
+            "sensor_listo": true,
+            "barrera": "inactiva",
+            "cortes": 0,
+            "ultimo_corte": 0,
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "nube",
+            "seq": 94,
+            "uptime_s": 1769,
+            "rssi": -52,
+            "publicado_ms": 1797617153360
+          }
+        },
+        "separacion_desde_deteccion_previa_s": 81.381398,
+        "cortes_barrera": []
+      },
+      "valor_ms": 611.675,
+      "decision_cloudwatch": {
+        "fila_cloudwatch": 14,
+        "grupo": 4,
+        "deteccion_en_grupo": 3,
+        "contador_acumulado_PIR": 14,
+        "seq_publicacion": 93,
+        "publicado_ms": 1797617152740,
+        "log_utc": "2026-12-18T18:05:53.321000+00:00",
+        "fecha_INFO": "2026-12-18T18:05:53.321Z",
+        "request_id": "88debfb1-2f0a-4fc4-af83-3ce5f73605ea",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "bloqueo_activado",
+          "desired": {
+            "modo": "bloqueo",
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "origen": "nube"
+          },
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 3,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 581
+      },
+      "confirmacion_fisica": "La operadora confirmo sonido despues de la tercera pasada en los diez ensayos."
+    },
+    {
+      "numero": 5,
+      "tercera_deteccion_utc": "2026-12-18T18:07:38.111171+00:00",
+      "alarma_utc": "2026-12-18T18:07:38.751690+00:00",
+      "valor_uart_ms": 640.519,
+      "dentro_5000_ms": true,
+      "seq_tercera_deteccion": 103,
+      "seq_respuesta": 104,
+      "origen": "nube",
+      "duracion_tres_pasadas_s": 14.855588,
+      "grupo": {
+        "inicio_utc": "2026-12-18T18:07:15.502851+00:00",
+        "baseline": {
+          "movimiento": false,
+          "detecciones": 14,
+          "ultima_deteccion": 1797617152,
+          "sensor_listo": true,
+          "barrera": "inactiva",
+          "cortes": 0,
+          "ultimo_corte": 0,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "apagado",
+          "modo": "manual",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 97,
+          "uptime_s": 1846,
+          "rssi": -53,
+          "publicado_ms": 1797617229521
+        },
+        "detecciones": [
+          {
+            "numero_acumulado": 15,
+            "utc": "2026-12-18T18:07:23.255583+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:07:23.296668+00:00",
+              "seq": 99,
+              "publicado_ms": 1797617242582,
+              "ultima_deteccion": 1797617242,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 16,
+            "utc": "2026-12-18T18:07:28.584396+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:07:28.628282+00:00",
+              "seq": 101,
+              "publicado_ms": 1797617247911,
+              "ultima_deteccion": 1797617247,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 17,
+            "utc": "2026-12-18T18:07:38.111171+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:07:38.153571+00:00",
+              "seq": 103,
+              "publicado_ms": 1797617257437,
+              "ultima_deteccion": 1797617257,
+              "modo": "automatico"
+            }
+          }
+        ],
+        "alarmas": [
+          "2026-12-18T18:07:38.751690+00:00"
+        ],
+        "respuesta_nube": {
+          "recepcion_pc_utc": "2026-12-18T18:07:38.798456+00:00",
+          "reported": {
+            "movimiento": true,
+            "detecciones": 17,
+            "ultima_deteccion": 1797617257,
+            "sensor_listo": true,
+            "barrera": "inactiva",
+            "cortes": 0,
+            "ultimo_corte": 0,
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "nube",
+            "seq": 104,
+            "uptime_s": 1874,
+            "rssi": -53,
+            "publicado_ms": 1797617258086
+          }
+        },
+        "separacion_desde_deteccion_previa_s": 82.088064,
+        "cortes_barrera": []
+      },
+      "valor_ms": 640.519,
+      "decision_cloudwatch": {
+        "fila_cloudwatch": 17,
+        "grupo": 5,
+        "deteccion_en_grupo": 3,
+        "contador_acumulado_PIR": 17,
+        "seq_publicacion": 103,
+        "publicado_ms": 1797617257437,
+        "log_utc": "2026-12-18T18:07:37.936000+00:00",
+        "fecha_INFO": "2026-12-18T18:07:37.936Z",
+        "request_id": "0e0c56d7-ced0-4f05-bf84-cb18d9acedb3",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "bloqueo_activado",
+          "desired": {
+            "modo": "bloqueo",
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "origen": "nube"
+          },
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 3,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 499
+      },
+      "confirmacion_fisica": "La operadora confirmo sonido despues de la tercera pasada en los diez ensayos."
+    },
+    {
+      "numero": 6,
+      "tercera_deteccion_utc": "2026-12-18T18:09:17.020839+00:00",
+      "alarma_utc": "2026-12-18T18:09:17.608505+00:00",
+      "valor_uart_ms": 587.666,
+      "dentro_5000_ms": true,
+      "seq_tercera_deteccion": 113,
+      "seq_respuesta": 114,
+      "origen": "nube",
+      "duracion_tres_pasadas_s": 17.183971,
+      "grupo": {
+        "inicio_utc": "2026-12-18T18:08:53.708496+00:00",
+        "baseline": {
+          "movimiento": false,
+          "detecciones": 17,
+          "ultima_deteccion": 1797617257,
+          "sensor_listo": true,
+          "barrera": "inactiva",
+          "cortes": 0,
+          "ultimo_corte": 0,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "apagado",
+          "modo": "manual",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 107,
+          "uptime_s": 1923,
+          "rssi": -53,
+          "publicado_ms": 1797617307340
+        },
+        "detecciones": [
+          {
+            "numero_acumulado": 18,
+            "utc": "2026-12-18T18:08:59.836868+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:08:59.878533+00:00",
+              "seq": 109,
+              "publicado_ms": 1797617339165,
+              "ultima_deteccion": 1797617339,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 19,
+            "utc": "2026-12-18T18:09:04.908481+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:09:04.950482+00:00",
+              "seq": 111,
+              "publicado_ms": 1797617344236,
+              "ultima_deteccion": 1797617344,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 20,
+            "utc": "2026-12-18T18:09:17.020839+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:09:17.062658+00:00",
+              "seq": 113,
+              "publicado_ms": 1797617356348,
+              "ultima_deteccion": 1797617356,
+              "modo": "automatico"
+            }
+          }
+        ],
+        "alarmas": [
+          "2026-12-18T18:09:17.608505+00:00"
+        ],
+        "respuesta_nube": {
+          "recepcion_pc_utc": "2026-12-18T18:09:17.655636+00:00",
+          "reported": {
+            "movimiento": true,
+            "detecciones": 20,
+            "ultima_deteccion": 1797617356,
+            "sensor_listo": true,
+            "barrera": "inactiva",
+            "cortes": 0,
+            "ultimo_corte": 0,
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "nube",
+            "seq": 114,
+            "uptime_s": 1973,
+            "rssi": -53,
+            "publicado_ms": 1797617356943
+          }
+        },
+        "separacion_desde_deteccion_previa_s": 75.597325,
+        "cortes_barrera": []
+      },
+      "valor_ms": 587.666,
+      "decision_cloudwatch": {
+        "fila_cloudwatch": 20,
+        "grupo": 6,
+        "deteccion_en_grupo": 3,
+        "contador_acumulado_PIR": 20,
+        "seq_publicacion": 113,
+        "publicado_ms": 1797617356348,
+        "log_utc": "2026-12-18T18:09:16.882000+00:00",
+        "fecha_INFO": "2026-12-18T18:09:16.882Z",
+        "request_id": "1a341be8-93b7-42a3-ac6b-c7fbb951092d",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "bloqueo_activado",
+          "desired": {
+            "modo": "bloqueo",
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "origen": "nube"
+          },
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 3,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 534
+      },
+      "confirmacion_fisica": "La operadora confirmo sonido despues de la tercera pasada en los diez ensayos."
+    },
+    {
+      "numero": 7,
+      "tercera_deteccion_utc": "2026-12-18T18:10:44.325819+00:00",
+      "alarma_utc": "2026-12-18T18:10:44.913332+00:00",
+      "valor_uart_ms": 587.513,
+      "dentro_5000_ms": true,
+      "seq_tercera_deteccion": 123,
+      "seq_respuesta": 124,
+      "origen": "nube",
+      "duracion_tres_pasadas_s": 10.475228,
+      "grupo": {
+        "inicio_utc": "2026-12-18T18:10:26.584105+00:00",
+        "baseline": {
+          "movimiento": false,
+          "detecciones": 20,
+          "ultima_deteccion": 1797617356,
+          "sensor_listo": true,
+          "barrera": "inactiva",
+          "cortes": 0,
+          "ultimo_corte": 0,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "apagado",
+          "modo": "manual",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 117,
+          "uptime_s": 2009,
+          "rssi": -54,
+          "publicado_ms": 1797617392538
+        },
+        "detecciones": [
+          {
+            "numero_acumulado": 21,
+            "utc": "2026-12-18T18:10:33.850591+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:10:33.892034+00:00",
+              "seq": 119,
+              "publicado_ms": 1797617433179,
+              "ultima_deteccion": 1797617433,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 22,
+            "utc": "2026-12-18T18:10:39.134430+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:10:39.176223+00:00",
+              "seq": 121,
+              "publicado_ms": 1797617438463,
+              "ultima_deteccion": 1797617438,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 23,
+            "utc": "2026-12-18T18:10:44.325819+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:10:44.367783+00:00",
+              "seq": 123,
+              "publicado_ms": 1797617443654,
+              "ultima_deteccion": 1797617443,
+              "modo": "automatico"
+            }
+          }
+        ],
+        "alarmas": [
+          "2026-12-18T18:10:44.913332+00:00"
+        ],
+        "respuesta_nube": {
+          "recepcion_pc_utc": "2026-12-18T18:10:44.961260+00:00",
+          "reported": {
+            "movimiento": true,
+            "detecciones": 23,
+            "ultima_deteccion": 1797617443,
+            "sensor_listo": true,
+            "barrera": "inactiva",
+            "cortes": 0,
+            "ultimo_corte": 0,
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "nube",
+            "seq": 124,
+            "uptime_s": 2060,
+            "rssi": -52,
+            "publicado_ms": 1797617444250
+          }
+        },
+        "separacion_desde_deteccion_previa_s": 69.563266,
+        "cortes_barrera": []
+      },
+      "valor_ms": 587.513,
+      "decision_cloudwatch": {
+        "fila_cloudwatch": 23,
+        "grupo": 7,
+        "deteccion_en_grupo": 3,
+        "contador_acumulado_PIR": 23,
+        "seq_publicacion": 123,
+        "publicado_ms": 1797617443654,
+        "log_utc": "2026-12-18T18:10:44.187000+00:00",
+        "fecha_INFO": "2026-12-18T18:10:44.187Z",
+        "request_id": "fe64b5d7-5b6c-4ec5-831c-4e778da57fcb",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "bloqueo_activado",
+          "desired": {
+            "modo": "bloqueo",
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "origen": "nube"
+          },
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 3,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 533
+      },
+      "confirmacion_fisica": "La operadora confirmo sonido despues de la tercera pasada en los diez ensayos."
+    },
+    {
+      "numero": 8,
+      "tercera_deteccion_utc": "2026-12-18T18:12:09.681709+00:00",
+      "alarma_utc": "2026-12-18T18:12:10.326285+00:00",
+      "valor_uart_ms": 644.576,
+      "dentro_5000_ms": true,
+      "seq_tercera_deteccion": 133,
+      "seq_respuesta": 134,
+      "origen": "nube",
+      "duracion_tres_pasadas_s": 10.21805,
+      "grupo": {
+        "inicio_utc": "2026-12-18T18:11:53.734488+00:00",
+        "baseline": {
+          "movimiento": false,
+          "detecciones": 23,
+          "ultima_deteccion": 1797617443,
+          "sensor_listo": true,
+          "barrera": "inactiva",
+          "cortes": 0,
+          "ultimo_corte": 0,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "apagado",
+          "modo": "manual",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 127,
+          "uptime_s": 2108,
+          "rssi": -51,
+          "publicado_ms": 1797617491503
+        },
+        "detecciones": [
+          {
+            "numero_acumulado": 24,
+            "utc": "2026-12-18T18:11:59.463659+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:11:59.505383+00:00",
+              "seq": 129,
+              "publicado_ms": 1797617518792,
+              "ultima_deteccion": 1797617518,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 25,
+            "utc": "2026-12-18T18:12:04.696869+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:12:04.738412+00:00",
+              "seq": 131,
+              "publicado_ms": 1797617524026,
+              "ultima_deteccion": 1797617524,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 26,
+            "utc": "2026-12-18T18:12:09.681709+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:12:09.725624+00:00",
+              "seq": 133,
+              "publicado_ms": 1797617529013,
+              "ultima_deteccion": 1797617529,
+              "modo": "automatico"
+            }
+          }
+        ],
+        "alarmas": [
+          "2026-12-18T18:12:10.326285+00:00"
+        ],
+        "respuesta_nube": {
+          "recepcion_pc_utc": "2026-12-18T18:12:10.371627+00:00",
+          "reported": {
+            "movimiento": true,
+            "detecciones": 26,
+            "ultima_deteccion": 1797617529,
+            "sensor_listo": true,
+            "barrera": "inactiva",
+            "cortes": 0,
+            "ultimo_corte": 0,
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "nube",
+            "seq": 134,
+            "uptime_s": 2146,
+            "rssi": -52,
+            "publicado_ms": 1797617529661
+          }
+        },
+        "separacion_desde_deteccion_previa_s": 69.408669,
+        "cortes_barrera": []
+      },
+      "valor_ms": 644.576,
+      "decision_cloudwatch": {
+        "fila_cloudwatch": 26,
+        "grupo": 8,
+        "deteccion_en_grupo": 3,
+        "contador_acumulado_PIR": 26,
+        "seq_publicacion": 133,
+        "publicado_ms": 1797617529013,
+        "log_utc": "2026-12-18T18:12:09.543000+00:00",
+        "fecha_INFO": "2026-12-18T18:12:09.543Z",
+        "request_id": "93e354f6-6e19-4e6a-90ee-7d769271f487",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "bloqueo_activado",
+          "desired": {
+            "modo": "bloqueo",
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "origen": "nube"
+          },
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 3,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 530
+      },
+      "confirmacion_fisica": "La operadora confirmo sonido despues de la tercera pasada en los diez ensayos."
+    },
+    {
+      "numero": 9,
+      "tercera_deteccion_utc": "2026-12-18T18:13:39.139240+00:00",
+      "alarma_utc": "2026-12-18T18:13:39.721790+00:00",
+      "valor_uart_ms": 582.55,
+      "dentro_5000_ms": true,
+      "seq_tercera_deteccion": 143,
+      "seq_respuesta": 144,
+      "origen": "nube",
+      "duracion_tres_pasadas_s": 11.189806,
+      "grupo": {
+        "inicio_utc": "2026-12-18T18:13:21.287686+00:00",
+        "baseline": {
+          "movimiento": false,
+          "detecciones": 26,
+          "ultima_deteccion": 1797617529,
+          "sensor_listo": true,
+          "barrera": "inactiva",
+          "cortes": 0,
+          "ultimo_corte": 0,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "apagado",
+          "modo": "manual",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 137,
+          "uptime_s": 2183,
+          "rssi": -52,
+          "publicado_ms": 1797617566727
+        },
+        "detecciones": [
+          {
+            "numero_acumulado": 27,
+            "utc": "2026-12-18T18:13:27.949434+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:13:27.990941+00:00",
+              "seq": 139,
+              "publicado_ms": 1797617607279,
+              "ultima_deteccion": 1797617607,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 28,
+            "utc": "2026-12-18T18:13:33.843078+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:13:33.884551+00:00",
+              "seq": 141,
+              "publicado_ms": 1797617613172,
+              "ultima_deteccion": 1797617613,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 29,
+            "utc": "2026-12-18T18:13:39.139240+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:13:39.181410+00:00",
+              "seq": 143,
+              "publicado_ms": 1797617618470,
+              "ultima_deteccion": 1797617618,
+              "modo": "automatico"
+            }
+          }
+        ],
+        "alarmas": [
+          "2026-12-18T18:13:39.721790+00:00"
+        ],
+        "respuesta_nube": {
+          "recepcion_pc_utc": "2026-12-18T18:13:39.766072+00:00",
+          "reported": {
+            "movimiento": true,
+            "detecciones": 29,
+            "ultima_deteccion": 1797617618,
+            "sensor_listo": true,
+            "barrera": "inactiva",
+            "cortes": 0,
+            "ultimo_corte": 0,
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "nube",
+            "seq": 144,
+            "uptime_s": 2235,
+            "rssi": -54,
+            "publicado_ms": 1797617619057
+          }
+        },
+        "separacion_desde_deteccion_previa_s": 71.605977,
+        "cortes_barrera": []
+      },
+      "valor_ms": 582.55,
+      "decision_cloudwatch": {
+        "fila_cloudwatch": 29,
+        "grupo": 9,
+        "deteccion_en_grupo": 3,
+        "contador_acumulado_PIR": 29,
+        "seq_publicacion": 143,
+        "publicado_ms": 1797617618470,
+        "log_utc": "2026-12-18T18:13:38.985000+00:00",
+        "fecha_INFO": "2026-12-18T18:13:38.985Z",
+        "request_id": "6103f38b-d2bb-465b-9eec-2df8ba2394d2",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "bloqueo_activado",
+          "desired": {
+            "modo": "bloqueo",
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "origen": "nube"
+          },
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 3,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 515
+      },
+      "confirmacion_fisica": "La operadora confirmo sonido despues de la tercera pasada en los diez ensayos."
+    },
+    {
+      "numero": 10,
+      "tercera_deteccion_utc": "2026-12-18T18:15:09.883952+00:00",
+      "alarma_utc": "2026-12-18T18:15:10.646016+00:00",
+      "valor_uart_ms": 762.064,
+      "dentro_5000_ms": true,
+      "seq_tercera_deteccion": 153,
+      "seq_respuesta": 154,
+      "origen": "nube",
+      "duracion_tres_pasadas_s": 10.74757,
+      "grupo": {
+        "inicio_utc": "2026-12-18T18:14:52.731325+00:00",
+        "baseline": {
+          "movimiento": false,
+          "detecciones": 29,
+          "ultima_deteccion": 1797617618,
+          "sensor_listo": true,
+          "barrera": "inactiva",
+          "cortes": 0,
+          "ultimo_corte": 0,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "apagado",
+          "modo": "manual",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 147,
+          "uptime_s": 2274,
+          "rssi": -52,
+          "publicado_ms": 1797617657867
+        },
+        "detecciones": [
+          {
+            "numero_acumulado": 30,
+            "utc": "2026-12-18T18:14:59.136382+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:14:59.178472+00:00",
+              "seq": 149,
+              "publicado_ms": 1797617698467,
+              "ultima_deteccion": 1797617698,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 31,
+            "utc": "2026-12-18T18:15:04.232087+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:15:04.273181+00:00",
+              "seq": 151,
+              "publicado_ms": 1797617703563,
+              "ultima_deteccion": 1797617703,
+              "modo": "automatico"
+            }
+          },
+          {
+            "numero_acumulado": 32,
+            "utc": "2026-12-18T18:15:09.883952+00:00",
+            "publicacion": {
+              "recepcion_pc_utc": "2026-12-18T18:15:09.924064+00:00",
+              "seq": 153,
+              "publicado_ms": 1797617709214,
+              "ultima_deteccion": 1797617709,
+              "modo": "automatico"
+            }
+          }
+        ],
+        "alarmas": [
+          "2026-12-18T18:15:10.646016+00:00"
+        ],
+        "respuesta_nube": {
+          "recepcion_pc_utc": "2026-12-18T18:15:10.693219+00:00",
+          "reported": {
+            "movimiento": true,
+            "detecciones": 32,
+            "ultima_deteccion": 1797617709,
+            "sensor_listo": true,
+            "barrera": "inactiva",
+            "cortes": 0,
+            "ultimo_corte": 0,
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "nube",
+            "seq": 154,
+            "uptime_s": 2326,
+            "rssi": -52,
+            "publicado_ms": 1797617709985
+          }
+        },
+        "separacion_desde_deteccion_previa_s": 73.592085,
+        "cortes_barrera": []
+      },
+      "valor_ms": 762.064,
+      "decision_cloudwatch": {
+        "fila_cloudwatch": 32,
+        "grupo": 10,
+        "deteccion_en_grupo": 3,
+        "contador_acumulado_PIR": 32,
+        "seq_publicacion": 153,
+        "publicado_ms": 1797617709214,
+        "log_utc": "2026-12-18T18:15:09.864000+00:00",
+        "fecha_INFO": "2026-12-18T18:15:09.864Z",
+        "request_id": "a4b87124-a4af-4c4a-88e2-7c82e683fba8",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "bloqueo_activado",
+          "desired": {
+            "modo": "bloqueo",
+            "puerta": "cerrada",
+            "alarma": "encendida",
+            "origen": "nube"
+          },
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 3,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 650
+      },
+      "confirmacion_fisica": "La operadora confirmo sonido despues de la tercera pasada en los diez ensayos."
+    }
+  ],
+  "negativa": {
+    "inicio_utc": "2026-12-18T17:54:31.805533+00:00",
+    "baseline": {
+      "movimiento": false,
+      "detecciones": 0,
+      "ultima_deteccion": 0,
+      "sensor_listo": true,
+      "barrera": "inactiva",
+      "cortes": 0,
+      "ultimo_corte": 0,
+      "puerta": "cerrada",
+      "alarma": "apagada",
+      "laser": "apagado",
+      "modo": "manual",
+      "max_detecciones": 3,
+      "ventana_min": 1,
+      "origen": "voz",
+      "seq": 47,
+      "uptime_s": 1033,
+      "rssi": -54,
+      "publicado_ms": 1797616417457
+    },
+    "detecciones": [
+      {
+        "numero_acumulado": 1,
+        "utc": "2026-12-18T17:54:49.908045+00:00",
+        "publicacion": {
+          "recepcion_pc_utc": "2026-12-18T17:54:49.949011+00:00",
+          "seq": 49,
+          "publicado_ms": 1797616489227,
+          "ultima_deteccion": 1797616489,
+          "modo": "automatico"
+        }
+      },
+      {
+        "numero_acumulado": 2,
+        "utc": "2026-12-18T17:55:02.257876+00:00",
+        "publicacion": {
+          "recepcion_pc_utc": "2026-12-18T17:55:02.298463+00:00",
+          "seq": 51,
+          "publicado_ms": 1797616501578,
+          "ultima_deteccion": 1797616501,
+          "modo": "automatico"
+        }
+      }
+    ],
+    "alarmas": [],
+    "respuesta_nube": null,
+    "separacion_desde_deteccion_previa_s": null,
+    "cortes_barrera": [],
+    "decisiones_cloudwatch": [
+      {
+        "fila_cloudwatch": 1,
+        "grupo": 0,
+        "deteccion_en_grupo": 1,
+        "contador_acumulado_PIR": 1,
+        "seq_publicacion": 49,
+        "publicado_ms": 1797616489227,
+        "log_utc": "2026-12-18T17:54:50.479000+00:00",
+        "fecha_INFO": "2026-12-18T17:54:50.479Z",
+        "request_id": "4fcd70ce-431f-4f66-9e20-8605b77d0089",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "sin_accion",
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 1,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 1252
+      },
+      {
+        "fila_cloudwatch": 2,
+        "grupo": 0,
+        "deteccion_en_grupo": 2,
+        "contador_acumulado_PIR": 2,
+        "seq_publicacion": 51,
+        "publicado_ms": 1797616501578,
+        "log_utc": "2026-12-18T17:55:01.901000+00:00",
+        "fecha_INFO": "2026-12-18T17:55:01.901Z",
+        "request_id": "55544799-12e1-4da2-8692-6e0e29b3d45c",
+        "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+        "mensaje": {
+          "evento": "sin_accion",
+          "thing": "vigilante-123456",
+          "detecciones_en_ventana": 2,
+          "max_detecciones": 3,
+          "ventana_min": 1
+        },
+        "publicacion_a_log_ms": 323
+      }
+    ],
+    "resultado": "Dos detecciones, dos sin_accion con total 1 y 2; sin bloqueo ni alarma y silencio confirmado por operadora."
+  },
+  "cruce_completo": [
+    {
+      "fila_cloudwatch": 1,
+      "grupo": 0,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 1,
+      "seq_publicacion": 49,
+      "publicado_ms": 1797616489227,
+      "log_utc": "2026-12-18T17:54:50.479000+00:00",
+      "fecha_INFO": "2026-12-18T17:54:50.479Z",
+      "request_id": "4fcd70ce-431f-4f66-9e20-8605b77d0089",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 1252
+    },
+    {
+      "fila_cloudwatch": 2,
+      "grupo": 0,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 2,
+      "seq_publicacion": 51,
+      "publicado_ms": 1797616501578,
+      "log_utc": "2026-12-18T17:55:01.901000+00:00",
+      "fecha_INFO": "2026-12-18T17:55:01.901Z",
+      "request_id": "55544799-12e1-4da2-8692-6e0e29b3d45c",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 323
+    },
+    {
+      "fila_cloudwatch": 3,
+      "grupo": 1,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 3,
+      "seq_publicacion": 56,
+      "publicado_ms": 1797616679662,
+      "log_utc": "2026-12-18T17:58:00.201000+00:00",
+      "fecha_INFO": "2026-12-18T17:58:00.201Z",
+      "request_id": "0f7afdcf-ea21-44b1-8470-52cbb7130b28",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 539
+    },
+    {
+      "fila_cloudwatch": 4,
+      "grupo": 1,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 4,
+      "seq_publicacion": 58,
+      "publicado_ms": 1797616684998,
+      "log_utc": "2026-12-18T17:58:05.321000+00:00",
+      "fecha_INFO": "2026-12-18T17:58:05.321Z",
+      "request_id": "5d857bbf-31f7-4ef4-bcfa-7be7dadc2f12",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 323
+    },
+    {
+      "fila_cloudwatch": 5,
+      "grupo": 1,
+      "deteccion_en_grupo": 3,
+      "contador_acumulado_PIR": 5,
+      "seq_publicacion": 60,
+      "publicado_ms": 1797616690066,
+      "log_utc": "2026-12-18T17:58:10.594000+00:00",
+      "fecha_INFO": "2026-12-18T17:58:10.594Z",
+      "request_id": "3da1bf6f-65c8-41a8-91ee-ab7c33908f71",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "bloqueo_activado",
+        "desired": {
+          "modo": "bloqueo",
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "origen": "nube"
+        },
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 3,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 528
+    },
+    {
+      "fila_cloudwatch": 6,
+      "grupo": 2,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 6,
+      "seq_publicacion": 68,
+      "publicado_ms": 1797616904351,
+      "log_utc": "2026-12-18T18:01:44.883000+00:00",
+      "fecha_INFO": "2026-12-18T18:01:44.883Z",
+      "request_id": "8b71786a-2e66-4d35-884f-50a7d90241b8",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 532
+    },
+    {
+      "fila_cloudwatch": 7,
+      "grupo": 2,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 7,
+      "seq_publicacion": 70,
+      "publicado_ms": 1797616909466,
+      "log_utc": "2026-12-18T18:01:49.823000+00:00",
+      "fecha_INFO": "2026-12-18T18:01:49.823Z",
+      "request_id": "04d686b2-e6b0-48e2-bfb1-90f96b1fb35a",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 357
+    },
+    {
+      "fila_cloudwatch": 8,
+      "grupo": 2,
+      "deteccion_en_grupo": 3,
+      "contador_acumulado_PIR": 8,
+      "seq_publicacion": 72,
+      "publicado_ms": 1797616914994,
+      "log_utc": "2026-12-18T18:01:55.543000+00:00",
+      "fecha_INFO": "2026-12-18T18:01:55.543Z",
+      "request_id": "ad6a0a53-c2d3-45f2-a5d6-dcf7be9930c8",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "bloqueo_activado",
+        "desired": {
+          "modo": "bloqueo",
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "origen": "nube"
+        },
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 3,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 549
+    },
+    {
+      "fila_cloudwatch": 9,
+      "grupo": 3,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 9,
+      "seq_publicacion": 79,
+      "publicado_ms": 1797617038005,
+      "log_utc": "2026-12-18T18:03:58.525000+00:00",
+      "fecha_INFO": "2026-12-18T18:03:58.525Z",
+      "request_id": "ba9dc06f-5efa-46a2-af6a-d69f46e389d5",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 520
+    },
+    {
+      "fila_cloudwatch": 10,
+      "grupo": 3,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 10,
+      "seq_publicacion": 81,
+      "publicado_ms": 1797617049570,
+      "log_utc": "2026-12-18T18:04:09.945000+00:00",
+      "fecha_INFO": "2026-12-18T18:04:09.945Z",
+      "request_id": "9f43cbb6-5515-4017-bd7f-7569a1b03100",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 375
+    },
+    {
+      "fila_cloudwatch": 11,
+      "grupo": 3,
+      "deteccion_en_grupo": 3,
+      "contador_acumulado_PIR": 11,
+      "seq_publicacion": 83,
+      "publicado_ms": 1797617054630,
+      "log_utc": "2026-12-18T18:04:15.176000+00:00",
+      "fecha_INFO": "2026-12-18T18:04:15.176Z",
+      "request_id": "e54f28e9-7405-4f57-9c26-a133321d5205",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "bloqueo_activado",
+        "desired": {
+          "modo": "bloqueo",
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "origen": "nube"
+        },
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 3,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 546
+    },
+    {
+      "fila_cloudwatch": 12,
+      "grupo": 4,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 12,
+      "seq_publicacion": 89,
+      "publicado_ms": 1797617141689,
+      "log_utc": "2026-12-18T18:05:42.107000+00:00",
+      "fecha_INFO": "2026-12-18T18:05:42.106Z",
+      "request_id": "e5b19872-f912-45fd-964f-f9840476df9c",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 418
+    },
+    {
+      "fila_cloudwatch": 13,
+      "grupo": 4,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 13,
+      "seq_publicacion": 91,
+      "publicado_ms": 1797617147165,
+      "log_utc": "2026-12-18T18:05:47.466000+00:00",
+      "fecha_INFO": "2026-12-18T18:05:47.466Z",
+      "request_id": "71e169d5-6795-4eed-96cc-69e5c40c0c28",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 301
+    },
+    {
+      "fila_cloudwatch": 14,
+      "grupo": 4,
+      "deteccion_en_grupo": 3,
+      "contador_acumulado_PIR": 14,
+      "seq_publicacion": 93,
+      "publicado_ms": 1797617152740,
+      "log_utc": "2026-12-18T18:05:53.321000+00:00",
+      "fecha_INFO": "2026-12-18T18:05:53.321Z",
+      "request_id": "88debfb1-2f0a-4fc4-af83-3ce5f73605ea",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "bloqueo_activado",
+        "desired": {
+          "modo": "bloqueo",
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "origen": "nube"
+        },
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 3,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 581
+    },
+    {
+      "fila_cloudwatch": 15,
+      "grupo": 5,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 15,
+      "seq_publicacion": 99,
+      "publicado_ms": 1797617242582,
+      "log_utc": "2026-12-18T18:07:22.947000+00:00",
+      "fecha_INFO": "2026-12-18T18:07:22.947Z",
+      "request_id": "40a10b82-fe65-44cc-bbcc-c138687c160d",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 365
+    },
+    {
+      "fila_cloudwatch": 16,
+      "grupo": 5,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 16,
+      "seq_publicacion": 101,
+      "publicado_ms": 1797617247911,
+      "log_utc": "2026-12-18T18:07:28.247000+00:00",
+      "fecha_INFO": "2026-12-18T18:07:28.247Z",
+      "request_id": "734469b4-d177-4b51-8b48-6254d57ac85e",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 336
+    },
+    {
+      "fila_cloudwatch": 17,
+      "grupo": 5,
+      "deteccion_en_grupo": 3,
+      "contador_acumulado_PIR": 17,
+      "seq_publicacion": 103,
+      "publicado_ms": 1797617257437,
+      "log_utc": "2026-12-18T18:07:37.936000+00:00",
+      "fecha_INFO": "2026-12-18T18:07:37.936Z",
+      "request_id": "0e0c56d7-ced0-4f05-bf84-cb18d9acedb3",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "bloqueo_activado",
+        "desired": {
+          "modo": "bloqueo",
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "origen": "nube"
+        },
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 3,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 499
+    },
+    {
+      "fila_cloudwatch": 18,
+      "grupo": 6,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 18,
+      "seq_publicacion": 109,
+      "publicado_ms": 1797617339165,
+      "log_utc": "2026-12-18T18:08:59.548000+00:00",
+      "fecha_INFO": "2026-12-18T18:08:59.548Z",
+      "request_id": "92129d82-647f-43c1-adc2-d909e9a97a3c",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 383
+    },
+    {
+      "fila_cloudwatch": 19,
+      "grupo": 6,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 19,
+      "seq_publicacion": 111,
+      "publicado_ms": 1797617344236,
+      "log_utc": "2026-12-18T18:09:04.568000+00:00",
+      "fecha_INFO": "2026-12-18T18:09:04.568Z",
+      "request_id": "a558b7bd-0336-41e6-a0ce-4407e0d7002f",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 332
+    },
+    {
+      "fila_cloudwatch": 20,
+      "grupo": 6,
+      "deteccion_en_grupo": 3,
+      "contador_acumulado_PIR": 20,
+      "seq_publicacion": 113,
+      "publicado_ms": 1797617356348,
+      "log_utc": "2026-12-18T18:09:16.882000+00:00",
+      "fecha_INFO": "2026-12-18T18:09:16.882Z",
+      "request_id": "1a341be8-93b7-42a3-ac6b-c7fbb951092d",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "bloqueo_activado",
+        "desired": {
+          "modo": "bloqueo",
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "origen": "nube"
+        },
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 3,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 534
+    },
+    {
+      "fila_cloudwatch": 21,
+      "grupo": 7,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 21,
+      "seq_publicacion": 119,
+      "publicado_ms": 1797617433179,
+      "log_utc": "2026-12-18T18:10:33.549000+00:00",
+      "fecha_INFO": "2026-12-18T18:10:33.549Z",
+      "request_id": "136e56fe-56c2-45a4-962b-6b6479f500f3",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 370
+    },
+    {
+      "fila_cloudwatch": 22,
+      "grupo": 7,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 22,
+      "seq_publicacion": 121,
+      "publicado_ms": 1797617438463,
+      "log_utc": "2026-12-18T18:10:38.789000+00:00",
+      "fecha_INFO": "2026-12-18T18:10:38.789Z",
+      "request_id": "24cd54ed-7e3e-4d18-b2ee-a41bebef62d3",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 326
+    },
+    {
+      "fila_cloudwatch": 23,
+      "grupo": 7,
+      "deteccion_en_grupo": 3,
+      "contador_acumulado_PIR": 23,
+      "seq_publicacion": 123,
+      "publicado_ms": 1797617443654,
+      "log_utc": "2026-12-18T18:10:44.187000+00:00",
+      "fecha_INFO": "2026-12-18T18:10:44.187Z",
+      "request_id": "fe64b5d7-5b6c-4ec5-831c-4e778da57fcb",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "bloqueo_activado",
+        "desired": {
+          "modo": "bloqueo",
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "origen": "nube"
+        },
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 3,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 533
+    },
+    {
+      "fila_cloudwatch": 24,
+      "grupo": 8,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 24,
+      "seq_publicacion": 129,
+      "publicado_ms": 1797617518792,
+      "log_utc": "2026-12-18T18:11:59.150000+00:00",
+      "fecha_INFO": "2026-12-18T18:11:59.150Z",
+      "request_id": "7ac9ff67-3486-4a93-8e7e-190453d296d5",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 358
+    },
+    {
+      "fila_cloudwatch": 25,
+      "grupo": 8,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 25,
+      "seq_publicacion": 131,
+      "publicado_ms": 1797617524026,
+      "log_utc": "2026-12-18T18:12:04.430000+00:00",
+      "fecha_INFO": "2026-12-18T18:12:04.430Z",
+      "request_id": "c0fa81e3-feb9-4c77-9bb0-d1564d481291",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 404
+    },
+    {
+      "fila_cloudwatch": 26,
+      "grupo": 8,
+      "deteccion_en_grupo": 3,
+      "contador_acumulado_PIR": 26,
+      "seq_publicacion": 133,
+      "publicado_ms": 1797617529013,
+      "log_utc": "2026-12-18T18:12:09.543000+00:00",
+      "fecha_INFO": "2026-12-18T18:12:09.543Z",
+      "request_id": "93e354f6-6e19-4e6a-90ee-7d769271f487",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "bloqueo_activado",
+        "desired": {
+          "modo": "bloqueo",
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "origen": "nube"
+        },
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 3,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 530
+    },
+    {
+      "fila_cloudwatch": 27,
+      "grupo": 9,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 27,
+      "seq_publicacion": 139,
+      "publicado_ms": 1797617607279,
+      "log_utc": "2026-12-18T18:13:27.611000+00:00",
+      "fecha_INFO": "2026-12-18T18:13:27.611Z",
+      "request_id": "d4a6cdea-2c08-4026-9b13-2cedf00c4b5d",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 332
+    },
+    {
+      "fila_cloudwatch": 28,
+      "grupo": 9,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 28,
+      "seq_publicacion": 141,
+      "publicado_ms": 1797617613172,
+      "log_utc": "2026-12-18T18:13:33.491000+00:00",
+      "fecha_INFO": "2026-12-18T18:13:33.491Z",
+      "request_id": "9169d167-996c-4ecc-9957-ba256b42aff5",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 319
+    },
+    {
+      "fila_cloudwatch": 29,
+      "grupo": 9,
+      "deteccion_en_grupo": 3,
+      "contador_acumulado_PIR": 29,
+      "seq_publicacion": 143,
+      "publicado_ms": 1797617618470,
+      "log_utc": "2026-12-18T18:13:38.985000+00:00",
+      "fecha_INFO": "2026-12-18T18:13:38.985Z",
+      "request_id": "6103f38b-d2bb-465b-9eec-2df8ba2394d2",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "bloqueo_activado",
+        "desired": {
+          "modo": "bloqueo",
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "origen": "nube"
+        },
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 3,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 515
+    },
+    {
+      "fila_cloudwatch": 30,
+      "grupo": 10,
+      "deteccion_en_grupo": 1,
+      "contador_acumulado_PIR": 30,
+      "seq_publicacion": 149,
+      "publicado_ms": 1797617698467,
+      "log_utc": "2026-12-18T18:14:58.812000+00:00",
+      "fecha_INFO": "2026-12-18T18:14:58.812Z",
+      "request_id": "f8634061-5c81-43f4-a282-8beff428c57d",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 1,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 345
+    },
+    {
+      "fila_cloudwatch": 31,
+      "grupo": 10,
+      "deteccion_en_grupo": 2,
+      "contador_acumulado_PIR": 31,
+      "seq_publicacion": 151,
+      "publicado_ms": 1797617703563,
+      "log_utc": "2026-12-18T18:15:03.872000+00:00",
+      "fecha_INFO": "2026-12-18T18:15:03.872Z",
+      "request_id": "7afadcf8-e8c2-4efa-8fba-958c2f85c941",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "sin_accion",
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 2,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 309
+    },
+    {
+      "fila_cloudwatch": 32,
+      "grupo": 10,
+      "deteccion_en_grupo": 3,
+      "contador_acumulado_PIR": 32,
+      "seq_publicacion": 153,
+      "publicado_ms": 1797617709214,
+      "log_utc": "2026-12-18T18:15:09.864000+00:00",
+      "fecha_INFO": "2026-12-18T18:15:09.864Z",
+      "request_id": "a4b87124-a4af-4c4a-88e2-7c82e683fba8",
+      "log_stream": "2026/12/18/[$LATEST]52da99a9cb784cb08fbab7880fadbdf0",
+      "mensaje": {
+        "evento": "bloqueo_activado",
+        "desired": {
+          "modo": "bloqueo",
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "origen": "nube"
+        },
+        "thing": "vigilante-123456",
+        "detecciones_en_ventana": 3,
+        "max_detecciones": 3,
+        "ventana_min": 1
+      },
+      "publicacion_a_log_ms": 650
+    }
+  ],
+  "faltantes": [],
+  "duplicados": [],
+  "fallos_captura": [],
+  "sha256_monitor": "59c528704a41fa565f45c520c6e8fbfa442df033705547cbfa65fccbcd63738c",
+  "sha256_cloudwatch": "561fbc49ede462d28873dc5d32a72fa7c73d3f1464a902f65a77789583776091",
+  "metodo": "Cada log se empareja de forma unica con el publicado_ms NTP del paquete PIR anterior en <=5 s; se comprueba secuencia 1,2,3, separacion de ventanas y desired. Tiempo principal: tercera deteccion a orden de alarma por el mismo reloj UART del PC.",
+  "limites": [
+    "La latencia UART no es una medicion acustica del primer pitido; el sonido se confirma cualitativamente por la operadora.",
+    "Publicacion a log cruza relojes NTP/AWS sin incertidumbre cuantificada y sirve de contraste de atribucion; no sustituye el intervalo principal del mismo reloj UART.",
+    "Laser apagado y puerta cerrada durante la serie; no se presenta como medida adicional de cierre fisico por la regla de Nube.",
+    "La negativa es un ensayo de dos detecciones, separado de los diez positivos; no se mezclan sus tiempos."
+  ]
+}

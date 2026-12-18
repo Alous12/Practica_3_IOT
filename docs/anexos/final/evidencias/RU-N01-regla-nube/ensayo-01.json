@@ -1,0 +1,43 @@
+{
+  "numero": 1,
+  "prueba": "RU-N01",
+  "estado": "Respuesta UART y sonido observados; pendiente cruce con bloqueo_activado en CloudWatch",
+  "preparado_utc": "2026-12-18T17:57:31.2795976Z",
+  "baseline": {
+    "recepcion_pc_utc": "2026-12-18T13:56:58.062842-04:00",
+    "monotonico_s": 219.422,
+    "clientToken": "p1797616617344-s54",
+    "reported": {
+      "movimiento": false,
+      "detecciones": 2,
+      "ultima_deteccion": 1797616501,
+      "sensor_listo": true,
+      "barrera": "inactiva",
+      "cortes": 0,
+      "ultimo_corte": 0,
+      "puerta": "cerrada",
+      "alarma": "apagada",
+      "laser": "apagado",
+      "modo": "manual",
+      "max_detecciones": 3,
+      "ventana_min": 1,
+      "origen": "voz",
+      "seq": 54,
+      "uptime_s": 1233,
+      "rssi": -54,
+      "publicado_ms": 1797616617344
+    }
+  },
+  "contador_inicial": 2,
+  "contador_tercera_deteccion": 5,
+  "protocolo": "Cambiar a automatico; tres pasadas en menos de 60 s, esperando Sin movimiento y al menos 3 s entre pasadas; laser apagado y puerta cerrada",
+  "criterio": "Alarma y bloqueo por desired de nube tras tercera deteccion; latencia UART <=5 s desde la tercera deteccion, con CloudWatch para atribucion",
+  "confirmacion_operadora": "ya hice las tres pasadas y sí sonó el buzzer después de la tercera",
+  "tercera_deteccion_utc": "2026-12-18T17:58:10.743961+00:00",
+  "alarma_utc": "2026-12-18T17:58:11.355986+00:00",
+  "valor_uart_ms": 612.025,
+  "seq_deteccion": 60,
+  "seq_confirmacion": 61,
+  "origen_reportado": "nube",
+  "siguiente_ensayo_desde_utc": "2026-12-18T17:59:20Z"
+}
