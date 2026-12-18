@@ -1,0 +1,39 @@
+{
+  "prueba": "LU-A01",
+  "fuente": "Confirmaciones explicitas de la operadora en el chat",
+  "confirmaciones": [
+    {
+      "ensayo": 1,
+      "numero_captura": 1,
+      "ciclo_red": 1,
+      "deteccion_pir": 19,
+      "estimulo_recepcion_pc_utc": "2026-12-17T14:51:28.831199+00:00",
+      "buzzer_escuchado_sin_wifi": true,
+      "apagado_automatico_observado_sin_orden": true,
+      "respuesta_operadora": "si sono y se apago solo despues de 30 segundos",
+      "alcance": "Confirmacion auditiva del sonido y apagado automatico. Duracion exacta documentada por separado en el monitor UART."
+    },
+    {
+      "ensayo": 2,
+      "numero_captura": 2,
+      "ciclo_red": 2,
+      "deteccion_pir": 20,
+      "estimulo_recepcion_pc_utc": "2026-12-17T14:54:49.438447+00:00",
+      "buzzer_escuchado_sin_wifi": true,
+      "apagado_automatico_observado_sin_orden": true,
+      "respuesta_operadora": "si sono y se apago solo despues de 30 segundos",
+      "alcance": "Confirmacion auditiva de sonido y apagado sin orden. Duracion exacta por UART documentada por separado."
+    },
+    {
+      "ensayo": 3,
+      "numero_captura": 3,
+      "ciclo_red": 3,
+      "deteccion_pir": 21,
+      "estimulo_recepcion_pc_utc": "2026-12-17T14:57:08.050436+00:00",
+      "buzzer_escuchado_sin_wifi": true,
+      "apagado_automatico_observado_sin_orden": true,
+      "respuesta_operadora": "si sono y se apago solo despues de 30 segundos",
+      "alcance": "Confirmacion auditiva de sonido y apagado sin orden. Duracion exacta por UART documentada por separado."
+    }
+  ]
+}

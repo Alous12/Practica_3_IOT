@@ -1,0 +1,15 @@
+{
+  "analisis-final.json": "3cb2bb20506fcce20b9fbeb54119809fe024741cb51fc3a3cab3c4387b398ac6",
+  "confirmaciones-operadora.json": "5415ce28b501458e467f21167e49fca5e7e86dfa5677248158b9aafd002160e7",
+  "README.md": "4fa46a351da8e66d79722be33167c90fd892dc733c46c072ab0b0573e394753c",
+  "sesion-01/captura.json": "d273afc079e16a3537620838ebcd49ccda1c2665ed1f1873bba1623b1a5eb9b7",
+  "sesion-01/confirmaciones-operadora.json": "d2512a0d6b02fccd4bf7b81e0e4d94bffde4e9bfdeef0d1b7e6bfbdcc4d6857f",
+  "sesion-01/monitor-serie.log": "d7b90875bd003b8104837f1fc9465fbce1f884ce514ad79a5c1700a1f1e61613",
+  "sesion-01/revision-alarma.json": "95bc58e90ab708fb0fe5e782458d2a933f93dfdd429d56a9642e53005245e8f5",
+  "sesion-01/sha256-monitor.txt": "87959641eb415e5e5dfeb92c33c0a5def0952558aa64c26f19284a23aa14f0a5",
+  "sesion-02/captura.json": "fd158c77d1b7342185db7f210640ef3edcd218c6c91fd8b031123225c0d42262",
+  "sesion-02/confirmaciones-operadora.json": "69a85c21c703fda74c011032b597c179c8ae6ef01d008e2346a7e40b4519aff4",
+  "sesion-02/monitor-serie.log": "676ea3f0e4c9a9f7c85cbbef4b7a305dde04d33c4fc76d848705833624982e77",
+  "sesion-02/revision-alarma.json": "cc3990d3a118cac423b9626ad534e4e640171d8a4371ac20408169c9139b1f24",
+  "sesion-02/sha256-monitor.txt": "374b9d601cea19fb490bce925a12dae5e5357a7b3d63d221173b320d860accfc"
+}

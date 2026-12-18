@@ -1,0 +1,91 @@
+{
+  "prueba": "LU-A01",
+  "fuente": "Confirmaciones explicitas de la operadora en el chat",
+  "ensayos_confirmados_en_sesion_previa": 3,
+  "confirmaciones": [
+    {
+      "ensayo": 1,
+      "ensayo_global": 4,
+      "numero_captura": 1,
+      "ciclo_red": 1,
+      "deteccion_pir": 1,
+      "estimulo_recepcion_pc_utc": "2026-12-18T00:06:17.166778+00:00",
+      "buzzer_escuchado_sin_wifi": true,
+      "apagado_automatico_observado_sin_orden": true,
+      "respuesta_operadora": "si sono y se apago",
+      "alcance": "Confirmacion auditiva separada de la duracion exacta medida entre lineas UART."
+    },
+    {
+      "ensayo": 2,
+      "ensayo_global": 5,
+      "numero_captura": 2,
+      "ciclo_red": 2,
+      "deteccion_pir": 2,
+      "estimulo_recepcion_pc_utc": "2026-12-18T00:08:29.254528+00:00",
+      "buzzer_escuchado_sin_wifi": true,
+      "apagado_automatico_observado_sin_orden": true,
+      "respuesta_operadora": "si sono y se apago solo despues de 30 segundos",
+      "alcance": "Confirmacion auditiva separada de la duracion exacta medida entre lineas UART."
+    },
+    {
+      "ensayo": 3,
+      "ensayo_global": 6,
+      "numero_captura": 3,
+      "ciclo_red": 3,
+      "deteccion_pir": 3,
+      "estimulo_recepcion_pc_utc": "2026-12-18T00:10:41.517284+00:00",
+      "buzzer_escuchado_sin_wifi": true,
+      "apagado_automatico_observado_sin_orden": true,
+      "respuesta_operadora": "si sono y se apago solo despues de 30 segundos",
+      "alcance": "Confirmacion auditiva separada de la duracion exacta medida entre lineas UART."
+    },
+    {
+      "ensayo": 4,
+      "ensayo_global": 7,
+      "numero_captura": 4,
+      "ciclo_red": 4,
+      "deteccion_pir": 4,
+      "estimulo_recepcion_pc_utc": "2026-12-18T00:12:59.364810+00:00",
+      "buzzer_escuchado_sin_wifi": true,
+      "apagado_automatico_observado_sin_orden": true,
+      "respuesta_operadora": "si sono y se apago solo despues de 30 segundos",
+      "alcance": "Confirmacion auditiva separada de la duracion exacta medida entre lineas UART."
+    },
+    {
+      "ensayo": 5,
+      "ensayo_global": 8,
+      "numero_captura": 5,
+      "ciclo_red": 5,
+      "deteccion_pir": 5,
+      "estimulo_recepcion_pc_utc": "2026-12-18T00:15:24.452211+00:00",
+      "buzzer_escuchado_sin_wifi": true,
+      "apagado_automatico_observado_sin_orden": true,
+      "respuesta_operadora": "si sono y se apago solo despues de 30 segundos",
+      "alcance": "Confirmacion auditiva separada de la duracion exacta medida entre lineas UART."
+    },
+    {
+      "ensayo": 6,
+      "ensayo_global": 9,
+      "numero_captura": 6,
+      "ciclo_red": 6,
+      "deteccion_pir": 6,
+      "estimulo_recepcion_pc_utc": "2026-12-18T00:18:12.449529+00:00",
+      "buzzer_escuchado_sin_wifi": true,
+      "apagado_automatico_observado_sin_orden": true,
+      "respuesta_operadora": "si sono y se apago solo despues de 30 segundos",
+      "alcance": "Confirmacion auditiva separada de la duracion exacta medida entre lineas UART."
+    },
+    {
+      "ensayo": 7,
+      "ensayo_global": 10,
+      "numero_captura": 7,
+      "ciclo_red": 7,
+      "deteccion_pir": 7,
+      "estimulo_recepcion_pc_utc": "2026-12-18T00:21:07.000406+00:00",
+      "buzzer_escuchado_sin_wifi": true,
+      "apagado_automatico_observado_sin_orden": true,
+      "respuesta_operadora": "si sono y se apago solo despues de 30 segundos",
+      "alcance": "Confirmacion auditiva separada de la duracion exacta medida entre lineas UART."
+    }
+  ]
+}

@@ -1,0 +1,1451 @@
+{
+  "pruebas": [
+    "LU-L05"
+  ],
+  "inicio_utc": "2026-12-17T04:34:43.616436+00:00",
+  "actualizado_utc": "2026-12-17T05:03:48.731866+00:00",
+  "motivo": "solicitud de detener",
+  "ultimo_estado": {
+    "movimiento": false,
+    "detecciones": 10,
+    "ultima_deteccion": 1797482997,
+    "sensor_listo": true,
+    "barrera": "libre",
+    "cortes": 18,
+    "ultimo_corte": 1797483695,
+    "puerta": "cerrada",
+    "alarma": "apagada",
+    "laser": "encendido",
+    "modo": "bloqueo",
+    "max_detecciones": 3,
+    "ventana_min": 1,
+    "origen": "edge",
+    "seq": 88,
+    "uptime_s": 1717,
+    "rssi": -53
+  },
+  "ensayos": [
+    {
+      "numero": 1,
+      "corte_utc": "2026-12-17T04:38:37.572981+00:00",
+      "monotonico_s": 465387.218,
+      "estimulo": "[Barrera] Corte detectado (#1)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 6,
+        "ultima_deteccion": 1797482194,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 0,
+        "ultimo_corte": 0,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 17,
+        "uptime_s": 241,
+        "rssi": -53
+      },
+      "alarma_orden_ms": 6.005,
+      "cierre_orden_ms": 5.011,
+      "advertencias": [
+        "no consta perdida WiFi antes del corte",
+        "PIR detecto movimiento junto al corte"
+      ],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:35:54.214841+00:00",
+      "wifi_desconectada_al_corte": false,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 1,
+      "reporte_reconexion": null,
+      "cierre_orden_utc": "2026-12-17T04:38:37.577992+00:00",
+      "alarma_orden_utc": "2026-12-17T04:38:37.578986+00:00"
+    },
+    {
+      "numero": 2,
+      "corte_utc": "2026-12-17T04:38:40.453119+00:00",
+      "monotonico_s": 465390.109,
+      "estimulo": "[Barrera] Corte detectado (#2)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 7,
+        "ultima_deteccion": 1797482313,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 1,
+        "ultimo_corte": 1797482313,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "encendido",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 21,
+        "uptime_s": 246,
+        "rssi": -51
+      },
+      "alarma_orden_ms": null,
+      "cierre_orden_ms": null,
+      "advertencias": [
+        "previo modo='bloqueo'; esperado 'automatico'",
+        "previo puerta='cerrada'; esperado 'abierta'",
+        "previo alarma='encendida'; esperado 'apagada'",
+        "no consta perdida WiFi antes del corte",
+        "otro corte sin nueva preparacion y desconexion"
+      ],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:35:54.214841+00:00",
+      "wifi_desconectada_al_corte": false,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 1,
+      "reporte_reconexion": null
+    },
+    {
+      "numero": 3,
+      "corte_utc": "2026-12-17T04:38:41.785529+00:00",
+      "monotonico_s": 465391.437,
+      "estimulo": "[Barrera] Corte detectado (#3)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 7,
+        "ultima_deteccion": 1797482313,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 2,
+        "ultimo_corte": 1797482316,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "encendido",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 23,
+        "uptime_s": 249,
+        "rssi": -52
+      },
+      "alarma_orden_ms": null,
+      "cierre_orden_ms": null,
+      "advertencias": [
+        "previo modo='bloqueo'; esperado 'automatico'",
+        "previo puerta='cerrada'; esperado 'abierta'",
+        "previo alarma='encendida'; esperado 'apagada'",
+        "no consta perdida WiFi antes del corte",
+        "otro corte sin nueva preparacion y desconexion"
+      ],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:35:54.214841+00:00",
+      "wifi_desconectada_al_corte": false,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 1,
+      "reporte_reconexion": null
+    },
+    {
+      "numero": 4,
+      "corte_utc": "2026-12-17T04:38:42.986982+00:00",
+      "monotonico_s": 465392.64,
+      "estimulo": "[Barrera] Corte detectado (#4)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 7,
+        "ultima_deteccion": 1797482313,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 3,
+        "ultimo_corte": 1797482317,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "encendido",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 24,
+        "uptime_s": 250,
+        "rssi": -51
+      },
+      "alarma_orden_ms": null,
+      "cierre_orden_ms": null,
+      "advertencias": [
+        "previo modo='bloqueo'; esperado 'automatico'",
+        "previo puerta='cerrada'; esperado 'abierta'",
+        "previo alarma='encendida'; esperado 'apagada'",
+        "no consta perdida WiFi antes del corte",
+        "otro corte sin nueva preparacion y desconexion"
+      ],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:35:54.214841+00:00",
+      "wifi_desconectada_al_corte": false,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 1,
+      "reporte_reconexion": null
+    },
+    {
+      "numero": 5,
+      "corte_utc": "2026-12-17T04:38:51.202739+00:00",
+      "monotonico_s": 465400.859,
+      "estimulo": "[Barrera] Corte detectado (#5)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 7,
+        "ultima_deteccion": 1797482313,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 4,
+        "ultimo_corte": 1797482319,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "encendido",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 26,
+        "uptime_s": 252,
+        "rssi": -50
+      },
+      "alarma_orden_ms": null,
+      "cierre_orden_ms": null,
+      "advertencias": [
+        "previo modo='bloqueo'; esperado 'automatico'",
+        "previo puerta='cerrada'; esperado 'abierta'",
+        "previo alarma='encendida'; esperado 'apagada'",
+        "no consta perdida WiFi antes del corte",
+        "otro corte sin nueva preparacion y desconexion"
+      ],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:35:54.214841+00:00",
+      "wifi_desconectada_al_corte": false,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 1,
+      "reporte_reconexion": null
+    },
+    {
+      "numero": 6,
+      "corte_utc": "2026-12-17T04:39:08.265042+00:00",
+      "monotonico_s": 465417.921,
+      "estimulo": "[Barrera] Corte detectado (#6)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 8,
+        "ultima_deteccion": 1797482342,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 5,
+        "ultimo_corte": 1797482327,
+        "puerta": "cerrada",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 31,
+        "uptime_s": 275,
+        "rssi": -52
+      },
+      "alarma_orden_ms": 2.955,
+      "cierre_orden_ms": null,
+      "advertencias": [
+        "previo modo='bloqueo'; esperado 'automatico'",
+        "previo puerta='cerrada'; esperado 'abierta'",
+        "no consta perdida WiFi antes del corte",
+        "otro corte sin nueva preparacion y desconexion"
+      ],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:35:54.214841+00:00",
+      "wifi_desconectada_al_corte": false,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 1,
+      "reporte_reconexion": null,
+      "alarma_orden_utc": "2026-12-17T04:39:08.267997+00:00"
+    },
+    {
+      "numero": 7,
+      "corte_utc": "2026-12-17T04:39:13.237931+00:00",
+      "monotonico_s": 465422.89,
+      "estimulo": "[Barrera] Corte detectado (#7)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 8,
+        "ultima_deteccion": 1797482342,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 6,
+        "ultimo_corte": 1797482344,
+        "puerta": "cerrada",
+        "alarma": "encendida",
+        "laser": "encendido",
+        "modo": "bloqueo",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "edge",
+        "seq": 33,
+        "uptime_s": 280,
+        "rssi": -52
+      },
+      "alarma_orden_ms": null,
+      "cierre_orden_ms": null,
+      "advertencias": [
+        "previo modo='bloqueo'; esperado 'automatico'",
+        "previo puerta='cerrada'; esperado 'abierta'",
+        "previo alarma='encendida'; esperado 'apagada'",
+        "no consta perdida WiFi antes del corte",
+        "otro corte sin nueva preparacion y desconexion"
+      ],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:35:54.214841+00:00",
+      "wifi_desconectada_al_corte": false,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 1,
+      "reporte_reconexion": null
+    },
+    {
+      "numero": 8,
+      "corte_utc": "2026-12-17T04:42:58.388889+00:00",
+      "monotonico_s": 465648.046,
+      "estimulo": "[Barrera] Corte detectado (#8)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 8,
+        "ultima_deteccion": 1797482342,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 7,
+        "ultimo_corte": 1797482349,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 40,
+        "uptime_s": 382,
+        "rssi": -56
+      },
+      "alarma_orden_ms": 6.178,
+      "cierre_orden_ms": 5.18,
+      "advertencias": [
+        "sin estado previo reciente",
+        "PIR detecto movimiento junto al corte"
+      ],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:41:32.461989+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 2,
+      "reporte_reconexion": null,
+      "cierre_orden_utc": "2026-12-17T04:42:58.394069+00:00",
+      "alarma_orden_utc": "2026-12-17T04:42:58.395067+00:00"
+    },
+    {
+      "numero": 9,
+      "corte_utc": "2026-12-17T04:43:05.935866+00:00",
+      "monotonico_s": 465655.593,
+      "estimulo": "[Barrera] Corte detectado (#9)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 8,
+        "ultima_deteccion": 1797482342,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 7,
+        "ultimo_corte": 1797482349,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 40,
+        "uptime_s": 382,
+        "rssi": -56
+      },
+      "alarma_orden_ms": null,
+      "cierre_orden_ms": null,
+      "advertencias": [
+        "sin estado previo reciente",
+        "otro corte sin nueva preparacion y desconexion"
+      ],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:41:32.461989+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 2,
+      "reporte_reconexion": {
+        "recepcion_pc_utc": "2026-12-17T04:45:06.892078+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 9,
+          "ultima_deteccion": 1797482574,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 9,
+          "ultimo_corte": 1797482582,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 41,
+          "uptime_s": 634,
+          "rssi": -54
+        },
+        "bloqueo_local_conservado": true
+      },
+      "ultimo_reporte_posterior": {
+        "recepcion_pc_utc": "2026-12-17T04:47:34.352297+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 9,
+          "ultima_deteccion": 1797482574,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 9,
+          "ultimo_corte": 1797482582,
+          "puerta": "abierta",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "automatico",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 46,
+          "uptime_s": 782,
+          "rssi": -52
+        },
+        "bloqueo_local_conservado": false
+      }
+    },
+    {
+      "numero": 10,
+      "corte_utc": "2026-12-17T04:48:12.437809+00:00",
+      "monotonico_s": 465962.093,
+      "estimulo": "[Barrera] Corte detectado (#10)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 9,
+        "ultima_deteccion": 1797482574,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 9,
+        "ultimo_corte": 1797482582,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 46,
+        "uptime_s": 782,
+        "rssi": -52
+      },
+      "alarma_orden_ms": 13.109,
+      "cierre_orden_ms": 12.111,
+      "advertencias": [],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:47:51.733795+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 3,
+      "reporte_reconexion": {
+        "recepcion_pc_utc": "2026-12-17T04:48:37.427899+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 9,
+          "ultima_deteccion": 1797482574,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 10,
+          "ultimo_corte": 1797482888,
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 47,
+          "uptime_s": 845,
+          "rssi": -55
+        },
+        "bloqueo_local_conservado": true
+      },
+      "cierre_orden_utc": "2026-12-17T04:48:12.449920+00:00",
+      "alarma_orden_utc": "2026-12-17T04:48:12.450918+00:00",
+      "ultimo_reporte_posterior": {
+        "recepcion_pc_utc": "2026-12-17T04:49:26.675932+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 9,
+          "ultima_deteccion": 1797482574,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 10,
+          "ultimo_corte": 1797482888,
+          "puerta": "abierta",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "automatico",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 51,
+          "uptime_s": 894,
+          "rssi": -54
+        },
+        "bloqueo_local_conservado": false
+      }
+    },
+    {
+      "numero": 11,
+      "corte_utc": "2026-12-17T04:50:01.162862+00:00",
+      "monotonico_s": 466070.812,
+      "estimulo": "[Barrera] Corte detectado (#11)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 9,
+        "ultima_deteccion": 1797482574,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 10,
+        "ultimo_corte": 1797482888,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 51,
+        "uptime_s": 894,
+        "rssi": -54
+      },
+      "alarma_orden_ms": 5.912,
+      "cierre_orden_ms": 4.912,
+      "advertencias": [
+        "PIR detecto movimiento junto al corte"
+      ],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:49:44.511671+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 4,
+      "reporte_reconexion": {
+        "recepcion_pc_utc": "2026-12-17T04:50:33.858900+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 11,
+          "ultimo_corte": 1797482997,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 52,
+          "uptime_s": 961,
+          "rssi": -54
+        },
+        "bloqueo_local_conservado": true
+      },
+      "cierre_orden_utc": "2026-12-17T04:50:01.167774+00:00",
+      "alarma_orden_utc": "2026-12-17T04:50:01.168774+00:00",
+      "ultimo_reporte_posterior": {
+        "recepcion_pc_utc": "2026-12-17T04:51:21.775608+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 11,
+          "ultimo_corte": 1797482997,
+          "puerta": "abierta",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "automatico",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 55,
+          "uptime_s": 1009,
+          "rssi": -54
+        },
+        "bloqueo_local_conservado": false
+      }
+    },
+    {
+      "numero": 12,
+      "corte_utc": "2026-12-17T04:52:38.227629+00:00",
+      "monotonico_s": 466227.875,
+      "estimulo": "[Barrera] Corte detectado (#12)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 10,
+        "ultima_deteccion": 1797482997,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 11,
+        "ultimo_corte": 1797482997,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 55,
+        "uptime_s": 1009,
+        "rssi": -54
+      },
+      "alarma_orden_ms": 6.513,
+      "cierre_orden_ms": 5.509,
+      "advertencias": [],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:51:51.660917+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 5,
+      "reporte_reconexion": {
+        "recepcion_pc_utc": "2026-12-17T04:53:00.290970+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 12,
+          "ultimo_corte": 1797483154,
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 56,
+          "uptime_s": 1108,
+          "rssi": -53
+        },
+        "bloqueo_local_conservado": true
+      },
+      "cierre_orden_utc": "2026-12-17T04:52:38.233138+00:00",
+      "alarma_orden_utc": "2026-12-17T04:52:38.234142+00:00",
+      "ultimo_reporte_posterior": {
+        "recepcion_pc_utc": "2026-12-17T04:53:26.398547+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 12,
+          "ultimo_corte": 1797483154,
+          "puerta": "abierta",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "automatico",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 60,
+          "uptime_s": 1134,
+          "rssi": -54
+        },
+        "bloqueo_local_conservado": false
+      }
+    },
+    {
+      "numero": 13,
+      "corte_utc": "2026-12-17T04:54:12.816177+00:00",
+      "monotonico_s": 466322.468,
+      "estimulo": "[Barrera] Corte detectado (#13)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 10,
+        "ultima_deteccion": 1797482997,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 12,
+        "ultimo_corte": 1797483154,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 60,
+        "uptime_s": 1134,
+        "rssi": -54
+      },
+      "alarma_orden_ms": 5.581,
+      "cierre_orden_ms": 2.92,
+      "advertencias": [],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:53:56.056681+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 6,
+      "reporte_reconexion": {
+        "recepcion_pc_utc": "2026-12-17T04:54:37.676006+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 13,
+          "ultimo_corte": 1797483248,
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 61,
+          "uptime_s": 1205,
+          "rssi": -56
+        },
+        "bloqueo_local_conservado": true
+      },
+      "cierre_orden_utc": "2026-12-17T04:54:12.819097+00:00",
+      "alarma_orden_utc": "2026-12-17T04:54:12.821758+00:00",
+      "ultimo_reporte_posterior": {
+        "recepcion_pc_utc": "2026-12-17T04:55:03.472725+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 13,
+          "ultimo_corte": 1797483248,
+          "puerta": "abierta",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "automatico",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 65,
+          "uptime_s": 1231,
+          "rssi": -56
+        },
+        "bloqueo_local_conservado": false
+      }
+    },
+    {
+      "numero": 14,
+      "corte_utc": "2026-12-17T04:55:39.843636+00:00",
+      "monotonico_s": 466409.5,
+      "estimulo": "[Barrera] Corte detectado (#14)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 10,
+        "ultima_deteccion": 1797482997,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 13,
+        "ultimo_corte": 1797483248,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 65,
+        "uptime_s": 1231,
+        "rssi": -56
+      },
+      "alarma_orden_ms": 7.0,
+      "cierre_orden_ms": 4.999,
+      "advertencias": [],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:55:24.502746+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 7,
+      "reporte_reconexion": {
+        "recepcion_pc_utc": "2026-12-17T04:56:06.660539+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 14,
+          "ultimo_corte": 1797483335,
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 66,
+          "uptime_s": 1294,
+          "rssi": -55
+        },
+        "bloqueo_local_conservado": true
+      },
+      "cierre_orden_utc": "2026-12-17T04:55:39.848635+00:00",
+      "alarma_orden_utc": "2026-12-17T04:55:39.850636+00:00",
+      "ultimo_reporte_posterior": {
+        "recepcion_pc_utc": "2026-12-17T04:56:41.573351+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 14,
+          "ultimo_corte": 1797483335,
+          "puerta": "abierta",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "automatico",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 70,
+          "uptime_s": 1329,
+          "rssi": -55
+        },
+        "bloqueo_local_conservado": false
+      }
+    },
+    {
+      "numero": 15,
+      "corte_utc": "2026-12-17T04:57:15.550183+00:00",
+      "monotonico_s": 466505.203,
+      "estimulo": "[Barrera] Corte detectado (#15)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 10,
+        "ultima_deteccion": 1797482997,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 14,
+        "ultimo_corte": 1797483335,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 70,
+        "uptime_s": 1329,
+        "rssi": -55
+      },
+      "alarma_orden_ms": 6.554,
+      "cierre_orden_ms": 4.556,
+      "advertencias": [],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:57:00.295717+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 8,
+      "reporte_reconexion": {
+        "recepcion_pc_utc": "2026-12-17T04:57:42.201030+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 15,
+          "ultimo_corte": 1797483431,
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 71,
+          "uptime_s": 1390,
+          "rssi": -54
+        },
+        "bloqueo_local_conservado": true
+      },
+      "cierre_orden_utc": "2026-12-17T04:57:15.554739+00:00",
+      "alarma_orden_utc": "2026-12-17T04:57:15.556737+00:00",
+      "ultimo_reporte_posterior": {
+        "recepcion_pc_utc": "2026-12-17T04:58:05.849186+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 15,
+          "ultimo_corte": 1797483431,
+          "puerta": "abierta",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "automatico",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 75,
+          "uptime_s": 1413,
+          "rssi": -54
+        },
+        "bloqueo_local_conservado": false
+      }
+    },
+    {
+      "numero": 16,
+      "corte_utc": "2026-12-17T04:58:36.522886+00:00",
+      "monotonico_s": 466586.171,
+      "estimulo": "[Barrera] Corte detectado (#16)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 10,
+        "ultima_deteccion": 1797482997,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 15,
+        "ultimo_corte": 1797483431,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 75,
+        "uptime_s": 1413,
+        "rssi": -54
+      },
+      "alarma_orden_ms": 6.0,
+      "cierre_orden_ms": 5.001,
+      "advertencias": [],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:58:22.122175+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 9,
+      "reporte_reconexion": {
+        "recepcion_pc_utc": "2026-12-17T04:59:05.452740+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 16,
+          "ultimo_corte": 1797483512,
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 76,
+          "uptime_s": 1473,
+          "rssi": -55
+        },
+        "bloqueo_local_conservado": true
+      },
+      "cierre_orden_utc": "2026-12-17T04:58:36.527887+00:00",
+      "alarma_orden_utc": "2026-12-17T04:58:36.528886+00:00",
+      "ultimo_reporte_posterior": {
+        "recepcion_pc_utc": "2026-12-17T04:59:28.487267+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 16,
+          "ultimo_corte": 1797483512,
+          "puerta": "abierta",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "automatico",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 80,
+          "uptime_s": 1496,
+          "rssi": -54
+        },
+        "bloqueo_local_conservado": false
+      }
+    },
+    {
+      "numero": 17,
+      "corte_utc": "2026-12-17T05:00:04.797226+00:00",
+      "monotonico_s": 466674.453,
+      "estimulo": "[Barrera] Corte detectado (#17)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 10,
+        "ultima_deteccion": 1797482997,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 16,
+        "ultimo_corte": 1797483512,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 80,
+        "uptime_s": 1496,
+        "rssi": -54
+      },
+      "alarma_orden_ms": 10.481,
+      "cierre_orden_ms": 8.481,
+      "advertencias": [],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T04:59:45.850074+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 10,
+      "reporte_reconexion": {
+        "recepcion_pc_utc": "2026-12-17T05:00:25.734833+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 17,
+          "ultimo_corte": 1797483600,
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 81,
+          "uptime_s": 1553,
+          "rssi": -53
+        },
+        "bloqueo_local_conservado": true
+      },
+      "cierre_orden_utc": "2026-12-17T05:00:04.805707+00:00",
+      "alarma_orden_utc": "2026-12-17T05:00:04.807707+00:00",
+      "ultimo_reporte_posterior": {
+        "recepcion_pc_utc": "2026-12-17T05:01:01.055415+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 17,
+          "ultimo_corte": 1797483600,
+          "puerta": "abierta",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "automatico",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "voz",
+          "seq": 85,
+          "uptime_s": 1588,
+          "rssi": -53
+        },
+        "bloqueo_local_conservado": false
+      }
+    },
+    {
+      "numero": 18,
+      "corte_utc": "2026-12-17T05:01:39.581377+00:00",
+      "monotonico_s": 466769.234,
+      "estimulo": "[Barrera] Corte detectado (#18)",
+      "estado_previo": {
+        "movimiento": false,
+        "detecciones": 10,
+        "ultima_deteccion": 1797482997,
+        "sensor_listo": true,
+        "barrera": "libre",
+        "cortes": 17,
+        "ultimo_corte": 1797483600,
+        "puerta": "abierta",
+        "alarma": "apagada",
+        "laser": "encendido",
+        "modo": "automatico",
+        "max_detecciones": 3,
+        "ventana_min": 1,
+        "origen": "voz",
+        "seq": 85,
+        "uptime_s": 1588,
+        "rssi": -53
+      },
+      "alarma_orden_ms": 7.521,
+      "cierre_orden_ms": 5.507,
+      "advertencias": [],
+      "confirmacion_fisica": "pendiente",
+      "prueba": "LU-L05",
+      "wifi_perdida_utc": "2026-12-17T05:01:22.325566+00:00",
+      "wifi_desconectada_al_corte": true,
+      "metodo_interrupcion": "radio_wifi_apagada_por_usb",
+      "ciclo_red": 11,
+      "reporte_reconexion": {
+        "recepcion_pc_utc": "2026-12-17T05:02:07.008544+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 18,
+          "ultimo_corte": 1797483695,
+          "puerta": "cerrada",
+          "alarma": "encendida",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 86,
+          "uptime_s": 1654,
+          "rssi": -54
+        },
+        "bloqueo_local_conservado": true
+      },
+      "cierre_orden_utc": "2026-12-17T05:01:39.586884+00:00",
+      "alarma_orden_utc": "2026-12-17T05:01:39.588898+00:00",
+      "ultimo_reporte_posterior": {
+        "recepcion_pc_utc": "2026-12-17T05:03:09.614400+00:00",
+        "reported": {
+          "movimiento": false,
+          "detecciones": 10,
+          "ultima_deteccion": 1797482997,
+          "sensor_listo": true,
+          "barrera": "libre",
+          "cortes": 18,
+          "ultimo_corte": 1797483695,
+          "puerta": "cerrada",
+          "alarma": "apagada",
+          "laser": "encendido",
+          "modo": "bloqueo",
+          "max_detecciones": 3,
+          "ventana_min": 1,
+          "origen": "edge",
+          "seq": 88,
+          "uptime_s": 1717,
+          "rssi": -53
+        },
+        "bloqueo_local_conservado": true
+      }
+    }
+  ],
+  "reinicios_o_fallos": [],
+  "control_usb_habilitado": true,
+  "comandos_usb": [
+    {
+      "utc": "2026-12-17T04:35:54.136788+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T04:35:59.703803+00:00",
+      "byte": "r"
+    },
+    {
+      "utc": "2026-12-17T04:41:32.406943+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T04:45:03.776104+00:00",
+      "byte": "r"
+    },
+    {
+      "utc": "2026-12-17T04:47:51.657958+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T04:48:34.021682+00:00",
+      "byte": "r"
+    },
+    {
+      "utc": "2026-12-17T04:49:44.436786+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T04:50:30.421948+00:00",
+      "byte": "r"
+    },
+    {
+      "utc": "2026-12-17T04:51:51.586145+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T04:52:56.858486+00:00",
+      "byte": "r"
+    },
+    {
+      "utc": "2026-12-17T04:53:55.983043+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T04:54:34.017822+00:00",
+      "byte": "r"
+    },
+    {
+      "utc": "2026-12-17T04:55:24.429404+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T04:56:03.559187+00:00",
+      "byte": "r"
+    },
+    {
+      "utc": "2026-12-17T04:57:00.219999+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T04:57:39.050085+00:00",
+      "byte": "r"
+    },
+    {
+      "utc": "2026-12-17T04:58:22.046833+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T04:59:02.012216+00:00",
+      "byte": "r"
+    },
+    {
+      "utc": "2026-12-17T04:59:45.784864+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T05:00:22.349187+00:00",
+      "byte": "r"
+    },
+    {
+      "utc": "2026-12-17T05:01:22.251003+00:00",
+      "byte": "w"
+    },
+    {
+      "utc": "2026-12-17T05:02:03.592176+00:00",
+      "byte": "r"
+    }
+  ],
+  "limites": "Intervalos entre recepciones de lineas UART en el PC. No mide movimiento fisico ni retardo desde el cruce fisico. Las condiciones, causalidad y efectos requieren revision y confirmacion de la operadora.",
+  "wifi_conectada_segun_uart": true,
+  "eventos_red": [
+    {
+      "utc": "2026-12-17T04:35:54.214841+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T04:35:59.970040+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -56 dBm"
+    },
+    {
+      "utc": "2026-12-17T04:36:02.791057+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    },
+    {
+      "utc": "2026-12-17T04:41:32.461989+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T04:45:04.050161+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -54 dBm"
+    },
+    {
+      "utc": "2026-12-17T04:45:06.841963+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    },
+    {
+      "utc": "2026-12-17T04:47:51.733795+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T04:48:34.603157+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -52 dBm"
+    },
+    {
+      "utc": "2026-12-17T04:48:37.378087+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    },
+    {
+      "utc": "2026-12-17T04:49:44.511671+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T04:50:30.987715+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -52 dBm"
+    },
+    {
+      "utc": "2026-12-17T04:50:33.806524+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    },
+    {
+      "utc": "2026-12-17T04:51:51.660917+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T04:52:57.445932+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -53 dBm"
+    },
+    {
+      "utc": "2026-12-17T04:53:00.240195+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    },
+    {
+      "utc": "2026-12-17T04:53:56.056681+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T04:54:34.583059+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -54 dBm"
+    },
+    {
+      "utc": "2026-12-17T04:54:37.624049+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    },
+    {
+      "utc": "2026-12-17T04:55:24.502746+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T04:56:03.855955+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -53 dBm"
+    },
+    {
+      "utc": "2026-12-17T04:56:06.610304+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    },
+    {
+      "utc": "2026-12-17T04:57:00.295717+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T04:57:39.331816+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -54 dBm"
+    },
+    {
+      "utc": "2026-12-17T04:57:42.149066+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    },
+    {
+      "utc": "2026-12-17T04:58:22.122175+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T04:59:02.588938+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -55 dBm"
+    },
+    {
+      "utc": "2026-12-17T04:59:05.402199+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    },
+    {
+      "utc": "2026-12-17T04:59:45.850074+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T05:00:22.916603+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -53 dBm"
+    },
+    {
+      "utc": "2026-12-17T05:00:25.684089+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    },
+    {
+      "utc": "2026-12-17T05:01:22.325566+00:00",
+      "evento": "wifi_perdida",
+      "metodo": "radio_wifi_apagada_por_usb",
+      "linea": "[WiFi] Desconectada por USB: radio apagada; NVS conservada."
+    },
+    {
+      "utc": "2026-12-17T05:02:04.156037+00:00",
+      "evento": "wifi_reconectada",
+      "linea": "[WiFi] Conectado a \"GUERRERO\", IP 192.168.0.2, RSSI -52 dBm"
+    },
+    {
+      "utc": "2026-12-17T05:02:06.957837+00:00",
+      "evento": "mqtt_conectado",
+      "linea": "[MQTT] Conectado"
+    }
+  ],
+  "alcance_LU_L05": "Corte con perdida WiFi registrada antes del estimulo; ordenes locales por UART; reporte posterior al reconectar. La publicacion UART no es un acuse de persistencia en AWS."
+}

@@ -1,0 +1,106 @@
+{
+  "prueba": "LU-L05",
+  "fuente": "Confirmaciones explicitas de la operadora en el chat",
+  "confirmaciones": [
+    {
+      "ensayo": 1,
+      "ciclo_red": 2,
+      "primer_corte_dispositivo": 8,
+      "corte_recepcion_pc_utc": "2026-12-17T04:42:58.388889+00:00",
+      "cierre_fisico_sin_wifi": true,
+      "buzzer_escuchado_sin_wifi": true,
+      "respuesta_operadora": "Sí, se cerró y sonó",
+      "alcance": "Un ensayo de desconexion preparada. El corte 9 se registro en la misma desconexion y no cuenta como una segunda repeticion."
+    },
+    {
+      "ensayo": 2,
+      "ciclo_red": 3,
+      "primer_corte_dispositivo": 10,
+      "corte_recepcion_pc_utc": "2026-12-17T04:48:12.437809+00:00",
+      "cierre_fisico_sin_wifi": true,
+      "buzzer_escuchado_sin_wifi": true,
+      "respuesta_operadora": "si cerro y sono",
+      "alcance": "Confirmacion fisica del segundo ensayo sin WiFi; reconexion y bloqueo revisados en UART."
+    },
+    {
+      "ensayo": 3,
+      "ciclo_red": 4,
+      "primer_corte_dispositivo": 11,
+      "corte_recepcion_pc_utc": "2026-12-17T04:50:01.162862+00:00",
+      "cierre_fisico_sin_wifi": true,
+      "buzzer_escuchado_sin_wifi": true,
+      "respuesta_operadora": "cerro y sono",
+      "alcance": "Confirmacion fisica del cierre y sonido sin WiFi; bloqueo tras reconectar revisado por separado en UART."
+    },
+    {
+      "ensayo": 4,
+      "ciclo_red": 5,
+      "primer_corte_dispositivo": 12,
+      "corte_recepcion_pc_utc": "2026-12-17T04:52:38.227629+00:00",
+      "cierre_fisico_sin_wifi": true,
+      "buzzer_escuchado_sin_wifi": true,
+      "respuesta_operadora": "si cerro y sono",
+      "alcance": "Confirmacion fisica del cierre y sonido sin WiFi; bloqueo tras reconectar revisado por separado en UART."
+    },
+    {
+      "ensayo": 5,
+      "ciclo_red": 6,
+      "primer_corte_dispositivo": 13,
+      "corte_recepcion_pc_utc": "2026-12-17T04:54:12.816177+00:00",
+      "cierre_fisico_sin_wifi": true,
+      "buzzer_escuchado_sin_wifi": true,
+      "respuesta_operadora": "si cerro y sono",
+      "alcance": "Confirmacion fisica del cierre y sonido sin WiFi; bloqueo tras reconectar revisado por separado en UART."
+    },
+    {
+      "ensayo": 6,
+      "ciclo_red": 7,
+      "primer_corte_dispositivo": 14,
+      "corte_recepcion_pc_utc": "2026-12-17T04:55:39.843636+00:00",
+      "cierre_fisico_sin_wifi": true,
+      "buzzer_escuchado_sin_wifi": true,
+      "respuesta_operadora": "si cerro y sono",
+      "alcance": "Confirmacion fisica del cierre y sonido sin WiFi; bloqueo tras reconectar revisado por separado en UART."
+    },
+    {
+      "ensayo": 7,
+      "ciclo_red": 8,
+      "primer_corte_dispositivo": 15,
+      "corte_recepcion_pc_utc": "2026-12-17T04:57:15.550183+00:00",
+      "cierre_fisico_sin_wifi": true,
+      "buzzer_escuchado_sin_wifi": true,
+      "respuesta_operadora": "si cerro y sono",
+      "alcance": "Confirmacion fisica del cierre y sonido sin WiFi; bloqueo tras reconectar revisado por separado en UART."
+    },
+    {
+      "ensayo": 8,
+      "ciclo_red": 9,
+      "primer_corte_dispositivo": 16,
+      "corte_recepcion_pc_utc": "2026-12-17T04:58:36.522886+00:00",
+      "cierre_fisico_sin_wifi": true,
+      "buzzer_escuchado_sin_wifi": true,
+      "respuesta_operadora": "si cerro y sono",
+      "alcance": "Confirmacion fisica del cierre y sonido sin WiFi; bloqueo tras reconectar revisado por separado en UART."
+    },
+    {
+      "ensayo": 9,
+      "ciclo_red": 10,
+      "primer_corte_dispositivo": 17,
+      "corte_recepcion_pc_utc": "2026-12-17T05:00:04.797226+00:00",
+      "cierre_fisico_sin_wifi": true,
+      "buzzer_escuchado_sin_wifi": true,
+      "respuesta_operadora": "si cerro y sono",
+      "alcance": "Confirmacion fisica del cierre y sonido sin WiFi; bloqueo tras reconectar revisado por separado en UART."
+    },
+    {
+      "ensayo": 10,
+      "ciclo_red": 11,
+      "primer_corte_dispositivo": 18,
+      "corte_recepcion_pc_utc": "2026-12-17T05:01:39.581377+00:00",
+      "cierre_fisico_sin_wifi": true,
+      "buzzer_escuchado_sin_wifi": true,
+      "respuesta_operadora": "si cerro y sono",
+      "alcance": "Confirmacion fisica del cierre y sonido sin WiFi; bloqueo tras reconectar revisado por separado en UART."
+    }
+  ]
+}

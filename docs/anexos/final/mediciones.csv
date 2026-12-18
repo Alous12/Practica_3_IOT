@@ -99,26 +99,26 @@ LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,19,2026-12-09T02:36:1
 LU-L02,Luciana,20 cruces de la mano; cortes sube de 1 en 1,20,2026-12-09T02:36:20.074-04:00,vigilante-123456,LU-L02-20261209-intento01,,1,ok,docs/anexos/final/evidencias/LU-L02-intento01/monitor-serie.log,Medido
 LU-L03,Luciana,"Integridad: cortes del monitor serie contra filas corte# (0 faltantes, 0 duplicados)",1,2026-12-09T02:35:05.035-04:00,vigilante-123456,LU-L02-20261209-intento01,,20,ok,docs/anexos/final/evidencias/LU-L03-intento01/cruce-cortes.json,Medido
 LU-L04,Luciana,10 min sin cruzar con la luz de la sala encendida (0 cortes),1,2026-12-09T02:47:31.607-04:00,vigilante-123456,LU-L04-20261209-intento01,,0,ok,docs/anexos/final/evidencias/LU-L04-intento01/validacion-operadora.json,Medido
-LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",1,,,,,,,,No verificado
-LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",2,,,,,,,,No verificado
-LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",3,,,,,,,,No verificado
-LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",4,,,,,,,,No verificado
-LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",5,,,,,,,,No verificado
-LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",6,,,,,,,,No verificado
-LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",7,,,,,,,,No verificado
-LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",8,,,,,,,,No verificado
-LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",9,,,,,,,,No verificado
-LU-L05,Luciana,"Automatico, hotspot apagado, cortar el haz; reconectar",10,,,,,,,,No verificado
-LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",1,,,,,,,,No verificado
-LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",2,,,,,,,,No verificado
-LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",3,,,,,,,,No verificado
-LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",4,,,,,,,,No verificado
-LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",5,,,,,,,,No verificado
-LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",6,,,,,,,,No verificado
-LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",7,,,,,,,,No verificado
-LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",8,,,,,,,,No verificado
-LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",9,,,,,,,,No verificado
-LU-A01,Luciana,"Bloqueo, hotspot apagado, pasada frente al PIR; duracion de la alarma",10,,,,,,,,No verificado
+LU-L05,Luciana,"Radio WiFi desconectada por USB; corte de haz, cierre, alarma y bloqueo conservado al reconectar",1,2026-12-17T00:42:58.388889-04:00,vigilante-123456,LU-L05-radio-usb-intento02,,1,ok,docs/anexos/final/evidencias/LU-L05-radio-usb-intento02/analisis-final.json,Medido
+LU-L05,Luciana,"Radio WiFi desconectada por USB; corte de haz, cierre, alarma y bloqueo conservado al reconectar",2,2026-12-17T00:48:12.437809-04:00,vigilante-123456,LU-L05-radio-usb-intento02,,1,ok,docs/anexos/final/evidencias/LU-L05-radio-usb-intento02/analisis-final.json,Medido
+LU-L05,Luciana,"Radio WiFi desconectada por USB; corte de haz, cierre, alarma y bloqueo conservado al reconectar",3,2026-12-17T00:50:01.162862-04:00,vigilante-123456,LU-L05-radio-usb-intento02,,1,ok,docs/anexos/final/evidencias/LU-L05-radio-usb-intento02/analisis-final.json,Medido
+LU-L05,Luciana,"Radio WiFi desconectada por USB; corte de haz, cierre, alarma y bloqueo conservado al reconectar",4,2026-12-17T00:52:38.227629-04:00,vigilante-123456,LU-L05-radio-usb-intento02,,1,ok,docs/anexos/final/evidencias/LU-L05-radio-usb-intento02/analisis-final.json,Medido
+LU-L05,Luciana,"Radio WiFi desconectada por USB; corte de haz, cierre, alarma y bloqueo conservado al reconectar",5,2026-12-17T00:54:12.816177-04:00,vigilante-123456,LU-L05-radio-usb-intento02,,1,ok,docs/anexos/final/evidencias/LU-L05-radio-usb-intento02/analisis-final.json,Medido
+LU-L05,Luciana,"Radio WiFi desconectada por USB; corte de haz, cierre, alarma y bloqueo conservado al reconectar",6,2026-12-17T00:55:39.843636-04:00,vigilante-123456,LU-L05-radio-usb-intento02,,1,ok,docs/anexos/final/evidencias/LU-L05-radio-usb-intento02/analisis-final.json,Medido
+LU-L05,Luciana,"Radio WiFi desconectada por USB; corte de haz, cierre, alarma y bloqueo conservado al reconectar",7,2026-12-17T00:57:15.550183-04:00,vigilante-123456,LU-L05-radio-usb-intento02,,1,ok,docs/anexos/final/evidencias/LU-L05-radio-usb-intento02/analisis-final.json,Medido
+LU-L05,Luciana,"Radio WiFi desconectada por USB; corte de haz, cierre, alarma y bloqueo conservado al reconectar",8,2026-12-17T00:58:36.522886-04:00,vigilante-123456,LU-L05-radio-usb-intento02,,1,ok,docs/anexos/final/evidencias/LU-L05-radio-usb-intento02/analisis-final.json,Medido
+LU-L05,Luciana,"Radio WiFi desconectada por USB; corte de haz, cierre, alarma y bloqueo conservado al reconectar",9,2026-12-17T01:00:04.797226-04:00,vigilante-123456,LU-L05-radio-usb-intento02,,1,ok,docs/anexos/final/evidencias/LU-L05-radio-usb-intento02/analisis-final.json,Medido
+LU-L05,Luciana,"Radio WiFi desconectada por USB; corte de haz, cierre, alarma y bloqueo conservado al reconectar",10,2026-12-17T01:01:39.581377-04:00,vigilante-123456,LU-L05-radio-usb-intento02,,1,ok,docs/anexos/final/evidencias/LU-L05-radio-usb-intento02/analisis-final.json,Medido
+LU-A01,Luciana,PIR en bloqueo con radio WiFi desconectada por USB; duracion entre Encendida y Apagada UART,1,2026-12-17T10:51:28.832192-04:00,vigilante-123456,LU-A01-radio-usb-10-ensayos,29997.542,,ok,docs/anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/analisis-final.json,Medido
+LU-A01,Luciana,PIR en bloqueo con radio WiFi desconectada por USB; duracion entre Encendida y Apagada UART,2,2026-12-17T10:54:49.444446-04:00,vigilante-123456,LU-A01-radio-usb-10-ensayos,29992.211,,ok,docs/anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/analisis-final.json,Medido
+LU-A01,Luciana,PIR en bloqueo con radio WiFi desconectada por USB; duracion entre Encendida y Apagada UART,3,2026-12-17T10:57:08.055437-04:00,vigilante-123456,LU-A01-radio-usb-10-ensayos,29993.066,,ok,docs/anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/analisis-final.json,Medido
+LU-A01,Luciana,PIR en bloqueo con radio WiFi desconectada por USB; duracion entre Encendida y Apagada UART,4,2026-12-17T20:06:17.168780-04:00,vigilante-123456,LU-A01-radio-usb-10-ensayos,29996.28,,ok,docs/anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/analisis-final.json,Medido
+LU-A01,Luciana,PIR en bloqueo con radio WiFi desconectada por USB; duracion entre Encendida y Apagada UART,5,2026-12-17T20:08:29.256536-04:00,vigilante-123456,LU-A01-radio-usb-10-ensayos,29996.451,,ok,docs/anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/analisis-final.json,Medido
+LU-A01,Luciana,PIR en bloqueo con radio WiFi desconectada por USB; duracion entre Encendida y Apagada UART,6,2026-12-17T20:10:41.519290-04:00,vigilante-123456,LU-A01-radio-usb-10-ensayos,29995.908,,ok,docs/anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/analisis-final.json,Medido
+LU-A01,Luciana,PIR en bloqueo con radio WiFi desconectada por USB; duracion entre Encendida y Apagada UART,7,2026-12-17T20:12:59.366809-04:00,vigilante-123456,LU-A01-radio-usb-10-ensayos,29996.586,,ok,docs/anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/analisis-final.json,Medido
+LU-A01,Luciana,PIR en bloqueo con radio WiFi desconectada por USB; duracion entre Encendida y Apagada UART,8,2026-12-17T20:15:24.454738-04:00,vigilante-123456,LU-A01-radio-usb-10-ensayos,29996.991,,ok,docs/anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/analisis-final.json,Medido
+LU-A01,Luciana,PIR en bloqueo con radio WiFi desconectada por USB; duracion entre Encendida y Apagada UART,9,2026-12-17T20:18:12.451532-04:00,vigilante-123456,LU-A01-radio-usb-10-ensayos,29995.965,,ok,docs/anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/analisis-final.json,Medido
+LU-A01,Luciana,PIR en bloqueo con radio WiFi desconectada por USB; duracion entre Encendida y Apagada UART,10,2026-12-17T20:21:07.002945-04:00,vigilante-123456,LU-A01-radio-usb-10-ensayos,29996.125,,ok,docs/anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/analisis-final.json,Medido
 LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",1,,,,,,,,No verificado
 LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",2,,,,,,,,No verificado
 LU-R01,Luciana + Ruben,"Hotspot apagado 60 s, 'cierra la puerta' por voz; reconectar -> orden aplicada",3,,,,,,,,No verificado
