@@ -129,6 +129,9 @@ jobs:
           g++ -std=c++17 -Wall -Wextra $INC test/alejandro/test_portal.cpp \
               src/input/HoldButton.cpp -o test_portal
           ./test_portal
+          g++ -std=c++17 -Wall -Wextra -I test/alejandro/wifi_stubs $INC test/alejandro/test_wifi_usb.cpp \
+              src/net/WifiPortal.cpp -o test_wifi_usb
+          ./test_wifi_usb
 
       - name: Pruebas C++ del receptor de la barrera láser (Rubén)
         run: |

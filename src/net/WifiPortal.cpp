@@ -62,6 +62,11 @@ void WifiPortal::begin(bool forcePortal) {
 }
 
 bool WifiPortal::ensure(unsigned long nowMs) {
+  if (pausedForTest_) {
+    justConnected_ = false;
+    updateLed(nowMs, false);
+    return false;  // no procesar el portal ni reintentar mientras la radio esta apagada
+  }
   wm_.process();  // atiende el portal si está abierto; no bloquea
 
   const bool connected = WiFi.status() == WL_CONNECTED;
@@ -84,6 +89,44 @@ bool WifiPortal::ensure(unsigned long nowMs) {
 
   updateLed(nowMs, connected);
   return connected;
+}
+
+bool WifiPortal::pauseForTest() {
+  if (pausedForTest_) return true;
+  if (wm_.getConfigPortalActive()) {
+    Serial.println("[USB] WiFi: termina primero la configuracion del portal.");
+    return false;
+  }
+  WiFi.setAutoReconnect(false);
+  if (!WiFi.mode(WIFI_OFF)) {
+    WiFi.setAutoReconnect(true);
+    Serial.println("[USB] WiFi: no se pudo apagar la radio.");
+    return false;
+  }
+  pausedForTest_ = true;
+  wasConnected_ = false;
+  justConnected_ = false;
+  Serial.println("[WiFi] Desconectada por USB: radio apagada; NVS conservada.");
+  return true;
+}
+
+bool WifiPortal::resumeAfterTest() {
+  if (!pausedForTest_) {
+    Serial.println("[USB] WiFi: no hay una pausa USB activa.");
+    return false;
+  }
+  if (!WiFi.mode(WIFI_STA)) {
+    Serial.println("[USB] WiFi: no se pudo reactivar la radio; sigue en pausa.");
+    return false;
+  }
+  pausedForTest_ = false;
+  wasConnected_ = false;
+  justConnected_ = false;
+  WiFi.setAutoReconnect(true);
+  lastAttemptMs_ = millis();
+  WiFi.begin();  // sin argumentos: usa las credenciales guardadas, no las sobrescribe
+  Serial.println("[WiFi] Reanudada por USB: conectando a la red guardada.");
+  return true;
 }
 
 void WifiPortal::openPortal(const char *reason) {

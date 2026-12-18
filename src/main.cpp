@@ -173,7 +173,7 @@ void setup() {
   Serial.printf(" Código de vinculación:  %s\n", linkingCode());
   Serial.printf(" Portal WiFi: mantener el pulsador %lu s al encender\n", PORTAL_HOLD_MS / 1000);
   Serial.println("==============================================");
-  Serial.println("[USB] a=abrir (modo manual); c=cerrar. Disponible sin WiFi.");
+  Serial.println("[USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.");
   wifi.begin(portalRequestedAtBoot());
   shadow.begin(MQTT_BUFFER_SIZE);
 #endif
@@ -183,7 +183,12 @@ void loop() {
 #if FIRMWARE_LOCAL_TEST
   channel.loop();
 #else
-  if (Serial.available()) usbDoor.submit(static_cast<char>(Serial.read()));
+  if (Serial.available()) {
+    const char command = static_cast<char>(Serial.read());
+    if (command == 'w') wifi.pauseForTest();
+    else if (command == 'r') wifi.resumeAfterTest();
+    else usbDoor.submit(command);
+  }
   const unsigned long now = millis();
   const bool wifiOk = wifi.ensure(now);
   if (wifi.justConnected()) {

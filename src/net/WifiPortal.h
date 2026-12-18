@@ -44,6 +44,14 @@ class WifiPortal {
   /** Atiende el portal y la reconexión sin bloquear. Devuelve true si hay red. */
   bool ensure(unsigned long nowMs);
 
+  /** Diagnostico USB: apaga solo la radio, sin borrar la NVS ni reiniciar el MCU.
+   * Se rechaza durante la configuracion por portal. Las reglas Edge siguen activas.
+   */
+  bool pauseForTest();
+  /** Solicita volver a la red guardada; justConnected confirma la conexion real. */
+  bool resumeAfterTest();
+  bool pausedForTest() const { return pausedForTest_; }
+
   /** true solo en la iteración en que la conexión se (re)establece. */
   bool justConnected() const { return justConnected_; }
 
@@ -67,4 +75,5 @@ class WifiPortal {
   bool wasConnected_ = false;
   bool justConnected_ = false;
   bool ledOn_ = false;
+  bool pausedForTest_ = false;
 };

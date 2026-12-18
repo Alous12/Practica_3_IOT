@@ -28,6 +28,8 @@ try {
            Includes = @('-I', 'test/luciana/laser_stubs', '-I', 'test/luciana/alarm_stubs');
            Extra = @('src/app/SmartObject.cpp', 'src/settings/OperatingMode.cpp',
                      'src/settings/IntSetting.cpp', 'src/rules/LaserTripRule.cpp') },
+        @{ Source = 'test/alejandro/test_wifi_usb.cpp'; NoHardware = $true;
+           Includes = @('-I', 'test/alejandro/wifi_stubs'); Extra = @('src/net/WifiPortal.cpp') },
         @{ Source = 'test/alejandro/test_portal.cpp'; NoHardware = $true;
            Extra = @('src/input/HoldButton.cpp') }
     )
