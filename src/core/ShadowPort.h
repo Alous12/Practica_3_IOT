@@ -12,6 +12,7 @@ class ShadowPort {
   using ConnectedHandler = std::function<void()>;
   virtual ~ShadowPort() = default;
   virtual bool connected() = 0;
+  virtual bool publicationPending() const { return false; }
   virtual bool publishReported(JsonObjectConst reported) = 0;
   /** Reporte y limpieza de desired en una sola actualizacion del Shadow. */
   virtual bool publishUpdate(JsonObjectConst reported, JsonObjectConst desired) {

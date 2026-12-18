@@ -43,6 +43,24 @@ class StorageTests(unittest.TestCase):
                 self.assertTrue(storage.lambda_handler(event, None)["descartado"])
         self.db.put_item.assert_not_called()
 
+    def test_retry_keeps_key_and_timestamp_when_arrival_changes(self):
+        first = copy.deepcopy(self.reading)
+        first["reported"].update(seq=142, publicado_ms=first["ts"])
+        retry = copy.deepcopy(first)
+        retry["ts"] += 103_000
+        self.assertEqual(storage.reading_records(first), storage.reading_records(retry))
+        self.assertTrue(storage.reading_records(first)[0]["tipo_ts"].endswith("#00000000000000000142"))
+
+    def test_publication_timestamp_requires_valid_milliseconds_and_sequence(self):
+        for value in (True, 1795169742, 0, "1795169742123", 4_102_444_800_001):
+            event = copy.deepcopy(self.reading)
+            event["reported"].update(seq=142, publicado_ms=value)
+            self.assertTrue(storage.lambda_handler(event, None)["descartado"])
+        event = copy.deepcopy(self.reading)
+        event["reported"]["publicado_ms"] = event["ts"]
+        self.assertTrue(storage.lambda_handler(event, None)["descartado"])
+        self.db.put_item.assert_not_called()
+
     def test_missing_or_malformed_message(self):
         for event in (None, {}, {**self.reading, "thingName": "vigilante-X"},
                       {**self.reading, "ts": True}, {**self.reading, "reported": {}}):

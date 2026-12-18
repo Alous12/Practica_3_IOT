@@ -158,6 +158,8 @@ void testSmartObject() {
   r[KEY_LAST_DETECTION] = 4102444800UL;
   r[KEY_LAST_CUT] = 4102444800UL;
   r[KEY_SEQ] = UINT64_MAX;
+  r["publicado_ms"] = 4102444800000ULL;
+  worst["clientToken"] = "p4102444800000-s18446744073709551615";
   r[KEY_UPTIME] = 4294967UL;
   r[KEY_RSSI] = -100;
   r[KEY_BEAM] = BEAM_IDLE;

@@ -51,6 +51,7 @@ FIELDS = {
     "alarma": one_of("encendida", "apagada"),
     "uptime_s": int_between(0, 10_000_000_000),
     "seq": int_between(0, 18_446_744_073_709_551_615),
+    "publicado_ms": int_between(1_704_067_200_000, 4_102_444_800_000),
     "rssi": int_between(-120, 0),
     "laser": one_of("encendido", "apagado"),
     "barrera": one_of("libre", "cortada", "inactiva"),
@@ -105,8 +106,14 @@ def base_record(thing, kind, epoch, millis):
 
 def reading_records(message):
     thing = validate_thing(message.get("thingName"))
-    record = base_record(thing, "lectura", validate_ts(message.get("ts")), millis=True)
-    record.update(clean(message.get("reported")))
+    arrival = validate_ts(message.get("ts"))
+    reported = clean(message.get("reported"))
+    if "publicado_ms" in reported and "seq" not in reported:
+        raise InvalidMessage("publicado_ms requiere seq")
+    # El mismo paquete reintentado conserva la clave aunque IoT lo reciba mas tarde.
+    epoch = reported["publicado_ms"] / 1000 if "publicado_ms" in reported else arrival
+    record = base_record(thing, "lectura", epoch, millis=True)
+    record.update(reported)
     if "seq" in record:
         # Dos publicaciones en el mismo milisegundo siguen siendo filas distintas.
         record["tipo_ts"] += "#{:020d}".format(record["seq"])

@@ -108,6 +108,7 @@ ShadowClient shadow(AWS_IOT_ENDPOINT, MQTT_PORT, THING_NAME, AWS_ROOT_CA,
 class AwsShadowPort : public ShadowPort {
  public:
   bool connected() override { return shadow.connected(); }
+  bool publicationPending() const override { return shadow.publicationPending(); }
   bool publishReported(JsonObjectConst value) override { return shadow.publishReported(value); }
   bool publishUpdate(JsonObjectConst reported, JsonObjectConst desired) override {
     return shadow.publishUpdate(reported, desired);

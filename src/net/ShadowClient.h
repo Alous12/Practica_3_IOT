@@ -5,6 +5,7 @@
 #include <WiFiClientSecure.h>
 
 #include <functional>
+#include "net/PendingPublication.h"
 
 /**
  * Cliente MQTT sobre TLS (puerto 8883) para el Device Shadow clásico del Thing.
@@ -13,6 +14,7 @@
  *  - publica  update           -> estado reportado
  *  - publica  get              -> pide el documento completo al (re)conectarse
  *  - suscribe update/delta     -> cambios de desired que difieren de reported
+ *  - suscribe update/accepted y update/rejected -> confirmacion por clientToken
  *  - suscribe get/accepted     -> respuesta a get (incluye "delta" si hay pendientes)
  */
 class ShadowClient {
@@ -33,8 +35,9 @@ class ShadowClient {
   bool ensure(unsigned long nowMs);
   void loop();
   bool connected();
+  bool publicationPending() const { return pending_.active(); }
 
-  /** Publica {"state":{"reported": <reported>}} en el tópico update. */
+  /** Conserva el paquete hasta recibir update/accepted; true solo tras ese ACK. */
   bool publishReported(JsonObjectConst reported);
   bool publishUpdate(JsonObjectConst reported, JsonObjectConst desired);
 
@@ -57,6 +60,9 @@ class ShadowClient {
   unsigned long lastAttemptMs_ = 0;
   bool attempted_ = false;
 
+  PendingPublication pending_;
+  bool pendingLogged_ = false;
+  String topicAccepted_, topicRejected_;
   String topicUpdate_;
   String topicDelta_;
   String topicGet_;

@@ -23,6 +23,7 @@ void SmartObject::begin() {
   }
   shadow_.onDelta([this](JsonObjectConst delta) { handleDelta(delta); });
   shadow_.onConnected([this]() {
+    ++reportRevision_;
     reportPending_ = true;
     forceReport_ = true;  // publicar el estado completo incluso al inicio del MCU
   });
@@ -34,6 +35,7 @@ void SmartObject::loop(unsigned long nowMs) {
   }
   for (Sensor *sensor : sensors_) {
     if (sensor->update(nowMs)) {
+      ++reportRevision_;
       reportPending_ = true;  // reporte por evento
     }
   }
@@ -44,6 +46,7 @@ void SmartObject::loop(unsigned long nowMs) {
     collectState(snapshot.to<JsonObject>(), nowMs);
     for (ControlRule *rule : rules_) {
       if (rule->evaluate(snapshot.as<JsonObjectConst>())) {
+        ++reportRevision_;
         origin_ = ORIGIN_EDGE;
         rule->clearDesired(pendingDesired_.as<JsonObject>().isNull()
                                ? pendingDesired_.to<JsonObject>()
@@ -103,6 +106,7 @@ void SmartObject::handleDelta(JsonObjectConst delta) {
   }
 
   if (changed) {
+    ++reportRevision_;
     reportPending_ = true;
     forceReport_ = true;  // no falsear lastReportMs_: evitar errores al desbordar millis()
   }
@@ -113,11 +117,18 @@ void SmartObject::publishState(unsigned long nowMs) {
   JsonObject reported = doc.to<JsonObject>();
   collectState(reported, nowMs);
 
+  if (!shadow_.publicationPending()) {
+    inFlightRevision_ = reportRevision_;
+    inFlightDesired_.set(pendingDesired_.as<JsonObjectConst>());
+  }
   if (shadow_.publishUpdate(reported, pendingDesired_.as<JsonObjectConst>())) {
     ++nextSeq_;  // solo consumir seq cuando el transporte acepta la publicacion
-    pendingDesired_.clear();
-    reportPending_ = false;
-    forceReport_ = false;
+    for (JsonPairConst entry : inFlightDesired_.as<JsonObjectConst>()) {
+      if (pendingDesired_[entry.key()] == entry.value()) pendingDesired_.remove(entry.key());
+    }
+    const bool changedDuringFlight = inFlightRevision_ != reportRevision_;
+    reportPending_ = changedDuringFlight;
+    forceReport_ = changedDuringFlight;
     lastReportMs_ = nowMs;
   }
 }

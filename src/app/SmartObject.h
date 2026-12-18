@@ -51,6 +51,8 @@ class SmartObject {
   std::vector<Actuator *> actuators_;
   std::vector<Setting *> settings_;
   std::vector<ControlRule *> rules_;
+  JsonDocument inFlightDesired_;
+  uint32_t reportRevision_ = 0, inFlightRevision_ = 0;
   JsonDocument pendingDesired_;  // atributos de desired a limpiar tras una acción local
   String origin_ = ORIGIN_BOOT;  // quién hizo el último cambio (KEY_ORIGIN)
   unsigned long minGapMs_;
