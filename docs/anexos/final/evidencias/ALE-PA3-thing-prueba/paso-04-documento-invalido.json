@@ -1,0 +1,20 @@
+{
+  "state": {
+    "reported": {
+      "movimiento": false,
+      "detecciones": 5,
+      "sensor_listo": true,
+      "puerta": "cerrada",
+      "modo": "bloqueo",
+      "max_detecciones": 3,
+      "ventana_min": 1,
+      "origen": "voz",
+      "alarma": "encendida",
+      "laser": "apagado",
+      "barrera": "rota",
+      "cortes": 2,
+      "ultimo_corte": 0,
+      "seq": 1004
+    }
+  }
+}

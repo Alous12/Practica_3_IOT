@@ -1,0 +1,39 @@
+{
+  "thing": "vigilante-654321",
+  "http_status": 200,
+  "http_date": "Fri, 18 Dec 2026 20:27:42 GMT",
+  "consulta": {
+    "thing": "vigilante-654321",
+    "tipo": "lectura",
+    "desde": "2026-12-18T20:24:22Z",
+    "hasta": "2026-12-18T20:28:11Z"
+  },
+  "truncado": {
+    "lectura": false
+  },
+  "coincidencias_seq1001": 1,
+  "diferencias": [],
+  "registros": [
+    {
+      "puerta": "cerrada",
+      "ventana_min": 1,
+      "origen": "inicio",
+      "detecciones": 5,
+      "modo": "automatico",
+      "epoch": 1797625610,
+      "movimiento": false,
+      "barrera": "libre",
+      "tipo": "lectura",
+      "sensor_listo": true,
+      "max_detecciones": 3,
+      "ultimo_corte": 0,
+      "cortes": 1,
+      "seq": 1001,
+      "alarma": "apagada",
+      "fecha": "2026-12-18T20:26:50.121Z",
+      "laser": "encendido"
+    }
+  ],
+  "sha256_respuesta": "5d6f5e7ce73debd1a8c8c642e7f095a74849311c60c8a2fd59ed87de82bfd52d",
+  "alcance": "Consulta de DynamoDB por Lambda de reportes; no es exportacion directa de consola."
+}

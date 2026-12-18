@@ -1,0 +1,21 @@
+{
+  "analisis-final.json": "ce7ee7cb0e5c7494adc4bbbb1afe1bbe3a978ba4ca61d4a44e073ee57db5a486",
+  "cloudwatch-original.csv": "fe81e7c690637f396422262dd00bdec9494338f499c82b4ccc8ad33fb86a5a42",
+  "consulta-cloudwatch.txt": "217f70be2df327c7e5ba0b145217c7956dc189ceba99a3df44fa0773d647d0e5",
+  "paso-01-documento.json": "a6b82c64137ca6154431dc7e7e3070bb678cedaeda4b561cf5c8d11ee2607651",
+  "paso-01-historico.json": "5d6f5e7ce73debd1a8c8c642e7f095a74849311c60c8a2fd59ed87de82bfd52d",
+  "paso-01-validacion.json": "275eafe398013ebc3a2971c2f0582755d7e04a6e2fd5a8340b97dfe45f01aa80",
+  "paso-02-documento.json": "f4b5aa46c5b04f50aee1086f57cfad119c6ea8935e0eceb6b9edcb060beaa962",
+  "paso-02-historico.json": "7f1f5eb4dba189057aecab415534c9cf509e351cea0a7f2a3d1ddf741f2a22a5",
+  "paso-02-validacion.json": "f3bdb9ffa393a2eda1abbd73d5f94e4137ed7ba9811396466ae10a31ff6d474c",
+  "paso-03-documento.json": "be0ad9ed352c67a47ae4f8d5effc83100d6300c58aa463dcdb9819951d8c5b32",
+  "paso-03-historico.json": "c84188df87daa017046df7b6fa8824230abfbebac98fd1c760d00c808565ed29",
+  "paso-03-validacion.json": "f145289f88fc22709aa6083bab3042bcb060289df4eb1ca8e2e341b44c879d04",
+  "paso-04-documento-invalido.json": "4045728f98b8b6ed47ec6c83eefa0bc5c2c70e75e27e02ade3635b9d2bde74d7",
+  "paso-04-historico.json": "f94daedbe0e3cc22459e3d71c12270a1bbec848f886d4330439e2e89be608e06",
+  "paso-04-preparacion.json": "c596073130061984c23aed4981d105f006e949211a10ec9b59af0f180d2af073",
+  "paso-04-validacion-parcial.json": "88487a57bd8728be65f26107cb696d53b3c1eaf4d90f32df999c82acf76c261c",
+  "procedencia-inicial.json": "1eaadfc14f5017ad57b73c027e6500e70b02d34510014303d67f16eea99b5014",
+  "README.md": "08794ef61810b6f8bd2ac9eee8e39fe40de7874ba40f0ad67619073080cefb34",
+  "sombra-inicial-transcrita.json": "fa18e7be86df6e22defc455bd56c63f64ca9af80eef218307d52ee7893e58d3c"
+}

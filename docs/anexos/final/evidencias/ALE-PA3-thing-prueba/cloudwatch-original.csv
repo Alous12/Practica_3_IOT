@@ -1,0 +1,19 @@
+@timestamp,@message,@logStream
+2026-12-18 20:26:50.777,"[INFO]	2026-12-18T20:26:50.776Z	05f141ed-bc82-46f2-a2f1-bfb684a6d432	{""evento"": ""descartado"", ""motivo"": ""barrera inválido: 'rota'"", ""mensaje"": {""tipo"": ""cambio"", ""thingName"": ""vigilante-654321"", ""ts"": 1797625610, ""anterior"": {""welcome"": ""aws-iot"", ""movimiento"": false, ""detecciones"": 5, ""sensor_listo"": true, ""puerta"": ""cerrada"", ""modo"": ""bloqueo"", ""max_detecciones"": 3, ""ventana_min"": 10, ""origen"": ""voz"", ""alarma"": ""apagada"", ""laser"": ""apagado"", ""barrera"": ""rota"", ""cortes"": 1, ""ultimo_corte"": 0}, ""actual"": {""movimiento"": false, ""detecciones"": 5, ""sensor_listo"": true, ""puerta"": ""cerrada"", ""modo"": ""automatico"", ""max_detecciones"": 3, ""ventana_min"": 1, ""origen"": ""inicio"", ""alarma"": ""apagada"", ""laser"": ""encendido"", ""barrera"": ""libre"", ""cortes"": 1, ""ultimo_corte"": 0, ""seq"": 1001}}}
+",2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a
+2026-12-18 20:26:51.037,"[INFO]	2026-12-18T20:26:51.037Z	9b3dbd54-84c8-49d6-bd2e-e39926a7b25f	{""evento"": ""guardado"", ""thing"": ""vigilante-654321"", ""tipo_ts"": ""lectura#2026-12-18T20:26:50.121Z#00000000000000001001"", ""seq"": 1001}
+",2026/12/18/[$LATEST]b9760b616a0d4f3e8aee807bd25e606e
+2026-12-18 20:28:34.379,"[INFO]	2026-12-18T20:28:34.379Z	54cc97dd-a685-431a-b4f2-f0f2292580a8	{""evento"": ""guardado"", ""thing"": ""vigilante-654321"", ""tipo_ts"": ""lectura#2026-12-18T20:28:34.077Z#00000000000000001002"", ""seq"": 1002}
+",2026/12/18/[$LATEST]b9760b616a0d4f3e8aee807bd25e606e
+2026-12-18 20:28:34.501,"[INFO]	2026-12-18T20:28:34.501Z	2d2dcabf-9e4b-4649-8b19-a24bccadb72c	{""evento"": ""guardado"", ""thing"": ""vigilante-654321"", ""tipo_ts"": ""modo#2026-12-18T20:28:34Z"", ""seq"": null}
+",2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a
+2026-12-18 20:28:34.540,"[INFO]	2026-12-18T20:28:34.540Z	2d2dcabf-9e4b-4649-8b19-a24bccadb72c	{""evento"": ""guardado"", ""thing"": ""vigilante-654321"", ""tipo_ts"": ""alarma#2026-12-18T20:28:34Z"", ""seq"": null}
+",2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a
+2026-12-18 20:28:34.580,"[INFO]	2026-12-18T20:28:34.580Z	2d2dcabf-9e4b-4649-8b19-a24bccadb72c	{""evento"": ""guardado"", ""thing"": ""vigilante-654321"", ""tipo_ts"": ""corte#2026-12-18T20:28:34Z#0000002"", ""seq"": 1002}
+",2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a
+2026-12-18 20:29:53.219,"[INFO]	2026-12-18T20:29:53.219Z	6993dbd4-c496-47bc-8f71-b5a763457027	{""evento"": ""guardado"", ""thing"": ""vigilante-654321"", ""tipo_ts"": ""laser#2026-12-18T20:29:53Z"", ""seq"": null}
+",2026/12/18/[$LATEST]b9760b616a0d4f3e8aee807bd25e606e
+2026-12-18 20:29:53.223,"[INFO]	2026-12-18T20:29:53.223Z	ad781954-e435-445c-8cca-97492ae13758	{""evento"": ""guardado"", ""thing"": ""vigilante-654321"", ""tipo_ts"": ""lectura#2026-12-18T20:29:53.102Z#00000000000000001003"", ""seq"": 1003}
+",2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a
+2026-12-18 20:30:57.878,"[INFO]	2026-12-18T20:30:57.878Z	3e6ec6bb-e208-47e0-b386-42b3055d8e26	{""evento"": ""descartado"", ""motivo"": ""barrera inválido: 'rota'"", ""mensaje"": {""tipo"": ""lectura"", ""thingName"": ""vigilante-654321"", ""ts"": 1797625857793, ""reported"": {""movimiento"": false, ""detecciones"": 5, ""sensor_listo"": true, ""puerta"": ""cerrada"", ""modo"": ""bloqueo"", ""max_detecciones"": 3, ""ventana_min"": 1, ""origen"": ""voz"", ""alarma"": ""encendida"", ""laser"": ""apagado"", ""barrera"": ""rota"", ""cortes"": 2, ""ultimo_corte"": 0, ""seq"": 1004}}}
+",2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a

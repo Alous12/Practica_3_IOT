@@ -1,0 +1,281 @@
+{
+  "prueba": "ALE-PA3",
+  "sesion": "ALE-PA3-thing-prueba-20261218-202622",
+  "thingName": "vigilante-654321",
+  "pasos": [
+    {
+      "numero": 1,
+      "seq": 1001,
+      "resultado": "Lectura valida guardada, atributos coincidentes",
+      "valor_conteo": 1,
+      "fecha": "2026-12-18 20:26:51.037",
+      "log": {
+        "fila": 2,
+        "timestamp": "2026-12-18 20:26:51.037",
+        "fecha_INFO": "2026-12-18T20:26:51.037Z",
+        "request_id": "9b3dbd54-84c8-49d6-bd2e-e39926a7b25f",
+        "log_stream": "2026/12/18/[$LATEST]b9760b616a0d4f3e8aee807bd25e606e",
+        "mensaje": {
+          "evento": "guardado",
+          "thing": "vigilante-654321",
+          "tipo_ts": "lectura#2026-12-18T20:26:50.121Z#00000000000000001001",
+          "seq": 1001
+        }
+      }
+    },
+    {
+      "numero": 2,
+      "seq": 1002,
+      "resultado": "Corte 2 guardado, bloqueo true, origen edge; lectura y cambios modo/alarma tambien guardados",
+      "valor_conteo": 1,
+      "fecha": "2026-12-18 20:28:34.379",
+      "corte": {
+        "puerta": "cerrada",
+        "reconstruido": false,
+        "origen": "edge",
+        "modo": "bloqueo",
+        "epoch": 1797625714,
+        "tipo": "corte",
+        "bloqueo": true,
+        "cortes": 2,
+        "seq": 1002,
+        "fecha": "2026-12-18T20:28:34Z",
+        "alarma": "encendida"
+      }
+    },
+    {
+      "numero": 3,
+      "seq": 1003,
+      "resultado": "Evento laser apagado desde encendido, origen voz; lectura valida guardada",
+      "valor_conteo": 1,
+      "fecha": "2026-12-18 20:29:53.223",
+      "laser": {
+        "epoch": 1797625793,
+        "tipo": "laser",
+        "anterior": "encendido",
+        "origen": "voz",
+        "fecha": "2026-12-18T20:29:53Z",
+        "laser": "apagado"
+      }
+    },
+    {
+      "numero": 4,
+      "seq": 1004,
+      "resultado": "Lectura con barrera rota descartada, sin escritura seq1004 en historico",
+      "valor_conteo": 0,
+      "fecha": "2026-12-18 20:30:57.878",
+      "log": {
+        "fila": 9,
+        "timestamp": "2026-12-18 20:30:57.878",
+        "fecha_INFO": "2026-12-18T20:30:57.878Z",
+        "request_id": "3e6ec6bb-e208-47e0-b386-42b3055d8e26",
+        "log_stream": "2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a",
+        "mensaje": {
+          "evento": "descartado",
+          "motivo": "barrera inválido: 'rota'",
+          "mensaje": {
+            "tipo": "lectura",
+            "thingName": "vigilante-654321",
+            "ts": 1797625857793,
+            "reported": {
+              "movimiento": false,
+              "detecciones": 5,
+              "sensor_listo": true,
+              "puerta": "cerrada",
+              "modo": "bloqueo",
+              "max_detecciones": 3,
+              "ventana_min": 1,
+              "origen": "voz",
+              "alarma": "encendida",
+              "laser": "apagado",
+              "barrera": "rota",
+              "cortes": 2,
+              "ultimo_corte": 0,
+              "seq": 1004
+            }
+          }
+        }
+      }
+    }
+  ],
+  "pasos_verificados": 4,
+  "logs_totales": 9,
+  "guardados": 7,
+  "descartados": 2,
+  "logs": [
+    {
+      "fila": 1,
+      "timestamp": "2026-12-18 20:26:50.777",
+      "fecha_INFO": "2026-12-18T20:26:50.776Z",
+      "request_id": "05f141ed-bc82-46f2-a2f1-bfb684a6d432",
+      "log_stream": "2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a",
+      "mensaje": {
+        "evento": "descartado",
+        "motivo": "barrera inválido: 'rota'",
+        "mensaje": {
+          "tipo": "cambio",
+          "thingName": "vigilante-654321",
+          "ts": 1797625610,
+          "anterior": {
+            "welcome": "aws-iot",
+            "movimiento": false,
+            "detecciones": 5,
+            "sensor_listo": true,
+            "puerta": "cerrada",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 10,
+            "origen": "voz",
+            "alarma": "apagada",
+            "laser": "apagado",
+            "barrera": "rota",
+            "cortes": 1,
+            "ultimo_corte": 0
+          },
+          "actual": {
+            "movimiento": false,
+            "detecciones": 5,
+            "sensor_listo": true,
+            "puerta": "cerrada",
+            "modo": "automatico",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "inicio",
+            "alarma": "apagada",
+            "laser": "encendido",
+            "barrera": "libre",
+            "cortes": 1,
+            "ultimo_corte": 0,
+            "seq": 1001
+          }
+        }
+      }
+    },
+    {
+      "fila": 2,
+      "timestamp": "2026-12-18 20:26:51.037",
+      "fecha_INFO": "2026-12-18T20:26:51.037Z",
+      "request_id": "9b3dbd54-84c8-49d6-bd2e-e39926a7b25f",
+      "log_stream": "2026/12/18/[$LATEST]b9760b616a0d4f3e8aee807bd25e606e",
+      "mensaje": {
+        "evento": "guardado",
+        "thing": "vigilante-654321",
+        "tipo_ts": "lectura#2026-12-18T20:26:50.121Z#00000000000000001001",
+        "seq": 1001
+      }
+    },
+    {
+      "fila": 3,
+      "timestamp": "2026-12-18 20:28:34.379",
+      "fecha_INFO": "2026-12-18T20:28:34.379Z",
+      "request_id": "54cc97dd-a685-431a-b4f2-f0f2292580a8",
+      "log_stream": "2026/12/18/[$LATEST]b9760b616a0d4f3e8aee807bd25e606e",
+      "mensaje": {
+        "evento": "guardado",
+        "thing": "vigilante-654321",
+        "tipo_ts": "lectura#2026-12-18T20:28:34.077Z#00000000000000001002",
+        "seq": 1002
+      }
+    },
+    {
+      "fila": 4,
+      "timestamp": "2026-12-18 20:28:34.501",
+      "fecha_INFO": "2026-12-18T20:28:34.501Z",
+      "request_id": "2d2dcabf-9e4b-4649-8b19-a24bccadb72c",
+      "log_stream": "2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a",
+      "mensaje": {
+        "evento": "guardado",
+        "thing": "vigilante-654321",
+        "tipo_ts": "modo#2026-12-18T20:28:34Z",
+        "seq": null
+      }
+    },
+    {
+      "fila": 5,
+      "timestamp": "2026-12-18 20:28:34.540",
+      "fecha_INFO": "2026-12-18T20:28:34.540Z",
+      "request_id": "2d2dcabf-9e4b-4649-8b19-a24bccadb72c",
+      "log_stream": "2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a",
+      "mensaje": {
+        "evento": "guardado",
+        "thing": "vigilante-654321",
+        "tipo_ts": "alarma#2026-12-18T20:28:34Z",
+        "seq": null
+      }
+    },
+    {
+      "fila": 6,
+      "timestamp": "2026-12-18 20:28:34.580",
+      "fecha_INFO": "2026-12-18T20:28:34.580Z",
+      "request_id": "2d2dcabf-9e4b-4649-8b19-a24bccadb72c",
+      "log_stream": "2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a",
+      "mensaje": {
+        "evento": "guardado",
+        "thing": "vigilante-654321",
+        "tipo_ts": "corte#2026-12-18T20:28:34Z#0000002",
+        "seq": 1002
+      }
+    },
+    {
+      "fila": 7,
+      "timestamp": "2026-12-18 20:29:53.219",
+      "fecha_INFO": "2026-12-18T20:29:53.219Z",
+      "request_id": "6993dbd4-c496-47bc-8f71-b5a763457027",
+      "log_stream": "2026/12/18/[$LATEST]b9760b616a0d4f3e8aee807bd25e606e",
+      "mensaje": {
+        "evento": "guardado",
+        "thing": "vigilante-654321",
+        "tipo_ts": "laser#2026-12-18T20:29:53Z",
+        "seq": null
+      }
+    },
+    {
+      "fila": 8,
+      "timestamp": "2026-12-18 20:29:53.223",
+      "fecha_INFO": "2026-12-18T20:29:53.223Z",
+      "request_id": "ad781954-e435-445c-8cca-97492ae13758",
+      "log_stream": "2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a",
+      "mensaje": {
+        "evento": "guardado",
+        "thing": "vigilante-654321",
+        "tipo_ts": "lectura#2026-12-18T20:29:53.102Z#00000000000000001003",
+        "seq": 1003
+      }
+    },
+    {
+      "fila": 9,
+      "timestamp": "2026-12-18 20:30:57.878",
+      "fecha_INFO": "2026-12-18T20:30:57.878Z",
+      "request_id": "3e6ec6bb-e208-47e0-b386-42b3055d8e26",
+      "log_stream": "2026/12/18/[$LATEST]649b38e7978642b98b5f168b2677ba6a",
+      "mensaje": {
+        "evento": "descartado",
+        "motivo": "barrera inválido: 'rota'",
+        "mensaje": {
+          "tipo": "lectura",
+          "thingName": "vigilante-654321",
+          "ts": 1797625857793,
+          "reported": {
+            "movimiento": false,
+            "detecciones": 5,
+            "sensor_listo": true,
+            "puerta": "cerrada",
+            "modo": "bloqueo",
+            "max_detecciones": 3,
+            "ventana_min": 1,
+            "origen": "voz",
+            "alarma": "encendida",
+            "laser": "apagado",
+            "barrera": "rota",
+            "cortes": 2,
+            "ultimo_corte": 0,
+            "seq": 1004
+          }
+        }
+      }
+    }
+  ],
+  "sha256_cloudwatch": "fe81e7c690637f396422262dd00bdec9494338f499c82b4ccc8ad33fb86a5a42",
+  "incidencia_inicial": "El cambio del estado anterior invalido a seq1001 fue descartado por la ruta de eventos debido a barrera rota en anterior; la lectura seq1001 fue guardada por la ruta de lecturas. Se conserva el log incidental sin excluirlo.",
+  "alcance": "Documentos de prueba aplicados manualmente a la Sombra; no acredita efectos fisicos ni comandos reales de Alexa. Historico contrastado por GET de reportes sobre DynamoDB, no exportacion directa de consola."
+}

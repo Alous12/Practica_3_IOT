@@ -1,0 +1,4 @@
+fields @timestamp, @message, @logStream
+| filter @message like /vigilante-654321/
+| sort @timestamp asc
+| limit 1000

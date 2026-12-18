@@ -1,0 +1,28 @@
+{
+  "thing": "vigilante-654321",
+  "http_status": 200,
+  "http_date": "Fri, 18 Dec 2026 20:30:14 GMT",
+  "consulta": {
+    "thing": "vigilante-654321",
+    "tipo": "lectura,laser",
+    "desde": "2026-12-18T20:24:22Z",
+    "hasta": "2026-12-18T20:30:44Z"
+  },
+  "truncado": {
+    "lectura": false,
+    "laser": false
+  },
+  "lecturas_seq1003": 1,
+  "diferencias_lectura": [],
+  "eventos_laser_coincidentes": [
+    {
+      "epoch": 1797625793,
+      "tipo": "laser",
+      "anterior": "encendido",
+      "origen": "voz",
+      "fecha": "2026-12-18T20:29:53Z",
+      "laser": "apagado"
+    }
+  ],
+  "sha256_respuesta": "c84188df87daa017046df7b6fa8824230abfbebac98fd1c760d00c808565ed29"
+}

@@ -1,0 +1,23 @@
+{
+  "state": {
+    "desired": {
+      "welcome": "aws-iot"
+    },
+    "reported": {
+      "welcome": "aws-iot",
+      "movimiento": false,
+      "detecciones": 5,
+      "sensor_listo": true,
+      "puerta": "cerrada",
+      "modo": "bloqueo",
+      "max_detecciones": 3,
+      "ventana_min": 10,
+      "origen": "voz",
+      "alarma": "apagada",
+      "laser": "apagado",
+      "barrera": "rota",
+      "cortes": 1,
+      "ultimo_corte": 0
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "preparado_utc": "2026-12-18T20:30:34.385158+00:00",
+  "criterio": "Shadow acepta JSON; Lambda de almacenamiento descarta barrera rota y no guarda lectura seq1004. Confirmar log descartado y ausencia en historico."
+}

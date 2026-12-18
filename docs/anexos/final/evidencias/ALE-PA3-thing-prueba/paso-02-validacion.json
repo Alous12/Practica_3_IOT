@@ -1,0 +1,56 @@
+{
+  "thing": "vigilante-654321",
+  "http_status": 200,
+  "http_date": "Fri, 18 Dec 2026 20:29:22 GMT",
+  "consulta": {
+    "thing": "vigilante-654321",
+    "tipo": "lectura,corte,modo,alarma",
+    "desde": "2026-12-18T20:24:22Z",
+    "hasta": "2026-12-18T20:29:51Z"
+  },
+  "truncado": {
+    "lectura": false,
+    "corte": false,
+    "modo": false,
+    "alarma": false
+  },
+  "lecturas_seq1002": 1,
+  "cortes_seq1002_numero2": 1,
+  "cortes": [
+    {
+      "puerta": "cerrada",
+      "reconstruido": false,
+      "origen": "edge",
+      "modo": "bloqueo",
+      "epoch": 1797625714,
+      "tipo": "corte",
+      "bloqueo": true,
+      "cortes": 2,
+      "seq": 1002,
+      "fecha": "2026-12-18T20:28:34Z",
+      "alarma": "encendida"
+    }
+  ],
+  "diferencias_lectura": [],
+  "eventos_modo": [
+    {
+      "epoch": 1797625714,
+      "tipo": "modo",
+      "anterior": "automatico",
+      "origen": "edge",
+      "fecha": "2026-12-18T20:28:34Z",
+      "modo": "bloqueo"
+    }
+  ],
+  "eventos_alarma": [
+    {
+      "epoch": 1797625714,
+      "tipo": "alarma",
+      "anterior": "apagada",
+      "origen": "edge",
+      "alarma": "encendida",
+      "fecha": "2026-12-18T20:28:34Z"
+    }
+  ],
+  "sha256_respuesta": "7f1f5eb4dba189057aecab415534c9cf509e351cea0a7f2a3d1ddf741f2a22a5"
+}

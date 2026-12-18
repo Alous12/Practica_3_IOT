@@ -1,0 +1,26 @@
+{
+  "thing": "vigilante-654321",
+  "http_status": 200,
+  "http_date": "Fri, 18 Dec 2026 20:31:26 GMT",
+  "consulta": {
+    "thing": "vigilante-654321",
+    "tipo": "lectura,corte,laser,modo,alarma",
+    "desde": "2026-12-18T20:24:22Z",
+    "hasta": "2026-12-18T20:31:56Z"
+  },
+  "truncado": {
+    "lectura": false,
+    "corte": false,
+    "laser": false,
+    "modo": false,
+    "alarma": false
+  },
+  "lecturas_seq1004": [],
+  "seq_validas_observadas": [
+    1001,
+    1002,
+    1003
+  ],
+  "sha256_respuesta": "f94daedbe0e3cc22459e3d71c12270a1bbec848f886d4330439e2e89be608e06",
+  "estado": "Ausencia de lectura invalida comprobada; pendiente log descartado de Lambda."
+}

@@ -1,0 +1,22 @@
+{
+  "state": {
+    "desired": null,
+    "reported": {
+      "welcome": null,
+      "movimiento": false,
+      "detecciones": 5,
+      "sensor_listo": true,
+      "puerta": "cerrada",
+      "modo": "automatico",
+      "max_detecciones": 3,
+      "ventana_min": 1,
+      "origen": "inicio",
+      "alarma": "apagada",
+      "laser": "encendido",
+      "barrera": "libre",
+      "cortes": 1,
+      "ultimo_corte": 0,
+      "seq": 1001
+    }
+  }
+}
