@@ -1,0 +1,126 @@
+{
+  "prueba": "LU-R01",
+  "fuente": "Confirmaciones explicitas de la operadora en el chat",
+  "confirmaciones": [
+    {
+      "ensayo": 1,
+      "wifi_perdida_utc": "2026-12-18T05:13:26.308627+00:00",
+      "orden_voz_durante_desconexion_confirmada": true,
+      "puerta_permanecio_abierta_sin_wifi": true,
+      "respuesta_alexa_segun_operadora": "Alexa dijo que envio la orden pero el dispositivo aun no la confirmo, la puerta sigue abierta",
+      "cierre_fisico_tras_reconexion_sin_repetir_orden": true,
+      "respuesta_operadora_cierre": "si",
+      "confirmacion_cierre_chat_utc": "2026-12-18T05:18:12.627208+00:00",
+      "valor_ms_hasta_reported_desde_r": 3735.0,
+      "alcance": "Observacion fisica separada del intervalo UART hasta reported; no cronometra el giro fisico del servo."
+    },
+    {
+      "ensayo": 2,
+      "wifi_perdida_utc": "2026-12-18T05:18:54.799634+00:00",
+      "orden_voz_durante_desconexion_confirmada": true,
+      "puerta_permanecio_abierta_sin_wifi": true,
+      "respuesta_alexa_segun_operadora": "Alexa dijo que envio la orden pero el dispositivo aun no la confirmo, la puerta sigue abierta",
+      "cierre_fisico_tras_reconexion_sin_repetir_orden": true,
+      "respuesta_operadora_cierre": "si, se cerro sin repetir la orden",
+      "confirmacion_cierre_chat_utc": "2026-12-18T05:21:22.235892+00:00",
+      "valor_ms_hasta_reported_desde_r": 3640.0,
+      "alcance": "Observacion fisica separada del intervalo UART hasta reported; no cronometra el giro fisico del servo."
+    },
+    {
+      "ensayo": 3,
+      "wifi_perdida_utc": "2026-12-18T05:22:15.740577+00:00",
+      "orden_voz_durante_desconexion_confirmada": true,
+      "puerta_permanecio_abierta_sin_wifi": true,
+      "respuesta_alexa_segun_operadora": "Alexa dijo que envio la orden pero el dispositivo aun no la confirmo, la puerta sigue abierta",
+      "cierre_fisico_tras_reconexion_sin_repetir_orden": true,
+      "respuesta_operadora_cierre": "si, se cerró sin repetir la orden",
+      "confirmacion_cierre_chat_utc": "2026-12-18T05:24:30.100929+00:00",
+      "valor_ms_hasta_reported_desde_r": 3531.0,
+      "alcance": "Observacion fisica separada del intervalo UART hasta reported; no cronometra el giro fisico del servo."
+    },
+    {
+      "ensayo": 4,
+      "wifi_perdida_utc": "2026-12-18T05:27:12.575018+00:00",
+      "orden_voz_durante_desconexion_confirmada": true,
+      "puerta_permanecio_abierta_sin_wifi": true,
+      "respuesta_alexa_segun_operadora": "Alexa dijo que envió la orden pero el dispositivo aún no la confirmó, la puerta sigue abierta",
+      "cierre_fisico_tras_reconexion_sin_repetir_orden": true,
+      "respuesta_operadora_cierre": "si, se cerró sin repetir la orden",
+      "confirmacion_cierre_chat_utc": "2026-12-18T05:29:33.378572+00:00",
+      "valor_ms_hasta_reported_desde_r": 3734.0,
+      "alcance": "Observacion fisica separada del intervalo UART hasta reported; no cronometra el giro fisico del servo."
+    },
+    {
+      "ensayo": 5,
+      "wifi_perdida_utc": "2026-12-18T05:30:06.683373+00:00",
+      "orden_voz_durante_desconexion_confirmada": true,
+      "puerta_permanecio_abierta_sin_wifi": true,
+      "respuesta_alexa_segun_operadora": "Alexa dijo que envió la orden pero el dispositivo aún no la confirmó, la puerta sigue abierta",
+      "cierre_fisico_tras_reconexion_sin_repetir_orden": true,
+      "respuesta_operadora_cierre": "si",
+      "confirmacion_cierre_chat_utc": "2026-12-18T05:32:04.318541+00:00",
+      "valor_ms_hasta_reported_desde_r": 3594.0,
+      "alcance": "Observacion fisica separada del intervalo UART hasta reported; no cronometra el giro fisico del servo."
+    },
+    {
+      "ensayo": 6,
+      "wifi_perdida_utc": "2026-12-18T05:33:03.293692+00:00",
+      "orden_voz_durante_desconexion_confirmada": true,
+      "puerta_permanecio_abierta_sin_wifi": true,
+      "respuesta_alexa_segun_operadora": "Alexa dijo que envió la orden pero el dispositivo aún no la confirmó, la puerta sigue abierta",
+      "cierre_fisico_tras_reconexion_sin_repetir_orden": true,
+      "respuesta_operadora_cierre": "si, se cerró sin repetir la orden",
+      "confirmacion_cierre_chat_utc": "2026-12-18T05:35:07.651991+00:00",
+      "valor_ms_hasta_reported_desde_r": 3735.0,
+      "alcance": "Observacion fisica separada del intervalo UART hasta reported; no cronometra el giro fisico del servo."
+    },
+    {
+      "ensayo": 7,
+      "wifi_perdida_utc": "2026-12-18T05:36:42.392522+00:00",
+      "orden_voz_durante_desconexion_confirmada": true,
+      "puerta_permanecio_abierta_sin_wifi": true,
+      "respuesta_alexa_segun_operadora": "Alexa dijo que envió la orden pero el dispositivo aún no la confirmó, la puerta sigue abierta",
+      "cierre_fisico_tras_reconexion_sin_repetir_orden": true,
+      "respuesta_operadora_cierre": "si, se cerró sin repetir la orden",
+      "confirmacion_cierre_chat_utc": "2026-12-18T05:38:44.801865+00:00",
+      "valor_ms_hasta_reported_desde_r": 3672.0,
+      "alcance": "Observacion fisica separada del intervalo UART hasta reported; no cronometra el giro fisico del servo."
+    },
+    {
+      "ensayo": 8,
+      "wifi_perdida_utc": "2026-12-18T05:39:29.954784+00:00",
+      "orden_voz_durante_desconexion_confirmada": true,
+      "puerta_permanecio_abierta_sin_wifi": true,
+      "respuesta_alexa_segun_operadora": "Alexa dijo que envió la orden pero el dispositivo aún no la confirmó, la puerta sigue abierta",
+      "cierre_fisico_tras_reconexion_sin_repetir_orden": true,
+      "respuesta_operadora_cierre": "si",
+      "confirmacion_cierre_chat_utc": "2026-12-18T05:41:26.873187+00:00",
+      "valor_ms_hasta_reported_desde_r": 3734.0,
+      "alcance": "Observacion fisica separada del intervalo UART hasta reported; no cronometra el giro fisico del servo."
+    },
+    {
+      "ensayo": 9,
+      "wifi_perdida_utc": "2026-12-18T05:42:05.363421+00:00",
+      "orden_voz_durante_desconexion_confirmada": true,
+      "puerta_permanecio_abierta_sin_wifi": true,
+      "respuesta_alexa_segun_operadora": "Alexa dijo que envió la orden pero el dispositivo aún no la confirmó, la puerta sigue abierta",
+      "cierre_fisico_tras_reconexion_sin_repetir_orden": true,
+      "respuesta_operadora_cierre": "si, se cerró sin repetir la orden",
+      "confirmacion_cierre_chat_utc": "2026-12-18T05:44:17.880343+00:00",
+      "valor_ms_hasta_reported_desde_r": 3703.0,
+      "alcance": "Observacion fisica separada del intervalo UART hasta reported; no cronometra el giro fisico del servo."
+    },
+    {
+      "ensayo": 10,
+      "wifi_perdida_utc": "2026-12-18T05:45:16.236762+00:00",
+      "orden_voz_durante_desconexion_confirmada": true,
+      "puerta_permanecio_abierta_sin_wifi": true,
+      "respuesta_alexa_segun_operadora": "Alexa dijo que envió la orden pero el dispositivo aún no la confirmó, la puerta sigue abierta",
+      "cierre_fisico_tras_reconexion_sin_repetir_orden": true,
+      "respuesta_operadora_cierre": "si, se cerró sin repetir la orden",
+      "confirmacion_cierre_chat_utc": "2026-12-18T05:48:15.011974+00:00",
+      "valor_ms_hasta_reported_desde_r": 3515.0,
+      "alcance": "Observacion fisica separada del intervalo UART hasta reported; no cronometra el giro fisico del servo."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "sesion": "LU-L08-hora-estimulos-20261218-120917569",
+  "duracion_s": 3605.485,
+  "uptime_incremento_s": 3605,
+  "cruce_lecturas": {
+    "seq_inicial": 17,
+    "seq_final": 199,
+    "publicaciones_uart": 183,
+    "lecturas_aws": 183,
+    "faltantes": [],
+    "duplicados_uart": [],
+    "duplicados_aws": [],
+    "integridad_por_seq_pct": 100.0,
+    "diferencias_atributos": []
+  },
+  "fallos_uart": [],
+  "reconexiones_mqtt": 0,
+  "consultas_periodicas_http200": 12,
+  "consultas_periodicas": 12,
+  "ciclos_con_alarma": 11,
+  "alarmas": [
+    {
+      "ciclo": 1,
+      "inicio": "2026-12-18T16:16:44.932398+00:00",
+      "fin": "2026-12-18T16:17:04.716089+00:00",
+      "duracion_uart_s": 19.783691,
+      "apagado_29_31_s": false
+    },
+    {
+      "ciclo": 2,
+      "inicio": "2026-12-18T16:21:30.362388+00:00",
+      "fin": "2026-12-18T16:22:00.357487+00:00",
+      "duracion_uart_s": 29.995099,
+      "apagado_29_31_s": true
+    },
+    {
+      "ciclo": 3,
+      "inicio": "2026-12-18T16:26:28.171010+00:00",
+      "fin": "2026-12-18T16:26:58.164514+00:00",
+      "duracion_uart_s": 29.993504,
+      "apagado_29_31_s": true
+    },
+    {
+      "ciclo": 4,
+      "inicio": "2026-12-18T16:31:21.344446+00:00",
+      "fin": "2026-12-18T16:31:51.339896+00:00",
+      "duracion_uart_s": 29.99545,
+      "apagado_29_31_s": true
+    },
+    {
+      "ciclo": 5,
+      "inicio": "2026-12-18T16:36:09.775551+00:00",
+      "fin": "2026-12-18T16:36:39.770638+00:00",
+      "duracion_uart_s": 29.995087,
+      "apagado_29_31_s": true
+    },
+    {
+      "ciclo": 6,
+      "inicio": "2026-12-18T16:41:02.830731+00:00",
+      "fin": "2026-12-18T16:41:32.825261+00:00",
+      "duracion_uart_s": 29.99453,
+      "apagado_29_31_s": true
+    },
+    {
+      "ciclo": 7,
+      "inicio": "2026-12-18T16:46:16.470430+00:00",
+      "fin": "2026-12-18T16:46:46.466685+00:00",
+      "duracion_uart_s": 29.996255,
+      "apagado_29_31_s": true
+    },
+    {
+      "ciclo": 8,
+      "inicio": "2026-12-18T16:51:10.980426+00:00",
+      "fin": "2026-12-18T16:51:40.975060+00:00",
+      "duracion_uart_s": 29.994634,
+      "apagado_29_31_s": true
+    },
+    {
+      "ciclo": 9,
+      "inicio": "2026-12-18T16:56:01.251926+00:00",
+      "fin": "2026-12-18T16:56:31.245987+00:00",
+      "duracion_uart_s": 29.994061,
+      "apagado_29_31_s": true
+    },
+    {
+      "ciclo": 10,
+      "inicio": "2026-12-18T17:01:04.039527+00:00",
+      "fin": "2026-12-18T17:01:34.033908+00:00",
+      "duracion_uart_s": 29.994381,
+      "apagado_29_31_s": true
+    },
+    {
+      "ciclo": 11,
+      "inicio": "2026-12-18T17:06:03.805319+00:00",
+      "fin": "2026-12-18T17:06:33.799464+00:00",
+      "duracion_uart_s": 29.994145,
+      "apagado_29_31_s": true
+    }
+  ],
+  "cortes_uart": 24,
+  "cortes_aws": 24,
+  "numeros_cortes_aws": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "confirmacion_operadora": {
+    "registrada_utc": "2026-12-18T17:12:33.348090+00:00",
+    "pregunta": "¿Completaste los 11 ciclos (minutos 5 a 55), observaste los movimientos y sonidos esperados y viste actualizarse los datos del dashboard? Indica si algún ciclo tuvo una diferencia.",
+    "respuesta": "si",
+    "alcance": "Confirmacion de la operadora; no sustituye tiempos fisicos medidos ni captura visual.",
+    "detalle_previo": "Primer ciclo: alarma apagada al volver a manual antes de los 30 s; conservado en confirmaciones-ciclos.json."
+  },
+  "limites": [
+    "Los tiempos UART son recepcion PC, no movimiento o sonido medido fisicamente.",
+    "La hora con eventos no mide toda la latencia ESP32 a IoT a almacenamiento.",
+    "Los intervalos entre publicaciones incluyen eventos y no equivalen todos a latidos.",
+    "El primer ciclo no acredita el apagado automatico de 30 s; se conserva tal como ocurrio.",
+    "La observacion del dashboard fue confirmada por la operadora; falta captura visual."
+  ]
+}

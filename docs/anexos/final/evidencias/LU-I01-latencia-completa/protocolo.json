@@ -1,0 +1,10 @@
+{
+  "prueba": "LU-I01",
+  "sesion": "LU-I01-latencia-completa-20261218-133729025",
+  "thingName": "vigilante-123456",
+  "objetivo_publicaciones_con_ACK": 31,
+  "estado_inicial_verificado": "manual, puerta cerrada, alarma apagada, sensor listo; publicado_ms y ACK con mismo clientToken",
+  "estimulo": "Alternar por Alexa apaga el laser y enciende el laser, esperando cada respuesta; detener ordenes al finalizar la captura.",
+  "medicion": "Marca UTC NTP publicado_ms del ESP32 hasta @timestamp de guardado tras PutItem en CloudWatch; ACK solo confirma aceptacion del Shadow.",
+  "seleccion": "Todas las publicaciones unicas capturadas hasta el objetivo; se conservan reintentos y errores, sin elegir solo latencias favorables."
+}

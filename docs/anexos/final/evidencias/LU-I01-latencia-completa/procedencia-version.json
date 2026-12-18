@@ -1,0 +1,7 @@
+{
+  "firmware_local_sha256": "0796214b6e2f1019094a6783e644491173bbafd138c7fc82e7e35f7b5702a67b",
+  "zip_lambda_local_sha256": "fcd38af1489606de7de1584e8784372a5b69a300ecebf6f036a36c723217d513",
+  "carga_lambda": "Operadora confirmo actualizacion manual antes de cargar firmware.",
+  "carga_firmware": "Operadora confirmo SUCCESS tras entrar en modo descarga; UART registra publicado_ms y ACK por clientToken.",
+  "limite": "Hashes de los archivos locales preparados, no una lectura remota de la memoria del ESP32 ni del paquete desplegado en AWS."
+}

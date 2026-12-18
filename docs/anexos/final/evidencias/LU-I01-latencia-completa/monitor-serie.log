@@ -1,0 +1,122 @@
+2026-12-18T17:38:24.771550+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":4,"uptime_s":120,"rssi":-54,"publicado_ms":1797615504044}},"clientToken":"p1797615504044-s4"}
+2026-12-18T17:38:25.047614+00:00 | [Shadow] accepted clientToken=p1797615504044-s4
+2026-12-18T17:39:25.086558+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":5,"uptime_s":180,"rssi":-52,"publicado_ms":1797615564360}},"clientToken":"p1797615564360-s5"}
+2026-12-18T17:39:25.382256+00:00 | [Shadow] accepted clientToken=p1797615564360-s5
+2026-12-18T17:39:40.199957+00:00 | [Shadow] delta recibido epoch_ms=1797615579504 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:39:40.206487+00:00 | [Laser] Apagado
+2026-12-18T17:39:40.207501+00:00 | [Barrera] Inactiva (láser apagado)
+2026-12-18T17:39:40.238934+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"apagado","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":6,"uptime_s":196,"rssi":-52,"publicado_ms":1797615579509}},"clientToken":"p1797615579509-s6"}
+2026-12-18T17:39:40.504739+00:00 | [Shadow] accepted clientToken=p1797615579509-s6
+2026-12-18T17:39:51.867710+00:00 | [Shadow] delta recibido epoch_ms=1797615591171 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:39:51.868917+00:00 | [Laser] Encendido
+2026-12-18T17:39:51.904695+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":7,"uptime_s":207,"rssi":-52,"publicado_ms":1797615591178}},"clientToken":"p1797615591178-s7"}
+2026-12-18T17:39:52.094762+00:00 | [Barrera] Cortada al armarse (no cuenta como corte)
+2026-12-18T17:39:52.177840+00:00 | [Shadow] accepted clientToken=p1797615591178-s7
+2026-12-18T17:39:52.220202+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":8,"uptime_s":208,"rssi":-54,"publicado_ms":1797615591494}},"clientToken":"p1797615591494-s8"}
+2026-12-18T17:39:52.583966+00:00 | [Shadow] accepted clientToken=p1797615591494-s8
+2026-12-18T17:40:26.990400+00:00 | [Shadow] delta recibido epoch_ms=1797615626295 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:40:26.992397+00:00 | [Laser] Apagado
+2026-12-18T17:40:26.995933+00:00 | [Barrera] Inactiva (láser apagado)
+2026-12-18T17:40:27.029457+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"apagado","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":9,"uptime_s":242,"rssi":-53,"publicado_ms":1797615626303}},"clientToken":"p1797615626303-s9"}
+2026-12-18T17:40:27.297486+00:00 | [Shadow] accepted clientToken=p1797615626303-s9
+2026-12-18T17:40:33.544060+00:00 | [Shadow] delta recibido epoch_ms=1797615632849 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:40:33.546190+00:00 | [Laser] Encendido
+2026-12-18T17:40:33.583826+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":10,"uptime_s":249,"rssi":-54,"publicado_ms":1797615632857}},"clientToken":"p1797615632857-s10"}
+2026-12-18T17:40:33.771899+00:00 | [Barrera] Cortada al armarse (no cuenta como corte)
+2026-12-18T17:40:33.852802+00:00 | [Shadow] accepted clientToken=p1797615632857-s10
+2026-12-18T17:40:33.894906+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":11,"uptime_s":249,"rssi":-52,"publicado_ms":1797615633169}},"clientToken":"p1797615633169-s11"}
+2026-12-18T17:40:34.161374+00:00 | [Shadow] accepted clientToken=p1797615633169-s11
+2026-12-18T17:40:40.209031+00:00 | [Shadow] delta recibido epoch_ms=1797615639513 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:40:40.210376+00:00 | [Laser] Apagado
+2026-12-18T17:40:40.213715+00:00 | [Barrera] Inactiva (láser apagado)
+2026-12-18T17:40:40.248039+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"apagado","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":12,"uptime_s":256,"rssi":-53,"publicado_ms":1797615639519}},"clientToken":"p1797615639519-s12"}
+2026-12-18T17:40:40.511302+00:00 | [Shadow] accepted clientToken=p1797615639519-s12
+2026-12-18T17:40:47.880144+00:00 | [Shadow] delta recibido epoch_ms=1797615647185 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:40:47.882148+00:00 | [Laser] Encendido
+2026-12-18T17:40:47.917852+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":13,"uptime_s":263,"rssi":-54,"publicado_ms":1797615647192}},"clientToken":"p1797615647192-s13"}
+2026-12-18T17:40:48.108326+00:00 | [Barrera] Cortada al armarse (no cuenta como corte)
+2026-12-18T17:40:48.190976+00:00 | [Shadow] accepted clientToken=p1797615647192-s13
+2026-12-18T17:40:48.232402+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":14,"uptime_s":264,"rssi":-55,"publicado_ms":1797615647506}},"clientToken":"p1797615647506-s14"}
+2026-12-18T17:40:48.495205+00:00 | [Shadow] accepted clientToken=p1797615647506-s14
+2026-12-18T17:40:53.322359+00:00 | [Shadow] delta recibido epoch_ms=1797615652627 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:40:53.323350+00:00 | [Laser] Apagado
+2026-12-18T17:40:53.326959+00:00 | [Barrera] Inactiva (láser apagado)
+2026-12-18T17:40:53.360610+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"apagado","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":15,"uptime_s":269,"rssi":-54,"publicado_ms":1797615652636}},"clientToken":"p1797615652636-s15"}
+2026-12-18T17:40:53.616693+00:00 | [Shadow] accepted clientToken=p1797615652636-s15
+2026-12-18T17:40:59.767126+00:00 | [Shadow] delta recibido epoch_ms=1797615659071 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:40:59.769127+00:00 | [Laser] Encendido
+2026-12-18T17:40:59.802803+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":16,"uptime_s":275,"rssi":-54,"publicado_ms":1797615659077}},"clientToken":"p1797615659077-s16"}
+2026-12-18T17:40:59.993400+00:00 | [Barrera] Cortada al armarse (no cuenta como corte)
+2026-12-18T17:41:00.075035+00:00 | [Shadow] accepted clientToken=p1797615659077-s16
+2026-12-18T17:41:00.117270+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":17,"uptime_s":275,"rssi":-55,"publicado_ms":1797615659392}},"clientToken":"p1797615659392-s17"}
+2026-12-18T17:41:00.378048+00:00 | [Shadow] accepted clientToken=p1797615659392-s17
+2026-12-18T17:41:05.388837+00:00 | [Shadow] delta recibido epoch_ms=1797615664693 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:41:05.389840+00:00 | [Laser] Apagado
+2026-12-18T17:41:05.393836+00:00 | [Barrera] Inactiva (láser apagado)
+2026-12-18T17:41:05.428817+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"apagado","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":18,"uptime_s":281,"rssi":-54,"publicado_ms":1797615664703}},"clientToken":"p1797615664703-s18"}
+2026-12-18T17:41:05.701679+00:00 | [Shadow] accepted clientToken=p1797615664703-s18
+2026-12-18T17:41:11.432697+00:00 | [Shadow] delta recibido epoch_ms=1797615670737 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:41:11.434682+00:00 | [Laser] Encendido
+2026-12-18T17:41:11.469964+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":19,"uptime_s":287,"rssi":-55,"publicado_ms":1797615670744}},"clientToken":"p1797615670744-s19"}
+2026-12-18T17:41:11.660836+00:00 | [Barrera] Cortada al armarse (no cuenta como corte)
+2026-12-18T17:41:11.768982+00:00 | [Shadow] accepted clientToken=p1797615670744-s19
+2026-12-18T17:41:11.811012+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":20,"uptime_s":287,"rssi":-55,"publicado_ms":1797615671085}},"clientToken":"p1797615671085-s20"}
+2026-12-18T17:41:12.051392+00:00 | [Shadow] accepted clientToken=p1797615671085-s20
+2026-12-18T17:41:17.483097+00:00 | [Shadow] delta recibido epoch_ms=1797615676788 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:41:17.488501+00:00 | [Laser] Apagado
+2026-12-18T17:41:17.490511+00:00 | [Barrera] Inactiva (láser apagado)
+2026-12-18T17:41:17.522612+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"apagado","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":21,"uptime_s":293,"rssi":-56,"publicado_ms":1797615676794}},"clientToken":"p1797615676794-s21"}
+2026-12-18T17:41:17.782709+00:00 | [Shadow] accepted clientToken=p1797615676794-s21
+2026-12-18T17:41:23.114836+00:00 | [Shadow] delta recibido epoch_ms=1797615682419 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:41:23.115877+00:00 | [Laser] Encendido
+2026-12-18T17:41:23.150511+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":22,"uptime_s":298,"rssi":-55,"publicado_ms":1797615682424}},"clientToken":"p1797615682424-s22"}
+2026-12-18T17:41:23.341963+00:00 | [Barrera] Cortada al armarse (no cuenta como corte)
+2026-12-18T17:41:23.414839+00:00 | [Shadow] accepted clientToken=p1797615682424-s22
+2026-12-18T17:41:23.457131+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":23,"uptime_s":299,"rssi":-56,"publicado_ms":1797615682732}},"clientToken":"p1797615682732-s23"}
+2026-12-18T17:41:23.725539+00:00 | [Shadow] accepted clientToken=p1797615682732-s23
+2026-12-18T17:41:29.052085+00:00 | [Shadow] delta recibido epoch_ms=1797615688357 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:41:29.053900+00:00 | [Laser] Apagado
+2026-12-18T17:41:29.055913+00:00 | [Barrera] Inactiva (láser apagado)
+2026-12-18T17:41:29.090925+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"apagado","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":24,"uptime_s":304,"rssi":-55,"publicado_ms":1797615688362}},"clientToken":"p1797615688362-s24"}
+2026-12-18T17:41:29.356708+00:00 | [Shadow] accepted clientToken=p1797615688362-s24
+2026-12-18T17:41:34.890095+00:00 | [Shadow] delta recibido epoch_ms=1797615694195 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:41:34.891692+00:00 | [Laser] Encendido
+2026-12-18T17:41:34.926137+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":25,"uptime_s":310,"rssi":-55,"publicado_ms":1797615694200}},"clientToken":"p1797615694200-s25"}
+2026-12-18T17:41:35.117514+00:00 | [Barrera] Cortada al armarse (no cuenta como corte)
+2026-12-18T17:41:35.192366+00:00 | [Shadow] accepted clientToken=p1797615694200-s25
+2026-12-18T17:41:35.234755+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":26,"uptime_s":311,"rssi":-55,"publicado_ms":1797615694509}},"clientToken":"p1797615694509-s26"}
+2026-12-18T17:41:35.498215+00:00 | [Shadow] accepted clientToken=p1797615694509-s26
+2026-12-18T17:41:40.412633+00:00 | [Shadow] delta recibido epoch_ms=1797615699717 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:41:40.413629+00:00 | [Laser] Apagado
+2026-12-18T17:41:40.417535+00:00 | [Barrera] Inactiva (láser apagado)
+2026-12-18T17:41:40.451201+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"apagado","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":27,"uptime_s":316,"rssi":-54,"publicado_ms":1797615699725}},"clientToken":"p1797615699725-s27"}
+2026-12-18T17:41:40.720978+00:00 | [Shadow] accepted clientToken=p1797615699725-s27
+2026-12-18T17:41:46.249236+00:00 | [Shadow] delta recibido epoch_ms=1797615705554 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:41:46.251238+00:00 | [Laser] Encendido
+2026-12-18T17:41:46.287053+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":28,"uptime_s":322,"rssi":-55,"publicado_ms":1797615705562}},"clientToken":"p1797615705562-s28"}
+2026-12-18T17:41:46.476419+00:00 | [Barrera] Cortada al armarse (no cuenta como corte)
+2026-12-18T17:41:46.561786+00:00 | [Shadow] accepted clientToken=p1797615705562-s28
+2026-12-18T17:41:46.605219+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":29,"uptime_s":322,"rssi":-54,"publicado_ms":1797615705880}},"clientToken":"p1797615705880-s29"}
+2026-12-18T17:41:46.866429+00:00 | [Shadow] accepted clientToken=p1797615705880-s29
+2026-12-18T17:41:51.683112+00:00 | [Shadow] delta recibido epoch_ms=1797615710988 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:41:51.684624+00:00 | [Laser] Apagado
+2026-12-18T17:41:51.687730+00:00 | [Barrera] Inactiva (láser apagado)
+2026-12-18T17:41:51.722692+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"apagado","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":30,"uptime_s":327,"rssi":-55,"publicado_ms":1797615710993}},"clientToken":"p1797615710993-s30"}
+2026-12-18T17:41:51.987806+00:00 | [Shadow] accepted clientToken=p1797615710993-s30
+2026-12-18T17:41:58.333511+00:00 | [Shadow] delta recibido epoch_ms=1797615717638 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:41:58.335026+00:00 | [Laser] Encendido
+2026-12-18T17:41:58.369664+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":31,"uptime_s":334,"rssi":-53,"publicado_ms":1797615717644}},"clientToken":"p1797615717644-s31"}
+2026-12-18T17:41:58.560836+00:00 | [Barrera] Cortada al armarse (no cuenta como corte)
+2026-12-18T17:41:58.642737+00:00 | [Shadow] accepted clientToken=p1797615717644-s31
+2026-12-18T17:41:58.684988+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":32,"uptime_s":334,"rssi":-56,"publicado_ms":1797615717959}},"clientToken":"p1797615717959-s32"}
+2026-12-18T17:41:58.955769+00:00 | [Shadow] accepted clientToken=p1797615717959-s32
+2026-12-18T17:42:15.032377+00:00 | [Shadow] delta recibido epoch_ms=1797615734338 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:42:15.033388+00:00 | [Laser] Apagado
+2026-12-18T17:42:15.036951+00:00 | [Barrera] Inactiva (láser apagado)
+2026-12-18T17:42:15.072000+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"apagado","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":33,"uptime_s":350,"rssi":-54,"publicado_ms":1797615734343}},"clientToken":"p1797615734343-s33"}
+2026-12-18T17:42:15.333933+00:00 | [Shadow] accepted clientToken=p1797615734343-s33
+2026-12-18T17:42:20.040831+00:00 | [Shadow] delta recibido epoch_ms=1797615739346 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T17:42:20.042876+00:00 | [Laser] Encendido
+2026-12-18T17:42:20.076458+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":34,"uptime_s":355,"rssi":-54,"publicado_ms":1797615739352}},"clientToken":"p1797615739352-s34"}
+2026-12-18T17:42:20.269149+00:00 | [Barrera] Cortada al armarse (no cuenta como corte)
+2026-12-18T17:42:20.350667+00:00 | [Shadow] accepted clientToken=p1797615739352-s34

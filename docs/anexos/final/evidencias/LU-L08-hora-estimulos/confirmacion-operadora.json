@@ -1,0 +1,7 @@
+{
+  "registrada_utc": "2026-12-18T17:12:33.348090+00:00",
+  "pregunta": "¿Completaste los 11 ciclos (minutos 5 a 55), observaste los movimientos y sonidos esperados y viste actualizarse los datos del dashboard? Indica si algún ciclo tuvo una diferencia.",
+  "respuesta": "si",
+  "alcance": "Confirmacion de la operadora; no sustituye tiempos fisicos medidos ni captura visual.",
+  "detalle_previo": "Primer ciclo: alarma apagada al volver a manual antes de los 30 s; conservado en confirmaciones-ciclos.json."
+}

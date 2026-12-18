@@ -1,0 +1,8 @@
+fields @timestamp, @message, @logStream
+| filter @message like /"evento":\s*"guardado"/
+    and @message like /"thing":\s*"vigilante-123456"/
+    and @message like /"tipo_ts":\s*"lectura#/
+| parse @message /"seq":\s*(?<serie>\d+)/
+| filter serie >= 4 and serie <= 34
+| sort @timestamp asc
+| limit 1000

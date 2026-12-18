@@ -1,0 +1,22 @@
+{
+  "analisis-final.json": "918ba5dffe619aa1c594411941a1dff22709d72634c469e98974d3d0f0eb84e9",
+  "captura.json": "65d873d32c23fced4eb51f5e71422e01c8bf59551b772b4b73d5416c85818ca9",
+  "confirmaciones-operadora.json": "f1cbcfd44446a16979b830dc13980ec3bfca0415d5338a7b39a15ab3907f7bf5",
+  "herramientas/capturar_edge_laser.py": "59b32589efc06f00cf916eabf4191905ca88a1f7052d0cd33b1ecfb5bc6c772f",
+  "herramientas/capturar_reconexion_pendiente.py": "e102ced53cc659d3153d9ce7ec44bda0004f893e830f590466ef09f9d3fa1bbc",
+  "herramientas/control_wifi_usb.py": "c843602be91f07fcb9586b32ad3f320ce9ff3754f6d0bc621b83883a51fda358",
+  "herramientas/verificar_reconexion_pendiente.py": "e551d938ac8191d41179da389317c513591bff72fdb571fed5ed5b3e44fc6d32",
+  "monitor-serie.log": "8347efd267a960520ee8d2e95f8e88afe08500091cf3466dcdc31d740346b670",
+  "preparacion-ensayo-01.json": "f08958b33aec05d23684c1529ec582b7dd8b1448afa5e4da30bbde5fd3e5dd1d",
+  "preparacion-ensayo-02.json": "d4a4afd104746f5625ba435ae66c39e4e985aa95bb8d54c22fda0b2cb1aba7b2",
+  "preparacion-ensayo-03.json": "61e687f0639713fbcf81cf184129a25e46110b2d8dd9054d8cca43bfd0008225",
+  "preparacion-ensayo-04.json": "7d5dc784bdc8a891d1290692a38a4b5de7c4ad97d8d8a5231c5e1ca4e3363f0c",
+  "preparacion-ensayo-05.json": "5acbdf404b145ea6c5264d82d1cea538c510ba02cf4d9dd1d06ffaa7faea1f80",
+  "preparacion-ensayo-06.json": "630703223ab657b3bf5976042823f4c2d0ae3031f1a843fee0963269d4880122",
+  "preparacion-ensayo-07.json": "fb10c655b1625ae29341f6745bb9d24b87c4bdd1b10ab9a6bb6045c16b3c81f6",
+  "preparacion-ensayo-08.json": "ad4f25ffad178f6f7b7d3716ff23ef122c5af40127fe885a92afccf4355436b4",
+  "preparacion-ensayo-09.json": "31c5adc13ea35833fc402adb008634ddd1f4e102c8789665fb9e766df91e97f4",
+  "preparacion-ensayo-10.json": "6aff6b428f692fe84f199b88184de0ae45d4b7eccce97186d0c7ff27fdb4717c",
+  "README.md": "c746e1c3dda341797b11ed835bd58cb39a000ed29ff8cfb6bbb4f11a61210a93",
+  "sha256-monitor.txt": "a6c7467e2e337902233e61fcc6610ab8cff42d3b66d05948396f3978fdf8e4f5"
+}

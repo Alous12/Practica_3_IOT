@@ -1,0 +1,17 @@
+{
+  "publicaciones": 31,
+  "ACK_coincidentes": 31,
+  "seq_inicial": 4,
+  "seq_final": 34,
+  "reintentos": 0,
+  "fallos": [],
+  "sha256_monitor_verificado": true,
+  "marca_inicial_ESP_utc": "2026-12-18T17:38:24.044000+00:00",
+  "marca_final_ESP_utc": "2026-12-18T17:42:19.352000+00:00",
+  "rango_consulta_utc": [
+    "2026-12-18T17:37:00Z",
+    "2026-12-18T17:44:00Z"
+  ],
+  "grupo": "/aws/lambda/vigilante-almacenamiento",
+  "latencia_almacenamiento": "Pendiente de exportacion de logs guardado; ACK no confirma PutItem."
+}

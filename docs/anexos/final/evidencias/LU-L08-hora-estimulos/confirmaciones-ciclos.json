@@ -1,0 +1,18 @@
+[
+  {
+    "ciclo": 1,
+    "recibido_utc": "2026-12-18T16:18:06.2949521Z",
+    "confirmacion_operadora": "ya complete un ciclo",
+    "revision_uart": "Apertura, PIR, cortes manual y automatico, cierre, alarma, vuelta a manual y apagado/encendido laser registrados; seq 17 a 34 sin huecos",
+    "observacion": "Alarma encendida 16:16:44.932 UTC y apagada por cambio a manual 16:17:04.716 UTC; no acredita apagado automatico de 30 s en este ciclo."
+  },
+  {
+    "ciclo": 2,
+    "recibido_utc": "2026-12-18T16:23:01.1861140Z",
+    "confirmacion_operadora": "ya complete el segundo ciclo, esta vez espere que la alarma se apague sola",
+    "alarma_inicio_utc": "2026-12-18T16:21:30.362388+00:00",
+    "alarma_fin_utc": "2026-12-18T16:22:00.357487+00:00",
+    "duracion_alarma_uart_s": 29.995099,
+    "revision_uart": "Apertura, PIR, cortes en manual y automatico, cierre, alarma, apagado antes de volver a manual y apagado/encendido laser registrados; seq 17 a 50 sin huecos."
+  }
+]

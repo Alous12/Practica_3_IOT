@@ -1,0 +1,2179 @@
+{
+  "sesion": "LU-L08-hora-estimulos-20261218-120917569",
+  "metodo": "Recepcion de lineas UART por el mismo PC; emparejamiento con el siguiente reported y comprobacion del atributo; latidos inferidos por estado sin cambios y ausencia de eventos entre reportes.",
+  "eventos_resumen_ms": {
+    "n": 191,
+    "minimo": 22.18008,
+    "media": 83.056823,
+    "maximo": 478.547812
+  },
+  "eventos_no_representados": [],
+  "eventos_mayores_1000_ms": [],
+  "latidos_resumen_s": {
+    "n": 40,
+    "minimo": 59.984,
+    "media": 60.000025,
+    "maximo": 60.016
+  },
+  "latidos_fuera_59_61_s": [],
+  "eventos": [
+    {
+      "evento_utc": "2026-12-18T16:16:09.422007+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 23,
+      "publicacion_utc": "2026-12-18T16:16:09.451529+00:00",
+      "intervalo_uart_ms": 29.521942,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:12.915958+00:00",
+      "linea": "[PIR] Movimiento detectado (#2)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 24,
+      "publicacion_utc": "2026-12-18T16:16:12.948879+00:00",
+      "intervalo_uart_ms": 32.921076,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:14.126009+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 25,
+      "publicacion_utc": "2026-12-18T16:16:14.160299+00:00",
+      "intervalo_uart_ms": 34.290075,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:26.857742+00:00",
+      "linea": "[Barrera] Corte detectado (#1)",
+      "atributo": "cortes",
+      "valor_esperado": 1,
+      "seq_publicacion": 26,
+      "publicacion_utc": "2026-12-18T16:16:26.892954+00:00",
+      "intervalo_uart_ms": 35.21204,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:27.179688+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 27,
+      "publicacion_utc": "2026-12-18T16:16:27.391724+00:00",
+      "intervalo_uart_ms": 212.036133,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:37.784037+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 28,
+      "publicacion_utc": "2026-12-18T16:16:37.814897+00:00",
+      "intervalo_uart_ms": 30.859947,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:44.926750+00:00",
+      "linea": "[Barrera] Corte detectado (#2)",
+      "atributo": "cortes",
+      "valor_esperado": 2,
+      "seq_publicacion": 29,
+      "publicacion_utc": "2026-12-18T16:16:44.973119+00:00",
+      "intervalo_uart_ms": 46.369076,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:44.929365+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 29,
+      "publicacion_utc": "2026-12-18T16:16:44.973119+00:00",
+      "intervalo_uart_ms": 43.754101,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:44.931355+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 29,
+      "publicacion_utc": "2026-12-18T16:16:44.973119+00:00",
+      "intervalo_uart_ms": 41.764021,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:44.932398+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 29,
+      "publicacion_utc": "2026-12-18T16:16:44.973119+00:00",
+      "intervalo_uart_ms": 40.72094,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:45.024779+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 30,
+      "publicacion_utc": "2026-12-18T16:16:45.462870+00:00",
+      "intervalo_uart_ms": 438.090801,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:45.114005+00:00",
+      "linea": "[Barrera] Corte detectado (#3)",
+      "atributo": "cortes",
+      "valor_esperado": 3,
+      "seq_publicacion": 30,
+      "publicacion_utc": "2026-12-18T16:16:45.462870+00:00",
+      "intervalo_uart_ms": 348.864794,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:16:45.246664+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 30,
+      "publicacion_utc": "2026-12-18T16:16:45.462870+00:00",
+      "intervalo_uart_ms": 216.205835,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:17:04.716089+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 31,
+      "publicacion_utc": "2026-12-18T16:17:04.757419+00:00",
+      "intervalo_uart_ms": 41.330099,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:17:04.718612+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 31,
+      "publicacion_utc": "2026-12-18T16:17:04.757419+00:00",
+      "intervalo_uart_ms": 38.807154,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:17:23.044539+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 32,
+      "publicacion_utc": "2026-12-18T16:17:23.078783+00:00",
+      "intervalo_uart_ms": 34.244061,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:17:23.056603+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 32,
+      "publicacion_utc": "2026-12-18T16:17:23.078783+00:00",
+      "intervalo_uart_ms": 22.18008,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:17:30.726149+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 33,
+      "publicacion_utc": "2026-12-18T16:17:30.755938+00:00",
+      "intervalo_uart_ms": 29.788971,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:17:30.947567+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 34,
+      "publicacion_utc": "2026-12-18T16:17:31.257843+00:00",
+      "intervalo_uart_ms": 310.276031,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:20:50.713779+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 38,
+      "publicacion_utc": "2026-12-18T16:20:50.745429+00:00",
+      "intervalo_uart_ms": 31.650066,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:20:57.176965+00:00",
+      "linea": "[PIR] Movimiento detectado (#3)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 39,
+      "publicacion_utc": "2026-12-18T16:20:57.211219+00:00",
+      "intervalo_uart_ms": 34.254074,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:20:58.387054+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 40,
+      "publicacion_utc": "2026-12-18T16:20:58.423901+00:00",
+      "intervalo_uart_ms": 36.847115,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:21:06.982277+00:00",
+      "linea": "[Barrera] Corte detectado (#4)",
+      "atributo": "cortes",
+      "valor_esperado": 4,
+      "seq_publicacion": 41,
+      "publicacion_utc": "2026-12-18T16:21:07.017679+00:00",
+      "intervalo_uart_ms": 35.40206,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:21:07.039889+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 42,
+      "publicacion_utc": "2026-12-18T16:21:07.518437+00:00",
+      "intervalo_uart_ms": 478.547812,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:21:07.104687+00:00",
+      "linea": "[Barrera] Corte detectado (#5)",
+      "atributo": "cortes",
+      "valor_esperado": 5,
+      "seq_publicacion": 42,
+      "publicacion_utc": "2026-12-18T16:21:07.518437+00:00",
+      "intervalo_uart_ms": 413.749933,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:21:07.176931+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 42,
+      "publicacion_utc": "2026-12-18T16:21:07.518437+00:00",
+      "intervalo_uart_ms": 341.506004,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:21:24.510244+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 43,
+      "publicacion_utc": "2026-12-18T16:21:24.540815+00:00",
+      "intervalo_uart_ms": 30.571222,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:21:30.356929+00:00",
+      "linea": "[Barrera] Corte detectado (#6)",
+      "atributo": "cortes",
+      "valor_esperado": 6,
+      "seq_publicacion": 44,
+      "publicacion_utc": "2026-12-18T16:21:30.400921+00:00",
+      "intervalo_uart_ms": 43.992043,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:21:30.358856+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 44,
+      "publicacion_utc": "2026-12-18T16:21:30.400921+00:00",
+      "intervalo_uart_ms": 42.065144,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:21:30.361365+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 44,
+      "publicacion_utc": "2026-12-18T16:21:30.400921+00:00",
+      "intervalo_uart_ms": 39.556026,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:21:30.362388+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 44,
+      "publicacion_utc": "2026-12-18T16:21:30.400921+00:00",
+      "intervalo_uart_ms": 38.533211,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:21:30.641883+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 45,
+      "publicacion_utc": "2026-12-18T16:21:30.890925+00:00",
+      "intervalo_uart_ms": 249.042034,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:22:00.357487+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 46,
+      "publicacion_utc": "2026-12-18T16:22:00.398653+00:00",
+      "intervalo_uart_ms": 41.166067,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:22:08.642922+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 47,
+      "publicacion_utc": "2026-12-18T16:22:08.682625+00:00",
+      "intervalo_uart_ms": 39.703131,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:22:12.530901+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 48,
+      "publicacion_utc": "2026-12-18T16:22:12.563587+00:00",
+      "intervalo_uart_ms": 32.685995,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:22:12.532901+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 48,
+      "publicacion_utc": "2026-12-18T16:22:12.563587+00:00",
+      "intervalo_uart_ms": 30.685902,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:22:18.367653+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 49,
+      "publicacion_utc": "2026-12-18T16:22:18.398716+00:00",
+      "intervalo_uart_ms": 31.06308,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:22:18.590013+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 50,
+      "publicacion_utc": "2026-12-18T16:22:18.899716+00:00",
+      "intervalo_uart_ms": 309.702873,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:25:45.217991+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 54,
+      "publicacion_utc": "2026-12-18T16:25:45.249875+00:00",
+      "intervalo_uart_ms": 31.883955,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:25:49.632190+00:00",
+      "linea": "[PIR] Movimiento detectado (#4)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 55,
+      "publicacion_utc": "2026-12-18T16:25:49.666692+00:00",
+      "intervalo_uart_ms": 34.502029,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:25:50.844521+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 56,
+      "publicacion_utc": "2026-12-18T16:25:50.880951+00:00",
+      "intervalo_uart_ms": 36.429882,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:25:54.098143+00:00",
+      "linea": "[Barrera] Corte detectado (#7)",
+      "atributo": "cortes",
+      "valor_esperado": 7,
+      "seq_publicacion": 57,
+      "publicacion_utc": "2026-12-18T16:25:54.133372+00:00",
+      "intervalo_uart_ms": 35.228968,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:25:54.290168+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 58,
+      "publicacion_utc": "2026-12-18T16:25:54.632891+00:00",
+      "intervalo_uart_ms": 342.722893,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:26:23.106450+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 59,
+      "publicacion_utc": "2026-12-18T16:26:23.136760+00:00",
+      "intervalo_uart_ms": 30.309916,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:26:28.164676+00:00",
+      "linea": "[Barrera] Corte detectado (#8)",
+      "atributo": "cortes",
+      "valor_esperado": 8,
+      "seq_publicacion": 60,
+      "publicacion_utc": "2026-12-18T16:26:28.208552+00:00",
+      "intervalo_uart_ms": 43.875933,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:26:28.167906+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 60,
+      "publicacion_utc": "2026-12-18T16:26:28.208552+00:00",
+      "intervalo_uart_ms": 40.645838,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:26:28.169042+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 60,
+      "publicacion_utc": "2026-12-18T16:26:28.208552+00:00",
+      "intervalo_uart_ms": 39.509773,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:26:28.171010+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 60,
+      "publicacion_utc": "2026-12-18T16:26:28.208552+00:00",
+      "intervalo_uart_ms": 37.541866,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:26:28.468031+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 61,
+      "publicacion_utc": "2026-12-18T16:26:28.700716+00:00",
+      "intervalo_uart_ms": 232.685089,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:26:58.164514+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 62,
+      "publicacion_utc": "2026-12-18T16:26:58.205762+00:00",
+      "intervalo_uart_ms": 41.247845,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:27:04.072567+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 63,
+      "publicacion_utc": "2026-12-18T16:27:04.107810+00:00",
+      "intervalo_uart_ms": 35.243034,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:27:04.077084+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 63,
+      "publicacion_utc": "2026-12-18T16:27:04.107810+00:00",
+      "intervalo_uart_ms": 30.725956,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:27:10.620680+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 64,
+      "publicacion_utc": "2026-12-18T16:27:10.651986+00:00",
+      "intervalo_uart_ms": 31.30579,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:27:10.842030+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 65,
+      "publicacion_utc": "2026-12-18T16:27:11.152969+00:00",
+      "intervalo_uart_ms": 310.938835,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:30:54.683779+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 69,
+      "publicacion_utc": "2026-12-18T16:30:54.713549+00:00",
+      "intervalo_uart_ms": 29.769897,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:30:59.280721+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 70,
+      "publicacion_utc": "2026-12-18T16:30:59.312891+00:00",
+      "intervalo_uart_ms": 32.170057,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:05.291581+00:00",
+      "linea": "[PIR] Movimiento detectado (#5)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 71,
+      "publicacion_utc": "2026-12-18T16:31:05.327260+00:00",
+      "intervalo_uart_ms": 35.679102,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:06.503257+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 72,
+      "publicacion_utc": "2026-12-18T16:31:06.538507+00:00",
+      "intervalo_uart_ms": 35.249949,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:09.281598+00:00",
+      "linea": "[Barrera] Corte detectado (#9)",
+      "atributo": "cortes",
+      "valor_esperado": 9,
+      "seq_publicacion": 73,
+      "publicacion_utc": "2026-12-18T16:31:09.316679+00:00",
+      "intervalo_uart_ms": 35.08091,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:09.600018+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 74,
+      "publicacion_utc": "2026-12-18T16:31:09.817452+00:00",
+      "intervalo_uart_ms": 217.433929,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:17.815461+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 75,
+      "publicacion_utc": "2026-12-18T16:31:17.846959+00:00",
+      "intervalo_uart_ms": 31.498194,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:21.338957+00:00",
+      "linea": "[Barrera] Corte detectado (#10)",
+      "atributo": "cortes",
+      "valor_esperado": 10,
+      "seq_publicacion": 76,
+      "publicacion_utc": "2026-12-18T16:31:21.383638+00:00",
+      "intervalo_uart_ms": 44.680834,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:21.341954+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 76,
+      "publicacion_utc": "2026-12-18T16:31:21.383638+00:00",
+      "intervalo_uart_ms": 41.683912,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:21.342943+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 76,
+      "publicacion_utc": "2026-12-18T16:31:21.383638+00:00",
+      "intervalo_uart_ms": 40.694952,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:21.344446+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 76,
+      "publicacion_utc": "2026-12-18T16:31:21.383638+00:00",
+      "intervalo_uart_ms": 39.191961,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:21.549734+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 77,
+      "publicacion_utc": "2026-12-18T16:31:21.872990+00:00",
+      "intervalo_uart_ms": 323.255777,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:51.339896+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 78,
+      "publicacion_utc": "2026-12-18T16:31:51.379692+00:00",
+      "intervalo_uart_ms": 39.796114,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:31:57.752931+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 79,
+      "publicacion_utc": "2026-12-18T16:31:57.793375+00:00",
+      "intervalo_uart_ms": 40.443897,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:32:01.748785+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 80,
+      "publicacion_utc": "2026-12-18T16:32:01.782556+00:00",
+      "intervalo_uart_ms": 33.771038,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:32:01.751783+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 80,
+      "publicacion_utc": "2026-12-18T16:32:01.782556+00:00",
+      "intervalo_uart_ms": 30.773163,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:32:07.186212+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 81,
+      "publicacion_utc": "2026-12-18T16:32:07.217359+00:00",
+      "intervalo_uart_ms": 31.147003,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:32:07.408792+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 82,
+      "publicacion_utc": "2026-12-18T16:32:07.719133+00:00",
+      "intervalo_uart_ms": 310.340881,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:35:50.097084+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 86,
+      "publicacion_utc": "2026-12-18T16:35:50.129683+00:00",
+      "intervalo_uart_ms": 32.598972,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:35:54.797695+00:00",
+      "linea": "[PIR] Movimiento detectado (#6)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 87,
+      "publicacion_utc": "2026-12-18T16:35:54.833337+00:00",
+      "intervalo_uart_ms": 35.642147,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:35:56.008895+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 88,
+      "publicacion_utc": "2026-12-18T16:35:56.044612+00:00",
+      "intervalo_uart_ms": 35.71701,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:35:57.434418+00:00",
+      "linea": "[Barrera] Corte detectado (#11)",
+      "atributo": "cortes",
+      "valor_esperado": 11,
+      "seq_publicacion": 89,
+      "publicacion_utc": "2026-12-18T16:35:57.469720+00:00",
+      "intervalo_uart_ms": 35.301924,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:35:57.691093+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 90,
+      "publicacion_utc": "2026-12-18T16:35:57.970015+00:00",
+      "intervalo_uart_ms": 278.922081,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:07.099933+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 91,
+      "publicacion_utc": "2026-12-18T16:36:07.129528+00:00",
+      "intervalo_uart_ms": 29.595137,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:09.770029+00:00",
+      "linea": "[Barrera] Corte detectado (#12)",
+      "atributo": "cortes",
+      "valor_esperado": 12,
+      "seq_publicacion": 92,
+      "publicacion_utc": "2026-12-18T16:36:09.813021+00:00",
+      "intervalo_uart_ms": 42.991877,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:09.772028+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 92,
+      "publicacion_utc": "2026-12-18T16:36:09.813021+00:00",
+      "intervalo_uart_ms": 40.992975,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:09.774031+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 92,
+      "publicacion_utc": "2026-12-18T16:36:09.813021+00:00",
+      "intervalo_uart_ms": 38.990021,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:09.775551+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 92,
+      "publicacion_utc": "2026-12-18T16:36:09.813021+00:00",
+      "intervalo_uart_ms": 37.469864,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:10.032802+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 93,
+      "publicacion_utc": "2026-12-18T16:36:10.305716+00:00",
+      "intervalo_uart_ms": 272.913933,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:39.770638+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 94,
+      "publicacion_utc": "2026-12-18T16:36:39.811809+00:00",
+      "intervalo_uart_ms": 41.171074,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:42.835909+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 95,
+      "publicacion_utc": "2026-12-18T16:36:42.875800+00:00",
+      "intervalo_uart_ms": 39.891005,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:47.852940+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 96,
+      "publicacion_utc": "2026-12-18T16:36:47.886706+00:00",
+      "intervalo_uart_ms": 33.766031,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:47.856477+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 96,
+      "publicacion_utc": "2026-12-18T16:36:47.886706+00:00",
+      "intervalo_uart_ms": 30.229092,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:52.975720+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 97,
+      "publicacion_utc": "2026-12-18T16:36:53.005535+00:00",
+      "intervalo_uart_ms": 29.814959,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:36:53.196540+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 98,
+      "publicacion_utc": "2026-12-18T16:36:53.505900+00:00",
+      "intervalo_uart_ms": 309.359789,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:40:45.114596+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 102,
+      "publicacion_utc": "2026-12-18T16:40:45.146458+00:00",
+      "intervalo_uart_ms": 31.86202,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:40:48.024655+00:00",
+      "linea": "[PIR] Movimiento detectado (#7)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 103,
+      "publicacion_utc": "2026-12-18T16:40:48.059436+00:00",
+      "intervalo_uart_ms": 34.780979,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:40:49.236911+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 104,
+      "publicacion_utc": "2026-12-18T16:40:49.272393+00:00",
+      "intervalo_uart_ms": 35.48193,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:40:50.951535+00:00",
+      "linea": "[Barrera] Corte detectado (#13)",
+      "atributo": "cortes",
+      "valor_esperado": 13,
+      "seq_publicacion": 105,
+      "publicacion_utc": "2026-12-18T16:40:50.987830+00:00",
+      "intervalo_uart_ms": 36.294937,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:40:51.187512+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 106,
+      "publicacion_utc": "2026-12-18T16:40:51.485521+00:00",
+      "intervalo_uart_ms": 298.009157,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:00.168388+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 107,
+      "publicacion_utc": "2026-12-18T16:41:00.199485+00:00",
+      "intervalo_uart_ms": 31.097174,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:02.824624+00:00",
+      "linea": "[Barrera] Corte detectado (#14)",
+      "atributo": "cortes",
+      "valor_esperado": 14,
+      "seq_publicacion": 108,
+      "publicacion_utc": "2026-12-18T16:41:02.868980+00:00",
+      "intervalo_uart_ms": 44.355869,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:02.827626+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 108,
+      "publicacion_utc": "2026-12-18T16:41:02.868980+00:00",
+      "intervalo_uart_ms": 41.353941,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:02.829714+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 108,
+      "publicacion_utc": "2026-12-18T16:41:02.868980+00:00",
+      "intervalo_uart_ms": 39.265871,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:02.830731+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 108,
+      "publicacion_utc": "2026-12-18T16:41:02.868980+00:00",
+      "intervalo_uart_ms": 38.249016,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:03.075970+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 109,
+      "publicacion_utc": "2026-12-18T16:41:03.362834+00:00",
+      "intervalo_uart_ms": 286.864042,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:32.825261+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 110,
+      "publicacion_utc": "2026-12-18T16:41:32.866369+00:00",
+      "intervalo_uart_ms": 41.107893,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:35.087600+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 111,
+      "publicacion_utc": "2026-12-18T16:41:35.127973+00:00",
+      "intervalo_uart_ms": 40.373087,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:40.310130+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 112,
+      "publicacion_utc": "2026-12-18T16:41:40.343182+00:00",
+      "intervalo_uart_ms": 33.052206,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:40.312130+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 112,
+      "publicacion_utc": "2026-12-18T16:41:40.343182+00:00",
+      "intervalo_uart_ms": 31.052113,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:44.712560+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 113,
+      "publicacion_utc": "2026-12-18T16:41:44.743681+00:00",
+      "intervalo_uart_ms": 31.121016,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:41:44.935164+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 114,
+      "publicacion_utc": "2026-12-18T16:41:45.243825+00:00",
+      "intervalo_uart_ms": 308.660984,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:45:59.894775+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 119,
+      "publicacion_utc": "2026-12-18T16:45:59.927036+00:00",
+      "intervalo_uart_ms": 32.261133,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:03.722169+00:00",
+      "linea": "[PIR] Movimiento detectado (#8)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 120,
+      "publicacion_utc": "2026-12-18T16:46:03.757349+00:00",
+      "intervalo_uart_ms": 35.180092,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:04.934880+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 121,
+      "publicacion_utc": "2026-12-18T16:46:04.970923+00:00",
+      "intervalo_uart_ms": 36.042929,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:06.332536+00:00",
+      "linea": "[Barrera] Corte detectado (#15)",
+      "atributo": "cortes",
+      "valor_esperado": 15,
+      "seq_publicacion": 122,
+      "publicacion_utc": "2026-12-18T16:46:06.367403+00:00",
+      "intervalo_uart_ms": 34.867048,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:06.680675+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 123,
+      "publicacion_utc": "2026-12-18T16:46:06.865537+00:00",
+      "intervalo_uart_ms": 184.861898,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:13.616377+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 124,
+      "publicacion_utc": "2026-12-18T16:46:13.648044+00:00",
+      "intervalo_uart_ms": 31.666994,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:16.464992+00:00",
+      "linea": "[Barrera] Corte detectado (#16)",
+      "atributo": "cortes",
+      "valor_esperado": 16,
+      "seq_publicacion": 125,
+      "publicacion_utc": "2026-12-18T16:46:16.510622+00:00",
+      "intervalo_uart_ms": 45.629978,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:16.467912+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 125,
+      "publicacion_utc": "2026-12-18T16:46:16.510622+00:00",
+      "intervalo_uart_ms": 42.710066,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:16.468910+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 125,
+      "publicacion_utc": "2026-12-18T16:46:16.510622+00:00",
+      "intervalo_uart_ms": 41.712046,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:16.470430+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 125,
+      "publicacion_utc": "2026-12-18T16:46:16.510622+00:00",
+      "intervalo_uart_ms": 40.192127,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:16.757193+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 126,
+      "publicacion_utc": "2026-12-18T16:46:17.001868+00:00",
+      "intervalo_uart_ms": 244.674921,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:46.466685+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 127,
+      "publicacion_utc": "2026-12-18T16:46:46.509535+00:00",
+      "intervalo_uart_ms": 42.850018,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:48.638498+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 128,
+      "publicacion_utc": "2026-12-18T16:46:48.678645+00:00",
+      "intervalo_uart_ms": 40.146828,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:51.811573+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 129,
+      "publicacion_utc": "2026-12-18T16:46:51.844104+00:00",
+      "intervalo_uart_ms": 32.531023,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:51.814576+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 129,
+      "publicacion_utc": "2026-12-18T16:46:51.844104+00:00",
+      "intervalo_uart_ms": 29.528141,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:55.907809+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 130,
+      "publicacion_utc": "2026-12-18T16:46:55.938720+00:00",
+      "intervalo_uart_ms": 30.910969,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:46:56.129860+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 131,
+      "publicacion_utc": "2026-12-18T16:46:56.439846+00:00",
+      "intervalo_uart_ms": 309.986115,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:50:45.594478+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 135,
+      "publicacion_utc": "2026-12-18T16:50:45.625956+00:00",
+      "intervalo_uart_ms": 31.478167,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:50:54.780140+00:00",
+      "linea": "[PIR] Movimiento detectado (#9)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 136,
+      "publicacion_utc": "2026-12-18T16:50:54.815603+00:00",
+      "intervalo_uart_ms": 35.463095,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:50:55.989591+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 137,
+      "publicacion_utc": "2026-12-18T16:50:56.025425+00:00",
+      "intervalo_uart_ms": 35.834074,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:50:58.719699+00:00",
+      "linea": "[Barrera] Corte detectado (#17)",
+      "atributo": "cortes",
+      "valor_esperado": 17,
+      "seq_publicacion": 138,
+      "publicacion_utc": "2026-12-18T16:50:58.755495+00:00",
+      "intervalo_uart_ms": 35.796165,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:50:59.131675+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 139,
+      "publicacion_utc": "2026-12-18T16:50:59.255414+00:00",
+      "intervalo_uart_ms": 123.739004,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:07.609936+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 140,
+      "publicacion_utc": "2026-12-18T16:51:07.640548+00:00",
+      "intervalo_uart_ms": 30.611992,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:10.974907+00:00",
+      "linea": "[Barrera] Corte detectado (#18)",
+      "atributo": "cortes",
+      "valor_esperado": 18,
+      "seq_publicacion": 141,
+      "publicacion_utc": "2026-12-18T16:51:11.018158+00:00",
+      "intervalo_uart_ms": 43.251038,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:10.977909+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 141,
+      "publicacion_utc": "2026-12-18T16:51:11.018158+00:00",
+      "intervalo_uart_ms": 40.248871,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:10.979413+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 141,
+      "publicacion_utc": "2026-12-18T16:51:11.018158+00:00",
+      "intervalo_uart_ms": 38.744926,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:10.980426+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 141,
+      "publicacion_utc": "2026-12-18T16:51:11.018158+00:00",
+      "intervalo_uart_ms": 37.731886,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:11.332990+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 142,
+      "publicacion_utc": "2026-12-18T16:51:11.509774+00:00",
+      "intervalo_uart_ms": 176.784039,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:40.975060+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 143,
+      "publicacion_utc": "2026-12-18T16:51:41.015200+00:00",
+      "intervalo_uart_ms": 40.139914,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:43.348019+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 144,
+      "publicacion_utc": "2026-12-18T16:51:43.388090+00:00",
+      "intervalo_uart_ms": 40.071011,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:47.441258+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 145,
+      "publicacion_utc": "2026-12-18T16:51:47.475942+00:00",
+      "intervalo_uart_ms": 34.683943,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:47.445248+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 145,
+      "publicacion_utc": "2026-12-18T16:51:47.475942+00:00",
+      "intervalo_uart_ms": 30.694008,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:51.538769+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 146,
+      "publicacion_utc": "2026-12-18T16:51:51.569488+00:00",
+      "intervalo_uart_ms": 30.719042,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:51:51.760868+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 147,
+      "publicacion_utc": "2026-12-18T16:51:52.069967+00:00",
+      "intervalo_uart_ms": 309.098959,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:55:44.603047+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 151,
+      "publicacion_utc": "2026-12-18T16:55:44.634642+00:00",
+      "intervalo_uart_ms": 31.594992,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:55:47.517733+00:00",
+      "linea": "[PIR] Movimiento detectado (#10)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 152,
+      "publicacion_utc": "2026-12-18T16:55:47.551965+00:00",
+      "intervalo_uart_ms": 34.231901,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:55:48.726215+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 153,
+      "publicacion_utc": "2026-12-18T16:55:48.762582+00:00",
+      "intervalo_uart_ms": 36.367178,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:55:49.854825+00:00",
+      "linea": "[Barrera] Corte detectado (#19)",
+      "atributo": "cortes",
+      "valor_esperado": 19,
+      "seq_publicacion": 154,
+      "publicacion_utc": "2026-12-18T16:55:49.890947+00:00",
+      "intervalo_uart_ms": 36.122084,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:55:50.191337+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 155,
+      "publicacion_utc": "2026-12-18T16:55:50.389859+00:00",
+      "intervalo_uart_ms": 198.521852,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:55:57.816564+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 156,
+      "publicacion_utc": "2026-12-18T16:55:57.846309+00:00",
+      "intervalo_uart_ms": 29.744864,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:01.245463+00:00",
+      "linea": "[Barrera] Corte detectado (#20)",
+      "atributo": "cortes",
+      "valor_esperado": 20,
+      "seq_publicacion": 157,
+      "publicacion_utc": "2026-12-18T16:56:01.289998+00:00",
+      "intervalo_uart_ms": 44.53516,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:01.248468+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 157,
+      "publicacion_utc": "2026-12-18T16:56:01.289998+00:00",
+      "intervalo_uart_ms": 41.530132,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:01.249487+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 157,
+      "publicacion_utc": "2026-12-18T16:56:01.289998+00:00",
+      "intervalo_uart_ms": 40.511131,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:01.251926+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 157,
+      "publicacion_utc": "2026-12-18T16:56:01.289998+00:00",
+      "intervalo_uart_ms": 38.072109,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:01.651426+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 158,
+      "publicacion_utc": "2026-12-18T16:56:01.780436+00:00",
+      "intervalo_uart_ms": 129.009962,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:31.245987+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 159,
+      "publicacion_utc": "2026-12-18T16:56:31.286016+00:00",
+      "intervalo_uart_ms": 40.029049,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:36.009969+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 160,
+      "publicacion_utc": "2026-12-18T16:56:36.051094+00:00",
+      "intervalo_uart_ms": 41.125059,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:40.821156+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 161,
+      "publicacion_utc": "2026-12-18T16:56:40.854919+00:00",
+      "intervalo_uart_ms": 33.762932,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:40.824626+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 161,
+      "publicacion_utc": "2026-12-18T16:56:40.854919+00:00",
+      "intervalo_uart_ms": 30.292988,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:46.761926+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 162,
+      "publicacion_utc": "2026-12-18T16:56:46.792306+00:00",
+      "intervalo_uart_ms": 30.380011,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T16:56:46.983534+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 163,
+      "publicacion_utc": "2026-12-18T16:56:47.293376+00:00",
+      "intervalo_uart_ms": 309.841871,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:00:44.022921+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 167,
+      "publicacion_utc": "2026-12-18T17:00:44.054508+00:00",
+      "intervalo_uart_ms": 31.586885,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:00:47.429023+00:00",
+      "linea": "[PIR] Movimiento detectado (#11)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 168,
+      "publicacion_utc": "2026-12-18T17:00:47.464742+00:00",
+      "intervalo_uart_ms": 35.718918,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:00:48.639751+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 169,
+      "publicacion_utc": "2026-12-18T17:00:48.675960+00:00",
+      "intervalo_uart_ms": 36.209106,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:00:52.561238+00:00",
+      "linea": "[Barrera] Corte detectado (#21)",
+      "atributo": "cortes",
+      "valor_esperado": 21,
+      "seq_publicacion": 170,
+      "publicacion_utc": "2026-12-18T17:00:52.598174+00:00",
+      "intervalo_uart_ms": 36.936045,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:00:52.878448+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 171,
+      "publicacion_utc": "2026-12-18T17:00:53.097866+00:00",
+      "intervalo_uart_ms": 219.418049,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:00.513332+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 172,
+      "publicacion_utc": "2026-12-18T17:01:00.540545+00:00",
+      "intervalo_uart_ms": 27.213097,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:04.033523+00:00",
+      "linea": "[Barrera] Corte detectado (#22)",
+      "atributo": "cortes",
+      "valor_esperado": 22,
+      "seq_publicacion": 173,
+      "publicacion_utc": "2026-12-18T17:01:04.078038+00:00",
+      "intervalo_uart_ms": 44.514894,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:04.036523+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 173,
+      "publicacion_utc": "2026-12-18T17:01:04.078038+00:00",
+      "intervalo_uart_ms": 41.514874,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:04.037523+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 173,
+      "publicacion_utc": "2026-12-18T17:01:04.078038+00:00",
+      "intervalo_uart_ms": 40.514946,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:04.039527+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 173,
+      "publicacion_utc": "2026-12-18T17:01:04.078038+00:00",
+      "intervalo_uart_ms": 38.511038,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:04.486974+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 174,
+      "publicacion_utc": "2026-12-18T17:01:04.569975+00:00",
+      "intervalo_uart_ms": 83.000898,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:34.033908+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 175,
+      "publicacion_utc": "2026-12-18T17:01:34.074635+00:00",
+      "intervalo_uart_ms": 40.727139,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:36.456501+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 176,
+      "publicacion_utc": "2026-12-18T17:01:36.496845+00:00",
+      "intervalo_uart_ms": 40.344,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:40.860900+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 177,
+      "publicacion_utc": "2026-12-18T17:01:40.889991+00:00",
+      "intervalo_uart_ms": 29.09112,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:40.864450+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 177,
+      "publicacion_utc": "2026-12-18T17:01:40.889991+00:00",
+      "intervalo_uart_ms": 25.541067,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:45.257528+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 178,
+      "publicacion_utc": "2026-12-18T17:01:45.288809+00:00",
+      "intervalo_uart_ms": 31.280994,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:01:45.479550+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 179,
+      "publicacion_utc": "2026-12-18T17:01:45.789881+00:00",
+      "intervalo_uart_ms": 310.331106,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:05:44.671009+00:00",
+      "linea": "[Puerta] Abriendo",
+      "atributo": "puerta",
+      "valor_esperado": "abierta",
+      "seq_publicacion": 183,
+      "publicacion_utc": "2026-12-18T17:05:44.702531+00:00",
+      "intervalo_uart_ms": 31.522036,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:05:47.935298+00:00",
+      "linea": "[PIR] Movimiento detectado (#12)",
+      "atributo": "movimiento",
+      "valor_esperado": true,
+      "seq_publicacion": 184,
+      "publicacion_utc": "2026-12-18T17:05:47.970862+00:00",
+      "intervalo_uart_ms": 35.563946,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:05:49.146102+00:00",
+      "linea": "[PIR] Sin movimiento",
+      "atributo": "movimiento",
+      "valor_esperado": false,
+      "seq_publicacion": 185,
+      "publicacion_utc": "2026-12-18T17:05:49.183352+00:00",
+      "intervalo_uart_ms": 37.250042,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:05:52.338222+00:00",
+      "linea": "[Barrera] Corte detectado (#23)",
+      "atributo": "cortes",
+      "valor_esperado": 23,
+      "seq_publicacion": 186,
+      "publicacion_utc": "2026-12-18T17:05:52.374278+00:00",
+      "intervalo_uart_ms": 36.056042,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:05:52.515108+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 187,
+      "publicacion_utc": "2026-12-18T17:05:52.872952+00:00",
+      "intervalo_uart_ms": 357.843876,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:00.443548+00:00",
+      "linea": "[Modo] Cambiado a automatico",
+      "atributo": "modo",
+      "valor_esperado": "automatico",
+      "seq_publicacion": 188,
+      "publicacion_utc": "2026-12-18T17:06:00.473845+00:00",
+      "intervalo_uart_ms": 30.297041,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:03.799874+00:00",
+      "linea": "[Barrera] Corte detectado (#24)",
+      "atributo": "cortes",
+      "valor_esperado": 24,
+      "seq_publicacion": 189,
+      "publicacion_utc": "2026-12-18T17:06:03.845524+00:00",
+      "intervalo_uart_ms": 45.650005,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:03.802304+00:00",
+      "linea": "[Modo] bloqueo por la barrera",
+      "atributo": "modo",
+      "valor_esperado": "bloqueo",
+      "seq_publicacion": 189,
+      "publicacion_utc": "2026-12-18T17:06:03.845524+00:00",
+      "intervalo_uart_ms": 43.220043,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:03.804319+00:00",
+      "linea": "[Puerta] Cerrando",
+      "atributo": "puerta",
+      "valor_esperado": "cerrada",
+      "seq_publicacion": 189,
+      "publicacion_utc": "2026-12-18T17:06:03.845524+00:00",
+      "intervalo_uart_ms": 41.205168,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:03.805319+00:00",
+      "linea": "[Alarma] Encendida",
+      "atributo": "alarma",
+      "valor_esperado": "encendida",
+      "seq_publicacion": 189,
+      "publicacion_utc": "2026-12-18T17:06:03.845524+00:00",
+      "intervalo_uart_ms": 40.205002,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:04.131172+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 190,
+      "publicacion_utc": "2026-12-18T17:06:04.336208+00:00",
+      "intervalo_uart_ms": 205.036163,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:33.799464+00:00",
+      "linea": "[Alarma] Apagada",
+      "atributo": "alarma",
+      "valor_esperado": "apagada",
+      "seq_publicacion": 191,
+      "publicacion_utc": "2026-12-18T17:06:33.842028+00:00",
+      "intervalo_uart_ms": 42.563915,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:36.692736+00:00",
+      "linea": "[Modo] Cambiado a manual",
+      "atributo": "modo",
+      "valor_esperado": "manual",
+      "seq_publicacion": 192,
+      "publicacion_utc": "2026-12-18T17:06:36.733754+00:00",
+      "intervalo_uart_ms": 41.018009,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:42.429719+00:00",
+      "linea": "[Laser] Apagado",
+      "atributo": "laser",
+      "valor_esperado": "apagado",
+      "seq_publicacion": 193,
+      "publicacion_utc": "2026-12-18T17:06:42.463121+00:00",
+      "intervalo_uart_ms": 33.401966,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:42.432717+00:00",
+      "linea": "[Barrera] Inactiva (láser apagado)",
+      "atributo": "barrera",
+      "valor_esperado": "inactiva",
+      "seq_publicacion": 193,
+      "publicacion_utc": "2026-12-18T17:06:42.463121+00:00",
+      "intervalo_uart_ms": 30.403852,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:46.624361+00:00",
+      "linea": "[Laser] Encendido",
+      "atributo": "laser",
+      "valor_esperado": "encendido",
+      "seq_publicacion": 194,
+      "publicacion_utc": "2026-12-18T17:06:46.654216+00:00",
+      "intervalo_uart_ms": 29.855013,
+      "representado_en_siguiente_reporte": true
+    },
+    {
+      "evento_utc": "2026-12-18T17:06:46.845077+00:00",
+      "linea": "[Barrera] Libre",
+      "atributo": "barrera",
+      "valor_esperado": "libre",
+      "seq_publicacion": 195,
+      "publicacion_utc": "2026-12-18T17:06:47.155098+00:00",
+      "intervalo_uart_ms": 310.020924,
+      "representado_en_siguiente_reporte": true
+    }
+  ],
+  "latidos_aislados": [
+    {
+      "seq_anterior": 17,
+      "seq_siguiente": 18,
+      "intervalo_s": 60.016,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 18,
+      "seq_siguiente": 19,
+      "intervalo_s": 59.984,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 19,
+      "seq_siguiente": 20,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 20,
+      "seq_siguiente": 21,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 21,
+      "seq_siguiente": 22,
+      "intervalo_s": 60.016,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 34,
+      "seq_siguiente": 35,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 35,
+      "seq_siguiente": 36,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 36,
+      "seq_siguiente": 37,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 50,
+      "seq_siguiente": 51,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 51,
+      "seq_siguiente": 52,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 52,
+      "seq_siguiente": 53,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 65,
+      "seq_siguiente": 66,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 66,
+      "seq_siguiente": 67,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 67,
+      "seq_siguiente": 68,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 82,
+      "seq_siguiente": 83,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 83,
+      "seq_siguiente": 84,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 84,
+      "seq_siguiente": 85,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 98,
+      "seq_siguiente": 99,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 99,
+      "seq_siguiente": 100,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 100,
+      "seq_siguiente": 101,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 114,
+      "seq_siguiente": 115,
+      "intervalo_s": 60.016,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 115,
+      "seq_siguiente": 116,
+      "intervalo_s": 59.984,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 116,
+      "seq_siguiente": 117,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 117,
+      "seq_siguiente": 118,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 131,
+      "seq_siguiente": 132,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 132,
+      "seq_siguiente": 133,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 133,
+      "seq_siguiente": 134,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 147,
+      "seq_siguiente": 148,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 148,
+      "seq_siguiente": 149,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 149,
+      "seq_siguiente": 150,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 163,
+      "seq_siguiente": 164,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 164,
+      "seq_siguiente": 165,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 165,
+      "seq_siguiente": 166,
+      "intervalo_s": 59.985,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 179,
+      "seq_siguiente": 180,
+      "intervalo_s": 60.015,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 180,
+      "seq_siguiente": 181,
+      "intervalo_s": 59.985,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 181,
+      "seq_siguiente": 182,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 195,
+      "seq_siguiente": 196,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 196,
+      "seq_siguiente": 197,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 197,
+      "seq_siguiente": 198,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    },
+    {
+      "seq_anterior": 198,
+      "seq_siguiente": 199,
+      "intervalo_s": 60.0,
+      "dentro_59_61_s": true
+    }
+  ],
+  "limites": [
+    "Los eventos que ocurren antes de la siguiente publicacion pueden compartir reporte; el contador de cortes conserva sus incrementos.",
+    "No se miden ACK de AWS, latencia ESP32 a DynamoDB, movimiento del servo ni sonido fisico.",
+    "Los latidos se identifican por ausencia de cambios observados; los intervalos interrumpidos por eventos no se califican como latidos.",
+    "Los tiempos incluyen transporte USB, agrupacion UART y planificacion del PC."
+  ]
+}

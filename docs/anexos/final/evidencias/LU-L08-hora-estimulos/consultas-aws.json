@@ -1,0 +1,194 @@
+[
+  {
+    "numero": 1,
+    "consulta_utc": "2026-12-18T16:10:42.137590+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 16:10:44 GMT",
+    "seq": 17,
+    "uptime_s": 786,
+    "lectura_fecha": "2026-12-18T16:10:41.166Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 2.834,
+    "archivo": "aws-respuesta-01.json",
+    "sha256": "9d7d91a1190f284bda7873c6f681703e10c313dbc8ec25fc4946ddf2abda5ea2"
+  },
+  {
+    "numero": 2,
+    "consulta_utc": "2026-12-18T16:15:45.128880+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 16:15:45 GMT",
+    "seq": 22,
+    "uptime_s": 1086,
+    "lectura_fecha": "2026-12-18T16:15:41.173Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 3.827,
+    "archivo": "aws-respuesta-02.json",
+    "sha256": "7400423279efc39093c71f3ba66b05df7b871d64c53b393c81a6c067612bb97e"
+  },
+  {
+    "numero": 3,
+    "consulta_utc": "2026-12-18T16:20:46.154535+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 16:20:46 GMT",
+    "seq": 37,
+    "uptime_s": 1375,
+    "lectura_fecha": "2026-12-18T16:20:30.739Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 15.261,
+    "archivo": "aws-respuesta-03.json",
+    "sha256": "d1dad1e31be80e03c7fa704d9b235783e2492abc8bf4430d33689e136b373d29"
+  },
+  {
+    "numero": 4,
+    "consulta_utc": "2026-12-18T16:25:47.188666+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 16:25:47 GMT",
+    "seq": 54,
+    "uptime_s": 1689,
+    "lectura_fecha": "2026-12-18T16:25:44.762Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 2.238,
+    "archivo": "aws-respuesta-04.json",
+    "sha256": "3c6b1cb0fad58e5eeb73de0ded0ec22d7c954fabd9fdbc421bdd127fb15c385c"
+  },
+  {
+    "numero": 5,
+    "consulta_utc": "2026-12-18T16:30:48.203684+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 16:30:48 GMT",
+    "seq": 68,
+    "uptime_s": 1955,
+    "lectura_fecha": "2026-12-18T16:30:10.639Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 37.361,
+    "archivo": "aws-respuesta-05.json",
+    "sha256": "0ee120f0e90b7af39b4ca81dd894efc10d353be73fc35d2ec632bc24acfadcb3"
+  },
+  {
+    "numero": 6,
+    "consulta_utc": "2026-12-18T16:35:49.296984+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 16:35:49 GMT",
+    "seq": 85,
+    "uptime_s": 2252,
+    "lectura_fecha": "2026-12-18T16:35:07.220Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 41.78,
+    "archivo": "aws-respuesta-06.json",
+    "sha256": "bedd9cd7843bd61da0b74eb7fd06858e96aeadc7a80042eecbe1553598cc3f88"
+  },
+  {
+    "numero": 7,
+    "consulta_utc": "2026-12-18T16:40:50.291424+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 16:40:50 GMT",
+    "seq": 105,
+    "uptime_s": 2595,
+    "lectura_fecha": "2026-12-18T16:40:50.480Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": -0.48,
+    "archivo": "aws-respuesta-07.json",
+    "sha256": "83622e5eb7b7ba06f84fa2a2f9e2e1bb1b0ff85284f02154504ab8677dcc74c2"
+  },
+  {
+    "numero": 8,
+    "consulta_utc": "2026-12-18T16:45:51.299810+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 16:45:51 GMT",
+    "seq": 118,
+    "uptime_s": 2889,
+    "lectura_fecha": "2026-12-18T16:45:44.736Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 6.264,
+    "archivo": "aws-respuesta-08.json",
+    "sha256": "a9903e41d8245662fe1bd3e46a8b5d48783a28b5176a47e2fdb7fb0f0f403113"
+  },
+  {
+    "numero": 9,
+    "consulta_utc": "2026-12-18T16:50:52.350520+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 16:50:52 GMT",
+    "seq": 135,
+    "uptime_s": 3190,
+    "lectura_fecha": "2026-12-18T16:50:45.121Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 6.879,
+    "archivo": "aws-respuesta-09.json",
+    "sha256": "b99f3f43b26202ee088f128f0a6b2fe105d165eb573d9ab0804935681138382d"
+  },
+  {
+    "numero": 10,
+    "consulta_utc": "2026-12-18T16:55:53.290853+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 16:55:54 GMT",
+    "seq": 155,
+    "uptime_s": 3495,
+    "lectura_fecha": "2026-12-18T16:55:49.884Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 4.116,
+    "archivo": "aws-respuesta-10.json",
+    "sha256": "062e0ce268a51654c7a55e5979147cefc3f0bb3bc0bdc9df007138f02f7c6950"
+  },
+  {
+    "numero": 11,
+    "consulta_utc": "2026-12-18T17:00:54.760866+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 17:00:55 GMT",
+    "seq": 171,
+    "uptime_s": 3797,
+    "lectura_fecha": "2026-12-18T17:00:52.596Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 2.404,
+    "archivo": "aws-respuesta-11.json",
+    "sha256": "cb3a47e207e4232da725ffb90527c4b2fe91b9b6f739591b87b5b0be38e3bc74"
+  },
+  {
+    "numero": 12,
+    "consulta_utc": "2026-12-18T17:05:56.028211+00:00",
+    "metodo": "GET de lectura; URL omitida",
+    "http_status": 200,
+    "http_date_aws": "Fri, 18 Dec 2026 17:05:56 GMT",
+    "seq": 187,
+    "uptime_s": 4097,
+    "lectura_fecha": "2026-12-18T17:05:52.376Z",
+    "truncado": {
+      "lectura": false
+    },
+    "antiguedad_s_segun_date_aws": 3.624,
+    "archivo": "aws-respuesta-12.json",
+    "sha256": "8a5ebb668b8e181c085b116e155adb5b42930c9b240cfbff72f0d32f3a420fe3"
+  }
+]

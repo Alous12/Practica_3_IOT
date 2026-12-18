@@ -1,0 +1,182 @@
+2026-12-18T05:11:12.327439+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":48,"uptime_s":2310,"rssi":-58}}}
+2026-12-18T05:12:12.328897+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"bloqueo","max_detecciones":3,"ventana_min":1,"origen":"edge","seq":49,"uptime_s":2370,"rssi":-59}}}
+2026-12-18T05:13:00.539642+00:00 | [Shadow] delta recibido epoch_ms=1797570779859 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:13:00.542669+00:00 | [Modo] Cambiado a manual
+2026-12-18T05:13:00.543670+00:00 | [Origen] voz
+2026-12-18T05:13:00.581277+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":50,"uptime_s":2418,"rssi":-58}}}
+2026-12-18T05:13:05.456520+00:00 | [Shadow] delta recibido epoch_ms=1797570784776 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:13:05.458520+00:00 | [Puerta] Abriendo
+2026-12-18T05:13:05.488904+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":51,"uptime_s":2423,"rssi":-60}}}
+2026-12-18T05:13:26.211563+00:00 | [CONTROL USB PC] enviado w
+2026-12-18T05:13:26.308627+00:00 | [WiFi] Desconectada por USB: radio apagada; NVS conservada.
+2026-12-18T05:13:26.317011+00:00 | [2444306][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+2026-12-18T05:14:58.480309+00:00 | [CONTROL USB PC] enviado r
+2026-12-18T05:14:58.522348+00:00 | [WiFi] Reanudada por USB: conectando a la red guardada.
+2026-12-18T05:14:59.050171+00:00 | [WiFi] Conectado a "GUERRERO", IP 192.168.0.2, RSSI -57 dBm
+2026-12-18T05:14:59.058695+00:00 | [MQTT] Conectando a athvaq9qik5au-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+2026-12-18T05:15:01.873513+00:00 | [MQTT] Conectado
+2026-12-18T05:15:01.885830+00:00 | [Shadow] Solicitando documento (get) para sincronizar
+2026-12-18T05:15:01.919176+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":52,"uptime_s":2539,"rssi":-58}}}
+2026-12-18T05:15:02.206750+00:00 | [Shadow] delta recibido epoch_ms=1797570901501 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:15:02.208812+00:00 | [Puerta] Cerrando
+2026-12-18T05:15:02.245828+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":53,"uptime_s":2540,"rssi":-55}}}
+2026-12-18T05:15:02.273301+00:00 | [Shadow] delta recibido epoch_ms=1797570901568 ($aws/things/vigilante-123456/shadow/get/accepted)
+2026-12-18T05:15:02.304456+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":54,"uptime_s":2540,"rssi":-55}}}
+2026-12-18T05:16:02.302639+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":55,"uptime_s":2600,"rssi":-59}}}
+2026-12-18T05:17:02.305362+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":56,"uptime_s":2660,"rssi":-61}}}
+2026-12-18T05:18:02.304613+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":57,"uptime_s":2720,"rssi":-57}}}
+2026-12-18T05:18:34.371377+00:00 | [Shadow] delta recibido epoch_ms=1797571113669 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:18:34.373393+00:00 | [Puerta] Abriendo
+2026-12-18T05:18:34.404842+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":58,"uptime_s":2752,"rssi":-60}}}
+2026-12-18T05:18:54.723284+00:00 | [CONTROL USB PC] enviado w
+2026-12-18T05:18:54.799634+00:00 | [WiFi] Desconectada por USB: radio apagada; NVS conservada.
+2026-12-18T05:18:54.808181+00:00 | [2772800][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+2026-12-18T05:20:06.163633+00:00 | [CONTROL USB PC] enviado r
+2026-12-18T05:20:06.207480+00:00 | [WiFi] Reanudada por USB: conectando a la red guardada.
+2026-12-18T05:20:06.731521+00:00 | [WiFi] Conectado a "GUERRERO", IP 192.168.0.2, RSSI -57 dBm
+2026-12-18T05:20:06.740035+00:00 | [MQTT] Conectando a athvaq9qik5au-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+2026-12-18T05:20:09.485491+00:00 | [MQTT] Conectado
+2026-12-18T05:20:09.496609+00:00 | [Shadow] Solicitando documento (get) para sincronizar
+2026-12-18T05:20:09.529494+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":59,"uptime_s":2847,"rssi":-59}}}
+2026-12-18T05:20:09.816977+00:00 | [Shadow] delta recibido epoch_ms=1797571209160 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:20:09.817985+00:00 | [Puerta] Cerrando
+2026-12-18T05:20:09.850381+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":60,"uptime_s":2847,"rssi":-58}}}
+2026-12-18T05:21:09.848371+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":61,"uptime_s":2907,"rssi":-59}}}
+2026-12-18T05:21:58.962536+00:00 | [Shadow] delta recibido epoch_ms=1797571318306 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:21:58.964631+00:00 | [Puerta] Abriendo
+2026-12-18T05:21:58.996079+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":62,"uptime_s":2956,"rssi":-59}}}
+2026-12-18T05:22:15.665406+00:00 | [CONTROL USB PC] enviado w
+2026-12-18T05:22:15.740577+00:00 | [WiFi] Desconectada por USB: radio apagada; NVS conservada.
+2026-12-18T05:22:15.749116+00:00 | [2973743][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+2026-12-18T05:23:38.147312+00:00 | [CONTROL USB PC] enviado r
+2026-12-18T05:23:38.190548+00:00 | [WiFi] Reanudada por USB: conectando a la red guardada.
+2026-12-18T05:23:38.497301+00:00 | [WiFi] Conectado a "GUERRERO", IP 192.168.0.2, RSSI -55 dBm
+2026-12-18T05:23:38.505475+00:00 | [MQTT] Conectando a athvaq9qik5au-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+2026-12-18T05:23:41.362275+00:00 | [MQTT] Conectado
+2026-12-18T05:23:41.373296+00:00 | [Shadow] Solicitando documento (get) para sincronizar
+2026-12-18T05:23:41.406619+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":63,"uptime_s":3059,"rssi":-57}}}
+2026-12-18T05:23:41.683386+00:00 | [Shadow] delta recibido epoch_ms=1797571421021 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:23:41.684506+00:00 | [Puerta] Cerrando
+2026-12-18T05:23:41.716501+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":64,"uptime_s":3059,"rssi":-56}}}
+2026-12-18T05:24:41.714146+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":65,"uptime_s":3119,"rssi":-57}}}
+2026-12-18T05:25:41.715919+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":66,"uptime_s":3179,"rssi":-57}}}
+2026-12-18T05:26:08.001946+00:00 | [Shadow] delta recibido epoch_ms=1797571567342 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:26:08.003458+00:00 | [Puerta] Abriendo
+2026-12-18T05:26:08.035309+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":67,"uptime_s":3206,"rssi":-56}}}
+2026-12-18T05:27:08.034660+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":68,"uptime_s":3266,"rssi":-58}}}
+2026-12-18T05:27:12.500672+00:00 | [CONTROL USB PC] enviado w
+2026-12-18T05:27:12.575018+00:00 | [WiFi] Desconectada por USB: radio apagada; NVS conservada.
+2026-12-18T05:27:12.584577+00:00 | [3270580][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+2026-12-18T05:28:32.036501+00:00 | [CONTROL USB PC] enviado r
+2026-12-18T05:28:32.079516+00:00 | [WiFi] Reanudada por USB: conectando a la red guardada.
+2026-12-18T05:28:32.526768+00:00 | [WiFi] Conectado a "GUERRERO", IP 192.168.0.2, RSSI -59 dBm
+2026-12-18T05:28:32.534294+00:00 | [MQTT] Conectando a athvaq9qik5au-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+2026-12-18T05:28:35.448483+00:00 | [MQTT] Conectado
+2026-12-18T05:28:35.458543+00:00 | [Shadow] Solicitando documento (get) para sincronizar
+2026-12-18T05:28:35.492436+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":69,"uptime_s":3353,"rssi":-55}}}
+2026-12-18T05:28:35.776248+00:00 | [Shadow] delta recibido epoch_ms=1797571715100 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:28:35.777249+00:00 | [Puerta] Cerrando
+2026-12-18T05:28:35.808514+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":70,"uptime_s":3353,"rssi":-54}}}
+2026-12-18T05:29:35.807772+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":71,"uptime_s":3413,"rssi":-58}}}
+2026-12-18T05:29:43.350349+00:00 | [Shadow] delta recibido epoch_ms=1797571782675 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:29:43.352334+00:00 | [Puerta] Abriendo
+2026-12-18T05:29:43.383736+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":72,"uptime_s":3421,"rssi":-57}}}
+2026-12-18T05:30:06.609266+00:00 | [CONTROL USB PC] enviado w
+2026-12-18T05:30:06.683373+00:00 | [WiFi] Desconectada por USB: radio apagada; NVS conservada.
+2026-12-18T05:30:06.692381+00:00 | [3444690][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+2026-12-18T05:31:18.047386+00:00 | [CONTROL USB PC] enviado r
+2026-12-18T05:31:18.089809+00:00 | [WiFi] Reanudada por USB: conectando a la red guardada.
+2026-12-18T05:31:18.623199+00:00 | [WiFi] Conectado a "GUERRERO", IP 192.168.0.2, RSSI -56 dBm
+2026-12-18T05:31:18.631214+00:00 | [MQTT] Conectando a athvaq9qik5au-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+2026-12-18T05:31:21.377677+00:00 | [MQTT] Conectado
+2026-12-18T05:31:21.388209+00:00 | [Shadow] Solicitando documento (get) para sincronizar
+2026-12-18T05:31:21.421443+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":73,"uptime_s":3519,"rssi":-56}}}
+2026-12-18T05:31:21.665666+00:00 | [Shadow] delta recibido epoch_ms=1797571881078 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:31:21.666655+00:00 | [Puerta] Cerrando
+2026-12-18T05:31:21.697531+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":74,"uptime_s":3519,"rssi":-57}}}
+2026-12-18T05:32:21.697583+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":75,"uptime_s":3579,"rssi":-55}}}
+2026-12-18T05:32:43.882631+00:00 | [Shadow] delta recibido epoch_ms=1797571963296 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:32:43.884128+00:00 | [Puerta] Abriendo
+2026-12-18T05:32:43.915634+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":76,"uptime_s":3601,"rssi":-56}}}
+2026-12-18T05:33:03.208251+00:00 | [CONTROL USB PC] enviado w
+2026-12-18T05:33:03.293692+00:00 | [WiFi] Desconectada por USB: radio apagada; NVS conservada.
+2026-12-18T05:33:03.303193+00:00 | [3621302][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+2026-12-18T05:34:14.974342+00:00 | [CONTROL USB PC] enviado r
+2026-12-18T05:34:15.017957+00:00 | [WiFi] Reanudada por USB: conectando a la red guardada.
+2026-12-18T05:34:15.558238+00:00 | [WiFi] Conectado a "GUERRERO", IP 192.168.0.2, RSSI -57 dBm
+2026-12-18T05:34:15.566791+00:00 | [MQTT] Conectando a athvaq9qik5au-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+2026-12-18T05:34:18.387699+00:00 | [MQTT] Conectado
+2026-12-18T05:34:18.398252+00:00 | [Shadow] Solicitando documento (get) para sincronizar
+2026-12-18T05:34:18.431076+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":77,"uptime_s":3696,"rssi":-57}}}
+2026-12-18T05:34:18.721087+00:00 | [Shadow] delta recibido epoch_ms=1797572058039 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:34:18.724614+00:00 | [Puerta] Cerrando
+2026-12-18T05:34:18.753648+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":78,"uptime_s":3696,"rssi":-57}}}
+2026-12-18T05:35:18.753487+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":79,"uptime_s":3756,"rssi":-57}}}
+2026-12-18T05:36:18.753290+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":80,"uptime_s":3816,"rssi":-58}}}
+2026-12-18T05:36:23.634827+00:00 | [Shadow] delta recibido epoch_ms=1797572182954 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:36:23.638809+00:00 | [Puerta] Abriendo
+2026-12-18T05:36:23.666959+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":81,"uptime_s":3821,"rssi":-59}}}
+2026-12-18T05:36:42.317345+00:00 | [CONTROL USB PC] enviado w
+2026-12-18T05:36:42.392522+00:00 | [WiFi] Desconectada por USB: radio apagada; NVS conservada.
+2026-12-18T05:36:42.402003+00:00 | [3840402][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+2026-12-18T05:37:54.474954+00:00 | [CONTROL USB PC] enviado r
+2026-12-18T05:37:54.518559+00:00 | [WiFi] Reanudada por USB: conectando a la red guardada.
+2026-12-18T05:37:55.057759+00:00 | [WiFi] Conectado a "GUERRERO", IP 192.168.0.2, RSSI -55 dBm
+2026-12-18T05:37:55.067162+00:00 | [MQTT] Conectando a athvaq9qik5au-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+2026-12-18T05:37:57.832634+00:00 | [MQTT] Conectado
+2026-12-18T05:37:57.844727+00:00 | [Shadow] Solicitando documento (get) para sincronizar
+2026-12-18T05:37:57.878795+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":82,"uptime_s":3915,"rssi":-58}}}
+2026-12-18T05:37:58.161785+00:00 | [Shadow] delta recibido epoch_ms=1797572277571 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:37:58.168318+00:00 | [Puerta] Cerrando
+2026-12-18T05:37:58.195476+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":83,"uptime_s":3916,"rssi":-58}}}
+2026-12-18T05:38:58.193499+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":84,"uptime_s":3976,"rssi":-60}}}
+2026-12-18T05:39:08.602502+00:00 | [Shadow] delta recibido epoch_ms=1797572348012 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:39:08.607852+00:00 | [Puerta] Abriendo
+2026-12-18T05:39:08.635598+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":85,"uptime_s":3986,"rssi":-60}}}
+2026-12-18T05:39:29.879625+00:00 | [CONTROL USB PC] enviado w
+2026-12-18T05:39:29.954784+00:00 | [WiFi] Desconectada por USB: radio apagada; NVS conservada.
+2026-12-18T05:39:29.965339+00:00 | [4007966][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+2026-12-18T05:40:44.186367+00:00 | [CONTROL USB PC] enviado r
+2026-12-18T05:40:44.230774+00:00 | [WiFi] Reanudada por USB: conectando a la red guardada.
+2026-12-18T05:40:44.553919+00:00 | [WiFi] Conectado a "GUERRERO", IP 192.168.0.2, RSSI -61 dBm
+2026-12-18T05:40:44.563430+00:00 | [MQTT] Conectando a athvaq9qik5au-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+2026-12-18T05:40:47.511002+00:00 | [MQTT] Conectado
+2026-12-18T05:40:47.522745+00:00 | [Shadow] Solicitando documento (get) para sincronizar
+2026-12-18T05:40:47.555787+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":86,"uptime_s":4085,"rssi":-59}}}
+2026-12-18T05:40:47.932220+00:00 | [Shadow] delta recibido epoch_ms=1797572447307 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:40:47.939747+00:00 | [Puerta] Cerrando
+2026-12-18T05:40:47.966252+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":87,"uptime_s":4085,"rssi":-58}}}
+2026-12-18T05:41:42.920897+00:00 | [Shadow] delta recibido epoch_ms=1797572502296 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:41:42.929560+00:00 | [Puerta] Abriendo
+2026-12-18T05:41:42.958664+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":88,"uptime_s":4140,"rssi":-59}}}
+2026-12-18T05:42:05.288800+00:00 | [CONTROL USB PC] enviado w
+2026-12-18T05:42:05.363421+00:00 | [WiFi] Desconectada por USB: radio apagada; NVS conservada.
+2026-12-18T05:42:05.373521+00:00 | [4163376][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+2026-12-18T05:43:18.336863+00:00 | [CONTROL USB PC] enviado r
+2026-12-18T05:43:18.381568+00:00 | [WiFi] Reanudada por USB: conectando a la red guardada.
+2026-12-18T05:43:18.912075+00:00 | [WiFi] Conectado a "GUERRERO", IP 192.168.0.2, RSSI -58 dBm
+2026-12-18T05:43:18.922418+00:00 | [MQTT] Conectando a athvaq9qik5au-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+2026-12-18T05:43:21.726950+00:00 | [MQTT] Conectado
+2026-12-18T05:43:21.738473+00:00 | [Shadow] Solicitando documento (get) para sincronizar
+2026-12-18T05:43:21.771964+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":89,"uptime_s":4239,"rssi":-58}}}
+2026-12-18T05:43:22.054593+00:00 | [Shadow] delta recibido epoch_ms=1797572601483 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:43:22.060596+00:00 | [Puerta] Cerrando
+2026-12-18T05:43:22.087913+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":90,"uptime_s":4240,"rssi":-55}}}
+2026-12-18T05:44:22.085604+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":91,"uptime_s":4300,"rssi":-59}}}
+2026-12-18T05:44:51.031000+00:00 | [Shadow] delta recibido epoch_ms=1797572690461 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:44:51.036690+00:00 | [Puerta] Abriendo
+2026-12-18T05:44:51.064581+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":92,"uptime_s":4329,"rssi":-59}}}
+2026-12-18T05:45:16.161215+00:00 | [CONTROL USB PC] enviado w
+2026-12-18T05:45:16.236762+00:00 | [WiFi] Desconectada por USB: radio apagada; NVS conservada.
+2026-12-18T05:45:16.251324+00:00 | [4354251][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+2026-12-18T05:46:56.961124+00:00 | [CONTROL USB PC] enviado r
+2026-12-18T05:46:57.004646+00:00 | [WiFi] Reanudada por USB: conectando a la red guardada.
+2026-12-18T05:46:57.539487+00:00 | [WiFi] Conectado a "GUERRERO", IP 192.168.0.2, RSSI -58 dBm
+2026-12-18T05:46:57.549206+00:00 | [MQTT] Conectando a athvaq9qik5au-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+2026-12-18T05:47:00.186818+00:00 | [MQTT] Conectado
+2026-12-18T05:47:00.198324+00:00 | [Shadow] Solicitando documento (get) para sincronizar
+2026-12-18T05:47:00.230445+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":93,"uptime_s":4458,"rssi":-58}}}
+2026-12-18T05:47:00.477327+00:00 | [Shadow] delta recibido epoch_ms=1797572819894 ($aws/things/vigilante-123456/shadow/update/delta)
+2026-12-18T05:47:00.485882+00:00 | [Puerta] Cerrando
+2026-12-18T05:47:00.511880+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":94,"uptime_s":4458,"rssi":-60}}}
+2026-12-18T05:48:00.508292+00:00 | [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1797568421,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1797568384,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":95,"uptime_s":4518,"rssi":-58}}}
