@@ -1,0 +1,77 @@
+18:28:37.445 > 
+18:28:37.445 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:28:37.450 > configsip: 0, SPIWP:0xee
+18:28:37.452 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:28:37.460 > mode:DIO, clock div:2
+18:28:37.462 > load:0x3fff0030,len:1184
+18:28:37.464 > load:0x40078000,len:13232
+18:28:37.466 > load:0x40080400,len:3028
+18:28:37.469 > entry 0x400805e4
+18:28:38.131 > 
+18:28:38.132 > [Vigilante] Reinicio: 1
+18:28:38.134 > [Puerta] Cerrando
+18:28:38.136 > [Laser] Encendido
+18:28:38.137 > ==============================================
+18:28:38.141 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:28:38.147 >  Thing:                  vigilante-123456
+18:28:38.151 >  Código de vinculación:  123456
+18:28:38.154 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:28:38.158 > ==============================================
+18:28:38.161 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:28:38.271 > *wm:v2.0.17  D:2
+18:28:38.274 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:28:38.278 > *wm:AutoConnect 
+18:28:38.279 > *wm:Connecting to SAVED AP: iPhone de Ale
+18:28:48.785 > *wm:AutoConnect: FAILED for  10512 ms
+18:28:48.797 > *wm:StartAP with SSID:  Vigilante-123456
+18:28:49.297 > *wm:AP IP address: 192.168.4.1
+18:28:49.301 > *wm:Starting Web Portal 
+18:28:49.304 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+18:28:49.337 > [Barrera] Cortada al armarse (no cuenta como corte)
+18:29:03.211 > [ 25317][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:29:04.041 > [ 26147][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:29:04.299 > [ 26405][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:29:06.047 > [ 28152][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:29:09.133 > *wm:2 networks found
+18:29:09.414 > [ 31519][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:29:26.223 > *wm:Connecting to NEW AP: iPhone de Ruben
+18:29:36.398 > *wm:[ERROR] Connect to new AP Failed 
+18:29:36.414 > [ 58519][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:29:38.135 > [PIR] Calentamiento terminado, sensor listo
+18:29:41.824 > [ 63930][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:29:50.754 > *wm:Connecting to NEW AP: iPhone de Ruben
+18:30:00.789 > *wm:[ERROR] Connect to new AP Failed 
+18:30:00.805 > [ 82912][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:30:03.138 > [ 85245][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:30:08.894 > *wm:Connecting to NEW AP: iPhone de Ruben
+18:30:19.064 > *wm:[ERROR] Connect to new AP Failed 
+18:30:19.074 > [101181][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:30:32.427 > [114534][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:30:38.964 > *wm:Connecting to NEW AP: iPhone de Ruben
+18:30:48.999 > *wm:[ERROR] Connect to new AP Failed 
+18:30:49.006 > [131114][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:30:51.862 > [133969][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:30:58.146 > *wm:Connecting to NEW AP: iPhone de Ruben
+18:30:58.181 > *wm:[ERROR] Connect to new AP Failed 
+18:30:58.355 > [140462][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:31:15.684 > [157792][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:31:27.758 > *wm:Connecting to NEW AP: iPhone de Ruben
+18:31:27.791 > *wm:[ERROR] Connect to new AP Failed 
+18:31:27.965 > [170072][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:31:28.415 > [WiFi] Conectado a "iPhone de Ruben", IP 172.20.10.3, RSSI -44 dBm
+18:31:28.421 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:31:43.622 > [MQTT] Conectado
+18:31:43.633 > [Shadow] Solicitando documento (get) para sincronizar
+18:31:43.642 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":1,"uptime_s":185,"rssi":-52,"publicado_ms":1798497103603}},"clientToken":"p1798497103603-s1"}
+18:31:44.002 > [Shadow] accepted clientToken=p1798497103603-s1
+18:32:44.013 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":2,"uptime_s":246,"rssi":-50,"publicado_ms":1798497163976}},"clientToken":"p1798497163976-s2"}
+18:32:44.298 > [Shadow] accepted clientToken=p1798497163976-s2
+18:32:44.310 > [Shadow] delta recibido epoch_ms=1798497164278 ($aws/things/vigilante-123456/shadow/update/delta)
+18:32:44.320 > [Puerta] Abriendo
+18:32:44.321 > [Ajuste] ventana_min = 1
+18:32:44.323 > [Origen] voz
+18:32:44.332 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":3,"uptime_s":246,"rssi":-54,"publicado_ms":1798497164295}},"clientToken":"p1798497164295-s3"}
+18:32:44.598 > [Shadow] accepted clientToken=p1798497164295-s3
+18:33:38.347 > [WiFi] Conexión perdida
+18:33:38.350 > [300458][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+18:33:44.305 > ets Jul 29 2019 12:21:46

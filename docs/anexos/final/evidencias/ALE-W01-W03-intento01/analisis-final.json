@@ -1,0 +1,252 @@
+{
+  "ALE-W01": {
+    "n": 10,
+    "media_ms": 30465.4,
+    "minimo_ms": 23015,
+    "maximo_ms": 38778,
+    "muestras": [
+      {
+        "archivo": "../RU-V01-laser-intento03/monitor-serie.log",
+        "linea_portal": 71,
+        "linea_conectado": 84,
+        "red": "iPhone de Ale",
+        "fecha": "2026-12-09T16:34:00.012-04:00",
+        "valor_ms": 35362
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_portal": 50,
+        "linea_conectado": 63,
+        "red": "iPhone de Ale",
+        "fecha": "2026-12-28T18:03:16.854-04:00",
+        "valor_ms": 35779
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_portal": 122,
+        "linea_conectado": 135,
+        "red": "iPhone de Ruben",
+        "fecha": "2026-12-28T18:09:41.437-04:00",
+        "valor_ms": 26952
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_portal": 181,
+        "linea_conectado": 194,
+        "red": "iPhone de Ale",
+        "fecha": "2026-12-28T18:10:55.282-04:00",
+        "valor_ms": 38293
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_portal": 243,
+        "linea_conectado": 256,
+        "red": "iPhone de Ruben",
+        "fecha": "2026-12-28T18:12:02.309-04:00",
+        "valor_ms": 27663
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_portal": 294,
+        "linea_conectado": 307,
+        "red": "iPhone de Ale",
+        "fecha": "2026-12-28T18:13:04.580-04:00",
+        "valor_ms": 23015
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_portal": 353,
+        "linea_conectado": 366,
+        "red": "iPhone de Ruben",
+        "fecha": "2026-12-28T18:14:05.779-04:00",
+        "valor_ms": 26834
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_portal": 406,
+        "linea_conectado": 419,
+        "red": "iPhone de Ale",
+        "fecha": "2026-12-28T18:15:05.078-04:00",
+        "valor_ms": 23613
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_portal": 451,
+        "linea_conectado": 464,
+        "red": "iPhone de Ruben",
+        "fecha": "2026-12-28T18:16:05.774-04:00",
+        "valor_ms": 28365
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_portal": 500,
+        "linea_conectado": 513,
+        "red": "iPhone de Ale",
+        "fecha": "2026-12-28T18:17:38.297-04:00",
+        "valor_ms": 38778
+      }
+    ],
+    "intentos_fallidos": [
+      {
+        "archivo": "monitor-serie-01.log",
+        "linea": 76,
+        "red": "iPhone de Ruben",
+        "fecha": "2026-12-28T17:59:07.572-04:00"
+      }
+    ]
+  },
+  "ALE-W03": {
+    "n": 10,
+    "media_ms": 12008.5,
+    "minimo_ms": 11853,
+    "maximo_ms": 12074,
+    "muestras": [
+      {
+        "archivo": "monitor-serie-01.log",
+        "linea_reinicio": 40,
+        "linea_portal": 67,
+        "fecha": "2026-12-28T17:58:07.348-04:00",
+        "valor_ms": 11856
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_reinicio": 23,
+        "linea_portal": 50,
+        "fecha": "2026-12-28T18:02:41.075-04:00",
+        "valor_ms": 11853
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_reinicio": 95,
+        "linea_portal": 122,
+        "fecha": "2026-12-28T18:09:14.485-04:00",
+        "valor_ms": 12036
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_reinicio": 154,
+        "linea_portal": 181,
+        "fecha": "2026-12-28T18:10:16.989-04:00",
+        "valor_ms": 12036
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_reinicio": 216,
+        "linea_portal": 243,
+        "fecha": "2026-12-28T18:11:34.646-04:00",
+        "valor_ms": 12074
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_reinicio": 267,
+        "linea_portal": 294,
+        "fecha": "2026-12-28T18:12:41.565-04:00",
+        "valor_ms": 12041
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_reinicio": 326,
+        "linea_portal": 353,
+        "fecha": "2026-12-28T18:13:38.945-04:00",
+        "valor_ms": 12074
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_reinicio": 379,
+        "linea_portal": 406,
+        "fecha": "2026-12-28T18:14:41.465-04:00",
+        "valor_ms": 12037
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_reinicio": 424,
+        "linea_portal": 451,
+        "fecha": "2026-12-28T18:15:37.409-04:00",
+        "valor_ms": 12037
+      },
+      {
+        "archivo": "monitor-serie-02.log",
+        "linea_reinicio": 473,
+        "linea_portal": 500,
+        "fecha": "2026-12-28T18:16:59.519-04:00",
+        "valor_ms": 12041
+      }
+    ],
+    "conteo_con_portal_abierto": {
+      "archivo": "monitor-serie-03.log",
+      "cortes": [
+        {
+          "numero": 1,
+          "linea": 54,
+          "hora": "2026-12-28T19:28:29.320-04:00"
+        },
+        {
+          "numero": 2,
+          "linea": 56,
+          "hora": "2026-12-28T19:28:32.268-04:00"
+        },
+        {
+          "numero": 3,
+          "linea": 58,
+          "hora": "2026-12-28T19:28:33.904-04:00"
+        },
+        {
+          "numero": 4,
+          "linea": 60,
+          "hora": "2026-12-28T19:28:36.432-04:00"
+        },
+        {
+          "numero": 5,
+          "linea": 62,
+          "hora": "2026-12-28T19:28:55.023-04:00"
+        },
+        {
+          "numero": 6,
+          "linea": 64,
+          "hora": "2026-12-28T19:28:57.025-04:00"
+        },
+        {
+          "numero": 7,
+          "linea": 66,
+          "hora": "2026-12-28T19:28:58.047-04:00"
+        },
+        {
+          "numero": 8,
+          "linea": 68,
+          "hora": "2026-12-28T19:29:00.791-04:00"
+        },
+        {
+          "numero": 9,
+          "linea": 70,
+          "hora": "2026-12-28T19:29:02.205-04:00"
+        },
+        {
+          "numero": 10,
+          "linea": 72,
+          "hora": "2026-12-28T19:29:04.563-04:00"
+        },
+        {
+          "numero": 11,
+          "linea": 74,
+          "hora": "2026-12-28T19:29:06.774-04:00"
+        },
+        {
+          "numero": 12,
+          "linea": 76,
+          "hora": "2026-12-28T19:29:09.212-04:00"
+        },
+        {
+          "numero": 13,
+          "linea": 78,
+          "hora": "2026-12-28T19:29:09.632-04:00"
+        },
+        {
+          "numero": 14,
+          "linea": 81,
+          "hora": "2026-12-28T19:29:14.806-04:00"
+        }
+      ],
+      "ordenes_puerta_alarma_modo": 0
+    }
+  }
+}

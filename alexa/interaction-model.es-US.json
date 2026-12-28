@@ -47,7 +47,14 @@
             "registra mi dispositivo con el código {codigo}",
             "cambia mi dispositivo al código {codigo}",
             "cambia la vinculación al código {codigo}",
-            "cambiar de dispositivo"
+            "cambiar de dispositivo",
+            "vincula mi dispositivo con el codigo {codigo}",
+            "vincular con el codigo {codigo}",
+            "mi codigo es {codigo}",
+            "el codigo de mi dispositivo es {codigo}",
+            "registra mi dispositivo con el codigo {codigo}",
+            "cambia mi dispositivo al codigo {codigo}",
+            "cambia la vinculacion al codigo {codigo}"
           ]
         },
         {
@@ -57,7 +64,10 @@
             "qué dispositivo tengo vinculado",
             "cuál es mi dispositivo",
             "qué código tiene mi dispositivo",
-            "tengo un dispositivo vinculado"
+            "tengo un dispositivo vinculado",
+            "que dispositivo tengo vinculado",
+            "cual es mi dispositivo",
+            "que codigo tiene mi dispositivo"
           ]
         },
         {
@@ -69,7 +79,8 @@
             "elimina la vinculación",
             "borra mi dispositivo",
             "olvida mi dispositivo",
-            "quita mi dispositivo"
+            "quita mi dispositivo",
+            "elimina la vinculacion"
           ]
         },
         {
@@ -85,7 +96,12 @@
             "qué dice el sensor",
             "estado del sensor",
             "cuántas detecciones hubo",
-            "alguien se acercó al objeto"
+            "alguien se acercó al objeto",
+            "detecto algo el sensor",
+            "hay algun intruso",
+            "que dice el sensor",
+            "cuantas detecciones hubo",
+            "alguien se acerco al objeto"
           ]
         },
         {
@@ -119,7 +135,12 @@
             "cómo está la puerta",
             "estado de la puerta",
             "está cerrada la puerta",
-            "está abierta la puerta"
+            "está abierta la puerta",
+            "la puerta esta cerrada",
+            "la puerta esta abierta",
+            "como esta la puerta",
+            "esta cerrada la puerta",
+            "esta abierta la puerta"
           ]
         },
         {
@@ -144,7 +165,8 @@
             "pasa a modo {modo}",
             "pasa al modo {modo}",
             "cambia el modo",
-            "cambiar el modo de operación"
+            "cambiar el modo de operación",
+            "cambiar el modo de operacion"
           ]
         },
         {
@@ -161,7 +183,12 @@
             "qué modo tiene",
             "cuál es el modo",
             "cuál es el modo actual",
-            "modo actual"
+            "modo actual",
+            "en que modo estas",
+            "que modo esta activo",
+            "que modo tiene",
+            "cual es el modo",
+            "cual es el modo actual"
           ]
         },
         {
@@ -183,7 +210,13 @@
             "el máximo de detecciones es {numero}",
             "permite {numero} detecciones",
             "cambia el límite de detecciones a {numero}",
-            "cambia el máximo de detecciones"
+            "cambia el máximo de detecciones",
+            "cambia el maximo de detecciones a {numero}",
+            "pon el maximo de detecciones en {numero}",
+            "maximo de detecciones {numero}",
+            "el maximo de detecciones es {numero}",
+            "cambia el limite de detecciones a {numero}",
+            "cambia el maximo de detecciones"
           ]
         },
         {
@@ -218,7 +251,14 @@
             "consulta la configuración",
             "cuál es el máximo de detecciones",
             "cuál es la ventana",
-            "dime la configuración"
+            "dime la configuración",
+            "cuales son los parametros",
+            "que parametros tiene",
+            "como esta configurado",
+            "consulta la configuracion",
+            "cual es el maximo de detecciones",
+            "cual es la ventana",
+            "dime la configuracion"
           ]
         },
         {
@@ -245,7 +285,8 @@
             "detén la alarma",
             "apaga el buzzer",
             "apaga la sirena",
-            "ya basta de alarma"
+            "ya basta de alarma",
+            "deten la alarma"
           ]
         },
         {
@@ -257,7 +298,12 @@
             "cómo está la alarma",
             "estado de la alarma",
             "está activa la alarma",
-            "la alarma está sonando"
+            "la alarma está sonando",
+            "esta sonando la alarma",
+            "la alarma esta encendida",
+            "como esta la alarma",
+            "esta activa la alarma",
+            "la alarma esta sonando"
           ]
         },
         {
@@ -269,7 +315,15 @@
             "prende el láser",
             "arma la barrera",
             "activa la barrera láser",
-            "enciende la barrera"
+            "enciende la barrera",
+            "enciende el laser",
+            "activa el laser",
+            "prende el laser",
+            "activa la barrera laser",
+            "enciende laser",
+            "encender el laser",
+            "activa laser",
+            "prende laser"
           ]
         },
         {
@@ -280,7 +334,13 @@
             "desactiva el láser",
             "desarma la barrera",
             "apaga la barrera",
-            "desactiva la barrera láser"
+            "desactiva la barrera láser",
+            "apaga el laser",
+            "desactiva el laser",
+            "desactiva la barrera laser",
+            "apaga laser",
+            "apagar el laser",
+            "desactiva laser"
           ]
         },
         {
@@ -292,7 +352,16 @@
             "está encendido el láser",
             "está cortado el láser",
             "alguien cruzó el láser",
-            "cuántas veces se cortó el láser"
+            "cuántas veces se cortó el láser",
+            "como esta la barrera",
+            "esta encendido el laser",
+            "esta cortado el laser",
+            "alguien cruzo el laser",
+            "cuantas veces se corto el laser",
+            "estado del láser",
+            "estado del laser",
+            "cómo está el láser",
+            "como esta el laser"
           ]
         }
       ],

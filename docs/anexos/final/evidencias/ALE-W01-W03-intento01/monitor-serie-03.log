@@ -1,0 +1,89 @@
+19:27:39.573 > 
+19:27:39.574 > [Vigilante] Reinicio: 1
+19:27:39.576 > [Puerta] Cerrando
+19:27:39.578 > [Laser] Encendido
+19:27:39.580 > ==============================================
+19:27:39.583 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+19:27:39.589 >  Thing:                  vigilante-123456
+19:27:39.592 >  Código de vinculación:  123456
+19:27:39.596 >  Portal WiFi: mantener el pulsador 3 s al encender
+19:27:39.600 > ==============================================
+19:27:39.605 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+19:27:39.712 > *wm:v2.0.17  D:2
+19:27:39.715 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+19:27:39.720 > *wm:AutoConnect 
+19:27:39.721 > *wm:Connecting to SAVED AP: iPhone de Ruben
+19:27:50.226 > *wm:AutoConnect: FAILED for  10512 ms
+19:27:50.238 > *wm:StartAP with SSID:  Vigilante-123456
+19:27:50.739 > *wm:AP IP address: 192.168.4.1
+19:27:50.742 > *wm:Starting Web Portal 
+19:27:50.745 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+19:27:50.779 > [Barrera] Cortada al armarse (no cuenta como corte)
+19:28:13.882 > ets Jul 29 2019 12:21:46
+19:28:13.885 > 
+19:28:13.885 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+19:28:13.889 > configsip: 0, SPIWP:0xee
+19:28:13.892 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+19:28:13.898 > mode:DIO, clock div:2
+19:28:13.901 > load:0x3fff0030,len:1184
+19:28:13.902 > load:0x40078000,len:13232
+19:28:13.904 > load:0x40080400,len:3028
+19:28:13.907 > entry 0x400805e4
+19:28:14.570 > 
+19:28:14.570 > [Vigilante] Reinicio: 1
+19:28:14.573 > [Puerta] Cerrando
+19:28:14.574 > [Laser] Encendido
+19:28:14.575 > ==============================================
+19:28:14.580 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+19:28:14.585 >  Thing:                  vigilante-123456
+19:28:14.590 >  Código de vinculación:  123456
+19:28:14.592 >  Portal WiFi: mantener el pulsador 3 s al encender
+19:28:14.596 > ==============================================
+19:28:14.600 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+19:28:14.709 > *wm:v2.0.17  D:2
+19:28:14.711 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+19:28:14.717 > *wm:AutoConnect 
+19:28:14.719 > *wm:Connecting to SAVED AP: iPhone de Ruben
+19:28:25.222 > *wm:AutoConnect: FAILED for  10512 ms
+19:28:25.235 > *wm:StartAP with SSID:  Vigilante-123456
+19:28:25.735 > *wm:AP IP address: 192.168.4.1
+19:28:25.738 > *wm:Starting Web Portal 
+19:28:25.742 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+19:28:25.775 > [Barrera] Cortada al armarse (no cuenta como corte)
+19:28:26.528 > [Barrera] Libre
+19:28:29.320 > [Barrera] Corte detectado (#1)
+19:28:31.478 > [Barrera] Libre
+19:28:32.268 > [Barrera] Corte detectado (#2)
+19:28:32.796 > [Barrera] Libre
+19:28:33.904 > [Barrera] Corte detectado (#3)
+19:28:35.354 > [Barrera] Libre
+19:28:36.432 > [Barrera] Corte detectado (#4)
+19:28:41.830 > [Barrera] Libre
+19:28:55.023 > [Barrera] Corte detectado (#5)
+19:28:55.163 > [Barrera] Libre
+19:28:57.025 > [Barrera] Corte detectado (#6)
+19:28:57.382 > [Barrera] Libre
+19:28:58.047 > [Barrera] Corte detectado (#7)
+19:29:00.185 > [Barrera] Libre
+19:29:00.791 > [Barrera] Corte detectado (#8)
+19:29:01.136 > [Barrera] Libre
+19:29:02.205 > [Barrera] Corte detectado (#9)
+19:29:04.029 > [Barrera] Libre
+19:29:04.563 > [Barrera] Corte detectado (#10)
+19:29:05.984 > [Barrera] Libre
+19:29:06.774 > [Barrera] Corte detectado (#11)
+19:29:09.150 > [Barrera] Libre
+19:29:09.212 > [Barrera] Corte detectado (#12)
+19:29:09.367 > [Barrera] Libre
+19:29:09.632 > [Barrera] Corte detectado (#13)
+19:29:11.536 > [Barrera] Libre
+19:29:14.571 > [PIR] Calentamiento terminado, sensor listo
+19:29:14.806 > [Barrera] Corte detectado (#14)
+19:29:15.003 > [PIR] Movimiento detectado (#1)
+19:29:16.194 > [PIR] Sin movimiento
+19:29:20.492 > [PIR] Movimiento detectado (#2)
+19:29:21.680 > [PIR] Sin movimiento
+19:29:27.920 > [PIR] Movimiento detectado (#3)
+19:29:29.109 > [PIR] Sin movimiento
+19:29:33.698 > [PIR] Movimiento detectado (#4)
+19:29:34.888 > [PIR] Sin movimiento

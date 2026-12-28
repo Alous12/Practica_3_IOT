@@ -25,7 +25,6 @@ LIMITES_MS = {
     "ALE-E01": 1000, "ALE-E02": 1000,   # RNF8: Edge <= 1 s
     "ALE-W01": 120000,                  # red nueva <= 2 min
     "ALE-W03": 15000,                   # red caída -> portal <= 15 s
-    "ALE-W04": 5000,                    # pulsador -> portal <= 5 s
     "LU-A01": (29000, 31000),           # la alarma se apaga sola a los 30 +- 1 s
     "LU-R01": 30000,                    # RNF5: orden aplicada <= 30 s tras volver la red
     "RU-V01": 3000, "RU-V02": 3000,     # RNF3: voz <= 3 s

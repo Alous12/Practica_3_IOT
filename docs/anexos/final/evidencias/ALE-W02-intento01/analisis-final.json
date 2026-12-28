@@ -1,0 +1,55 @@
+{
+  "portal_abierto": {
+    "hora": "18:28:49.304",
+    "linea": 29
+  },
+  "intentos": [
+    {
+      "envio": "18:29:26.223",
+      "linea_envio": 37,
+      "fallo": "18:29:36.398",
+      "linea_fallo": 38,
+      "tipo": "clave incorrecta a proposito (confirmado por el operador)"
+    },
+    {
+      "envio": "18:29:50.754",
+      "linea_envio": 42,
+      "fallo": "18:30:00.789",
+      "linea_fallo": 43,
+      "tipo": "clave incorrecta a proposito (confirmado por el operador)"
+    },
+    {
+      "envio": "18:30:08.894",
+      "linea_envio": 46,
+      "fallo": "18:30:19.064",
+      "linea_fallo": 47,
+      "tipo": "clave incorrecta a proposito (confirmado por el operador)"
+    },
+    {
+      "envio": "18:30:38.964",
+      "linea_envio": 50,
+      "fallo": "18:30:48.999",
+      "linea_fallo": 51,
+      "tipo": "intento posterior"
+    },
+    {
+      "envio": "18:30:58.146",
+      "linea_envio": 54,
+      "fallo": "18:30:58.181",
+      "linea_fallo": 55,
+      "tipo": "intento posterior"
+    },
+    {
+      "envio": "18:31:27.758",
+      "linea_envio": 58,
+      "fallo": "18:31:27.791",
+      "linea_fallo": 59,
+      "tipo": "intento posterior"
+    }
+  ],
+  "conexion": {
+    "hora": "18:31:28.415",
+    "linea": 61,
+    "red": "iPhone de Ruben"
+  }
+}

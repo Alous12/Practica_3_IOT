@@ -1,0 +1,529 @@
+18:01:58.763 > 
+18:01:58.764 > [Vigilante] Reinicio: 1
+18:01:58.766 > [Puerta] Cerrando
+18:01:58.767 > [Laser] Encendido
+18:01:58.769 > ==============================================
+18:01:58.773 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:01:58.779 >  Thing:                  vigilante-123456
+18:01:58.782 >  Código de vinculación:  123456
+18:01:58.785 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:01:58.790 > ==============================================
+18:01:58.794 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:01:58.902 > *wm:v2.0.17  D:2
+18:01:58.904 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:01:58.909 > *wm:AutoConnect 
+18:01:58.910 > *wm:Connecting to SAVED AP: iPhone de Ruben
+18:02:00.614 > *wm:AutoConnect: SUCCESS 
+18:02:00.616 > *wm:STA IP Address: 172.20.10.3
+18:02:00.619 > [WiFi] Conectado a "iPhone de Ruben", IP 172.20.10.3, RSSI -52 dBm
+18:02:00.625 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:02:14.611 > [ 16085][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+18:02:29.219 > ets Jul 29 2019 12:21:46
+18:02:29.222 > 
+18:02:29.222 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:02:29.227 > configsip: 0, SPIWP:0xee
+18:02:29.229 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:02:29.242 > mode:DIO, clock div:2
+18:02:29.242 > load:0x3fff0030,len:1184
+18:02:29.242 > load:0x40078000,len:13232
+18:02:29.242 > load:0x40080400,len:3028
+18:02:29.244 > entry 0x400805e4
+18:02:29.907 > 
+18:02:29.908 > [Vigilante] Reinicio: 1
+18:02:29.910 > [Puerta] Cerrando
+18:02:29.911 > [Laser] Encendido
+18:02:29.913 > ==============================================
+18:02:29.918 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:02:29.923 >  Thing:                  vigilante-123456
+18:02:29.927 >  Código de vinculación:  123456
+18:02:29.929 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:02:29.934 > ==============================================
+18:02:29.938 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:02:30.042 > *wm:v2.0.17  D:2
+18:02:30.045 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:02:30.050 > *wm:AutoConnect 
+18:02:30.051 > *wm:Connecting to SAVED AP: iPhone de Ruben
+18:02:40.556 > *wm:AutoConnect: FAILED for  10511 ms
+18:02:40.568 > *wm:StartAP with SSID:  Vigilante-123456
+18:02:41.068 > *wm:AP IP address: 192.168.4.1
+18:02:41.072 > *wm:Starting Web Portal 
+18:02:41.075 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+18:02:41.108 > [Barrera] Cortada al armarse (no cuenta como corte)
+18:02:49.952 > [ 20282][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:02:50.635 > [ 20966][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:02:50.758 > [ 21089][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:02:54.737 > *wm:1 networks found
+18:02:54.787 > [ 25117][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:03:08.867 > *wm:Connecting to NEW AP: iPhone de Ale
+18:03:15.798 > *wm:Connect to new AP [SUCCESS] 
+18:03:15.802 > *wm:Got IP Address: 
+18:03:15.803 > *wm:172.20.10.3 
+18:03:15.805 > [Portal] Red guardada en la NVS
+18:03:15.808 > [ 46136][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:03:16.854 > [WiFi] Conectado a "iPhone de Ale", IP 172.20.10.3, RSSI -60 dBm
+18:03:16.861 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:03:26.355 > [MQTT] Conectado
+18:03:26.365 > [Shadow] Solicitando documento (get) para sincronizar
+18:03:26.374 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":1,"uptime_s":56,"rssi":-55,"publicado_ms":1798495406255}},"clientToken":"p1798495406255-s1"}
+18:03:26.707 > [Shadow] delta recibido epoch_ms=1798495406594 ($aws/things/vigilante-123456/shadow/update/delta)
+18:03:26.717 > [Puerta] Abriendo
+18:03:26.718 > [Ajuste] ventana_min = 1
+18:03:26.720 > [Origen] voz
+18:03:26.734 > [Shadow] accepted clientToken=p1798495406255-s1
+18:03:26.746 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":2,"uptime_s":57,"rssi":-60,"publicado_ms":1798495406628}},"clientToken":"p1798495406628-s2"}
+18:03:27.020 > [Shadow] accepted clientToken=p1798495406628-s2
+18:03:29.907 > [PIR] Calentamiento terminado, sensor listo
+18:03:29.915 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":3,"uptime_s":60,"rssi":-54,"publicado_ms":1798495409796}},"clientToken":"p1798495409796-s3"}
+18:03:30.279 > [Shadow] accepted clientToken=p1798495409796-s3
+18:04:30.288 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":4,"uptime_s":120,"rssi":-53,"publicado_ms":1798495470171}},"clientToken":"p1798495470171-s4"}
+18:04:31.109 > [Shadow] accepted clientToken=p1798495470171-s4
+18:05:31.118 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":5,"uptime_s":181,"rssi":-49,"publicado_ms":1798495531001}},"clientToken":"p1798495531001-s5"}
+18:05:31.686 > [Shadow] accepted clientToken=p1798495531001-s5
+18:06:31.694 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":6,"uptime_s":242,"rssi":-57,"publicado_ms":1798495591579}},"clientToken":"p1798495591579-s6"}
+18:06:31.959 > [Shadow] accepted clientToken=p1798495591579-s6
+18:07:31.968 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":7,"uptime_s":302,"rssi":-47,"publicado_ms":1798495651853}},"clientToken":"p1798495651853-s7"}
+18:07:32.262 > [Shadow] accepted clientToken=p1798495651853-s7
+18:08:32.271 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":8,"uptime_s":362,"rssi":-45,"publicado_ms":1798495712157}},"clientToken":"p1798495712157-s8"}
+18:08:32.576 > [Shadow] accepted clientToken=p1798495712157-s8
+18:09:01.735 > [WiFi] Conexión perdida
+18:09:01.738 > [WiFi] Reintentando la red guardada...
+18:09:01.744 > [392078][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+18:09:01.754 > E (408653) wifi:sta is connecting, return error
+18:09:01.758 > [392087][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+18:09:02.446 > ets Jul 29 2019 12:21:46
+18:09:02.448 > 
+18:09:02.449 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:09:02.454 > configsip: 0, SPIWP:0xee
+18:09:02.456 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:09:02.462 > mode:DIO, clock div:2
+18:09:02.464 > load:0x3fff0030,len:1184
+18:09:02.466 > load:0x40078000,len:13232
+18:09:02.469 > load:0x40080400,len:3028
+18:09:02.471 > entry 0x400805e4
+18:09:03.133 > 
+18:09:03.134 > [Vigilante] Reinicio: 1
+18:09:03.136 > [Puerta] Cerrando
+18:09:03.138 > [Laser] Encendido
+18:09:03.138 > ==============================================
+18:09:03.144 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:09:03.149 >  Thing:                  vigilante-123456
+18:09:03.153 >  Código de vinculación:  123456
+18:09:03.156 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:09:03.159 > ==============================================
+18:09:03.164 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:09:03.270 > *wm:v2.0.17  D:2
+18:09:03.272 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:09:03.277 > *wm:AutoConnect 
+18:09:03.278 > *wm:Connecting to SAVED AP: iPhone de Ale
+18:09:13.782 > *wm:AutoConnect: FAILED for  10511 ms
+18:09:13.792 > *wm:StartAP with SSID:  Vigilante-123456
+18:09:14.478 > *wm:AP IP address: 192.168.4.1
+18:09:14.481 > *wm:Starting Web Portal 
+18:09:14.485 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+18:09:14.517 > [Barrera] Cortada al armarse (no cuenta como corte)
+18:09:18.923 > [ 16026][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:09:20.018 > [ 17121][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:09:20.274 > [ 17377][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:09:23.631 > *wm:3 networks found
+18:09:24.162 > [ 21264][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:09:39.651 > *wm:Connecting to NEW AP: iPhone de Ruben
+18:09:40.383 > *wm:Connect to new AP [SUCCESS] 
+18:09:40.387 > *wm:Got IP Address: 
+18:09:40.388 > *wm:172.20.10.3 
+18:09:40.391 > [Portal] Red guardada en la NVS
+18:09:40.393 > [ 37491][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:09:41.437 > [WiFi] Conectado a "iPhone de Ruben", IP 172.20.10.3, RSSI -53 dBm
+18:09:41.444 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:09:48.032 > [MQTT] Conectado
+18:09:48.045 > [Shadow] Solicitando documento (get) para sincronizar
+18:09:48.052 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":1,"uptime_s":45,"rssi":-47,"publicado_ms":1798495788079}},"clientToken":"p1798495788079-s1"}
+18:09:48.386 > [Shadow] delta recibido epoch_ms=1798495788417 ($aws/things/vigilante-123456/shadow/update/delta)
+18:09:48.397 > [Puerta] Abriendo
+18:09:48.397 > [Ajuste] ventana_min = 1
+18:09:48.399 > [Origen] voz
+18:09:48.413 > [Shadow] accepted clientToken=p1798495788079-s1
+18:09:48.425 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":2,"uptime_s":45,"rssi":-48,"publicado_ms":1798495788451}},"clientToken":"p1798495788451-s2"}
+18:09:48.702 > [Shadow] accepted clientToken=p1798495788451-s2
+18:09:56.569 > [WiFi] Conexión perdida
+18:09:56.572 > [WiFi] Reintentando la red guardada...
+18:09:56.577 > [ 53679][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+18:10:01.569 > [WiFi] Reintentando la red guardada...
+18:10:03.133 > [PIR] Calentamiento terminado, sensor listo
+18:10:04.950 > ets Jul 29 2019 12:21:46
+18:10:04.953 > 
+18:10:04.953 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:10:04.958 > configsip: 0, SPIWP:0xee
+18:10:04.960 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:10:04.967 > mode:DIO, clock div:2
+18:10:04.971 > load:0x3fff0030,len:1184
+18:10:04.971 > load:0x40078000,len:13232
+18:10:04.973 > load:0x40080400,len:3028
+18:10:04.975 > entry 0x400805e4
+18:10:05.638 > 
+18:10:05.639 > [Vigilante] Reinicio: 1
+18:10:05.641 > [Puerta] Cerrando
+18:10:05.642 > [Laser] Encendido
+18:10:05.644 > ==============================================
+18:10:05.648 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:10:05.656 >  Thing:                  vigilante-123456
+18:10:05.657 >  Código de vinculación:  123456
+18:10:05.660 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:10:05.665 > ==============================================
+18:10:05.669 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:10:05.774 > *wm:v2.0.17  D:2
+18:10:05.776 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:10:05.781 > *wm:AutoConnect 
+18:10:05.782 > *wm:Connecting to SAVED AP: iPhone de Ruben
+18:10:16.287 > *wm:AutoConnect: FAILED for  10511 ms
+18:10:16.296 > *wm:StartAP with SSID:  Vigilante-123456
+18:10:16.982 > *wm:AP IP address: 192.168.4.1
+18:10:16.986 > *wm:Starting Web Portal 
+18:10:16.989 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+18:10:17.021 > [Barrera] Cortada al armarse (no cuenta como corte)
+18:10:26.473 > [ 21072][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:10:27.063 > [ 21662][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:10:27.152 > [ 21751][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:10:30.180 > *wm:2 networks found
+18:10:30.751 > [ 25349][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:10:53.294 > *wm:Connecting to NEW AP: iPhone de Ale
+18:10:54.226 > *wm:Connect to new AP [SUCCESS] 
+18:10:54.230 > *wm:Got IP Address: 
+18:10:54.232 > *wm:172.20.10.3 
+18:10:54.233 > [Portal] Red guardada en la NVS
+18:10:54.236 > [ 48830][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:10:55.282 > [WiFi] Conectado a "iPhone de Ale", IP 172.20.10.3, RSSI -49 dBm
+18:10:55.288 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:11:00.908 > [MQTT] Conectado
+18:11:00.917 > [Shadow] Solicitando documento (get) para sincronizar
+18:11:01.172 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":1,"uptime_s":55,"rssi":-48,"publicado_ms":1798495861068}},"clientToken":"p1798495861068-s1"}
+18:11:01.574 > [Shadow] delta recibido epoch_ms=1798495861476 ($aws/things/vigilante-123456/shadow/update/delta)
+18:11:01.584 > [Puerta] Abriendo
+18:11:01.585 > [Ajuste] ventana_min = 1
+18:11:01.587 > [Origen] voz
+18:11:01.601 > [Shadow] accepted clientToken=p1798495861068-s1
+18:11:01.613 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":2,"uptime_s":56,"rssi":-48,"publicado_ms":1798495861510}},"clientToken":"p1798495861510-s2"}
+18:11:01.888 > [Shadow] accepted clientToken=p1798495861510-s2
+18:11:05.639 > [PIR] Calentamiento terminado, sensor listo
+18:11:05.647 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":3,"uptime_s":60,"rssi":-46,"publicado_ms":1798495865542}},"clientToken":"p1798495865542-s3"}
+18:11:06.190 > [Shadow] accepted clientToken=p1798495865542-s3
+18:11:19.593 > [WiFi] Conexión perdida
+18:11:19.596 > [WiFi] Reintentando la red guardada...
+18:11:19.602 > [ 74200][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+18:11:19.611 > E (77123) wifi:sta is connecting, return error
+18:11:19.616 > [ 74209][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+18:11:22.569 > ets Jul 29 2019 12:21:46
+18:11:22.571 > 
+18:11:22.572 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:11:22.576 > configsip: 0, SPIWP:0xee
+18:11:22.578 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:11:22.584 > mode:DIO, clock div:2
+18:11:22.586 > load:0x3fff0030,len:1184
+18:11:22.589 > load:0x40078000,len:13232
+18:11:22.591 > load:0x40080400,len:3028
+18:11:22.593 > entry 0x400805e4
+18:11:23.256 > 
+18:11:23.257 > [Vigilante] Reinicio: 1
+18:11:23.259 > [Puerta] Cerrando
+18:11:23.261 > [Laser] Encendido
+18:11:23.263 > ==============================================
+18:11:23.266 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:11:23.273 >  Thing:                  vigilante-123456
+18:11:23.275 >  Código de vinculación:  123456
+18:11:23.279 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:11:23.284 > ==============================================
+18:11:23.288 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:11:23.392 > *wm:v2.0.17  D:2
+18:11:23.395 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:11:23.400 > *wm:AutoConnect 
+18:11:23.400 > *wm:Connecting to SAVED AP: iPhone de Ale
+18:11:33.905 > *wm:AutoConnect: FAILED for  10511 ms
+18:11:33.915 > *wm:StartAP with SSID:  Vigilante-123456
+18:11:34.639 > *wm:AP IP address: 192.168.4.1
+18:11:34.642 > *wm:Starting Web Portal 
+18:11:34.646 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+18:11:34.678 > [Barrera] Cortada al armarse (no cuenta como corte)
+18:11:42.826 > [ 19807][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:11:43.714 > [ 20694][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:11:43.816 > [ 20796][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:11:46.617 > *wm:2 networks found
+18:11:46.665 > [ 23645][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:12:00.120 > *wm:Connecting to NEW AP: iPhone de Ruben
+18:12:01.253 > *wm:Connect to new AP [SUCCESS] 
+18:12:01.256 > *wm:Got IP Address: 
+18:12:01.258 > *wm:172.20.10.3 
+18:12:01.259 > [Portal] Red guardada en la NVS
+18:12:01.263 > [ 38238][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:12:02.309 > [WiFi] Conectado a "iPhone de Ruben", IP 172.20.10.3, RSSI -35 dBm
+18:12:02.320 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:12:06.169 > [MQTT] Conectado
+18:12:06.179 > [Shadow] Solicitando documento (get) para sincronizar
+18:12:06.187 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":1,"uptime_s":43,"rssi":-50,"publicado_ms":1798495926199}},"clientToken":"p1798495926199-s1"}
+18:12:06.499 > [Shadow] accepted clientToken=p1798495926199-s1
+18:12:23.257 > [PIR] Calentamiento terminado, sensor listo
+18:12:23.265 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":2,"uptime_s":60,"rssi":-50,"publicado_ms":1798495943276}},"clientToken":"p1798495943276-s2"}
+18:12:28.269 > [Shadow] reintento -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":2,"uptime_s":60,"rssi":-50,"publicado_ms":1798495943276}},"clientToken":"p1798495943276-s2"}
+18:12:29.522 > ets Jul 29 2019 12:21:46
+18:12:29.524 > 
+18:12:29.524 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:12:29.531 > configsip: 0, SPIWP:0xee
+18:12:29.536 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:12:29.538 > mode:DIO, clock div:2
+18:12:29.541 > load:0x3fff0030,len:1184
+18:12:29.542 > load:0x40078000,len:13232
+18:12:29.545 > load:0x40080400,len:3028
+18:12:29.548 > entry 0x400805e4
+18:12:30.211 > 
+18:12:30.211 > [Vigilante] Reinicio: 1
+18:12:30.213 > [Puerta] Cerrando
+18:12:30.215 > [Laser] Encendido
+18:12:30.216 > ==============================================
+18:12:30.221 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:12:30.226 >  Thing:                  vigilante-123456
+18:12:30.230 >  Código de vinculación:  123456
+18:12:30.233 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:12:30.237 > ==============================================
+18:12:30.241 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:12:30.347 > *wm:v2.0.17  D:2
+18:12:30.349 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:12:30.355 > *wm:AutoConnect 
+18:12:30.356 > *wm:Connecting to SAVED AP: iPhone de Ruben
+18:12:40.862 > *wm:AutoConnect: FAILED for  10513 ms
+18:12:40.872 > *wm:StartAP with SSID:  Vigilante-123456
+18:12:41.559 > *wm:AP IP address: 192.168.4.1
+18:12:41.562 > *wm:Starting Web Portal 
+18:12:41.565 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+18:12:41.599 > [Barrera] Cortada al armarse (no cuenta como corte)
+18:12:45.005 > [ 15032][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:12:45.548 > [ 15575][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:12:45.643 > [ 15670][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:12:48.391 > *wm:2 networks found
+18:12:48.476 > [ 18503][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:13:02.493 > *wm:Connecting to NEW AP: iPhone de Ale
+18:13:03.525 > *wm:Connect to new AP [SUCCESS] 
+18:13:03.528 > *wm:Got IP Address: 
+18:13:03.530 > *wm:172.20.10.3 
+18:13:03.532 > [Portal] Red guardada en la NVS
+18:13:03.535 > [ 33557][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:13:04.580 > [WiFi] Conectado a "iPhone de Ale", IP 172.20.10.3, RSSI -40 dBm
+18:13:04.586 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:13:08.232 > [MQTT] Conectado
+18:13:08.242 > [Shadow] Solicitando documento (get) para sincronizar
+18:13:08.251 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":1,"uptime_s":38,"rssi":-46,"publicado_ms":1798495988069}},"clientToken":"p1798495988069-s1"}
+18:13:08.856 > [Shadow] delta recibido epoch_ms=1798495988679 ($aws/things/vigilante-123456/shadow/update/delta)
+18:13:08.865 > [Puerta] Abriendo
+18:13:08.867 > [Ajuste] ventana_min = 1
+18:13:08.869 > [Origen] voz
+18:13:08.884 > [Shadow] accepted clientToken=p1798495988069-s1
+18:13:08.895 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":2,"uptime_s":38,"rssi":-49,"publicado_ms":1798495988714}},"clientToken":"p1798495988714-s2"}
+18:13:09.201 > [Shadow] accepted clientToken=p1798495988714-s2
+18:13:22.041 > [WiFi] Conexión perdida
+18:13:22.043 > [WiFi] Reintentando la red guardada...
+18:13:22.050 > [ 52076][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+18:13:22.060 > E (68663) wifi:sta is connecting, return error
+18:13:22.064 > [ 52083][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+18:13:26.868 > ets Jul 29 2019 12:21:46
+18:13:26.870 > 
+18:13:26.871 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:13:26.875 > configsip: 0, SPIWP:0xee
+18:13:26.878 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:13:26.884 > mode:DIO, clock div:2
+18:13:26.886 > load:0x3fff0030,len:1184
+18:13:26.888 > load:0x40078000,len:13232
+18:13:26.891 > load:0x40080400,len:3028
+18:13:26.893 > entry 0x400805e4
+18:13:27.556 > 
+18:13:27.556 > [Vigilante] Reinicio: 1
+18:13:27.558 > [Puerta] Cerrando
+18:13:27.560 > [Laser] Encendido
+18:13:27.561 > ==============================================
+18:13:27.566 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:13:27.571 >  Thing:                  vigilante-123456
+18:13:27.575 >  Código de vinculación:  123456
+18:13:27.578 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:13:27.582 > ==============================================
+18:13:27.587 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:13:27.692 > *wm:v2.0.17  D:2
+18:13:27.694 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:13:27.699 > *wm:AutoConnect 
+18:13:27.701 > *wm:Connecting to SAVED AP: iPhone de Ale
+18:13:38.206 > *wm:AutoConnect: FAILED for  10512 ms
+18:13:38.215 > *wm:StartAP with SSID:  Vigilante-123456
+18:13:38.938 > *wm:AP IP address: 192.168.4.1
+18:13:38.941 > *wm:Starting Web Portal 
+18:13:38.945 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+18:13:38.977 > [Barrera] Cortada al armarse (no cuenta como corte)
+18:13:46.699 > [ 19380][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:13:47.639 > [ 20320][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:13:47.812 > [ 20493][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:13:50.443 > *wm:2 networks found
+18:13:50.538 > [ 23219][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:14:03.793 > *wm:Connecting to NEW AP: iPhone de Ruben
+18:14:04.725 > *wm:Connect to new AP [SUCCESS] 
+18:14:04.728 > *wm:Got IP Address: 
+18:14:04.730 > *wm:172.20.10.3 
+18:14:04.733 > [Portal] Red guardada en la NVS
+18:14:04.735 > [ 37411][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:14:05.779 > [WiFi] Conectado a "iPhone de Ruben", IP 172.20.10.3, RSSI -38 dBm
+18:14:05.786 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:14:17.967 > [MQTT] Conectado
+18:14:17.977 > [Shadow] Solicitando documento (get) para sincronizar
+18:14:18.300 > [Shadow] Documento sincronizado, sin cambios pendientes
+18:14:18.608 > [WiFi] Conexión perdida
+18:14:18.610 > [WiFi] Reintentando la red guardada...
+18:14:18.614 > [ 51294][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+18:14:23.607 > [WiFi] Reintentando la red guardada...
+18:14:27.556 > [PIR] Calentamiento terminado, sensor listo
+18:14:28.607 > [WiFi] Reintentando la red guardada...
+18:14:29.425 > ets Jul 29 2019 12:21:46
+18:14:29.428 > 
+18:14:29.428 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:14:29.433 > configsip: 0, SPIWP:0xee
+18:14:29.435 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:14:29.441 > mode:DIO, clock div:2
+18:14:29.443 > load:0x3fff0030,len:1184
+18:14:29.447 > load:0x40078000,len:13232
+18:14:29.448 > load:0x40080400,len:3028
+18:14:29.450 > entry 0x400805e4
+18:14:30.113 > 
+18:14:30.114 > [Vigilante] Reinicio: 1
+18:14:30.116 > [Puerta] Cerrando
+18:14:30.117 > [Laser] Encendido
+18:14:30.119 > ==============================================
+18:14:30.123 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:14:30.131 >  Thing:                  vigilante-123456
+18:14:30.132 >  Código de vinculación:  123456
+18:14:30.135 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:14:30.140 > ==============================================
+18:14:30.144 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:14:30.249 > *wm:v2.0.17  D:2
+18:14:30.252 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:14:30.257 > *wm:AutoConnect 
+18:14:30.258 > *wm:Connecting to SAVED AP: iPhone de Ruben
+18:14:40.762 > *wm:AutoConnect: FAILED for  10511 ms
+18:14:40.772 > *wm:StartAP with SSID:  Vigilante-123456
+18:14:41.458 > *wm:AP IP address: 192.168.4.1
+18:14:41.462 > *wm:Starting Web Portal 
+18:14:41.465 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+18:14:41.497 > [Barrera] Cortada al armarse (no cuenta como corte)
+18:14:44.619 > [ 14743][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:14:45.137 > [ 15261][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:14:45.229 > [ 15353][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:14:48.865 > *wm:3 networks found
+18:14:48.947 > [ 19070][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:15:02.188 > *wm:Connecting to NEW AP: iPhone de Ale
+18:15:04.020 > *wm:Connect to new AP [SUCCESS] 
+18:15:04.024 > *wm:Got IP Address: 
+18:15:04.026 > *wm:172.20.10.3 
+18:15:04.027 > [Portal] Red guardada en la NVS
+18:15:04.030 > [ 34149][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:15:05.078 > [WiFi] Conectado a "iPhone de Ale", IP 172.20.10.3, RSSI -46 dBm
+18:15:05.085 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:15:19.419 > [ 49543][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+18:15:25.369 > ets Jul 29 2019 12:21:46
+18:15:25.372 > 
+18:15:25.372 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:15:25.377 > configsip: 0, SPIWP:0xee
+18:15:25.379 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:15:25.387 > mode:DIO, clock div:2
+18:15:25.387 > load:0x3fff0030,len:1184
+18:15:25.390 > load:0x40078000,len:13232
+18:15:25.392 > load:0x40080400,len:3028
+18:15:25.394 > entry 0x400805e4
+18:15:26.056 > 
+18:15:26.057 > [Vigilante] Reinicio: 1
+18:15:26.059 > [Puerta] Cerrando
+18:15:26.061 > [Laser] Encendido
+18:15:26.063 > ==============================================
+18:15:26.067 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:15:26.073 >  Thing:                  vigilante-123456
+18:15:26.076 >  Código de vinculación:  123456
+18:15:26.079 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:15:26.084 > ==============================================
+18:15:26.088 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:15:26.193 > *wm:v2.0.17  D:2
+18:15:26.196 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:15:26.201 > *wm:AutoConnect 
+18:15:26.202 > *wm:Connecting to SAVED AP: iPhone de Ale
+18:15:36.706 > *wm:AutoConnect: FAILED for  10511 ms
+18:15:36.715 > *wm:StartAP with SSID:  Vigilante-123456
+18:15:37.402 > *wm:AP IP address: 192.168.4.1
+18:15:37.406 > *wm:Starting Web Portal 
+18:15:37.409 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+18:15:37.441 > [Barrera] Cortada al armarse (no cuenta como corte)
+18:15:49.801 > [ 23981][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:15:50.665 > [ 24845][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:15:50.979 > [ 25160][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:15:53.660 > *wm:2 networks found
+18:15:53.775 > [ 27956][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:16:03.651 > *wm:Connecting to NEW AP: iPhone de Ruben
+18:16:04.720 > *wm:Connect to new AP [SUCCESS] 
+18:16:04.723 > *wm:Got IP Address: 
+18:16:04.725 > *wm:172.20.10.3 
+18:16:04.727 > [Portal] Red guardada en la NVS
+18:16:04.731 > [ 38905][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:16:05.774 > [WiFi] Conectado a "iPhone de Ruben", IP 172.20.10.3, RSSI -43 dBm
+18:16:05.781 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:16:23.166 > [MQTT] Falló (estado -4). Reintento en 5000 ms
+18:16:26.057 > [PIR] Calentamiento terminado, sensor listo
+18:16:28.165 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:16:30.551 > [ 64731][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+18:16:45.561 > [MQTT] Falló (estado -4). Reintento en 5000 ms
+18:16:47.476 > ets Jul 29 2019 12:21:46
+18:16:47.478 > 
+18:16:47.478 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:16:47.483 > configsip: 0, SPIWP:0xee
+18:16:47.487 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:16:47.492 > mode:DIO, clock div:2
+18:16:47.494 > load:0x3fff0030,len:1184
+18:16:47.497 > load:0x40078000,len:13232
+18:16:47.499 > load:0x40080400,len:3028
+18:16:47.502 > entry 0x400805e4
+18:16:48.164 > 
+18:16:48.165 > [Vigilante] Reinicio: 1
+18:16:48.166 > [Puerta] Cerrando
+18:16:48.169 > [Laser] Encendido
+18:16:48.169 > ==============================================
+18:16:48.174 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+18:16:48.179 >  Thing:                  vigilante-123456
+18:16:48.183 >  Código de vinculación:  123456
+18:16:48.186 >  Portal WiFi: mantener el pulsador 3 s al encender
+18:16:48.190 > ==============================================
+18:16:48.194 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+18:16:48.302 > *wm:v2.0.17  D:2
+18:16:48.305 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+18:16:48.311 > *wm:AutoConnect 
+18:16:48.311 > *wm:Connecting to SAVED AP: iPhone de Ruben
+18:16:58.816 > *wm:AutoConnect: FAILED for  10512 ms
+18:16:58.825 > *wm:StartAP with SSID:  Vigilante-123456
+18:16:59.512 > *wm:AP IP address: 192.168.4.1
+18:16:59.516 > *wm:Starting Web Portal 
+18:16:59.519 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+18:16:59.551 > [Barrera] Cortada al armarse (no cuenta como corte)
+18:17:06.043 > [ 18116][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:17:11.680 > [ 23753][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:17:11.830 > [ 23903][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:17:14.738 > *wm:2 networks found
+18:17:15.135 > [ 27208][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:17:35.910 > *wm:Connecting to NEW AP: iPhone de Ale
+18:17:37.242 > *wm:Connect to new AP [SUCCESS] 
+18:17:37.246 > *wm:Got IP Address: 
+18:17:37.248 > *wm:172.20.10.3 
+18:17:37.249 > [Portal] Red guardada en la NVS
+18:17:37.252 > [ 49322][E][WebServer.cpp:638] _handleRequest(): request handler not found
+18:17:38.297 > [WiFi] Conectado a "iPhone de Ale", IP 172.20.10.3, RSSI -37 dBm
+18:17:38.303 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+18:17:44.489 > [MQTT] Conectado
+18:17:44.499 > [Shadow] Solicitando documento (get) para sincronizar
+18:17:44.508 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":1,"uptime_s":56,"rssi":-52,"publicado_ms":1798496264518}},"clientToken":"p1798496264518-s1"}
+18:17:45.159 > [Shadow] delta recibido epoch_ms=1798496265175 ($aws/things/vigilante-123456/shadow/update/delta)
+18:17:45.168 > [Puerta] Abriendo
+18:17:45.170 > [Ajuste] ventana_min = 1
+18:17:45.172 > [Origen] voz
+18:17:45.186 > [Shadow] accepted clientToken=p1798496264518-s1
+18:17:45.198 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":2,"uptime_s":57,"rssi":-47,"publicado_ms":1798496265209}},"clientToken":"p1798496265209-s2"}
+18:17:45.475 > [Shadow] accepted clientToken=p1798496265209-s2
+18:17:48.165 > [PIR] Calentamiento terminado, sensor listo
+18:17:48.173 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":3,"uptime_s":60,"rssi":-46,"publicado_ms":1798496268183}},"clientToken":"p1798496268183-s3"}
+18:17:48.525 > [Shadow] accepted clientToken=p1798496268183-s3
+18:18:48.535 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"cortada","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":4,"uptime_s":120,"rssi":-48,"publicado_ms":1798496328546}},"clientToken":"p1798496328546-s4"}
+18:18:49.253 > [Shadow] accepted clientToken=p1798496328546-s4

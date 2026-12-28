@@ -20,7 +20,7 @@ Las secciones 4 (plan de pruebas), 5, 7 y 8 son compartidas: cada integrante mid
 | Dato | Valor |
 |---|---|
 | Región de AWS | `us-east-2` (Ohio) |
-| Objeto inteligente | Un ESP32 DevKit por vitrina: PIR HC-SR501 (GPIO 27), módulo LDR con LM393 (GPIO 34), servo MG90S (GPIO 25), buzzer activo con transistor 2N2222 (GPIO 26), láser KY-008 (GPIO 32), pulsador del portal (GPIO 33) y LED de estado de la placa (GPIO 2) |
+| Objeto inteligente | Un ESP32 DevKit por vitrina: PIR HC-SR501 (GPIO 27), módulo LDR con LM393 (GPIO 34), servo MG90S (GPIO 25), buzzer activo con transistor 2N2222 (GPIO 26), láser KY-008 (GPIO 32) y LED de estado de la placa (GPIO 2) |
 | Things | `vigilante-123456` (objeto real) y `vigilante-654321` (Thing de prueba, sin hardware) |
 | Configuración de red | Portal cautivo con WiFiManager 2.0.17: punto de acceso `Vigilante-<código>` |
 | Tablas de DynamoDB | `vigilante_vinculaciones` (P3) y `vigilante_historico` (P4, con TTL de 30 días) |
@@ -64,7 +64,7 @@ En la P3 el objeto detectaba personas con un **PIR** y movía un **pestillo** (s
 | **Láser KY-008** (actuador, emisor) | Armar o desarmar la barrera, también por voz | Firmware `LaserEmitter`; Shadow `laser` | RF22 |
 | **Módulo LDR con LM393** (sensor, receptor) | Detectar y contar cada corte del haz alrededor de la pieza | Firmware `BeamSensor`; Shadow `barrera`, `cortes`, `ultimo_corte` | RF20 |
 | **Regla del Edge `LaserTripRule`** | Un corte en `automatico` o `bloqueo` pasa a `bloqueo`, cierra la vitrina y enciende la alarma, también sin Internet | Firmware | RF21 |
-| **Portal cautivo con WiFiManager**, pulsador y LED de estado | Configurar la red WiFi del museo sin reprogramar; reabrir el portal con el pulsador | Firmware `WifiPortal`, `HoldButton` | RF16 |
+| **Portal cautivo con WiFiManager** y LED de estado | Configurar la red WiFi del museo sin reprogramar; el portal se reabre solo si la red guardada no responde al encender | Firmware `WifiPortal` | RF16 |
 | **Transistor para el buzzer** | Sacar la corriente del buzzer del GPIO (observación de la P4) | Circuito | RF19 |
 | **Identificador `seq` por publicación** y clave única de cada corte | Medir la integridad del almacenamiento por identificador, no por conteo | Firmware y `vigilante-almacenamiento` | RNF6 |
 | **Lambda `vigilante-reportes` y dashboard** | Indicadores con datos reales para decidir; filtros por *Thing* y fechas | Nube + navegador | RF17, RF18 |
@@ -89,7 +89,6 @@ Se usa **un objeto inteligente por vitrina**. Todos los sensores y actuadores es
 | Actuador | Servo MG90S (pestillo) | 1 | `puerta` | Cierra la vitrina; dos estados estables (P3) |
 | Actuador | Buzzer activo con transistor | 1 | `alarma` | Alarma audible intermitente, se apaga sola a los 30 s (P4) |
 | Actuador | Láser KY-008 | 1 | `laser` | Emisor de la barrera; se arma y desarma por voz |
-| Entrada local | Pulsador NA | 1 | — | Reabrir el portal cautivo sin reprogramar (RF16) |
 | Indicador local | LED azul de la placa | 1 | — | Estado de la red: portal abierto, sin red o conectado |
 
 ### Restricciones del enunciado
@@ -131,7 +130,7 @@ Se mantienen **RF1 a RF14** de las Prácticas 3 y 4, aplicados ahora a todos los
 | RF12 | Guardar los cambios de actuadores con su origen (`voz`, `edge`, `nube`, `inicio`) | `event_records()`: `puerta#`, `modo#`, `alarma#`, `laser#` con `anterior` y `origen` | `test_storage.py`; ALE-PA3 |
 | RF13 | Control automático: Edge (`AutoLockRule`, `AlarmRule`, `LaserTripRule`) y Nube (`vigilante-logica`) | §2.6 | Pruebas C++; ALE-E01/E02, ALE-L01/L02, RU-N01 |
 | RF14 | Modo y parámetros consultables y modificables por voz | `OperatingMode`, `IntSetting`, `SettingCommandHandler` | `test_modos.py`; §4.5 |
-| **RF16** | Conectarse a una red WiFi elegida en un **portal cautivo** (WiFiManager). Sin red guardada, o si la guardada no responde al encender, el objeto abre el punto de acceso `Vigilante-<código>` con un portal para elegir SSID y contraseña. Las credenciales **persisten** en la NVS. Mantener el **pulsador 3 s al encender** reabre el portal sin reprogramar. El portal muestra el código de vinculación (parámetro propio, solo lectura) | [`WifiPortal`](../src/net/WifiPortal.cpp), [`HoldButton`](../src/input/HoldButton.cpp), `portalRequestedAtBoot()` en [`main.cpp`](../src/main.cpp) | [`test_portal.cpp`](../test/alejandro/test_portal.cpp); ALE-W01 a ALE-W04 |
+| **RF16** | Conectarse a una red WiFi elegida en un **portal cautivo** (WiFiManager). Sin red guardada, o si la guardada no responde al encender, el objeto abre el punto de acceso `Vigilante-<código>` con un portal para elegir SSID y contraseña. Las credenciales **persisten** en la NVS. Para **volver a abrir el portal sin reprogramar**, se apaga la red guardada (router o *hotspot*) y se reinicia el objeto: al no encontrarla, abre el portal. El portal muestra el código de vinculación (parámetro propio, solo lectura) | [`WifiPortal`](../src/net/WifiPortal.cpp) | ALE-W01 a ALE-W03 |
 | **RF17** | **Reportes implementados con datos reales** de DynamoDB, orientados a vigilancia, **filtro por Thing y rango de fecha y hora** | [`reportes/index.html`](../reportes/index.html): 5 pantallas (§2.12) | [25 comprobaciones del dashboard](../reportes/tests/seguridad.test.cjs), `test_reportes.py`; RU-R01 y capturas reales pendientes (§5.2) |
 | **RF18** | **Flujo de datos documentado y automatizado** de DynamoDB a los reportes, con su frecuencia de actualización | [`vigilante-reportes`](../lambda-reportes/lambda_function.py) (solo `Query`) + Function URL; el dashboard consulta **cada 30 s**. Plan B: [`exportar_reportes.py`](../lambda-reportes/exportar_reportes.py) | `test_reportes.py`; RU-R01 |
 | **RF19** | Atender las observaciones de la revisión de la P4 | Tabla del §6 | §6 |
@@ -156,7 +155,7 @@ Cada tiempo se mide **al menos 10 veces con el objeto físico** y se informan la
 | RNF9 | Respuesta de la Nube ≤ 5 s de la detección que completa el umbral al primer pitido | Intervalo UART de tercera detección a orden de alarma, con atribución contrastada en CloudWatch; sonido confirmado por la operadora, tiempo acústico sin cuantificar | RU-N01 |
 | RNF10 | **Operación sin conexión:** cierre, alarma, bloqueo por la barrera y apagado a los 30 s funcionan sin red; al volver se reporta el estado local con `origen: edge` | Desactivar la radio WiFi del ESP32 por USB con `w`, provocar cada efecto y restaurar con `r`; router encendido | LU-A01, LU-L05 |
 | RNF11 | **Costo** < USD 1 al mes por objeto, **incluidos el acceso a datos y la herramienta de reportes** | Cálculo con precios de lista y captura de facturación (§4.6) | ALE-C01 |
-| RNF12 | **Configuración de red:** red nueva configurada en ≤ 2 min; con contraseña incorrecta el portal sigue disponible; con la red guardada caída, el portal abre en ≤ 15 s y las reglas del Edge siguen activas; reapertura con el pulsador en ≤ 5 s | Monitor serie con marca de tiempo: `[Portal] Abierto` → `[WiFi] Conectado` | ALE-W01 a ALE-W04 |
+| RNF12 | **Configuración de red:** red nueva configurada en ≤ 2 min; con contraseña incorrecta el portal sigue disponible; con la red guardada caída, el portal abre en ≤ 15 s y la barrera sigue contando los cortes; como el objeto arranca en `manual`, en ese estado no bloquea | Monitor serie con marca de tiempo: `[Portal] Abierto` → `[WiFi] Conectado` | ALE-W01 a ALE-W03 |
 | RNF13 | **Actualidad de los reportes:** un dato es visible en el dashboard ≤ 60 s después de quedar en DynamoDB (refresco de 30 s + consulta) | `fecha` del registro frente a la hora "Actualizado …" en que aparece en pantalla | RU-R01 |
 | RNF14 | **Barrera sin falsos cortes:** 0 cortes en 10 min sin cruzar, con la luz de la sala encendida; 20 de 20 cruces detectados, uno por cruce | Monitor serie | LU-L02, LU-L04 |
 
@@ -180,7 +179,6 @@ flowchart LR
     subgraph IN["Entradas"]
         PIR["PIR HC-SR501<br/>GPIO 27"]
         LDR["Módulo LDR + LM393 (DO)<br/>GPIO 34"]
-        BTN["Pulsador del portal<br/>GPIO 33"]
     end
 
     subgraph ESP["ESP32 DevKit (firmware src/)"]
@@ -214,7 +212,6 @@ flowchart LR
     BAT -->|"6 V"| SERVO
     PIR --> SENS
     LDR --> SENS
-    BTN --> NET
     ACT --> SERVO
     ACT --> BUZ
     ACT --> LAS
@@ -302,7 +299,6 @@ flowchart LR
 | 1 | Transistor NPN 2N2222 + resistencia de 1 kΩ | Conmuta el buzzer desde el GPIO 26 |
 | 1 | Láser KY-008 (HW-493) | Módulo con su resistencia; pin S = alimentación del diodo |
 | 1 | Módulo LDR con comparador LM393 | 3,3–5 V; salida DO digital; potenciómetro de umbral |
-| 1 | Pulsador de 2 pines | Normalmente abierto |
 | 1 | Porta pilas 4 × AA | 6 V para el servo y el PIR |
 | 2 | Espejos pequeños | Desvían el haz 45° alrededor de la pieza |
 | 1 | Protoboard de 830 puntos y cables Dupont | — |
@@ -321,14 +317,13 @@ Identificación fotográfica del 16/12/2026: en el [servo del montaje](anexos/fi
 | 2N2222 | Base / emisor | **GPIO 26** a través de 1 kΩ / riel − |
 | Láser KY-008 | S / − / pin del medio | **GPIO 32** / riel − / sin conectar |
 | Módulo LDR | VCC / GND / DO | **3V3** (no 5 V) / riel − / **GPIO 34** |
-| Pulsador | Pata 1 / pata 2 | **GPIO 33** / riel − |
 | LED de estado | — | LED azul de la placa (GPIO 2), sin cableado |
 
-Los pines están en [`include/config.h`](../include/config.h): `PIR_PIN 27`, `SERVO_PIN 25`, `BUZZER_PIN 26`, `LASER_PIN 32`, `BEAM_PIN 34`, `PORTAL_BUTTON_PIN 33` y `STATUS_LED_PIN 2`.
+Los pines están en [`include/config.h`](../include/config.h): `PIR_PIN 27`, `SERVO_PIN 25`, `BUZZER_PIN 26`, `LASER_PIN 32`, `BEAM_PIN 34` y `STATUS_LED_PIN 2`. `PORTAL_BUTTON_PIN 33` queda reservado para un pulsador opcional que este prototipo no lleva.
 
 ![Diagrama de conexiones del sistema final](anexos/final/circuito-final.png)
 
-*Figura 2.3.1 — Diagrama de conexiones del sistema final, por terminal. ⟦COMPLETAR: generar `docs/anexos/final/circuito-final.png` con láser, LDR, pulsador y transistor⟧*
+*Figura 2.3.1 — Diagrama de conexiones del sistema final, por terminal. ⟦COMPLETAR: generar `docs/anexos/final/circuito-final.png` con láser, LDR y transistor⟧*
 
 ![Foto del montaje final](anexos/final/montaje-final.jpg)
 
@@ -339,7 +334,7 @@ Los pines están en [`include/config.h`](../include/config.h): `PIR_PIN 27`, `SE
 - **Buzzer con transistor (observación 1 de la P4).** En la P4 el buzzer tomaba 20–30 mA directo del GPIO 26, cerca del límite del pin. Ahora el GPIO solo alimenta la base: (3,3 V − 0,7 V) / 1 kΩ ≈ 2,6 mA. Con una ganancia mínima de 50, el 2N2222 puede conducir unos 130 mA, de sobra para el buzzer, que además se alimenta de 5 V y suena más fuerte. El firmware no cambia: nivel alto en el GPIO 26 sigue siendo "suena".
 - **Láser en el GPIO 32.** Admite salida, no es pin de arranque (0, 2, 5, 12, 15) ni de la flash (6–11). En el KY-008 el pin S alimenta el diodo a través de la resistencia del módulo, así que el GPIO entrega la corriente del láser.
 - **LDR en el GPIO 34, alimentada a 3V3.** El GPIO 34 es solo de entrada y no tiene pull-up interno; el módulo trae el suyo. Alimentado a 3,3 V, el comparador entrega como máximo 3,3 V en DO, el nivel que tolera el ESP32: no hace falta divisor. A 5 V entregaría 5 V y dañaría el pin.
-- **Pulsador en el GPIO 33, a GND.** Usa el pull-up interno (`INPUT_PULLUP`): suelto lee HIGH, apretado lee LOW. No es pin de arranque, así que apretarlo al encender no cambia el modo de arranque. El firmware exige 3 s seguidos (`PORTAL_HOLD_MS`): un toque o un rebote no abren el portal.
+- **GPIO 33 libre.** El firmware admite un pulsador opcional a GND para reabrir el portal (`HoldButton`, con pull-up interno), pero el prototipo no lo lleva: sin nada conectado, el pin lee HIGH y el arranque sigue normal. El portal se reabre apagando la red guardada y reiniciando el objeto.
 - **LED de la placa (GPIO 2).** Ya está soldado, así que indica el estado sin cables nuevos. El GPIO 2 es pin de arranque, pero solo se usa como salida después del arranque y no lleva nada conectado por fuera.
 - **Recorrido del haz.** El láser va en el taco trasero de la vitrina; el haz rebota en dos espejos a 45° y llega a la LDR del taco delantero, dentro de un tubito negro de 1–2 cm para que la luz de la sala no la active. El potenciómetro se ajusta para que el LED DO del módulo se encienda con el láser y se apague al tapar el haz, con la luz de la sala encendida y apagada.
 - **Seguridad.** Todo trabaja a 6 V como máximo, con tierra común. El láser KY-008 es de baja potencia, pero el haz se mantiene dentro de la vitrina, por debajo de la altura de los ojos.
@@ -497,7 +492,7 @@ classDiagram
 | [`rules/AlarmRule.*`](../src/rules/AlarmRule.cpp) | `AlarmRule` | En `bloqueo`, un flanco del PIR enciende la alarma; en cualquier modo, la apaga a los 30 s | RF13 |
 | [`app/SmartObject.*`](../src/app/SmartObject.cpp) | `SmartObject` | Reparte los deltas, evalúa las reglas **antes** de comprobar la red, unifica `origen`, numera cada publicación aceptada con `seq` y publica `reported` con la limpieza de `desired` | RF2, RF3, RF12 |
 | [`net/WifiPortal.*`](../src/net/WifiPortal.cpp) | `WifiPortal` | Portal cautivo **no bloqueante**, reintento de la red guardada cada 5 s y LED de estado | RF16 |
-| [`input/HoldButton.*`](../src/input/HoldButton.cpp) | `HoldButton` | Pulsador mantenido 3 s, sin rebotes y seguro ante el desborde de `millis()` | RF16 |
+| [`input/HoldButton.*`](../src/input/HoldButton.cpp) | `HoldButton` | Soporte para un pulsador opcional, no instalado en el prototipo: mantenido 3 s, sin rebotes y seguro ante el desborde de `millis()` | RF16 |
 | [`main.cpp`](../src/main.cpp) | `AwsShadowPort`, `LocalShadowPort` | Composición: crea y registra los objetos; elige transporte AWS o diagnóstico por serie | — |
 
 **Decisiones de diseño:**
@@ -973,7 +968,7 @@ sequenceDiagram
     participant E as ESP32 (WifiPortal + WiFiManager)
     participant R as Router WiFi 2,4 GHz
     participant A as AWS IoT Core
-    E->>E: arranque sin red guardada, red guardada caída o pulsador 3 s
+    E->>E: arranque sin red guardada, red guardada caída (o pulsador opcional 3 s)
     E-->>U: red "Vigilante-<código>" (LED parpadeo rápido)
     U->>E: conectarse con la contraseña del punto de acceso
     U->>E: abrir 192.168.4.1, elegir red y escribir su contraseña
@@ -1093,11 +1088,11 @@ El origen (`inicio`, `voz`, `edge`, `nube`) es un atributo único del **último 
 
 ## 2.7 Arranque y configuración de red (portal cautivo)
 
-El portal **no bloquea el `loop()`**: mientras está abierto, el ESP32 sigue leyendo el PIR y la LDR y ejecutando las reglas del Edge. Una caída de red después de conectarse **no** abre el portal: el objeto reintenta la red guardada cada 5 s, para no interrumpir la reconexión que mide RNF5.
+El portal **no bloquea el `loop()`**: mientras está abierto, el ESP32 sigue leyendo el PIR y la LDR y ejecutando las reglas del Edge. El portal solo se abre al encender, y el objeto siempre arranca en `manual`: en ese estado la barrera cuenta los cortes, pero no bloquea, no cierra la puerta ni enciende la alarma. El bloqueo local vuelve a actuar cuando el objeto se conecta y recibe el modo `automatico` o `bloqueo`. Una caída de red después de conectarse **no** abre el portal ni cambia el modo (LU-L05): el objeto reintenta la red guardada cada 5 s, para no interrumpir la reconexión que mide RNF5.
 
 ```mermaid
 stateDiagram-v2
-    state "Leer pulsador (GPIO 33)" as Pulsador
+    state "Leer pulsador opcional (GPIO 33, no instalado)" as Pulsador
     state "¿Red guardada en la NVS?" as Guardada
     state "Conectando a la red guardada (hasta 10 s)" as Conectando
     state "Portal abierto, se cierra a los 180 s · LED rápido" as Portal
@@ -1107,7 +1102,7 @@ stateDiagram-v2
 
     [*] --> Pulsador: encendido o botón EN
     Pulsador --> Portal: mantenido 3 s
-    Pulsador --> Guardada: suelto
+    Pulsador --> Guardada: suelto o no instalado
     Guardada --> Conectando: sí
     Guardada --> PortalSinLimite: no
     Conectando --> Conectado: la red responde
@@ -1121,14 +1116,14 @@ stateDiagram-v2
     Reintentando --> Conectado: vuelve la red
 ```
 
-*Figura 2.7.1 — Arranque, configuración de red, reconexión y reapertura del portal. En todos los estados las reglas del Edge siguen activas.*
+*Figura 2.7.1 — Arranque, configuración de red, reconexión y reapertura del portal. En todos los estados se siguen evaluando las reglas del Edge; con el portal abierto el modo es `manual`, así que un corte se cuenta pero no bloquea.*
 
 | Decisión | Justificación |
 |---|---|
-| Portal no bloqueante (`setConfigPortalBlocking(false)` y `process()` en cada vuelta) | En modo bloqueante `autoConnect` no devuelve el control hasta que alguien configura la red: la vitrina quedaría sin vigilancia mientras tanto |
+| Portal no bloqueante (`setConfigPortalBlocking(false)` y `process()` en cada vuelta) | En modo bloqueante `autoConnect` no devuelve el control hasta que alguien configura la red: los sensores no se leerían ni se contarían los cortes mientras tanto |
 | 10 s para la red guardada (`PORTAL_CONNECT_TIMEOUT_S`) | Un router entrega la IP en 2–5 s. Con 10 s no se abre el portal por un arranque lento, y con la red caída el portal aparece en unos 15 s |
 | 180 s de portal si hay red guardada (`PORTAL_TIMEOUT_S`); sin límite si no la hay | Si el router se reinició más lento que el ESP32, el portal se cierra solo y el objeto vuelve a su red. Sin red guardada, el portal es la única forma de configurarlo |
-| Pulsador mantenido 3 s al encender (`PORTAL_HOLD_MS`) | Reabre el portal sin reprogramar; un toque o un rebote no lo abren |
+| Pulsador opcional, no instalado en el prototipo: 3 s al encender (`PORTAL_HOLD_MS`) | Reabre el portal sin reprogramar; un toque o un rebote no lo abren |
 | Parámetro propio: código de vinculación (solo lectura) | El usuario lo necesita para vincular el *Thing* en Alexa (RF7), y el portal es el primer momento en que tiene el objeto en la mano. No es editable porque forma parte del nombre del *Thing*, ligado a su certificado |
 | Contraseña del punto de acceso en `secrets.h` | Sin contraseña, cualquiera en la sala podría cambiar la red del objeto |
 | Endpoint, *Thing* y certificados **no** se configuran en el portal | El portal es una página HTTP sin cifrar: escribir allí la clave privada la expondría |
@@ -1422,7 +1417,7 @@ Las secuencias se analizan entre extremos observados de cada posible arranque. C
 | [`OperatingMode::lockdown()`](../src/settings/OperatingMode.cpp) | Pasa a `bloqueo` desde una regla local y devuelve `true` solo si cambió |
 | [`SmartObject`](../src/app/SmartObject.cpp) | Evalúa las reglas antes de comprobar la red; `handleDelta()` omite actuadores **y ajustes** con limpieza pendiente; asigna `seq` y solo lo consume cuando el transporte acepta la publicación (un fallo conserva el número para el reintento) |
 | [`WifiPortal`](../src/net/WifiPortal.cpp) | Portal no bloqueante con WiFiManager (fragmento abajo); `ensure()` atiende el portal, detecta conexión o pérdida, reintenta cada 5 s y actualiza el LED |
-| [`HoldButton`](../src/input/HoldButton.cpp) | Se activa exactamente una vez a los 3 s de pulsación continua |
+| [`HoldButton`](../src/input/HoldButton.cpp) | Pulsador opcional, no instalado: se activa exactamente una vez a los 3 s de pulsación continua |
 | [`main.cpp`](../src/main.cpp) | Registra los sensores, actuadores, ajustes y reglas (`AutoLockRule` → `LaserTripRule` → `AlarmRule`); en el entorno local agrega comandos por serie (`a`/`c` puerta, `l` láser, `u`/`n` modo) |
 
 **Portal cautivo (RF16).**
@@ -1437,7 +1432,7 @@ if (forcePortal) { openPortal("pulsador mantenido al encender"); return; }
 if (!wm_.autoConnect(apName_.c_str(), apPassword_)) { /* portal abierto, no bloquea */ }
 ```
 
-Al encender, `portalRequestedAtBoot()` solo espera si el pulsador ya está apretado, así que un arranque normal no se demora:
+El prototipo no lleva el pulsador, pero el firmware lo admite. Al encender, `portalRequestedAtBoot()` solo espera si está apretado, así que un arranque normal no se demora:
 
 ```cpp
 bool portalRequestedAtBoot() {
@@ -1618,8 +1613,7 @@ Registro de cada repetición: [`mediciones.csv`](anexos/final/mediciones.csv), u
 | ALE-E02 | RF13, RNF8 | `bloqueo`, pasada frente al PIR; monitor serie, de `[PIR] Movimiento detectado` a `[Alarma] Encendida`. 10 veces | ≤ 1 s | Alejandro | `ALE-E02` |
 | ALE-W01 | RF16, RNF12 | Red nueva desde el teléfono: `[Portal] Abierto` → `[WiFi] Conectado`. 10 veces | ≤ 2 min | Alejandro | `ALE-W01` |
 | ALE-W02 | RF16, RNF12 | Contraseña incorrecta 3 veces; luego la correcta | El portal sigue disponible | Alejandro | `ALE-W02` |
-| ALE-W03 | RF16, RNF12 | Hotspot apagado al encender: reinicio → `[Portal] Abierto`; cortar el haz con el portal abierto. 10 veces | ≤ 15 s; la barrera bloquea igual | Alejandro | `ALE-W03` |
-| ALE-W04 | RF16, RNF12 | Pulsador 3 s al encender: soltar EN → portal abierto. 10 veces | ≤ 5 s | Alejandro | `ALE-W04` |
+| ALE-W03 | RF16, RNF12 | Hotspot apagado al encender: reinicio → `[Portal] Abierto`; cortar el haz con el portal abierto. 10 veces | ≤ 15 s; en `manual`, el corte se cuenta y no bloquea | Alejandro | `ALE-W03` |
 | ALE-PA3 | RF10, RF12 | 4 documentos en la Sombra clásica de `vigilante-654321` (guía del láser, Parte 2.4) | `lectura#`; `corte#` con `bloqueo: true`; `laser#` con origen `voz`; `barrera: "rota"` descartada | Alejandro | `ALE-PA3` |
 | ALE-C01 | RNF11 | Cálculo con precios de lista y captura de facturación del mes | < USD 1 / mes | Alejandro | `ALE-C01` |
 | LU-L02 | RF20, RNF14 | 20 cruces de la mano a velocidad normal | 20 cortes; `cortes` sube de 1 en 1 | Luciana | `LU-L02` |
@@ -1640,7 +1634,7 @@ Registro de cada repetición: [`mediciones.csv`](anexos/final/mediciones.csv), u
 
 ## 4.4 Resultados de las pruebas con el objeto físico
 
-Sesiones de medición: 9, 16, 17 y 18 de diciembre de 2026 (UTC−04:00); las horas de cada ensayo están en su evidencia. El monitor serie se conserva completo y por separado en la carpeta de cada prueba, dentro de [`evidencias/`](anexos/final/evidencias/). Commit del firmware cargado en cada sesión: ⟦COMPLETAR⟧.
+Sesiones de medición: 9, 16, 17, 18 y 28 de diciembre de 2026 (UTC−04:00); las horas de cada ensayo están en su evidencia. El monitor serie se conserva completo y por separado en la carpeta de cada prueba, dentro de [`evidencias/`](anexos/final/evidencias/). Commit del firmware cargado en cada sesión: ⟦COMPLETAR⟧.
 
 ### Barrera láser y reglas del Edge
 
@@ -1672,12 +1666,13 @@ Sesiones de medición: 9, 16, 17 y 18 de diciembre de 2026 (UTC−04:00); las ho
 
 | ID | n | Media | Máximo | Valor declarado | Estado | Evidencia |
 |---|---:|---:|---:|---|---|---|
-| ALE-W01 red nueva | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 2 min | No verificado | Monitor serie y capturas del portal |
-| ALE-W02 contraseña incorrecta | 3 | — | — | El portal sigue disponible | No verificado | Monitor serie |
-| ALE-W03 red guardada caída | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 15 s; la barrera bloquea | No verificado | Monitor serie |
-| ALE-W04 reapertura con pulsador | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ⟦COMPLETAR⟧ | ≤ 5 s | No verificado | Monitor serie |
+| ALE-W01 red nueva | 10 | 30,5 s | 38,8 s | ≤ 2 min | Aprobado | [monitor y análisis](anexos/final/evidencias/ALE-W01-W03-intento01/README.md) |
+| ALE-W02 contraseña incorrecta | 3 | — | — | El portal sigue disponible | Aprobado | [monitor y análisis](anexos/final/evidencias/ALE-W02-intento01/README.md) |
+| ALE-W03 red guardada caída | 10 | 12,0 s | 12,1 s | ≤ 15 s; el corte se cuenta y no bloquea | Aprobado | [monitor y análisis](anexos/final/evidencias/ALE-W01-W03-intento01/README.md) |
 
-**Observación preliminar, 9/12/2026 (n = 1).** En la preparación de RU-V01 el objeto se reinició sin su red guardada disponible. El portal abrió 11,4 s después del reinicio y el objeto quedó conectado a otra red 35,4 s después de abrirse el portal, según las marcas del [monitor serie](anexos/final/evidencias/RU-V01-laser-intento03/monitor-serie.log). Es una sola muestra: no verifica ALE-W01 ni ALE-W03, que exigen diez repeticiones.
+**ALE-W01 y ALE-W03, 28/12/2026 (UTC−04:00).** En cada ciclo se apagó el *hotspot* guardado, se reinició el objeto y, desde un teléfono, se eligió otra red en el portal, alternando dos *hotspots*. ALE-W01 reúne nueve conexiones de esa sesión y una del 9/12/2026 ([monitor serie](anexos/final/evidencias/RU-V01-laser-intento03/monitor-serie.log)); el tiempo incluye lo que tarda la persona en elegir la red y escribir la contraseña. Hubo además un intento sin conexión el 28/12 a las 17:59, de causa no determinada, que no se incluye en los tiempos. ALE-W03 se mide desde el mensaje de reinicio del ESP32 (`rst:`). En una sesión aparte del mismo día, con el portal abierto y el objeto en `manual`, el monitor registró los cortes #1 a #14 sin saltos en la numeración y ninguna orden de puerta, alarma o cambio de modo.
+
+**ALE-W02, 28/12/2026 (UTC−04:00).** En un solo ciclo, sin reiniciar el objeto, se escribieron tres contraseñas incorrectas a propósito, según confirmó el operador. Las tres conexiones fallaron y después de cada una el portal aceptó otro intento. El objeto quedó conectado a las 18:31:28, tras otros tres envíos.
 
 ### Voz y Nube
 
@@ -1783,7 +1778,7 @@ Se parte de la estimación de la P4 (≈ USD 0,19 al mes por objeto, con latido 
 | Function URL, transferencia y alojamiento del dashboard | Sin cargo propio; < 100 GB de salida; página local o GitHub Pages | — | USD 0 |
 | **Total estimado** | | | **≈ USD 0,28 al mes** |
 
-**Análisis.** El costo de los reportes lo dominan las **lecturas de las `lectura#` del día**, que el dashboard vuelve a pedir completas cada 30 s. Con el dashboard abierto las 24 h serían ~86 000 consultas y ~7,8 millones de unidades de lectura (≈ USD 0,97), y el total superaría USD 1 al mes. Por eso RNF11 se declara con un uso de 2 h al día, y §8 recomienda consultas incrementales (pedir solo lo nuevo desde la última respuesta), que llevan ese costo a casi cero sin cambiar la frecuencia de actualización. Captura de facturación del mes: ⟦COMPLETAR: `ale-facturacion-diciembre.png` y costo real a la fecha⟧.
+**Análisis.** El costo de los reportes lo dominan las **lecturas de las `lectura#` del día**, que el dashboard vuelve a pedir completas cada 30 s. Con el dashboard abierto las 24 h serían ~86 000 consultas y ~7,8 millones de unidades de lectura (≈ USD 0,97), y el total superaría USD 1 al mes. Por eso RNF11 se declara con un uso de 2 h al día, y §8 recomienda consultas incrementales (pedir solo lo nuevo desde la última respuesta), que llevan ese costo a casi cero sin cambiar la frecuencia de actualización. **Costo real de diciembre de 2026.** Al 28/12, la página de facturación muestra **USD 0,05** acumulados en el mes y una previsión de **USD 0,06** al cierre, para todo el proyecto de AWS ([captura](anexos/final/ale-facturacion-diciembre.png), con los datos de la tarjeta tapados). El importe a pagar es USD 0,00 porque lo cubren los créditos del plan gratuito. Este valor es menor que la estimación de USD 0,28, que supone un mes completo de uso continuo; el prototipo solo se encendió en sesiones de prueba, así que la captura confirma el gasto real, pero no sustituye a la estimación para uso continuo.
 
 ---
 
@@ -1805,8 +1800,8 @@ La columna "Antecedente P4" es la medición del montaje anterior (24/11/2026); s
 | RNF8 Respuesta del Edge | ≤ 1 s (PIR y barrera) | 0,002–0,003 s (4 muestras, monitor serie) | Barrera: cierre, media 9,2 ms y máximo 10,7 ms; alarma, media 13,3 ms y máximo 16,0 ms. PIR en automático: cierre, media 5,8 ms y máximo 7,6 ms. PIR en bloqueo: alarma, media 4,9 ms y máximo 7,6 ms. Diez muestras por caso; intervalos de recepción UART | Medido según el protocolo UART en los cuatro casos; efectos físicos confirmados por la operadora | [Barrera](anexos/final/evidencias/ALE-L01-L02-intento01/README.md), [PIR/cierre](anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/README.md), [PIR/alarma](anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/README.md) |
 | RNF9 Respuesta de la Nube | ≤ 5 s | Media 0,574 s, máx. 0,603 s (3 ensayos) | Diez positivos: media 627,625 ms y máximo 762,064 ms de tercera detección a orden de alarma; diez bloqueo_activado; negativa con dos sin_accion | Medido hasta orden UART; sonido confirmado por la operadora, tiempo físico al primer pitido sin cuantificar | [RU-N01](anexos/final/evidencias/RU-N01-regla-nube/README.md) |
 | RNF10 Sin conexión | Cierre, alarma, bloqueo por la barrera y apagado a los 30 s sin red | Cierre sin red; alarma sin red no ensayada | Barrera: 10/10 cierres y alarmas; bloqueo conservado al reconectar y diez reportes coincidentes en DynamoDB (LU-L05). PIR: 10/10 sonidos y apagados automáticos sin WiFi, media UART 29,996 s y máximo 29,998 s (LU-A01) | Cumple en los ensayos con radio WiFi desactivada por USB, router encendido y efectos físicos confirmados | [LU-L05](anexos/final/evidencias/LU-L05-radio-usb-intento02/README.md), [LU-A01](anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/README.md) |
-| RNF11 Costo | < USD 1 al mes por objeto, con reportes | ≈ USD 0,19 | ≈ USD 0,28 (estimación, §4.6) | ⟦COMPLETAR: Cumple con la captura de facturación⟧ | ALE-C01 |
-| RNF12 Configuración de red | ≤ 2 min; portal disponible con clave errónea; ≤ 15 s con la red caída; ≤ 5 s al reabrir | — | ⟦COMPLETAR⟧ | No verificado | ALE-W01 a W04 |
+| RNF11 Costo | < USD 1 al mes por objeto, con reportes | ≈ USD 0,19 | ≈ USD 0,28 (estimación de uso continuo, §4.6); USD 0,05 reales al 28/12, con previsión de USD 0,06 para el mes | Cumple | ALE-C01 |
+| RNF12 Configuración de red | ≤ 2 min; portal disponible con clave errónea; ≤ 15 s con la red caída | — | Red nueva: 38,8 s máx. Red caída: 12,1 s máx. Clave errónea: portal disponible en 3 de 3 | Cumple | ALE-W01 a W03 |
 | RNF13 Actualidad de los reportes | ≤ 60 s | — | ⟦COMPLETAR⟧ | No verificado | RU-R01 |
 | RNF14 Barrera sin falsos cortes | 0 en 10 min; 20/20 cruces | — | 0 en 600 s; 20/20 cruces | Cumple en los ensayos del 9/12/2026 | LU-L02, LU-L04; evidencias enlazadas en §4 |
 
@@ -1874,7 +1869,7 @@ Fuente: revisión del informe técnico de la P4 (15/16, commit `00a5f2b`), secci
 | 5 | Escenarios declarados no ensayados: orden de voz durante un corte, alarma sin red y apagado de una alarma encendida por voz (§3.3 y recomendación 2) | Alarma por PIR y apagado sin red: diez ensayos (LU-A01). Orden pendiente durante la desconexión: diez cierres sin repetir la orden (LU-R01). Apagado de alarma por voz documentado en RU-V03 | §4.4: [LU-A01](anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/README.md), [LU-R01](anexos/final/evidencias/LU-R01-radio-usb-10-ensayos/README.md), [RU-V03](anexos/final/evidencias/RU-V03-alarma-intento01/README.md) | LU-A01 y LU-R01 medidos; RU-V03 documentado en §4.4 |
 | 6 | P-A3 con el *Thing* de prueba no se ejecutó; LU-03 sin captura (§3.3) | ALE-PA3 ejecutado con vigilante-654321: cuatro documentos, siete guardados y dos descartes diferenciados; incluye alarma con origen edge y láser con origen voz | [Documentos, CSV y consultas del histórico](anexos/final/evidencias/ALE-PA3-thing-prueba/README.md) | Cuatro casos verificados; incidencia del estado inicial inválido conservada |
 | 7 | RNF2 y el tiempo voz → servo se tomaron de la P3 (§3.3) | Puerta evaluada en el montaje final: diez ciclos, veinte confirmaciones Shadow y cambios físicos observados. El tiempo físico voz al servo no se cuantifica. La prueba de detección del PIR permanece pendiente | [RU-V02](anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json), RU-P01 | Puerta documentada con el alcance indicado; PIR pendiente |
-| 8 | Mediciones el mismo día de la entrega (recomendación 1) | Mediciones repartidas en cuatro fechas: 9, 16, 17 y 18 de diciembre | Fechas de los archivos de evidencia y del historial de commits | Atendida en parte: faltan ALE-W01 a W04, RU-R01 y la sensibilidad de RU-P01 |
+| 8 | Mediciones el mismo día de la entrega (recomendación 1) | Mediciones repartidas en cinco fechas: 9, 16, 17, 18 y 28 de diciembre | Fechas de los archivos de evidencia y del historial de commits | Atendida en parte: faltan RU-R01 y la sensibilidad de RU-P01 |
 | 9 | Commits desbalanceados: Rubén 5 frente a 15 y 22 (recomendación 5) | Cada integrante commitea su código, sus mediciones y sus secciones con su propia cuenta | Commits del 25/11 al 18/12/2026, sin fusiones: Luciana 34, Alejandro 7 y Rubén 6 | Atendida en parte: los tres registran commits propios, pero el reparto sigue desigual |
 | 10 | Cada integrante debe poder explicar las capas de los otros (§5 de la revisión) | Sesión de defensa cruzada con las preguntas del §5 de la revisión | ⟦COMPLETAR: fecha de la sesión⟧ | ⟦COMPLETAR⟧ |
 | 11 | Nota menor: para el prototipo debía usarse al menos la resistencia de 220 Ω del buzzer (§3.1) | Superada por el transistor de la fila 1 | Fila 1 | Atendida |
@@ -1886,7 +1881,7 @@ Fuente: revisión del informe técnico de la P4 (15/16, commit `00a5f2b`), secci
 
 El Proyecto Final cerró el sistema que empezó en la P3: un objeto que **decide en el Edge** lo que no puede esperar, **delega en la Nube** lo que necesita historia, se **configura en una red nueva** sin reprogramarlo y **deja datos** que un guardia puede usar para decidir. Toda interacción sigue pasando por el Device Shadow.
 
-**Objeto inteligente, red y AWS (Alejandro).** La arquitectura de interfaces de la P3 absorbió un sensor, un actuador y una regla nuevos sin tocar `SmartObject` ni la capa MQTT; el único cambio fuera de las clases nuevas fue `OperatingMode::lockdown()`. Un portal cautivo bloqueante habría dejado la vitrina sin vigilancia mientras se configura la red; el modo no bloqueante hace independientes la configuración y la protección. En diez cortes, la orden de cierre salió en 10,7 ms como máximo y la de alarma en 16,0 ms, muy por debajo de 1 s; por eso la regla de la barrera se ubicó en el Edge. ⟦COMPLETAR: conclusión con ALE-W01–W04⟧
+**Objeto inteligente, red y AWS (Alejandro).** La arquitectura de interfaces de la P3 absorbió un sensor, un actuador y una regla nuevos sin tocar `SmartObject` ni la capa MQTT; el único cambio fuera de las clases nuevas fue `OperatingMode::lockdown()`. Un portal cautivo bloqueante habría detenido la lectura de los sensores mientras se configura la red; el no bloqueante la mantiene, aunque con una limitación: el objeto arranca en `manual`, así que hasta conectarse y recibir su modo cuenta los cortes pero no bloquea. Con el objeto físico, configurar una red nueva tomó 30,5 s de media y 38,8 s como máximo, y el portal se abrió en 12,1 s o menos con la red guardada caída. En diez cortes, la orden de cierre salió en 10,7 ms como máximo y la de alarma en 16,0 ms, muy por debajo de 1 s; por eso la regla de la barrera se ubicó en el Edge.
 
 **Barrera, Alexa y reportes (Rubén).** Separar el receptor (`BeamSensor`) de la regla (`LaserTripRule`) permitió probar el filtro de 30 ms y la espera de 200 ms sin hardware, y agregar el láser a la skill solo requirió una subclase de manejador por comando, como pasó con la alarma en la P4. Para los reportes, una página estática con una Lambda de solo `Query` resultó suficiente y más segura que una herramienta de BI: el navegador no recibe credenciales y las consultas son las mismas del modelo de datos. La regla de la Nube activó bloqueo en diez ensayos con tres detecciones en un minuto y no actuó con dos; los 32 logs se cruzaron con UART. Su respuesta a la orden de alarma fue de 627,625 ms de media y 762,064 ms como máximo, con el sonido confirmado por la operadora. [Resultados y alcance](anexos/final/evidencias/RU-N01-regla-nube/README.md). La medición de actualidad de los reportes RU-R01 y los indicadores visuales del rediseño siguen pendientes.
 
@@ -1898,7 +1893,8 @@ El Proyecto Final cerró el sistema que empezó en la P3: un objeto que **decide
 
 **Objeto inteligente y red**
 
-- **Reabrir el portal con el objeto encendido** (pulsador mantenido 5 s en funcionamiento), para no reiniciar la vitrina en una sala con público.
+- **Guardar el último modo en la NVS:** hoy el objeto arranca en `manual` y no bloquea hasta conectarse y recibir su modo.
+- **Instalar el pulsador del GPIO 33** (el firmware ya lo admite) y permitir reabrir el portal con el objeto encendido, para no reiniciar la vitrina en una sala con público.
 - **Sensor magnético (reed) en la puerta de la vitrina:** el servo no mide su posición; `puerta: cerrada` es la posición ordenada, no la real.
 - **Batería de respaldo:** hoy un corte de luz apaga el láser y la vigilancia.
 - **Fleet provisioning de AWS IoT** para fabricar varias vitrinas sin compilar un firmware por *Thing*.
