@@ -5,14 +5,14 @@
 #include "core/Actuator.h"
 
 /**
- * Cerradura de la puerta accionada por un servo SG90.
+ * Cerradura de la puerta accionada por un servo MG90S.
  *
  * Capa: hardware (Ruben). Requerimientos: RF3 aplicar órdenes del Shadow; RF2 exponer el estado.
  *
  * El brazo del servo es el pestillo: SERVO_ANGLE_CLOSED lo interpone delante de la hoja
  * de la puerta y SERVO_ANGLE_OPEN la libera (ángulos en include/config.h).
  *
- * El SG90 no mide posición: reported expresa la posición ordenada, no una
+ * El MG90S no mide posición: reported expresa la posición ordenada, no una
  * confirmación física del pestillo. Calibrar y verificar el movimiento en la demo.
  * Atributo del Shadow: "puerta" = "abierta" | "cerrada".
  * El servo se energiza solo mientras se mueve (SERVO_SETTLE_MS) y luego se
