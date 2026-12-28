@@ -28,9 +28,15 @@ void DoorLock::begin() {
 }
 
 void DoorLock::loop(unsigned long nowMs) {
-  if (moving_ && nowMs - moveStartedMs_ >= settleMs_) {
+  if (!moving_) return;
+  if (!releasing_ && nowMs - moveStartedMs_ >= settleMs_) {
+    servo_.release();          // termina el pulso actual y no envía más
+    releasing_ = true;
+    releaseStartedMs_ = nowMs;
+  } else if (releasing_ && nowMs - releaseStartedMs_ >= 40) {
     servo_.detach();
     moving_ = false;
+    releasing_ = false;
   }
 }
 
@@ -64,6 +70,7 @@ void DoorLock::moveTo(bool closed) {
   closed_ = closed;
   positioned_ = true;
   moving_ = true;
+  releasing_ = false;
   moveStartedMs_ = millis();
   Serial.printf("[Puerta] %s\n", closed ? "Cerrando" : "Abriendo");
 }
@@ -75,6 +82,7 @@ void DoorLock::calibrate(int angle) {
   }
   servo_.write(angle < 0 ? 0 : (angle > 180 ? 180 : angle));
   moving_ = true;  // loop() lo suelta tras settleMs_, igual que un movimiento normal
+  releasing_ = false;
   moveStartedMs_ = millis();
 }
 

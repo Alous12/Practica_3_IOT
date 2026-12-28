@@ -27,7 +27,8 @@ class DoorLock : public Actuator {
   void loop(unsigned long nowMs) override;
   bool applyDesired(JsonVariantConst value) override;
   void report(JsonObject reported) const override;
-
+  bool releasing_ = false;
+  unsigned long releaseStartedMs_ = 0;
   bool isClosed() const { return closed_; }
   /** true si se inicio un cierre; no repite PWM si ya estaba cerrada. */
   bool close();

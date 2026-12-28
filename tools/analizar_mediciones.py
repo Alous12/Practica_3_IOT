@@ -43,7 +43,9 @@ def cumple(fila, limite):
         if isinstance(limite, tuple):
             return limite[0] <= valor <= limite[1]
         return valor <= limite
-    return fila["resultado"].strip().lower() == "ok"
+    # "ok" o "ok; detalle de lo observado"
+    texto = fila["resultado"].strip().lower()
+    return texto == "ok" or texto.startswith(("ok;", "ok ", "ok,", "ok:"))
 
 
 def main(prefijo=""):
