@@ -22,7 +22,7 @@
               "iot:UpdateThingShadow",
               "iot:DescribeThing"
             ],
-            "Resource": "arn:aws:iot:us-east-2:468375341981:thing/vigilante-*"
+            "Resource": "arn:aws:iot:us-east-2:<ACCOUNT_ID>:thing/vigilante-*"
           },
           {
             "Sid": "TablaDeVinculaciones",
@@ -32,7 +32,7 @@
               "dynamodb:PutItem",
               "dynamodb:DeleteItem"
             ],
-            "Resource": "arn:aws:dynamodb:us-east-2:468375341981:table/vigilante_vinculaciones"
+            "Resource": "arn:aws:dynamodb:us-east-2:<ACCOUNT_ID>:table/vigilante_vinculaciones"
           }
         ]
       }
@@ -42,7 +42,7 @@
   "limite_de_permisos_visible": "No establecido",
   "comparacion_repositorio": {
     "archivo": "aws/lambda-role-policy.json",
-    "sustitucion": "<ACCOUNT_ID> → 468375341981",
+    "sustitucion": "<ACCOUNT_ID> → ID real de la cuenta",
     "coincidencia_exacta_documento_transcrito": true
   },
   "estado": "Rol y alcance funcional documentados: tres acciones IoT sobre thing/vigilante-* y tres acciones de ítems sobre vigilante_vinculaciones; coincide con la política del repositorio.",

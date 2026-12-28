@@ -12,7 +12,7 @@
 
 // ---------- Pines (ESP32 DOIT DevKit V1) ----------
 #define PIR_PIN               27   // salida digital del HC-SR501 (3.3 V)
-#define SERVO_PIN             25   // señal PWM del servo SG90 (se movió de GPIO 13 durante el diagnóstico)
+#define SERVO_PIN             25   // señal PWM del servo MG90S (se movió de GPIO 13 durante el diagnóstico)
 #define BUZZER_PIN            26   // base del transistor NPN del buzzer (2N2222, 1 kΩ en la base)
 #define PORTAL_BUTTON_PIN     33   // pulsador de reapertura del portal, a GND (pull-up interno)
 #define STATUS_LED_PIN        2    // LED azul de la placa: estado de la red (ver WifiPortal)
@@ -21,7 +21,7 @@
 // El HC-SR501 necesita ~60 s tras energizarse para estabilizarse.
 #define PIR_WARMUP_MS         60000UL
 
-// ---------- Actuador: cerradura con servo SG90 ----------
+// ---------- Actuador: cerradura con servo MG90S ----------
 #define SERVO_ANGLE_CLOSED    90    // grados con la puerta cerrada (ajustar al montaje)
 #define SERVO_ANGLE_OPEN      0     // grados con la puerta abierta
 #define SERVO_SETTLE_MS       700UL // tiempo de movimiento antes de soltar el servo

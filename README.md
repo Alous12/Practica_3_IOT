@@ -1,6 +1,6 @@
 # Vigilante Inteligente — Prácticas 3 y 4 y Proyecto Final (SIS-234)
 
-Objeto inteligente que vigila un objeto valioso con un **sensor PIR HC-SR501**, controla la **cerradura de la puerta con un servo SG90** y da la **alarma con un buzzer**. Se integra con **Alexa** a través de **AWS Lambda**, **Amazon DynamoDB** y el **Device Shadow de AWS IoT Core** (MQTT sobre TLS). Alexa nunca habla directamente con el dispositivo: todo pasa por el Shadow. Cada usuario de Alexa vincula su propio dispositivo con un código de 6 dígitos.
+Objeto inteligente que vigila un objeto valioso con un **sensor PIR HC-SR501**, controla la **cerradura de la puerta con un servo MG90S** y da la **alarma con un buzzer**. Se integra con **Alexa** a través de **AWS Lambda**, **Amazon DynamoDB** y el **Device Shadow de AWS IoT Core** (MQTT sobre TLS). Alexa nunca habla directamente con el dispositivo: todo pasa por el Shadow. Cada usuario de Alexa vincula su propio dispositivo con un código de 6 dígitos.
 
 | Informe | Contenido |
 |---|---|
@@ -61,7 +61,7 @@ Practica_3_IOT/
 │   ├── core/                 interfaces Sensor, Actuator, Setting, ControlRule y ShadowPort
 │   ├── sensors/PirSensor     HC-SR501 (RF1)
 │   ├── sensors/BeamSensor    módulo LDR, receptor de la barrera láser (PF, RF20)
-│   ├── actuators/DoorLock    servo SG90 como cerradura (RF3)
+│   ├── actuators/DoorLock    servo MG90S como cerradura (RF3)
 │   ├── actuators/Buzzer      buzzer como alarma (P4)
 │   ├── actuators/LaserEmitter láser KY-008, emisor de la barrera (PF, RF22)
 │   ├── settings/             OperatingMode e IntSetting: modo y parámetros (P4, RF14)
@@ -140,7 +140,7 @@ python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python -m pytest -v                                  # skill y contratos (169)
 cd ..\lambda-logica;  ..\lambda\.venv\Scripts\python -m pytest -v    # regla de la Nube (15)
-cd ..;  lambda\.venv\Scripts\python -m pytest -v lambda-almacenamiento/tests   # almacenamiento (32)
+cd ..;  lambda\.venv\Scripts\python -m pytest -v lambda-almacenamiento/tests   # almacenamiento (34)
 cd lambda-reportes;  ..\lambda\.venv\Scripts\python -m pytest -v  # reportes de solo lectura (23)
 
 # Pruebas C++ del objeto inteligente (después de pio run -e esp32dev, que descarga ArduinoJson)

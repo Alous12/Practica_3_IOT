@@ -2,7 +2,7 @@
   "fecha": "2026-12-09",
   "funcion": "vigilante-reportes",
   "region": "us-east-2",
-  "arn_visible": "arn:aws:lambda:us-east-2:468375341981:function:vigilante-reportes",
+  "arn_visible": "arn:aws:lambda:us-east-2:<ACCOUNT_ID>:function:vigilante-reportes",
   "fuente": "Captura adjunta por la operadora con el mensaje de creación correcta de la función; sin acceso al navegador.",
   "estado": "Función creada. Pendientes carga del código funcional, comprobación del rol y configuración de acceso del dashboard.",
   "rol": "Nombre vigilante-reportes-role indicado para la creación; falta confirmarlo en Configuración → Permisos y revisar su política.",

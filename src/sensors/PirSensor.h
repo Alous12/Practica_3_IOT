@@ -13,7 +13,7 @@
  *  - ultima_deteccion:  hora UTC (epoch, s) del último flanco; 0 si aún no hay hora NTP.
  *  - sensor_listo:      false durante el calentamiento del módulo (~60 s).
  *
- * Ajustes físicos del módulo: jumper en H (disparo repetible), Tx al mínimo (~3 s),
+ * Ajustes físicos del módulo: jumper en L (disparo único), Tx al mínimo (~3 s),
  * Sx al medio. OUT entrega 3,3 V y va directo al GPIO, sin divisor.
  */
 class PirSensor : public Sensor {
