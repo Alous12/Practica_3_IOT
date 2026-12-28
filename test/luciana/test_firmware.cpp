@@ -38,7 +38,7 @@ int main() {
   assert(!pir.update(100));
   assert(pir.update(60000)); // calentamiento atraviesa el desborde
 
-  // Tipos/valores inválidos no mueven el servo; detach respeta 700 ms.
+  // Tipos/valores inválidos no mueven el servo; se suelta 40 ms después de los 700 ms.
   fakeMillis=100; DoorLock door(13,90,0,700); door.begin();
   assert(servoAngle==90 && servoAttached);
   JsonDocument value;
@@ -47,7 +47,8 @@ int main() {
   value.set("abierta"); assert(door.applyDesired(value.as<JsonVariantConst>()));
   assert(servoAngle==0 && !door.isClosed());
   door.loop(799); assert(servoAttached);
-  door.loop(800); assert(!servoAttached);
+  door.loop(800); assert(servoAttached);   // release(): sin pulsos, aún conectado
+  door.loop(840); assert(!servoAttached);
 
   // Reporte inicial, evento, latido, fallo de publicación y reconexión.
   ShadowClient shadow; SmartObject obj(shadow,500,60000);

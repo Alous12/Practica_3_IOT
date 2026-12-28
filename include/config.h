@@ -13,7 +13,7 @@
 // ---------- Pines (ESP32 DOIT DevKit V1) ----------
 #define PIR_PIN               27   // salida digital del HC-SR501 (3.3 V)
 #define SERVO_PIN             25   // señal PWM del servo MG90S (se movió de GPIO 13 durante el diagnóstico)
-#define BUZZER_PIN            26   // base del transistor NPN del buzzer (2N2222, 1 kΩ en la base)
+#define BUZZER_PIN            26   // + del buzzer activo, directo al pin (sin transistor)
 #define PORTAL_BUTTON_PIN     33   // pulsador de reapertura del portal, a GND (pull-up interno)
 #define STATUS_LED_PIN        2    // LED azul de la placa: estado de la red (ver WifiPortal)
 

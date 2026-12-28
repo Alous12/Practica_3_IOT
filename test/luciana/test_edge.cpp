@@ -61,7 +61,8 @@ int main() {
   assert(!shadow.online && pir.motionStarted() && door.isClosed());
   assert(shadow.attempts == 0 && servoAngle == 90); // cierre SIN red
   step(929, 1); assert(servoAttached);
-  step(930, 1); assert(!servoAttached);
+  step(930, 1); assert(servoAttached);   // release()
+  step(970, 1); assert(!servoAttached);  // detach() 40 ms después
   assert(!door.close() && !servoAttached); // no reinicia PWM
 
   // get/accepted antiguo al reconectar no debe reabrir el cierre pendiente.
@@ -72,11 +73,11 @@ int main() {
   shadow.delta(old.as<JsonObjectConst>());
   assert(door.isClosed());
   shadow.publishOk = false;
-  step(931, 1); assert(shadow.reports == 0);
+  step(971, 1); assert(shadow.reports == 0);
   shadow.delta(old.as<JsonObjectConst>());
   assert(door.isClosed()); // conserva limpieza ante un fallo de publicacion
   shadow.publishOk = true;
-  step(932, 1);
+  step(972, 1);
   assert(shadow.reports == 1);
   assert(std::string(shadow.last["origen"].as<const char*>()) == "edge");
   assert(std::string(shadow.last["puerta"].as<const char*>()) == "cerrada");
@@ -88,20 +89,20 @@ int main() {
 
   mode.value = "bloqueo";
   open();
-  step(940, 0); step(990, 0);
+  step(980, 0); step(1030, 0);
   const int beforeLockdown = shadow.reports;
-  step(1000, 1); step(1050, 1);
+  step(1040, 1); step(1090, 1);
   assert(door.isClosed() && shadow.reports == beforeLockdown + 1);
   // Nuevo pulso con puerta cerrada no causa otra accion ni reinicia PWM.
-  step(1750, 1); assert(!servoAttached);
-  step(1760, 0); step(1810, 0);
-  step(1820, 1); step(1870, 1);
+  step(1790, 1); step(1830, 1); assert(!servoAttached);
+  step(1840, 0); step(1890, 0);
+  step(1900, 1); step(1950, 1);
   assert(door.isClosed() && !servoAttached);
 
   mode.value = "desconocido";
   open();
-  step(1880, 0); step(1930, 0);
-  step(1940, 1); step(1990, 1);
+  step(1960, 0); step(2010, 0);
+  step(2020, 1); step(2070, 1);
   assert(!door.isClosed());
   std::cout << "OK Edge: manual/automatico/bloqueo, calentamiento, filtro, flanco, "
                "cierre sin red, PWM idempotente, delta antiguo, reintento y limpieza atomica.\n";

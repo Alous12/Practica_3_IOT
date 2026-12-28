@@ -20,7 +20,7 @@ Las secciones 4 (plan de pruebas), 5, 7 y 8 son compartidas: cada integrante mid
 | Dato | Valor |
 |---|---|
 | Región de AWS | `us-east-2` (Ohio) |
-| Objeto inteligente | Un ESP32 DevKit por vitrina: PIR HC-SR501 (GPIO 27), módulo LDR con LM393 (GPIO 34), servo MG90S (GPIO 25), buzzer activo con transistor 2N2222 (GPIO 26), láser KY-008 (GPIO 32) y LED de estado de la placa (GPIO 2) |
+| Objeto inteligente | Un ESP32 DevKit por sala: PIR HC-SR501 (GPIO 27), módulo LDR con LM393 (GPIO 34), servo MG90S (GPIO 25), buzzer activo (GPIO 26), láser KY-008 (GPIO 32) y LED de estado de la placa (GPIO 2) |
 | Things | `vigilante-123456` (objeto real) y `vigilante-654321` (Thing de prueba, sin hardware) |
 | Configuración de red | Portal cautivo con WiFiManager 2.0.17: punto de acceso `Vigilante-<código>` |
 | Tablas de DynamoDB | `vigilante_vinculaciones` (P3) y `vigilante_historico` (P4, con TTL de 30 días) |
@@ -49,11 +49,11 @@ El ID de la cuenta de AWS, el endpoint de IoT, el Skill ID, la Function URL, los
 
 # 1. Caso de uso y requerimientos
 
-## 1.1 Caso de uso final: la vitrina de una sala de museo
+## 1.1 Caso de uso final: una sala de museo con su vitrina
 
 ### Problema
 
-Una sala de museo exhibe piezas de valor en vitrinas. El personal no puede vigilar cada vitrina todo el tiempo, y un guardia necesita saber tres cosas: si alguien se acerca demasiado, si alguien intenta sacar una pieza y cuándo ocurre más a menudo, para decidir dónde y a qué hora reforzar la vigilancia. El Vigilante Inteligente protege **una vitrina** y responde esas tres preguntas.
+Una sala de museo exhibe piezas de valor en vitrinas. El personal no puede vigilar cada sala todo el tiempo, y un guardia necesita saber tres cosas: si hay movimiento en la sala, si alguien cruza la entrada cuando está cerrada al público y cuándo ocurre más a menudo, para decidir dónde y a qué hora reforzar la vigilancia. El Vigilante Inteligente protege **una sala con su vitrina** y responde esas tres preguntas.
 
 ### Del sistema de la Práctica 4 al sistema final
 
@@ -62,10 +62,9 @@ En la P3 el objeto detectaba personas con un **PIR** y movía un **pestillo** (s
 | Agregado | Para qué | Dónde corre | RF |
 |---|---|---|---|
 | **Láser KY-008** (actuador, emisor) | Armar o desarmar la barrera, también por voz | Firmware `LaserEmitter`; Shadow `laser` | RF22 |
-| **Módulo LDR con LM393** (sensor, receptor) | Detectar y contar cada corte del haz alrededor de la pieza | Firmware `BeamSensor`; Shadow `barrera`, `cortes`, `ultimo_corte` | RF20 |
-| **Regla del Edge `LaserTripRule`** | Un corte en `automatico` o `bloqueo` pasa a `bloqueo`, cierra la vitrina y enciende la alarma, también sin Internet | Firmware | RF21 |
+| **Módulo LDR con LM393** (sensor, receptor) | Detectar y contar cada corte del haz en la entrada de la sala | Firmware `BeamSensor`; Shadow `barrera`, `cortes`, `ultimo_corte` | RF20 |
+| **Regla del Edge `LaserTripRule`** | Un corte en `automatico` o `bloqueo` pasa a `bloqueo`, cierra la puerta de la sala y enciende la alarma, también sin Internet | Firmware | RF21 |
 | **Portal cautivo con WiFiManager** y LED de estado | Configurar la red WiFi del museo sin reprogramar; el portal se reabre solo si la red guardada no responde al encender | Firmware `WifiPortal` | RF16 |
-| **Transistor para el buzzer** | Sacar la corriente del buzzer del GPIO (observación de la P4) | Circuito | RF19 |
 | **Identificador `seq` por publicación** y clave única de cada corte | Medir la integridad del almacenamiento por identificador, no por conteo | Firmware y `vigilante-almacenamiento` | RNF6 |
 | **Lambda `vigilante-reportes` y dashboard** | Indicadores con datos reales para decidir; filtros por *Thing* y fechas | Nube + navegador | RF17, RF18 |
 
@@ -73,12 +72,12 @@ En la P3 el objeto detectaba personas con un **PIR** y movía un **pestillo** (s
 
 Los dos sensores responden preguntas distintas, y ninguno reemplaza al otro:
 
-- **PIR (acercamiento).** Alguien entra en la zona de la vitrina. En un museo abierto es normal; solo es sospechoso cuando se repite mucho en poco tiempo (regla de la Nube) o cuando la sala está en `bloqueo`.
-- **Barrera láser (intento de sacar la pieza).** El haz rodea la pieza **dentro** de la vitrina, rebotando en dos espejos a 45°. Cortarlo significa que algo entró en la vitrina. En `automatico` o `bloqueo` eso es siempre una intrusión, y el objeto reacciona en el Edge sin esperar a la Nube.
+- **PIR (movimiento).** Alguien se mueve dentro de la sala, cerca de la vitrina. En un museo abierto es normal; solo es sospechoso cuando se repite mucho en poco tiempo (regla de la Nube) o cuando la sala está en `bloqueo`.
+- **Barrera láser (cruce de la entrada).** El haz va **directo del láser a la LDR, de un lado al otro de la entrada**. Cortarlo significa que alguien cruzó la puerta. En `manual` (sala abierta al público) solo se cuenta. En `automatico` o `bloqueo` (sala cerrada) nadie debería entrar: el objeto cierra la puerta y enciende la alarma desde el Edge, sin esperar a la Nube.
 
 ### Cantidad de objetos inteligentes
 
-Se usa **un objeto inteligente por vitrina**. Todos los sensores y actuadores están a menos de 30 cm de la pieza, y la regla de la barrera necesita el modo, el pestillo y el buzzer en el mismo ciclo del `loop()` para reaccionar en menos de 1 s y sin red. Dividirlo en dos ESP32 obligaría a coordinar el bloqueo a través de la Nube, que en la P4 tardó entre 0,525 y 0,603 s y no funciona sin Internet. Una sala con varias vitrinas usa un *Thing* por vitrina con el mismo firmware: cada uno tiene su código de vinculación y el dashboard filtra por *Thing*.
+Se usa **un objeto inteligente por sala**. En la maqueta, todos los sensores y actuadores están alrededor de la misma sala, y la regla de la barrera necesita el modo, la puerta y el buzzer en el mismo ciclo del `loop()` para reaccionar en menos de 1 s y sin red. Dividirlo en dos ESP32 obligaría a coordinar el bloqueo a través de la Nube, que en la P4 tardó entre 0,525 y 0,603 s y no funciona sin Internet. Un museo con varias salas usa un *Thing* por sala con el mismo firmware: cada uno tiene su código de vinculación y el dashboard filtra por *Thing*.
 
 ### Sensores, actuadores y elementos locales
 
@@ -86,8 +85,8 @@ Se usa **un objeto inteligente por vitrina**. Todos los sensores y actuadores es
 |---|---|:-:|---|---|
 | Sensor | PIR HC-SR501 | 1 | `movimiento`, `detecciones`, `ultima_deteccion`, `sensor_listo` | Detecta personas a 3 m sin contacto y en un cono de ~110° (P3) |
 | Sensor | Módulo LDR con comparador LM393 | 1 | `barrera`, `cortes`, `ultimo_corte` | Salida digital con umbral ajustable por potenciómetro: el ESP32 no calibra nada en software |
-| Actuador | Servo MG90S (pestillo) | 1 | `puerta` | Cierra la vitrina; dos estados estables (P3) |
-| Actuador | Buzzer activo con transistor | 1 | `alarma` | Alarma audible intermitente, se apaga sola a los 30 s (P4) |
+| Actuador | Servo MG90S (pestillo) | 1 | `puerta` | Cierra la puerta de la sala; dos estados estables (P3) |
+| Actuador | Buzzer activo | 1 | `alarma` | Alarma audible intermitente, se apaga sola a los 30 s (P4) |
 | Actuador | Láser KY-008 | 1 | `laser` | Emisor de la barrera; se arma y desarma por voz |
 | Indicador local | LED azul de la placa | 1 | — | Estado de la red: portal abierto, sin red o conectado |
 
@@ -97,7 +96,7 @@ Se usa **un objeto inteligente por vitrina**. Todos los sensores y actuadores es
 |---|---|
 | LEDs no como únicos actuadores | Hay tres actuadores reales: servo, buzzer y láser. El LED de la placa es solo un indicador de estado |
 | Ultrasónico solo si se justifica | No se usa: no se mide ninguna distancia ni nivel |
-| Actuadores a ≤ 12 V DC | Servo y PIR a 6 V (4 × AA); buzzer a 5 V del USB a través del transistor; láser y LDR a 3,3 V. Nada se conecta a 220 V |
+| Actuadores a ≤ 12 V DC | Servo y PIR a 6 V (4 × AA); buzzer, láser y LDR a 3,3 V. Nada se conecta a 220 V |
 | Vinculación usuario ↔ *Thing* | Sin cambios desde la P3: código de 6 dígitos, tabla `vigilante_vinculaciones` (§2.11) |
 | Toda interacción pasa por el Shadow | Alexa y la Nube solo escriben `desired`; el ESP32 solo escribe `reported` y borra claves de `desired` con `null` |
 
@@ -105,8 +104,8 @@ Se usa **un objeto inteligente por vitrina**. Todos los sensores y actuadores es
 
 | Alternativa | Por qué no se eligió |
 |---|---|
-| Sensor ultrasónico dentro de la vitrina | La consigna lo restringe y mide distancia, no la interrupción de un perímetro |
-| Segundo PIR dentro de la vitrina | No distingue una mano dentro de la vitrina de una persona frente a ella, y tarda unos 6 s en rearmarse |
+| Sensor ultrasónico en la entrada | La consigna lo restringe y mide distancia, no el cruce de una línea |
+| Segundo PIR en la entrada | No distingue a quien cruza la puerta de quien pasa cerca, y tarda unos 6 s en rearmarse |
 | Fotodiodo o LDR suelta en el ADC | Exige calibrar el umbral en el firmware y cambia con la luz de la sala; el LM393 lo resuelve con un potenciómetro |
 | Barrera infrarroja comercial | Más cara y suele trabajar a 12 V con salida de relé; el láser visible además disuade y se alinea a simple vista |
 
@@ -198,7 +197,7 @@ flowchart LR
 
     subgraph OUT["Salidas"]
         SERVO["Servo MG90S<br/>GPIO 25"]
-        BUZ["Buzzer activo vía 2N2222<br/>GPIO 26"]
+        BUZ["Buzzer activo<br/>GPIO 26"]
         LAS["Láser KY-008<br/>GPIO 32"]
         LED["LED de estado<br/>GPIO 2"]
     end
@@ -216,12 +215,12 @@ flowchart LR
     ACT --> BUZ
     ACT --> LAS
     NET --> LED
-    LAS -. "haz con 2 espejos" .-> LDR
+    LAS -. "haz directo en la entrada" .-> LDR
     NET <-->|"MQTT/TLS 8883"| CLOUD
     PHONE -. "WiFi del punto de acceso" .-> NET
 ```
 
-*Figura 2.1.1 — Bloques del objeto inteligente final. El haz del láser recorre la vitrina y vuelve a la LDR.*
+*Figura 2.1.1 — Bloques del objeto inteligente final. El haz del láser cruza la entrada de la sala y llega directo a la LDR.*
 
 | Bloque | Componentes | Responsabilidad |
 |---|---|---|
@@ -296,11 +295,9 @@ flowchart LR
 | 1 | PIR HC-SR501 | 4,5–20 V; salida digital de 3,3 V; jumper en L; Tx al mínimo |
 | 1 | Microservo posicional MG90S, etiqueta Tower Pro | Engranajes metálicos; 4,8–6 V según la [ficha del modelo](https://www.electronicoscaldas.com/datasheet/MG90S_Tower-Pro.pdf). Identificación por la etiqueta del componente fotografiado |
 | 1 | Buzzer activo de dos terminales | El diseño usa 5 V y oscilador interno. Marca, modelo y voltaje nominal de la unidad fotografiada no legibles |
-| 1 | Transistor NPN 2N2222 + resistencia de 1 kΩ | Conmuta el buzzer desde el GPIO 26 |
 | 1 | Láser KY-008 (HW-493) | Módulo con su resistencia; pin S = alimentación del diodo |
 | 1 | Módulo LDR con comparador LM393 | 3,3–5 V; salida DO digital; potenciómetro de umbral |
 | 1 | Porta pilas 4 × AA | 6 V para el servo y el PIR |
-| 2 | Espejos pequeños | Desvían el haz 45° alrededor de la pieza |
 | 1 | Protoboard de 830 puntos y cables Dupont | — |
 
 Identificación fotográfica del 16/12/2026: en el [servo del montaje](anexos/final/evidencias/Identificacion-componentes/servo-MG90S.png) se lee **Tower Pro MG90S**. El [zumbador fotografiado](anexos/final/evidencias/Identificacion-componentes/zumbador-dos-terminales.png) tiene dos terminales y marca de polaridad positiva; su etiqueta no permite confirmar marca, modelo ni voltaje nominal. El tipo activo corresponde a la configuración `BUZZER_ACTIVE = 1` de [`include/config.h`](../include/config.h).
@@ -313,8 +310,7 @@ Identificación fotográfica del 16/12/2026: en el [servo del montaje](anexos/fi
 | ESP32 | GND / USB | Riel − / cargador o computadora |
 | PIR | VCC / OUT / GND | Riel + (6 V) / **GPIO 27** / riel − |
 | Servo | Rojo / naranja / marrón | Riel + (6 V) / **GPIO 25** / riel − |
-| Buzzer | + / − | Pin **5V** del ESP32 / colector del 2N2222 |
-| 2N2222 | Base / emisor | **GPIO 26** a través de 1 kΩ / riel − |
+| Buzzer | + / − | **GPIO 26** / riel − |
 | Láser KY-008 | S / − / pin del medio | **GPIO 32** / riel − / sin conectar |
 | Módulo LDR | VCC / GND / DO | **3V3** (no 5 V) / riel − / **GPIO 34** |
 | LED de estado | — | LED azul de la placa (GPIO 2), sin cableado |
@@ -323,21 +319,21 @@ Los pines están en [`include/config.h`](../include/config.h): `PIR_PIN 27`, `SE
 
 ![Diagrama de conexiones del sistema final](anexos/final/circuito-final.png)
 
-*Figura 2.3.1 — Diagrama de conexiones del sistema final, por terminal. ⟦COMPLETAR: generar `docs/anexos/final/circuito-final.png` con láser, LDR y transistor⟧*
+*Figura 2.3.1 — Diagrama de conexiones del sistema final, por terminal. Vista del montaje, pines del ESP32 y contenido de cada riel.*
 
 ![Foto del montaje final](anexos/final/montaje-final.jpg)
 
-*Figura 2.3.2 — Prototipo final montado en la maqueta de la vitrina. ⟦COMPLETAR: foto `docs/anexos/final/montaje-final.jpg`⟧*
+*Figura 2.3.2 — Prototipo final montado en la maqueta de la sala. ⟦COMPLETAR: foto `docs/anexos/final/montaje-final.jpg`⟧*
 
 ### Justificación de las conexiones nuevas
 
-- **Buzzer con transistor (observación 1 de la P4).** En la P4 el buzzer tomaba 20–30 mA directo del GPIO 26, cerca del límite del pin. Ahora el GPIO solo alimenta la base: (3,3 V − 0,7 V) / 1 kΩ ≈ 2,6 mA. Con una ganancia mínima de 50, el 2N2222 puede conducir unos 130 mA, de sobra para el buzzer, que además se alimenta de 5 V y suena más fuerte. El firmware no cambia: nivel alto en el GPIO 26 sigue siendo "suena".
+- **Buzzer directo al GPIO 26.** El buzzer activo suena con un nivel alto continuo y se conecta sin componentes externos: + al GPIO 26 y − a GND. Es el mismo montaje de la P4, donde se estimó un consumo de 20–30 mA, cerca del límite recomendado del pin; esa corriente no se midió en el montaje final. Es una limitación conocida del prototipo (observación 1, §6). Para una versión permanente se recomienda alimentarlo a través de un transistor (§8).
 - **Láser en el GPIO 32.** Admite salida, no es pin de arranque (0, 2, 5, 12, 15) ni de la flash (6–11). En el KY-008 el pin S alimenta el diodo a través de la resistencia del módulo, así que el GPIO entrega la corriente del láser.
 - **LDR en el GPIO 34, alimentada a 3V3.** El GPIO 34 es solo de entrada y no tiene pull-up interno; el módulo trae el suyo. Alimentado a 3,3 V, el comparador entrega como máximo 3,3 V en DO, el nivel que tolera el ESP32: no hace falta divisor. A 5 V entregaría 5 V y dañaría el pin.
 - **GPIO 33 libre.** El firmware admite un pulsador opcional a GND para reabrir el portal (`HoldButton`, con pull-up interno), pero el prototipo no lo lleva: sin nada conectado, el pin lee HIGH y el arranque sigue normal. El portal se reabre apagando la red guardada y reiniciando el objeto.
 - **LED de la placa (GPIO 2).** Ya está soldado, así que indica el estado sin cables nuevos. El GPIO 2 es pin de arranque, pero solo se usa como salida después del arranque y no lleva nada conectado por fuera.
-- **Recorrido del haz.** El láser va en el taco trasero de la vitrina; el haz rebota en dos espejos a 45° y llega a la LDR del taco delantero, dentro de un tubito negro de 1–2 cm para que la luz de la sala no la active. El potenciómetro se ajusta para que el LED DO del módulo se encienda con el láser y se apague al tapar el haz, con la luz de la sala encendida y apagada.
-- **Seguridad.** Todo trabaja a 6 V como máximo, con tierra común. El láser KY-008 es de baja potencia, pero el haz se mantiene dentro de la vitrina, por debajo de la altura de los ojos.
+- **Recorrido del haz.** El láser y la LDR van enfrentados, uno a cada lado de la entrada de la sala, y el haz llega **directo**, sin espejos. Quien cruza la puerta lo corta. El potenciómetro se ajusta para que el LED DO del módulo se encienda con el láser y se apague al tapar el haz.
+- **Seguridad.** Todo trabaja a 6 V como máximo, con tierra común. El láser KY-008 es de baja potencia, pero el haz se mantiene cerca del piso, en la entrada, por debajo de la altura de los ojos.
 
 ## 2.4 Diagramas de clases
 
@@ -1841,13 +1837,13 @@ En la sesión de una hora del 18/12/2026 se contrastaron lecturas y cortes media
 | Costo | Ningún mensaje adicional | Una invocación por detección en `automatico` |
 | Mantenimiento | Cambiarla exige reprogramar el objeto | Umbral y ventana se ajustan por voz; la regla se cambia desplegando la Lambda |
 
-La barrera confirmó el criterio de la P4: **lo que debe pasar ya y sin red va en el Edge; lo que depende de la historia va en la Nube.** Un corte del haz es una intrusión inequívoca que no necesita contexto, así que poner su regla en la Nube habría sumado medio segundo de latencia y la habría hecho inútil sin Internet. La Nube solo guarda los cortes para los reportes, donde sí aportan: el dashboard permite comparar cuántos bloqueos vinieron de la barrera y cuántos de la regla de la Nube, y si estos últimos se levantan por voz enseguida (señal de un umbral demasiado sensible). En la sesión del 18/12/2026 los 11 bloqueos tuvieron origen `edge` y ninguno vino de la Nube. Los 11 se levantaron por voz en menos de 5 minutos (entre 20 s y 4 min 27 s) porque el protocolo volvía a `manual` en cada ciclo, así que ese dato no indica falsas alarmas. La regla de la Nube se evaluó aparte en RU-N01.
+La barrera confirmó el criterio de la P4: **lo que debe pasar ya y sin red va en el Edge; lo que depende de la historia va en la Nube.** Con la sala en `automatico` o `bloqueo`, un corte del haz indica que alguien cruzó la entrada y no necesita más contexto, así que poner su regla en la Nube habría sumado medio segundo de latencia y la habría hecho inútil sin Internet. La Nube solo guarda los cortes para los reportes, donde sí aportan: el dashboard permite comparar cuántos bloqueos vinieron de la barrera y cuántos de la regla de la Nube, y si estos últimos se levantan por voz enseguida (señal de un umbral demasiado sensible). En la sesión del 18/12/2026 los 11 bloqueos tuvieron origen `edge` y ninguno vino de la Nube. Los 11 se levantaron por voz en menos de 5 minutos (entre 20 s y 4 min 27 s) porque el protocolo volvía a `manual` en cada ciclo, así que ese dato no indica falsas alarmas. La regla de la Nube se evaluó aparte en RU-N01.
 
 ## 5.5 Decisiones que permiten tomar los reportes
 
 | Pregunta del guardia | Pantalla e indicador | Decisión |
 |---|---|---|
-| ¿Que eventos requieren revisión? | Protección y Barrera: aperturas e interrupciones registradas, con contexto PIR | Contrastar los eventos con lo sucedido en la vitrina; no equiparar conteos con intrusiones confirmadas |
+| ¿Que eventos requieren revisión? | Protección y Barrera: aperturas e interrupciones registradas, con contexto PIR | Contrastar los eventos con lo sucedido en la sala; no equiparar conteos con intrusiones confirmadas |
 | ¿Que respuesta quedo registrada? | Respuesta del vigilante: bloqueo, cierre y alarma por corte evaluable | Revisar respuestas incompletas y contrastarlas con las pruebas fisicas |
 | ¿Hubo condiciones de vigilancia automatica observadas? | Protección: estado de puerta, laser, barrera, sensor y modo, junto a cobertura | Revisar periodos de vigilancia manual o de evidencia incompleta antes de concluir sobre el rango |
 | ¿Se observo la barrera desactivada? | Barrera y exposición: tiempo con laser apagado entre lecturas validas | Revisar los apagados y el contexto de operación de cada periodo |
@@ -1862,7 +1858,7 @@ Fuente: revisión del informe técnico de la P4 (15/16, commit `00a5f2b`), secci
 
 | # | Observación de la revisión | Acción realizada | Evidencia | Estado |
 |---|---|---|---|---|
-| 1 | El buzzer se alimentaba directo del GPIO 26, cerca del límite del pin (§3.1 y recomendación 4) | Transistor 2N2222 con 1 kΩ en la base; el buzzer toma 5 V del USB y el GPIO entrega ~2,6 mA. El firmware no cambia | §2.3; `config.h` (commit `3781675`); ⟦COMPLETAR: foto del montaje y diagrama final⟧ | ⟦COMPLETAR⟧ |
+| 1 | El buzzer se alimentaba directo del GPIO 26, cerca del límite del pin (§3.1 y recomendación 4) | Se mantuvo la conexión directa; no se instaló el transistor. Queda documentado como limitación y como recomendación para una versión permanente | §2.3 y §8 | **No atendida** en el circuito |
 | 2 | El informe dudaba de qué rol IAM tenía `vigilante-almacenamiento` (§3.2) | Se identificaron los cuatro roles reales y se capturaron sus políticas. Almacenamiento, skill y reportes coinciden con sus permisos funcionales previstos; lógica utiliza PowerUserAccess porque el curso solo permite usar `PowerUserRole`, según confirmó la operadora | §3.2.3 y §3.2.4; [almacenamiento](anexos/final/evidencias/IAM-almacenamiento/validacion-politicas.json), [lógica](anexos/final/evidencias/IAM-logica/validacion-politicas.json), [skill](anexos/final/evidencias/IAM-skill/validacion-politicas.json), [reportes](anexos/final/evidencias/IAM-reportes/validacion-politicas.json) | Identificación de roles atendida; alcance de lógica justificado por la restricción del curso (confirmación de la operadora) |
 | 3 | Nota pendiente: "Falta comprobar qué segunda lengua incluye el build" (§3.2 y recomendación 3) | Se identificaron dos variantes: es-MX y es-US. MX tenía 12 intents; se respaldó el modelo exportado y se preparó el modelo final de 23 intents en `alexa/`, con los elementos anteriores preservados y verificación local es-MX | §3.3; [idiomas](anexos/final/evidencias/Alexa-idiomas/lista-idiomas.png), [comparación](anexos/final/evidencias/Alexa-idiomas/comparacion-modelo-MX.json) | Atendida en configuración, versionado y compilación: MX y US muestran 23 intents y cero errores/advertencias ([MX](anexos/final/evidencias/Alexa-idiomas/build-MX-correcto.png), [US](anexos/final/evidencias/Alexa-idiomas/build-US-correcto.png)). No sustituye pruebas de voz ni del montaje |
 | 4 | Menos repeticiones que las planificadas: Edge 1 y 3, Nube 3, reconexión 1 (§3.3 y recomendación 1) | Diez repeticiones por caso del Edge, diez de reconexión con orden pendiente y diez de Nube, más una negativa de dos detecciones | §4.4: ALE-E01/E02, ALE-L01/L02, [LU-R01](anexos/final/evidencias/LU-R01-radio-usb-10-ensayos/README.md), [RU-N01](anexos/final/evidencias/RU-N01-regla-nube/README.md) | Series documentadas con media, máximo y alcance UART; efectos físicos confirmados |
@@ -1872,7 +1868,7 @@ Fuente: revisión del informe técnico de la P4 (15/16, commit `00a5f2b`), secci
 | 8 | Mediciones el mismo día de la entrega (recomendación 1) | Mediciones repartidas en cinco fechas: 9, 16, 17, 18 y 28 de diciembre | Fechas de los archivos de evidencia y del historial de commits | Atendida en parte: faltan RU-R01 y la sensibilidad de RU-P01 |
 | 9 | Commits desbalanceados: Rubén 5 frente a 15 y 22 (recomendación 5) | Cada integrante commitea su código, sus mediciones y sus secciones con su propia cuenta | Commits del 25/11 al 18/12/2026, sin fusiones: Luciana 34, Alejandro 7 y Rubén 6 | Atendida en parte: los tres registran commits propios, pero el reparto sigue desigual |
 | 10 | Cada integrante debe poder explicar las capas de los otros (§5 de la revisión) | Sesión de defensa cruzada con las preguntas del §5 de la revisión | ⟦COMPLETAR: fecha de la sesión⟧ | ⟦COMPLETAR⟧ |
-| 11 | Nota menor: para el prototipo debía usarse al menos la resistencia de 220 Ω del buzzer (§3.1) | Superada por el transistor de la fila 1 | Fila 1 | Atendida |
+| 11 | Nota menor: para el prototipo debía usarse al menos la resistencia de 220 Ω del buzzer (§3.1) | No se instaló: el buzzer va directo al GPIO 26 | §2.3 | **No atendida** |
 | 12 | Valor estimado "E" en la versión entregada (§2 de la revisión) | Este informe no contiene estimaciones presentadas como mediciones: lo no medido figura como "No verificado" | §4.4, §5.1 | Atendida |
 
 ---
@@ -1893,11 +1889,12 @@ El Proyecto Final cerró el sistema que empezó en la P3: un objeto que **decide
 
 **Objeto inteligente y red**
 
+- **Buzzer con transistor** (por ejemplo, 2N2222 con 1 kΩ en la base), para que el GPIO 26 no entregue su corriente.
 - **Guardar el último modo en la NVS:** hoy el objeto arranca en `manual` y no bloquea hasta conectarse y recibir su modo.
-- **Instalar el pulsador del GPIO 33** (el firmware ya lo admite) y permitir reabrir el portal con el objeto encendido, para no reiniciar la vitrina en una sala con público.
-- **Sensor magnético (reed) en la puerta de la vitrina:** el servo no mide su posición; `puerta: cerrada` es la posición ordenada, no la real.
+- **Instalar el pulsador del GPIO 33** (el firmware ya lo admite) y permitir reabrir el portal con el objeto encendido, para no reiniciar el objeto en una sala con público.
+- **Sensor magnético (reed) en la puerta de la sala:** el servo no mide su posición; `puerta: cerrada` es la posición ordenada, no la real.
 - **Batería de respaldo:** hoy un corte de luz apaga el láser y la vigilancia.
-- **Fleet provisioning de AWS IoT** para fabricar varias vitrinas sin compilar un firmware por *Thing*.
+- **Fleet provisioning de AWS IoT** para instalar varias salas sin compilar un firmware por *Thing*.
 
 **Nube y almacenamiento**
 
@@ -1912,7 +1909,7 @@ El Proyecto Final cerró el sistema que empezó en la P3: un objeto que **decide
 - **Consultas incrementales en el dashboard:** pedir solo los registros posteriores a la última respuesta reduce las lecturas de DynamoDB a casi cero con el dashboard abierto todo el día (§4.6).
 - **Autenticación de la Function URL** (`AWS_IAM` detrás de CloudFront, o Cognito) antes de publicar el dashboard fuera de la red del museo.
 - **Account Linking (OAuth)** y códigos de vinculación aleatorios para un despliegue real con varios usuarios.
-- **Vista de varias vitrinas** en el dashboard, con un índice secundario por tipo de registro si el museo necesita comparar salas.
+- **Vista de varias salas** en el dashboard, con un índice secundario por tipo de registro si el museo necesita comparar salas.
 
 ---
 

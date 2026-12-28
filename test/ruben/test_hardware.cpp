@@ -61,13 +61,14 @@ int main() {
   fakeMillis = 100;
   DoorLock door(13, 90, 0, 700);
   door.begin();
-  door.loop(800); assert(!servoAttached);
+  door.loop(800); door.loop(840); assert(!servoAttached);
   fakeMillis = 1000; door.calibrate(75);
   assert(servoAttached && servoAngle == 75 && door.isClosed());
   door.calibrate(200); assert(servoAngle == 180);
   door.calibrate(-5);  assert(servoAngle == 0);
   door.loop(1699); assert(servoAttached);
-  door.loop(1700); assert(!servoAttached);
+  door.loop(1700); assert(servoAttached);
+  door.loop(1740); assert(!servoAttached);
 
   std::cout << "OK: filtro del PIR (calentamiento, 50 ms, ruido alto/bajo) y calibracion del servo.\n";
 }

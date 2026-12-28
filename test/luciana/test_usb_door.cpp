@@ -56,6 +56,7 @@ int main() {
 
   // Repetir cierre o recibir CR/LF no vuelve a energizar el servo.
   fakeMillis += 700; obj.loop(fakeMillis);
+  fakeMillis += 40; obj.loop(fakeMillis);
   assert(!servoAttached);
   usb.submit('c'); obj.loop(++fakeMillis); assert(!servoAttached);
   usb.submit('\n'); obj.loop(++fakeMillis); assert(!servoAttached);
