@@ -1,7 +1,7 @@
 {
   "funcion": "vigilante-reportes",
   "rol": "vigilante-reportes-role",
-  "arn_rol_visible": "arn:aws:iam::468375341981:role/vigilante-reportes-role",
+  "arn_rol_visible": "arn:aws:iam::<ACCOUNT_ID>:role/vigilante-reportes-role",
   "creacion_rol_visible": "December 09, 2026, 11:11 (UTC-04:00), precisión de minutos",
   "fuente": "Capturas de Lambda, lista IAM y política JSON adjuntas por la operadora; transcripción visual, sin acceso al navegador ni modificación de IAM.",
   "politicas_visibles": [
@@ -13,7 +13,7 @@
     {
       "nombre": "vigilante-reportes-rolePolicy",
       "tipo": "Administrada por el cliente",
-      "arn_visible": "arn:aws:iam::468375341981:policy/vigilante-reportes-rolePolicy",
+      "arn_visible": "arn:aws:iam::<ACCOUNT_ID>:policy/vigilante-reportes-rolePolicy",
       "documento_transcrito": {
         "Version": "2012-10-17",
         "Statement": [
@@ -21,7 +21,7 @@
             "Sid": "SoloLeerElHistorico",
             "Effect": "Allow",
             "Action": "dynamodb:Query",
-            "Resource": "arn:aws:dynamodb:us-east-2:468375341981:table/vigilante_historico"
+            "Resource": "arn:aws:dynamodb:us-east-2:<ACCOUNT_ID>:table/vigilante_historico"
           }
         ]
       }
