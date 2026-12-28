@@ -172,16 +172,16 @@ RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 9; cambio fisico
 RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 9; cambio fisico observado,18,2026-12-09T17:03:06.801-04:00,vigilante-123456,RU-V02-puerta-intento01,2430,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
 RU-V02,Ruben,Sondeo de confirmacion Shadow: abrir puerta; ciclo 10; cambio fisico observado,19,2026-12-09T17:03:30.420-04:00,vigilante-123456,RU-V02-puerta-intento01,1172,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
 RU-V02,Ruben,Sondeo de confirmacion Shadow: cerrar puerta; ciclo 10; cambio fisico observado,20,2026-12-09T17:03:38.117-04:00,vigilante-123456,RU-V02-puerta-intento01,2159,,confirmado=true; cambio fisico observado,docs/anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json,Medido
-RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),1,,,,,,,,No verificado
-RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),2,,,,,,,,No verificado
-RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),3,,,,,,,,No verificado
-RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),4,,,,,,,,No verificado
-RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),5,,,,,,,,No verificado
-RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),6,,,,,,,,No verificado
-RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),7,,,,,,,,No verificado
-RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),8,,,,,,,,No verificado
-RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),9,,,,,,,,No verificado
-RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),10,,,,,,,,No verificado
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),1,2026-12-09T17:28:15.464-04:00,vigilante-123456,RU-V03-alarma-intento01,29996,,"ok; apagado automatico, sonido confirmado",docs/anexos/final/evidencias/RU-V03-alarma-intento01/README.md,Medido
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),2,2026-12-09T17:28:49.256-04:00,vigilante-123456,RU-V03-alarma-intento01,29995,,"ok; apagado automatico, sonido confirmado",docs/anexos/final/evidencias/RU-V03-alarma-intento01/README.md,Medido
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),3,2026-12-09T17:29:26.324-04:00,vigilante-123456,RU-V03-alarma-intento01,29995,,"ok; apagado automatico, sonido confirmado",docs/anexos/final/evidencias/RU-V03-alarma-intento01/README.md,Medido
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),4,2026-12-09T17:29:57.863-04:00,vigilante-123456,RU-V03-alarma-intento01,29994,,"ok; apagado automatico, sonido confirmado",docs/anexos/final/evidencias/RU-V03-alarma-intento01/README.md,Medido
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),5,2026-12-09T17:30:56.743-04:00,vigilante-123456,RU-V03-alarma-intento01,29995,,"ok; apagado automatico, sonido confirmado",docs/anexos/final/evidencias/RU-V03-alarma-intento01/README.md,Medido
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),6,2026-12-09T17:31:30.434-04:00,vigilante-123456,RU-V03-alarma-intento01,29995,,"ok; apagado automatico, sonido confirmado",docs/anexos/final/evidencias/RU-V03-alarma-intento01/README.md,Medido
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),7,2026-12-09T17:32:08.525-04:00,vigilante-123456,RU-V03-alarma-intento01,29995,,"ok; apagado automatico, sonido confirmado",docs/anexos/final/evidencias/RU-V03-alarma-intento01/README.md,Medido
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),8,2026-12-09T17:33:23.794-04:00,vigilante-123456,RU-V03-alarma-intento01,29995,,"ok; apagado automatico, sonido confirmado",docs/anexos/final/evidencias/RU-V03-alarma-intento01/README.md,Medido
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),9,2026-12-09T17:34:01.575-04:00,vigilante-123456,RU-V03-alarma-intento01,29995,,"ok; apagado automatico, sonido confirmado",docs/anexos/final/evidencias/RU-V03-alarma-intento01/README.md,Medido
+RU-V03,Ruben,'enciende la alarma' y esperar el apagado automatico (30 +- 1 s),10,2026-12-09T17:34:38.751-04:00,vigilante-123456,RU-V03-alarma-intento01,29994,,"ok; apagado automatico, sonido confirmado",docs/anexos/final/evidencias/RU-V03-alarma-intento01/README.md,Medido
 RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,1,2026-12-18T17:58:10.743961+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,612.025,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
 RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,2,2026-12-18T18:01:55.670394+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,659.234,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
 RU-N01,Ruben,Tercera deteccion PIR a orden de alarma por Nube; recepcion UART del PC,3,2026-12-18T18:04:15.305469+00:00,vigilante-123456,RU-N01-regla-nube-20261218-135237508,588.43,,ok; <= 5000 ms UART; bloqueo_activado y origen nube; sonido confirmado,docs/anexos/final/evidencias/RU-N01-regla-nube/analisis-final.json,Medido
@@ -196,7 +196,7 @@ RU-N01,Ruben,Negativa: dos detecciones en automatico; dos sin_accion y ninguna a
 RU-P01,Ruben,20 pasadas a 1 m (valor_conteo = detectadas),1,,,,,,,,No verificado
 RU-P01,Ruben,20 pasadas a 2 m (valor_conteo = detectadas),2,,,,,,,,No verificado
 RU-P01,Ruben,20 pasadas a 3 m (valor_conteo = detectadas),3,,,,,,,,No verificado
-RU-P01,Ruben,10 min sin presencia (valor_conteo = falsos positivos),4,,,,,,,,No verificado
+RU-P01,Ruben,10 min sin presencia (valor_conteo = falsos positivos),4,2026-12-18T14:49:13.522-04:00,vigilante-123456,RU-P01-reposo-PIR-20261218-144756324,,0,ok,docs/anexos/final/evidencias/RU-P01-reposo-10min/analisis-final.json,Medido
 RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',1,,,,,,,,No verificado
 RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',2,,,,,,,,No verificado
 RU-R01,Ruben,Evento -> aparece en el dashboard: fecha en DynamoDB contra hora 'Actualizado',3,,,,,,,,No verificado

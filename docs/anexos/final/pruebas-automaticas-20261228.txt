@@ -1,0 +1,35 @@
+Pruebas automaticas, 28/12/2026. Commit 4146e3c. Linux, Python 3.13.18, Node v22.24.0, g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0.
+No usan hardware ni AWS.
+
+== lambda
+169 passed in 1.37s
+
+== lambda-logica
+15 passed in 0.24s
+
+== lambda-reportes
+23 passed in 0.19s
+
+== lambda-almacenamiento
+34 passed, 52 subtests passed in 0.18s
+
+== reportes (node --test)
+# tests 25
+# pass 25
+# fail 0
+
+== C++ (test_shadow_ack se compilo sin test/luciana/stubs en la ruta de inclusion)
+test_pending_publication: OK: immutable retry, matching ACK, reconnect, rejection and timer wrap.
+test_async_report: OK: Edge during ACK wait, immutable seq, next state and desired cleanup.
+test_shadow_ack: OK: real ShadowClient retries exact frame, reconnects and matches ACK.
+test_firmware: OK: PIR, servo y reportes: calentamiento, flancos, desborde, validacion, PWM, eventos, latido, reintento y reconexion simulada.
+test_usb_door: OK: USB sin red, limpieza de desired, reintento, modos y PWM.
+test_hardware: OK: filtro del PIR (calentamiento, 50 ms, ruido alto/bajo) y calibracion del servo.
+test_beam: OK: receptor de la barrera láser (Rubén)
+test_edge: OK Edge: manual/automatico/bloqueo, calentamiento, filtro, flanco, cierre sin red, PWM idempotente, delta antiguo, reintento y limpieza atomica.
+test_alarm: OK AlarmRule: bloqueo, flancos, 30s, voz/nube, desborde, offline, reglas combinadas y limpieza ante delta antiguo. Buzzer simulado.
+test_laser: OK: barrera láser (Alejandro)
+test_laser_trip: OK Luciana: LaserTripRule, manual/automatico/bloqueo, rearme, sin red, delta antiguo, reintento, limpieza y settings independientes.
+test_wifi_usb: OK: pausa sin reconexion automatica, restauracion, fallos y portal protegido.
+test_portal: OK: pulsador del portal cautivo (Alejandro)
+Peor caso del update publicado: 535 B (limite 1023)
