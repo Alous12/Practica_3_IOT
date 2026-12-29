@@ -72,7 +72,7 @@ Política en línea [`politica-rol.json`](politica-rol.json):
 
 No puede leer el Shadow, escribir en DynamoDB ni tocar otros Things. Los logs los da la política administrada `AWSLambdaBasicExecutionRole`. El permiso para que AWS IoT la invoque (`lambda:InvokeFunction` para `iot.amazonaws.com`) lo agrega la consola al crear la acción de la regla.
 
-**En la cuenta del curso** la función usa el rol `PowerUserRole` (política `PowerUserAccess`), porque esa cuenta no permite crear roles IAM. `politica-rol.json` documenta los permisos mínimos que tendría en un entorno de producción.
+**En la cuenta** la función usa el rol `vigilante-logica-role` desde el 29/12/2026: `AWSLambdaBasicExecutionRole` más la política en línea `vigilante-logica-minimo`, igual a `politica-rol.json`. Antes usaba `PowerUserRole`. [Verificación](../docs/anexos/final/evidencias/IAM-logica/README.md).
 
 ## Despliegue
 
