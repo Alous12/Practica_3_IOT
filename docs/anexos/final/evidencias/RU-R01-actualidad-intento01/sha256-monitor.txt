@@ -1,0 +1,1 @@
+f1710e4cc55e9db86e853bbbd71680855eb47e69940bdde1b37c13d579562db1  monitor-serie.log

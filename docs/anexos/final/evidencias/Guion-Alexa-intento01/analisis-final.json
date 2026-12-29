@@ -1,0 +1,111 @@
+{
+  "Guion-Alexa": {
+    "fecha": "2026-12-29",
+    "horario_bolivia": "16:00-16:05 y repetición de F-04 a F-06 a las 16:10",
+    "simulador": "Spanish (US), órdenes escritas",
+    "pasos": 11,
+    "cumplidos": 11,
+    "fuente": "eventos-dynamodb.csv (lecturas seq 129-206 y 224-243 consultadas a vigilante-reportes); sin registro del monitor",
+    "alarma_apagado_automatico_ms": {
+      "primer_recorrido": 30000,
+      "repeticion": 29984
+    },
+    "barrera_libre_tras_encender_ms": 312,
+    "pasos_detalle": [
+      {
+        "paso": "F-01",
+        "cumple": "sí",
+        "captura": "F-01-a-F-02.png",
+        "seq": []
+      },
+      {
+        "paso": "F-02",
+        "cumple": "sí",
+        "captura": "F-01-a-F-02.png",
+        "seq": [
+          129
+        ]
+      },
+      {
+        "paso": "F-03",
+        "cumple": "sí",
+        "captura": null,
+        "seq": [
+          138
+        ]
+      },
+      {
+        "paso": "F-04",
+        "cumple": "sí",
+        "captura": "F-04-F-07-F-08.png",
+        "seq": [
+          144
+        ]
+      },
+      {
+        "paso": "F-05",
+        "cumple": "sí, con nota",
+        "captura": null,
+        "seq": [
+          145,
+          147
+        ]
+      },
+      {
+        "paso": "F-06",
+        "cumple": "sí, en la repetición",
+        "captura": "F-06-repeticion.png",
+        "seq": [
+          159,
+          233,
+          234,
+          239,
+          241
+        ]
+      },
+      {
+        "paso": "F-07",
+        "cumple": "sí",
+        "captura": "F-04-F-07-F-08.png",
+        "seq": [
+          147,
+          171
+        ]
+      },
+      {
+        "paso": "F-08",
+        "cumple": "sí",
+        "captura": "F-04-F-07-F-08.png",
+        "seq": [
+          171
+        ]
+      },
+      {
+        "paso": "F-09",
+        "cumple": "sí",
+        "captura": "F-09-a-F-11.png",
+        "seq": [
+          184
+        ]
+      },
+      {
+        "paso": "F-10",
+        "cumple": "sí",
+        "captura": null,
+        "seq": [
+          184,
+          205
+        ]
+      },
+      {
+        "paso": "F-11",
+        "cumple": "sí",
+        "captura": "F-09-a-F-11.png",
+        "seq": [
+          205,
+          206
+        ]
+      }
+    ]
+  }
+}

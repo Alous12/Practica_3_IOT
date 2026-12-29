@@ -1,0 +1,131 @@
+{
+  "RU-R01": {
+    "n": 10,
+    "media_ms": 16400,
+    "minimo_ms": 3000,
+    "maximo_ms": 21000,
+    "limite_ms": 60000,
+    "precision": "1 s en ambas horas",
+    "medido": "fecha del registro corte# en DynamoDB → campo generado de la primera consulta del dashboard que lo incluye",
+    "muestras": [
+      {
+        "repeticion": 1,
+        "corte": 1,
+        "linea_monitor": 476,
+        "hora_monitor": "2026-12-28T20:02:58.919-04:00",
+        "fecha_dynamodb": "2026-12-29T00:02:59Z",
+        "consulta_generado": "2026-12-29T00:03:02Z",
+        "valor_ms": 3000,
+        "interrupciones_en_pantalla": 32,
+        "captura": "captura-01.png"
+      },
+      {
+        "repeticion": 2,
+        "corte": 2,
+        "linea_monitor": 510,
+        "hora_monitor": "2026-12-28T20:03:45.172-04:00",
+        "fecha_dynamodb": "2026-12-29T00:03:45Z",
+        "consulta_generado": "2026-12-29T00:04:04Z",
+        "valor_ms": 19000,
+        "interrupciones_en_pantalla": 33,
+        "captura": "captura-02.png"
+      },
+      {
+        "repeticion": 3,
+        "corte": 3,
+        "linea_monitor": 520,
+        "hora_monitor": "2026-12-28T20:04:23.235-04:00",
+        "fecha_dynamodb": "2026-12-29T00:04:23Z",
+        "consulta_generado": "2026-12-29T00:04:35Z",
+        "valor_ms": 12000,
+        "interrupciones_en_pantalla": 35,
+        "captura": "captura-03.png"
+      },
+      {
+        "repeticion": 4,
+        "corte": 5,
+        "linea_monitor": 544,
+        "hora_monitor": "2026-12-28T20:04:49.516-04:00",
+        "fecha_dynamodb": "2026-12-29T00:04:49Z",
+        "consulta_generado": "2026-12-29T00:05:07Z",
+        "valor_ms": 18000,
+        "interrupciones_en_pantalla": 36,
+        "captura": "captura-04.png"
+      },
+      {
+        "repeticion": 5,
+        "corte": 6,
+        "linea_monitor": 562,
+        "hora_monitor": "2026-12-28T20:05:16.907-04:00",
+        "fecha_dynamodb": "2026-12-29T00:05:17Z",
+        "consulta_generado": "2026-12-29T00:05:38Z",
+        "valor_ms": 21000,
+        "interrupciones_en_pantalla": 37,
+        "captura": "captura-05.png"
+      },
+      {
+        "repeticion": 6,
+        "corte": 7,
+        "linea_monitor": 580,
+        "hora_monitor": "2026-12-28T20:05:52.864-04:00",
+        "fecha_dynamodb": "2026-12-29T00:05:53Z",
+        "consulta_generado": "2026-12-29T00:06:10Z",
+        "valor_ms": 17000,
+        "interrupciones_en_pantalla": 38,
+        "captura": "captura-06.png"
+      },
+      {
+        "repeticion": 7,
+        "corte": 8,
+        "linea_monitor": 596,
+        "hora_monitor": "2026-12-28T20:06:20.972-04:00",
+        "fecha_dynamodb": "2026-12-29T00:06:21Z",
+        "consulta_generado": "2026-12-29T00:06:41Z",
+        "valor_ms": 20000,
+        "interrupciones_en_pantalla": 39,
+        "captura": "captura-07.png"
+      },
+      {
+        "repeticion": 8,
+        "corte": 9,
+        "linea_monitor": 613,
+        "hora_monitor": "2026-12-28T20:06:55.751-04:00",
+        "fecha_dynamodb": "2026-12-29T00:06:56Z",
+        "consulta_generado": "2026-12-29T00:07:13Z",
+        "valor_ms": 17000,
+        "interrupciones_en_pantalla": 40,
+        "captura": "captura-08.png"
+      },
+      {
+        "repeticion": 9,
+        "corte": 10,
+        "linea_monitor": 630,
+        "hora_monitor": "2026-12-28T20:07:27.863-04:00",
+        "fecha_dynamodb": "2026-12-29T00:07:28Z",
+        "consulta_generado": "2026-12-29T00:07:45Z",
+        "valor_ms": 17000,
+        "interrupciones_en_pantalla": 41,
+        "captura": "captura-09.png"
+      },
+      {
+        "repeticion": 10,
+        "corte": 11,
+        "linea_monitor": 646,
+        "hora_monitor": "2026-12-28T20:07:55.619-04:00",
+        "fecha_dynamodb": "2026-12-29T00:07:56Z",
+        "consulta_generado": "2026-12-29T00:08:16Z",
+        "valor_ms": 20000,
+        "interrupciones_en_pantalla": 42,
+        "captura": "captura-10.png"
+      }
+    ],
+    "cortes_no_medidos": [
+      {
+        "corte": 4,
+        "linea_monitor": 523,
+        "hora_monitor": "2026-12-28T20:04:23.758-04:00",
+        "motivo": "segundo corte accidental de la repetición 3; se mide desde el #3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+19:47:20.222 > [WiFi] Reintentando la red guardada...
+19:47:24.574 > ets Jul 29 2019 12:21:46
+19:47:24.577 > 
+19:47:24.577 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+19:47:24.582 > configsip: 0, SPIWP:0xee
+19:47:24.585 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+19:47:24.593 > mode:DIO, clock div:2
+19:47:24.593 > load:0x3fff0030,len:1184
+19:47:24.595 > load:0x40078000,len:13232
+19:47:24.597 > load:0x40080400,len:3028
+19:47:24.599 > entry 0x400805e4
+19:47:25.262 > 
+19:47:25.263 > [Vigilante] Reinicio: 1
+19:47:25.266 > [Puerta] Cerrando
+19:47:25.266 > [Laser] Encendido
+19:47:25.268 > ==============================================
+19:47:25.272 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+19:47:25.279 >  Thing:                  vigilante-123456
+19:47:25.282 >  Código de vinculación:  123456
+19:47:25.284 >  Portal WiFi: mantener el pulsador 3 s al encender
+19:47:25.289 > ==============================================
+19:47:25.293 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+19:47:25.399 > *wm:v2.0.17  D:2
+19:47:25.401 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+19:47:25.407 > *wm:AutoConnect 
+19:47:25.408 > *wm:Connecting to SAVED AP: iPhone de Ruben
+19:47:35.912 > *wm:AutoConnect: FAILED for  10511 ms
+19:47:35.921 > *wm:StartAP with SSID:  Vigilante-123456
+19:47:36.607 > *wm:AP IP address: 192.168.4.1
+19:47:36.611 > *wm:Starting Web Portal 
+19:47:36.614 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+19:47:36.646 > [Barrera] Libre
+19:48:25.263 > [PIR] Calentamiento terminado, sensor listo
+19:48:25.313 > [PIR] Movimiento detectado (#1)
+19:48:26.339 > [PIR] Sin movimiento
+19:48:34.619 > [PIR] Movimiento detectado (#2)
+19:48:35.805 > [PIR] Sin movimiento
+19:48:40.896 > [PIR] Movimiento detectado (#3)
+19:48:42.082 > [PIR] Sin movimiento
+19:48:45.862 > [PIR] Movimiento detectado (#4)
+19:48:47.049 > [PIR] Sin movimiento
+19:48:50.790 > [PIR] Movimiento detectado (#5)
+19:48:50.818 > [Barrera] Corte detectado (#1)
+19:48:50.853 > [Barrera] Libre
+19:48:51.977 > [PIR] Sin movimiento
+19:48:55.786 > [PIR] Movimiento detectado (#6)
+19:48:56.973 > [PIR] Sin movimiento
+19:49:04.144 > [PIR] Movimiento detectado (#7)
+19:49:05.329 > [PIR] Sin movimiento
+19:49:10.253 > [PIR] Movimiento detectado (#8)
+19:49:11.439 > [PIR] Sin movimiento
+19:49:15.267 > [PIR] Movimiento detectado (#9)
+19:49:16.453 > [PIR] Sin movimiento
+19:49:18.685 > [Barrera] Corte detectado (#2)
+19:49:18.738 > [Barrera] Libre
+19:49:20.304 > [PIR] Movimiento detectado (#10)
+19:49:21.490 > [PIR] Sin movimiento
+19:49:25.676 > [PIR] Movimiento detectado (#11)
+19:49:25.965 > [Barrera] Corte detectado (#3)
+19:49:26.058 > [Barrera] Libre
+19:49:26.864 > [PIR] Sin movimiento
+19:49:30.656 > [PIR] Movimiento detectado (#12)
+19:49:31.843 > [PIR] Sin movimiento
+19:49:35.867 > [PIR] Movimiento detectado (#13)
+19:49:37.052 > [PIR] Sin movimiento
+19:49:41.702 > [PIR] Movimiento detectado (#14)
+19:49:42.888 > [PIR] Sin movimiento
+19:49:46.668 > [PIR] Movimiento detectado (#15)
+19:49:47.856 > [PIR] Sin movimiento
+19:49:51.780 > [PIR] Movimiento detectado (#16)
+19:49:52.965 > [PIR] Sin movimiento
+19:49:56.929 > [PIR] Movimiento detectado (#17)
+19:49:58.114 > [PIR] Sin movimiento
+19:50:03.758 > [PIR] Movimiento detectado (#18)
+19:50:04.943 > [PIR] Sin movimiento
+19:50:09.276 > [PIR] Movimiento detectado (#19)
+19:50:10.461 > [PIR] Sin movimiento
+19:50:15.816 > [PIR] Movimiento detectado (#20)
+19:50:17.001 > [PIR] Sin movimiento
+19:50:29.439 > [PIR] Movimiento detectado (#21)
+19:50:30.625 > [PIR] Sin movimiento
+19:50:35.920 > *wm:config portal has timed out 
+19:50:36.990 > [WiFi] Reintentando la red guardada...
+19:50:40.920 > [WiFi] Reintentando la red guardada...
+19:50:45.919 > [WiFi] Reintentando la red guardada...
+19:50:50.920 > [WiFi] Reintentando la red guardada...
+19:50:55.919 > [WiFi] Reintentando la red guardada...
+19:51:00.919 > [WiFi] Reintentando la red guardada...
+19:51:05.919 > [WiFi] Reintentando la red guardada...

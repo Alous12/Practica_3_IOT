@@ -1,0 +1,21 @@
+﻿fecha_lectura_utc,atributo,cambio,origen,seq
+2026-12-29T20:00:38.977Z,puerta,cerrada -> abierta,voz,129
+2026-12-29T20:00:59.341Z,corte,"#1, bloqueo false, modo manual",voz (último origen; no causa del corte),138
+2026-12-29T20:01:29.562Z,modo,manual -> automatico,voz,144
+2026-12-29T20:01:36.599Z,puerta,"abierta -> cerrada (PIR, deteccion 68)",edge,145
+2026-12-29T20:01:39.995Z,corte,"#2, bloqueo true; automatico -> bloqueo; alarma encendida",edge,147
+2026-12-29T20:02:09.995Z,alarma,apagada,edge,159
+2026-12-29T20:02:10.624Z,alarma,"encendida (PIR en bloqueo, deteccion 74)",edge,160
+2026-12-29T20:02:40.624Z,alarma,apagada,edge,168
+2026-12-29T20:02:41.761Z,alarma,"encendida (PIR en bloqueo, deteccion 78)",edge,169
+2026-12-29T20:02:50.157Z,modo y alarma,bloqueo -> manual; alarma apagada,voz,171
+2026-12-29T20:03:22.505Z,laser,encendido -> apagado; barrera inactiva; cortes 2,voz,184
+2026-12-29T20:04:26.815Z,laser,apagado -> encendido; cortes 2,voz,205
+2026-12-29T20:04:27.127Z,barrera,libre; cortes 2,,206
+2026-12-29T20:09:38.197Z,puerta,cerrada -> abierta,voz,224
+2026-12-29T20:09:56.735Z,corte,"#3, bloqueo false, modo manual (6 s antes de pasar a automatico)",voz (último origen; no causa del corte),228
+2026-12-29T20:10:03.129Z,modo,manual -> automatico,voz,233
+2026-12-29T20:10:07.149Z,puerta,"abierta -> cerrada (PIR, deteccion 105)",edge,234
+2026-12-29T20:10:18.927Z,modo y alarma,"automatico -> bloqueo; alarma encendida (tercera deteccion, 107); cortes 3",nube,239
+2026-12-29T20:10:48.911Z,alarma,apagada; modo bloqueo,edge,241
+2026-12-29T20:12:17.574Z,modo,bloqueo -> manual,voz,243

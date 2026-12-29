@@ -1,0 +1,662 @@
+19:47:20.222 > [WiFi] Reintentando la red guardada...
+19:47:24.574 > ets Jul 29 2019 12:21:46
+19:47:24.577 > 
+19:47:24.577 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+19:47:24.582 > configsip: 0, SPIWP:0xee
+19:47:24.585 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+19:47:24.593 > mode:DIO, clock div:2
+19:47:24.593 > load:0x3fff0030,len:1184
+19:47:24.595 > load:0x40078000,len:13232
+19:47:24.597 > load:0x40080400,len:3028
+19:47:24.599 > entry 0x400805e4
+19:47:25.262 > 
+19:47:25.263 > [Vigilante] Reinicio: 1
+19:47:25.266 > [Puerta] Cerrando
+19:47:25.266 > [Laser] Encendido
+19:47:25.268 > ==============================================
+19:47:25.272 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+19:47:25.279 >  Thing:                  vigilante-123456
+19:47:25.282 >  Código de vinculación:  123456
+19:47:25.284 >  Portal WiFi: mantener el pulsador 3 s al encender
+19:47:25.289 > ==============================================
+19:47:25.293 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+19:47:25.399 > *wm:v2.0.17  D:2
+19:47:25.401 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+19:47:25.407 > *wm:AutoConnect 
+19:47:25.408 > *wm:Connecting to SAVED AP: iPhone de Ruben
+19:47:35.912 > *wm:AutoConnect: FAILED for  10511 ms
+19:47:35.921 > *wm:StartAP with SSID:  Vigilante-123456
+19:47:36.607 > *wm:AP IP address: 192.168.4.1
+19:47:36.611 > *wm:Starting Web Portal 
+19:47:36.614 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+19:47:36.646 > [Barrera] Libre
+19:48:25.263 > [PIR] Calentamiento terminado, sensor listo
+19:48:25.313 > [PIR] Movimiento detectado (#1)
+19:48:26.339 > [PIR] Sin movimiento
+19:48:34.619 > [PIR] Movimiento detectado (#2)
+19:48:35.805 > [PIR] Sin movimiento
+19:48:40.896 > [PIR] Movimiento detectado (#3)
+19:48:42.082 > [PIR] Sin movimiento
+19:48:45.862 > [PIR] Movimiento detectado (#4)
+19:48:47.049 > [PIR] Sin movimiento
+19:48:50.790 > [PIR] Movimiento detectado (#5)
+19:48:50.818 > [Barrera] Corte detectado (#1)
+19:48:50.853 > [Barrera] Libre
+19:48:51.977 > [PIR] Sin movimiento
+19:48:55.786 > [PIR] Movimiento detectado (#6)
+19:48:56.973 > [PIR] Sin movimiento
+19:49:04.144 > [PIR] Movimiento detectado (#7)
+19:49:05.329 > [PIR] Sin movimiento
+19:49:10.253 > [PIR] Movimiento detectado (#8)
+19:49:11.439 > [PIR] Sin movimiento
+19:49:15.267 > [PIR] Movimiento detectado (#9)
+19:49:16.453 > [PIR] Sin movimiento
+19:49:18.685 > [Barrera] Corte detectado (#2)
+19:49:18.738 > [Barrera] Libre
+19:49:20.304 > [PIR] Movimiento detectado (#10)
+19:49:21.490 > [PIR] Sin movimiento
+19:49:25.676 > [PIR] Movimiento detectado (#11)
+19:49:25.965 > [Barrera] Corte detectado (#3)
+19:49:26.058 > [Barrera] Libre
+19:49:26.864 > [PIR] Sin movimiento
+19:49:30.656 > [PIR] Movimiento detectado (#12)
+19:49:31.843 > [PIR] Sin movimiento
+19:49:35.867 > [PIR] Movimiento detectado (#13)
+19:49:37.052 > [PIR] Sin movimiento
+19:49:41.702 > [PIR] Movimiento detectado (#14)
+19:49:42.888 > [PIR] Sin movimiento
+19:49:46.668 > [PIR] Movimiento detectado (#15)
+19:49:47.856 > [PIR] Sin movimiento
+19:49:51.780 > [PIR] Movimiento detectado (#16)
+19:49:52.965 > [PIR] Sin movimiento
+19:49:56.929 > [PIR] Movimiento detectado (#17)
+19:49:58.114 > [PIR] Sin movimiento
+19:50:03.758 > [PIR] Movimiento detectado (#18)
+19:50:04.943 > [PIR] Sin movimiento
+19:50:09.276 > [PIR] Movimiento detectado (#19)
+19:50:10.461 > [PIR] Sin movimiento
+19:50:15.816 > [PIR] Movimiento detectado (#20)
+19:50:17.001 > [PIR] Sin movimiento
+19:50:29.439 > [PIR] Movimiento detectado (#21)
+19:50:30.625 > [PIR] Sin movimiento
+19:50:35.920 > *wm:config portal has timed out 
+19:50:36.990 > [WiFi] Reintentando la red guardada...
+19:50:40.920 > [WiFi] Reintentando la red guardada...
+19:50:45.919 > [WiFi] Reintentando la red guardada...
+19:50:50.920 > [WiFi] Reintentando la red guardada...
+19:50:55.919 > [WiFi] Reintentando la red guardada...
+19:51:00.919 > [WiFi] Reintentando la red guardada...
+19:51:05.919 > [WiFi] Reintentando la red guardada...
+19:51:10.919 > [WiFi] Reintentando la red guardada...
+19:51:15.919 > [WiFi] Reintentando la red guardada...
+19:51:20.919 > [WiFi] Reintentando la red guardada...
+19:51:25.919 > [WiFi] Reintentando la red guardada...
+19:51:30.919 > [WiFi] Reintentando la red guardada...
+19:51:35.919 > [WiFi] Reintentando la red guardada...
+19:51:40.919 > [WiFi] Reintentando la red guardada...
+19:51:45.919 > [WiFi] Reintentando la red guardada...
+19:51:50.918 > [WiFi] Reintentando la red guardada...
+19:51:55.919 > [WiFi] Reintentando la red guardada...
+19:52:00.919 > [WiFi] Reintentando la red guardada...
+19:52:05.918 > [WiFi] Reintentando la red guardada...
+19:52:10.918 > [WiFi] Reintentando la red guardada...
+19:52:15.820 > ets Jul 29 2019 12:21:46
+19:52:15.823 > 
+19:52:15.823 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+19:52:15.828 > configsip: 0, SPIWP:0xee
+19:52:15.830 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+19:52:15.836 > mode:DIO, clock div:2
+19:52:15.838 > load:0x3fff0030,len:1184
+19:52:15.841 > load:0x40078000,len:13232
+19:52:15.843 > load:0x40080400,len:3028
+19:52:15.845 > entry 0x400805e4
+19:52:16.507 > 
+19:52:16.508 > [Vigilante] Reinicio: 1
+19:52:16.510 > [Puerta] Cerrando
+19:52:16.511 > [Laser] Encendido
+19:52:16.513 > ==============================================
+19:52:16.517 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+19:52:16.523 >  Thing:                  vigilante-123456
+19:52:16.526 >  Código de vinculación:  123456
+19:52:16.529 >  Portal WiFi: mantener el pulsador 3 s al encender
+19:52:16.534 > ==============================================
+19:52:16.538 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+19:52:16.642 > *wm:v2.0.17  D:2
+19:52:16.645 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+19:52:16.650 > *wm:AutoConnect 
+19:52:16.651 > *wm:Connecting to SAVED AP: iPhone de Ruben
+19:52:27.156 > *wm:AutoConnect: FAILED for  10511 ms
+19:52:27.164 > *wm:StartAP with SSID:  Vigilante-123456
+19:52:27.851 > *wm:AP IP address: 192.168.4.1
+19:52:27.855 > *wm:Starting Web Portal 
+19:52:27.858 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+19:52:27.890 > [Barrera] Libre
+19:52:46.310 > ets Jul 29 2019 12:21:46
+19:52:46.313 > 
+19:52:46.313 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+19:52:46.318 > configsip: 0, SPIWP:0xee
+19:52:46.320 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+19:52:46.328 > mode:DIO, clock div:2
+19:52:46.329 > load:0x3fff0030,len:1184
+19:52:46.331 > load:0x40078000,len:13232
+19:52:46.333 > load:0x40080400,len:3028
+19:52:46.335 > entry 0x400805e4
+19:52:46.998 > 
+19:52:46.998 > [Vigilante] Reinicio: 1
+19:52:47.001 > [Puerta] Cerrando
+19:52:47.002 > [Laser] Encendido
+19:52:47.004 > ==============================================
+19:52:47.008 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+19:52:47.014 >  Thing:                  vigilante-123456
+19:52:47.017 >  Código de vinculación:  123456
+19:52:47.021 >  Portal WiFi: mantener el pulsador 3 s al encender
+19:52:47.025 > ==============================================
+19:52:47.029 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+19:52:47.137 > *wm:v2.0.17  D:2
+19:52:47.140 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+19:52:47.146 > *wm:AutoConnect 
+19:52:47.146 > *wm:Connecting to SAVED AP: iPhone de Ruben
+19:52:48.050 > *wm:AutoConnect: SUCCESS 
+19:52:48.053 > *wm:STA IP Address: 172.20.10.3
+19:52:48.056 > [WiFi] Conectado a "iPhone de Ruben", IP 172.20.10.3, RSSI -51 dBm
+19:52:48.062 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:53:05.537 > [MQTT] Falló (estado -4). Reintento en 5000 ms
+19:53:05.566 > [Barrera] Libre
+19:53:10.537 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:53:27.993 > [MQTT] Falló (estado -4). Reintento en 5000 ms
+19:53:32.992 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:53:35.025 > ets Jul 29 2019 12:21:46
+19:53:35.029 > 
+19:53:35.029 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+19:53:35.033 > configsip: 0, SPIWP:0xee
+19:53:35.036 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+19:53:35.042 > mode:DIO, clock div:2
+19:53:35.044 > load:0x3fff0030,len:1184
+19:53:35.046 > load:0x40078000,len:13232
+19:53:35.048 > load:0x40080400,len:3028
+19:53:35.050 > entry 0x400805e4
+19:53:35.713 > 
+19:53:35.714 > [Vigilante] Reinicio: 1
+19:53:35.717 > [Puerta] Cerrando
+19:53:35.717 > [Laser] Encendido
+19:53:35.720 > ==============================================
+19:53:35.724 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+19:53:35.729 >  Thing:                  vigilante-123456
+19:53:35.732 >  Código de vinculación:  123456
+19:53:35.735 >  Portal WiFi: mantener el pulsador 3 s al encender
+19:53:35.741 > ==============================================
+19:53:35.744 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+19:53:35.850 > *wm:v2.0.17  D:2
+19:53:35.853 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+19:53:35.858 > *wm:AutoConnect 
+19:53:35.858 > *wm:Connecting to SAVED AP: iPhone de Ruben
+19:53:46.466 > *wm:AutoConnect: FAILED for  10614 ms
+19:53:46.478 > *wm:StartAP with SSID:  Vigilante-123456
+19:53:46.979 > *wm:AP IP address: 192.168.4.1
+19:53:46.983 > *wm:Starting Web Portal 
+19:53:46.985 > [Portal] Abierto (la red guardada no responde): conectarse a la red "Vigilante-123456" y abrir 192.168.4.1
+19:53:47.019 > [Barrera] Libre
+19:54:35.715 > [PIR] Calentamiento terminado, sensor listo
+19:55:01.523 > [ 86047][E][WebServer.cpp:638] _handleRequest(): request handler not found
+19:55:02.077 > [ 86601][E][WebServer.cpp:638] _handleRequest(): request handler not found
+19:55:02.186 > [ 86710][E][WebServer.cpp:638] _handleRequest(): request handler not found
+19:55:05.537 > *wm:4 networks found
+19:55:05.665 > [ 90189][E][WebServer.cpp:638] _handleRequest(): request handler not found
+19:55:19.751 > *wm:Connecting to NEW AP: iPhone de Ale
+19:55:20.889 > *wm:Connect to new AP [SUCCESS] 
+19:55:20.892 > *wm:Got IP Address: 
+19:55:20.894 > *wm:172.20.10.3 
+19:55:20.896 > [Portal] Red guardada en la NVS
+19:55:20.898 > [105418][E][WebServer.cpp:638] _handleRequest(): request handler not found
+19:55:21.982 > [WiFi] Conectado a "iPhone de Ale", IP 172.20.10.3, RSSI -44 dBm
+19:55:21.988 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:55:22.527 > [107052][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:55:22.538 > [107062][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:55:22.545 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:55:27.544 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:55:27.849 > [112373][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:55:27.858 > [112383][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:55:27.866 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:55:32.865 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:55:33.280 > [117804][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:55:33.289 > [117814][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:55:33.297 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:55:38.296 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:55:38.603 > [123128][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:55:38.613 > [123138][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:55:38.622 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:55:43.620 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:55:43.939 > [128464][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:55:43.949 > [128474][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:55:43.956 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:55:48.956 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:55:49.248 > [133773][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:55:49.258 > [133783][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:55:49.265 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:55:50.738 > ets Jul 29 2019 12:21:46
+19:55:50.740 > 
+19:55:50.741 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+19:55:50.746 > configsip: 0, SPIWP:0xee
+19:55:50.748 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+19:55:50.754 > mode:DIO, clock div:2
+19:55:50.756 > load:0x3fff0030,len:1184
+19:55:50.758 > load:0x40078000,len:13232
+19:55:50.762 > load:0x40080400,len:3028
+19:55:50.763 > entry 0x400805e4
+19:55:51.424 > 
+19:55:51.425 > [Vigilante] Reinicio: 1
+19:55:51.427 > [Puerta] Cerrando
+19:55:51.429 > [Laser] Encendido
+19:55:51.431 > ==============================================
+19:55:51.435 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+19:55:51.440 >  Thing:                  vigilante-123456
+19:55:51.444 >  Código de vinculación:  123456
+19:55:51.447 >  Portal WiFi: mantener el pulsador 3 s al encender
+19:55:51.451 > ==============================================
+19:55:51.456 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+19:55:51.561 > *wm:v2.0.17  D:2
+19:55:51.563 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+19:55:51.569 > *wm:AutoConnect 
+19:55:51.570 > *wm:Connecting to SAVED AP: iPhone de Ale
+19:55:52.277 > *wm:AutoConnect: SUCCESS 
+19:55:52.280 > *wm:STA IP Address: 172.20.10.3
+19:55:52.283 > [WiFi] Conectado a "iPhone de Ale", IP 172.20.10.3, RSSI -50 dBm
+19:55:52.289 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:55:52.626 > [  1437][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:55:52.637 > [  1447][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:55:52.643 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:55:52.673 > [Barrera] Libre
+19:55:57.642 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:55:57.965 > [  6776][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:55:57.975 > [  6786][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:55:57.982 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:02.981 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:03.279 > [ 12090][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:03.290 > [ 12100][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:03.296 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:08.295 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:08.588 > [ 17399][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:08.598 > [ 17409][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:08.605 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:13.604 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:13.929 > [ 22740][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:13.939 > [ 22750][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:13.946 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:18.946 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:19.268 > [ 28079][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:19.278 > [ 28089][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:19.285 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:24.284 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:24.569 > [ 33381][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:24.580 > [ 33391][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:24.587 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:29.586 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:29.903 > [ 38715][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:29.914 > [ 38725][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:29.921 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:34.920 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:35.223 > [ 44035][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:35.233 > [ 44045][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:35.246 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:40.240 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:40.649 > [ 49461][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:40.660 > [ 49471][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:40.667 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:45.666 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:45.972 > [ 54784][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:45.983 > [ 54794][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:45.990 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:50.989 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:51.308 > [ 60120][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:51.319 > [ 60130][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:51.326 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:56:51.425 > [PIR] Calentamiento terminado, sensor listo
+19:56:56.325 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:56:56.631 > [ 65443][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:56:56.641 > [ 65453][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:56:56.648 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:01.648 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:01.949 > [ 70761][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:01.959 > [ 70771][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:01.966 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:06.966 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:07.269 > [ 76081][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:07.279 > [ 76091][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:07.286 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:12.286 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:12.599 > [ 81411][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:12.609 > [ 81421][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:12.616 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:17.616 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:17.922 > [ 86734][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:17.932 > [ 86744][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:17.939 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:22.939 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:23.261 > [ 92073][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:23.273 > [ 92083][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:23.278 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:28.277 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:28.586 > [ 97398][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:28.597 > [ 97408][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:28.603 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:33.602 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:34.000 > [102812][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:34.009 > [102822][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:34.017 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:39.016 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:39.329 > [108142][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:39.344 > [108152][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:39.348 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:44.346 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:44.655 > [113467][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:44.670 > [113477][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:44.672 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:49.671 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:49.975 > [118788][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:49.986 > [118798][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:50.000 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:57:54.992 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:57:55.301 > [124113][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:57:55.311 > [124123][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:57:55.318 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:58:00.317 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:58:00.843 > [129656][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:58:00.853 > [129666][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:58:00.860 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:58:03.896 > [PIR] Movimiento detectado (#1)
+19:58:05.081 > [PIR] Sin movimiento
+19:58:05.861 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:58:06.140 > [134953][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:58:06.151 > [134963][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:58:06.160 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:58:11.157 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:58:11.632 > [140445][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:58:11.645 > [140455][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:58:11.656 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:58:16.649 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:58:16.922 > [145735][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:58:16.932 > [145745][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:58:16.939 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:58:21.939 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:58:22.222 > [151035][E][ssl_client.cpp:37] _handle_error(): [start_ssl_client():273]: (-80) UNKNOWN ERROR CODE (0050)
+19:58:22.232 > [151045][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -80
+19:58:22.239 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:58:27.239 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:58:27.510 > [156321][E][ssl_client.cpp:129] start_ssl_client(): socket error on fd 48, errno: 113, "Software caused connection abort"
+19:58:27.521 > [156334][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -1
+19:58:27.527 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:58:30.917 > [PIR] Movimiento detectado (#2)
+19:58:32.103 > [PIR] Sin movimiento
+19:58:32.527 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:58:32.535 > [161341][E][ssl_client.cpp:99] start_ssl_client(): connect on fd 48, errno: 118, "Host is unreachable"
+19:58:32.545 > [161358][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -1
+19:58:32.551 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:58:37.551 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:58:37.559 > [166365][E][ssl_client.cpp:99] start_ssl_client(): connect on fd 48, errno: 118, "Host is unreachable"
+19:58:37.569 > [166382][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -1
+19:58:37.576 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:58:42.574 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:58:42.583 > [171388][E][ssl_client.cpp:99] start_ssl_client(): connect on fd 48, errno: 118, "Host is unreachable"
+19:58:42.601 > [171405][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -1
+19:58:42.601 > [MQTT] Falló (estado -2). Reintento en 5000 ms
+19:58:43.218 > ets Jul 29 2019 12:21:46
+19:58:43.221 > 
+19:58:43.221 > rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+19:58:43.226 > configsip: 0, SPIWP:0xee
+19:58:43.229 > clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+19:58:43.235 > mode:DIO, clock div:2
+19:58:43.237 > load:0x3fff0030,len:1184
+19:58:43.239 > load:0x40078000,len:13232
+19:58:43.242 > load:0x40080400,len:3028
+19:58:43.244 > entry 0x400805e4
+19:58:43.906 > 
+19:58:43.906 > [Vigilante] Reinicio: 1
+19:58:43.908 > [Puerta] Cerrando
+19:58:43.910 > [Laser] Encendido
+19:58:43.911 > ==============================================
+19:58:43.915 >  Vigilante Inteligente (PIR, cerradura, alarma y barrera láser)
+19:58:43.921 >  Thing:                  vigilante-123456
+19:58:43.925 >  Código de vinculación:  123456
+19:58:43.928 >  Portal WiFi: mantener el pulsador 3 s al encender
+19:58:43.932 > ==============================================
+19:58:43.936 > [USB] a=abrir (manual); c=cerrar; w=pausar WiFi; r=restaurar WiFi.
+19:58:44.042 > *wm:v2.0.17  D:2
+19:58:44.044 > [WiFi] Conectando a la red guardada "" (hasta 10 s)...
+19:58:44.049 > *wm:AutoConnect 
+19:58:44.050 > *wm:Connecting to SAVED AP: iPhone de Ale
+19:58:44.955 > *wm:AutoConnect: SUCCESS 
+19:58:44.958 > *wm:STA IP Address: 172.20.10.3
+19:58:44.961 > [WiFi] Conectado a "iPhone de Ale", IP 172.20.10.3, RSSI -53 dBm
+19:58:44.967 > [MQTT] Conectando a xxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883 como vigilante-123456...
+19:58:48.953 > [MQTT] Conectado
+19:58:48.964 > [Shadow] Solicitando documento (get) para sincronizar
+19:58:48.972 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"inactiva","cortes":0,"ultimo_corte":0,"puerta":"cerrada","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":10,"origen":"inicio","seq":1,"uptime_s":5,"rssi":-54,"publicado_ms":1798502328932}},"clientToken":"p1798502328932-s1"}
+19:58:49.007 > [Barrera] Libre
+19:58:49.588 > [Shadow] delta recibido epoch_ms=1798502329552 ($aws/things/vigilante-123456/shadow/update/delta)
+19:58:49.596 > [Puerta] Abriendo
+19:58:49.598 > [Ajuste] ventana_min = 1
+19:58:49.600 > [Origen] voz
+19:58:49.615 > [Shadow] accepted clientToken=p1798502328932-s1
+19:58:49.627 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":false,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":2,"uptime_s":5,"rssi":-53,"publicado_ms":1798502329587}},"clientToken":"p1798502329587-s2"}
+19:58:49.914 > [Shadow] accepted clientToken=p1798502329587-s2
+19:59:43.906 > [PIR] Calentamiento terminado, sensor listo
+19:59:43.914 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":3,"uptime_s":60,"rssi":-52,"publicado_ms":1798502383874}},"clientToken":"p1798502383874-s3"}
+19:59:44.279 > [Shadow] accepted clientToken=p1798502383874-s3
+20:00:44.288 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":0,"ultima_deteccion":0,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":4,"uptime_s":120,"rssi":-52,"publicado_ms":1798502444250}},"clientToken":"p1798502444250-s4"}
+20:00:44.606 > [Shadow] accepted clientToken=p1798502444250-s4
+20:01:08.383 > [PIR] Movimiento detectado (#1)
+20:01:08.391 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":1,"ultima_deteccion":1798502468,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":5,"uptime_s":144,"rssi":-54,"publicado_ms":1798502468352}},"clientToken":"p1798502468352-s5"}
+20:01:08.939 > [Shadow] accepted clientToken=p1798502468352-s5
+20:01:09.568 > [PIR] Sin movimiento
+20:01:09.576 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":1,"ultima_deteccion":1798502468,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":6,"uptime_s":145,"rssi":-48,"publicado_ms":1798502469537}},"clientToken":"p1798502469537-s6"}
+20:01:10.061 > [Shadow] accepted clientToken=p1798502469537-s6
+20:01:25.079 > [PIR] Movimiento detectado (#2)
+20:01:25.087 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":2,"ultima_deteccion":1798502485,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":7,"uptime_s":161,"rssi":-62,"publicado_ms":1798502485047}},"clientToken":"p1798502485047-s7"}
+20:01:25.731 > [Shadow] accepted clientToken=p1798502485047-s7
+20:01:26.263 > [PIR] Sin movimiento
+20:01:26.271 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":2,"ultima_deteccion":1798502485,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":8,"uptime_s":162,"rssi":-52,"publicado_ms":1798502486231}},"clientToken":"p1798502486231-s8"}
+20:01:26.660 > [Shadow] accepted clientToken=p1798502486231-s8
+20:01:47.599 > [PIR] Movimiento detectado (#3)
+20:01:47.607 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":3,"ultima_deteccion":1798502507,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":9,"uptime_s":183,"rssi":-49,"publicado_ms":1798502507568}},"clientToken":"p1798502507568-s9"}
+20:01:48.785 > [PIR] Sin movimiento
+20:01:50.304 > [Shadow] accepted clientToken=p1798502507568-s9
+20:01:50.316 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":3,"ultima_deteccion":1798502507,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":10,"uptime_s":186,"rssi":-54,"publicado_ms":1798502510278}},"clientToken":"p1798502510278-s10"}
+20:01:50.612 > [Shadow] accepted clientToken=p1798502510278-s10
+20:02:50.623 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":3,"ultima_deteccion":1798502507,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":11,"uptime_s":246,"rssi":-45,"publicado_ms":1798502570585}},"clientToken":"p1798502570585-s11"}
+20:02:51.443 > [Shadow] accepted clientToken=p1798502570585-s11
+20:02:52.627 > [PIR] Movimiento detectado (#4)
+20:02:52.635 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":4,"ultima_deteccion":1798502572,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":12,"uptime_s":248,"rssi":-41,"publicado_ms":1798502572598}},"clientToken":"p1798502572598-s12"}
+20:02:52.971 > [Shadow] accepted clientToken=p1798502572598-s12
+20:02:53.812 > [PIR] Sin movimiento
+20:02:53.820 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":4,"ultima_deteccion":1798502572,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":13,"uptime_s":250,"rssi":-42,"publicado_ms":1798502573783}},"clientToken":"p1798502573783-s13"}
+20:02:54.151 > [Shadow] accepted clientToken=p1798502573783-s13
+20:02:58.069 > [PIR] Movimiento detectado (#5)
+20:02:58.079 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":5,"ultima_deteccion":1798502578,"sensor_listo":true,"barrera":"libre","cortes":0,"ultimo_corte":0,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":14,"uptime_s":254,"rssi":-39,"publicado_ms":1798502578039}},"clientToken":"p1798502578039-s14"}
+20:02:58.400 > [Shadow] accepted clientToken=p1798502578039-s14
+20:02:58.919 > [Barrera] Corte detectado (#1)
+20:02:58.928 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":5,"ultima_deteccion":1798502578,"sensor_listo":true,"barrera":"cortada","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":15,"uptime_s":255,"rssi":-52,"publicado_ms":1798502578889}},"clientToken":"p1798502578889-s15"}
+20:02:59.218 > [Shadow] accepted clientToken=p1798502578889-s15
+20:02:59.254 > [PIR] Sin movimiento
+20:02:59.317 > [Barrera] Libre
+20:02:59.731 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":5,"ultima_deteccion":1798502578,"sensor_listo":true,"barrera":"libre","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":16,"uptime_s":256,"rssi":-41,"publicado_ms":1798502579692}},"clientToken":"p1798502579692-s16"}
+20:03:00.144 > [Shadow] accepted clientToken=p1798502579692-s16
+20:03:02.987 > [PIR] Movimiento detectado (#6)
+20:03:02.997 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":6,"ultima_deteccion":1798502582,"sensor_listo":true,"barrera":"libre","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":17,"uptime_s":259,"rssi":-45,"publicado_ms":1798502582959}},"clientToken":"p1798502582959-s17"}
+20:03:03.360 > [Shadow] accepted clientToken=p1798502582959-s17
+20:03:04.173 > [PIR] Sin movimiento
+20:03:04.180 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":6,"ultima_deteccion":1798502582,"sensor_listo":true,"barrera":"libre","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":18,"uptime_s":260,"rssi":-38,"publicado_ms":1798502584143}},"clientToken":"p1798502584143-s18"}
+20:03:04.543 > [Shadow] accepted clientToken=p1798502584143-s18
+20:03:23.790 > [PIR] Movimiento detectado (#7)
+20:03:23.799 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":7,"ultima_deteccion":1798502603,"sensor_listo":true,"barrera":"libre","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":19,"uptime_s":280,"rssi":-45,"publicado_ms":1798502603760}},"clientToken":"p1798502603760-s19"}
+20:03:24.130 > [Shadow] accepted clientToken=p1798502603760-s19
+20:03:24.974 > [PIR] Sin movimiento
+20:03:24.982 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":7,"ultima_deteccion":1798502603,"sensor_listo":true,"barrera":"libre","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":20,"uptime_s":281,"rssi":-41,"publicado_ms":1798502604945}},"clientToken":"p1798502604945-s20"}
+20:03:25.335 > [Shadow] accepted clientToken=p1798502604945-s20
+20:03:32.260 > [PIR] Movimiento detectado (#8)
+20:03:32.268 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":8,"ultima_deteccion":1798502612,"sensor_listo":true,"barrera":"libre","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":21,"uptime_s":288,"rssi":-41,"publicado_ms":1798502612231}},"clientToken":"p1798502612231-s21"}
+20:03:32.921 > [Shadow] accepted clientToken=p1798502612231-s21
+20:03:33.442 > [PIR] Sin movimiento
+20:03:33.450 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":8,"ultima_deteccion":1798502612,"sensor_listo":true,"barrera":"libre","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":22,"uptime_s":289,"rssi":-52,"publicado_ms":1798502613412}},"clientToken":"p1798502613412-s22"}
+20:03:33.930 > [Shadow] accepted clientToken=p1798502613412-s22
+20:03:39.735 > [PIR] Movimiento detectado (#9)
+20:03:39.743 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":9,"ultima_deteccion":1798502619,"sensor_listo":true,"barrera":"libre","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":23,"uptime_s":296,"rssi":-41,"publicado_ms":1798502619706}},"clientToken":"p1798502619706-s23"}
+20:03:40.921 > [PIR] Sin movimiento
+20:03:40.938 > [Shadow] accepted clientToken=p1798502619706-s23
+20:03:40.950 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":9,"ultima_deteccion":1798502619,"sensor_listo":true,"barrera":"libre","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":24,"uptime_s":297,"rssi":-51,"publicado_ms":1798502620914}},"clientToken":"p1798502620914-s24"}
+20:03:41.243 > [Shadow] accepted clientToken=p1798502620914-s24
+20:03:44.631 > [PIR] Movimiento detectado (#10)
+20:03:44.639 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":10,"ultima_deteccion":1798502624,"sensor_listo":true,"barrera":"libre","cortes":1,"ultimo_corte":1798502578,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":25,"uptime_s":300,"rssi":-54,"publicado_ms":1798502624602}},"clientToken":"p1798502624602-s25"}
+20:03:44.996 > [Shadow] accepted clientToken=p1798502624602-s25
+20:03:45.172 > [Barrera] Corte detectado (#2)
+20:03:45.507 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":10,"ultima_deteccion":1798502624,"sensor_listo":true,"barrera":"cortada","cortes":2,"ultimo_corte":1798502625,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":26,"uptime_s":301,"rssi":-50,"publicado_ms":1798502625470}},"clientToken":"p1798502625470-s26"}
+20:03:45.624 > [Barrera] Libre
+20:03:45.814 > [Shadow] accepted clientToken=p1798502625470-s26
+20:03:45.818 > [PIR] Sin movimiento
+20:03:45.827 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":10,"ultima_deteccion":1798502624,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1798502625,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":27,"uptime_s":302,"rssi":-41,"publicado_ms":1798502625790}},"clientToken":"p1798502625790-s27"}
+20:03:46.117 > [Shadow] accepted clientToken=p1798502625790-s27
+20:04:22.802 > [PIR] Movimiento detectado (#11)
+20:04:22.810 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":11,"ultima_deteccion":1798502662,"sensor_listo":true,"barrera":"libre","cortes":2,"ultimo_corte":1798502625,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":28,"uptime_s":339,"rssi":-52,"publicado_ms":1798502662773}},"clientToken":"p1798502662773-s28"}
+20:04:23.187 > [Shadow] accepted clientToken=p1798502662773-s28
+20:04:23.235 > [Barrera] Corte detectado (#3)
+20:04:23.451 > [Barrera] Libre
+20:04:23.697 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":11,"ultima_deteccion":1798502662,"sensor_listo":true,"barrera":"libre","cortes":3,"ultimo_corte":1798502663,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":29,"uptime_s":340,"rssi":-50,"publicado_ms":1798502663661}},"clientToken":"p1798502663661-s29"}
+20:04:23.758 > [Barrera] Corte detectado (#4)
+20:04:23.987 > [PIR] Sin movimiento
+20:04:24.201 > [Barrera] Libre
+20:04:24.319 > [Shadow] accepted clientToken=p1798502663661-s29
+20:04:24.330 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":11,"ultima_deteccion":1798502662,"sensor_listo":true,"barrera":"libre","cortes":4,"ultimo_corte":1798502663,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":30,"uptime_s":340,"rssi":-43,"publicado_ms":1798502664295}},"clientToken":"p1798502664295-s30"}
+20:04:24.618 > [Shadow] accepted clientToken=p1798502664295-s30
+20:04:29.360 > [PIR] Movimiento detectado (#12)
+20:04:29.369 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":12,"ultima_deteccion":1798502669,"sensor_listo":true,"barrera":"libre","cortes":4,"ultimo_corte":1798502663,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":31,"uptime_s":345,"rssi":-53,"publicado_ms":1798502669332}},"clientToken":"p1798502669332-s31"}
+20:04:29.739 > [Shadow] accepted clientToken=p1798502669332-s31
+20:04:30.543 > [PIR] Sin movimiento
+20:04:30.552 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":12,"ultima_deteccion":1798502669,"sensor_listo":true,"barrera":"libre","cortes":4,"ultimo_corte":1798502663,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":32,"uptime_s":346,"rssi":-45,"publicado_ms":1798502670515}},"clientToken":"p1798502670515-s32"}
+20:04:30.968 > [Shadow] accepted clientToken=p1798502670515-s32
+20:04:34.735 > [PIR] Movimiento detectado (#13)
+20:04:34.745 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":13,"ultima_deteccion":1798502674,"sensor_listo":true,"barrera":"libre","cortes":4,"ultimo_corte":1798502663,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":33,"uptime_s":351,"rssi":-53,"publicado_ms":1798502674708}},"clientToken":"p1798502674708-s33"}
+20:04:35.078 > [Shadow] accepted clientToken=p1798502674708-s33
+20:04:35.919 > [PIR] Sin movimiento
+20:04:35.927 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":13,"ultima_deteccion":1798502674,"sensor_listo":true,"barrera":"libre","cortes":4,"ultimo_corte":1798502663,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":34,"uptime_s":352,"rssi":-49,"publicado_ms":1798502675891}},"clientToken":"p1798502675891-s34"}
+20:04:36.292 > [Shadow] accepted clientToken=p1798502675891-s34
+20:04:48.549 > [PIR] Movimiento detectado (#14)
+20:04:48.557 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":14,"ultima_deteccion":1798502688,"sensor_listo":true,"barrera":"libre","cortes":4,"ultimo_corte":1798502663,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":35,"uptime_s":364,"rssi":-44,"publicado_ms":1798502688521}},"clientToken":"p1798502688521-s35"}
+20:04:48.893 > [Shadow] accepted clientToken=p1798502688521-s35
+20:04:49.516 > [Barrera] Corte detectado (#5)
+20:04:49.524 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":14,"ultima_deteccion":1798502688,"sensor_listo":true,"barrera":"cortada","cortes":5,"ultimo_corte":1798502689,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":36,"uptime_s":365,"rssi":-38,"publicado_ms":1798502689488}},"clientToken":"p1798502689488-s36"}
+20:04:49.733 > [PIR] Sin movimiento
+20:04:49.821 > [Shadow] accepted clientToken=p1798502689488-s36
+20:04:49.835 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":14,"ultima_deteccion":1798502688,"sensor_listo":true,"barrera":"cortada","cortes":5,"ultimo_corte":1798502689,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":37,"uptime_s":366,"rssi":-49,"publicado_ms":1798502689799}},"clientToken":"p1798502689799-s37"}
+20:04:50.124 > [Shadow] accepted clientToken=p1798502689799-s37
+20:04:50.390 > [Barrera] Libre
+20:04:50.635 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":14,"ultima_deteccion":1798502688,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1798502689,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":38,"uptime_s":366,"rssi":-42,"publicado_ms":1798502690598}},"clientToken":"p1798502690598-s38"}
+20:04:50.937 > [Shadow] accepted clientToken=p1798502690598-s38
+20:04:53.843 > [PIR] Movimiento detectado (#15)
+20:04:53.851 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":15,"ultima_deteccion":1798502693,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1798502689,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":39,"uptime_s":370,"rssi":-52,"publicado_ms":1798502693815}},"clientToken":"p1798502693815-s39"}
+20:04:55.028 > [PIR] Sin movimiento
+20:04:56.260 > [Shadow] accepted clientToken=p1798502693815-s39
+20:04:56.272 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":15,"ultima_deteccion":1798502693,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1798502689,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":40,"uptime_s":372,"rssi":-49,"publicado_ms":1798502696237}},"clientToken":"p1798502696237-s40"}
+20:04:56.566 > [Shadow] accepted clientToken=p1798502696237-s40
+20:05:16.119 > [PIR] Movimiento detectado (#16)
+20:05:16.127 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":16,"ultima_deteccion":1798502716,"sensor_listo":true,"barrera":"libre","cortes":5,"ultimo_corte":1798502689,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":41,"uptime_s":392,"rssi":-44,"publicado_ms":1798502716092}},"clientToken":"p1798502716092-s41"}
+20:05:16.753 > [Shadow] accepted clientToken=p1798502716092-s41
+20:05:16.907 > [Barrera] Corte detectado (#6)
+20:05:17.264 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":16,"ultima_deteccion":1798502716,"sensor_listo":true,"barrera":"cortada","cortes":6,"ultimo_corte":1798502716,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":42,"uptime_s":393,"rssi":-46,"publicado_ms":1798502717228}},"clientToken":"p1798502717228-s42"}
+20:05:17.305 > [PIR] Sin movimiento
+20:05:17.659 > [Shadow] accepted clientToken=p1798502717228-s42
+20:05:17.672 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":16,"ultima_deteccion":1798502716,"sensor_listo":true,"barrera":"cortada","cortes":6,"ultimo_corte":1798502716,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":43,"uptime_s":394,"rssi":-46,"publicado_ms":1798502717637}},"clientToken":"p1798502717637-s43"}
+20:05:17.974 > [Shadow] accepted clientToken=p1798502717637-s43
+20:05:18.448 > [Barrera] Libre
+20:05:18.484 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":16,"ultima_deteccion":1798502716,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1798502716,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":44,"uptime_s":394,"rssi":-45,"publicado_ms":1798502718449}},"clientToken":"p1798502718449-s44"}
+20:05:18.993 > [Shadow] accepted clientToken=p1798502718449-s44
+20:05:21.062 > [PIR] Movimiento detectado (#17)
+20:05:21.070 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":17,"ultima_deteccion":1798502721,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1798502716,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":45,"uptime_s":397,"rssi":-52,"publicado_ms":1798502721034}},"clientToken":"p1798502721034-s45"}
+20:05:21.452 > [Shadow] accepted clientToken=p1798502721034-s45
+20:05:22.245 > [PIR] Sin movimiento
+20:05:22.255 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":17,"ultima_deteccion":1798502721,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1798502716,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":46,"uptime_s":398,"rssi":-43,"publicado_ms":1798502722217}},"clientToken":"p1798502722217-s46"}
+20:05:22.581 > [Shadow] accepted clientToken=p1798502722217-s46
+20:05:51.966 > [PIR] Movimiento detectado (#18)
+20:05:51.974 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":18,"ultima_deteccion":1798502751,"sensor_listo":true,"barrera":"libre","cortes":6,"ultimo_corte":1798502716,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":47,"uptime_s":428,"rssi":-39,"publicado_ms":1798502751939}},"clientToken":"p1798502751939-s47"}
+20:05:52.649 > [Shadow] accepted clientToken=p1798502751939-s47
+20:05:52.864 > [Barrera] Corte detectado (#7)
+20:05:53.149 > [PIR] Sin movimiento
+20:05:53.159 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1798502751,"sensor_listo":true,"barrera":"cortada","cortes":7,"ultimo_corte":1798502752,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":48,"uptime_s":429,"rssi":-49,"publicado_ms":1798502753124}},"clientToken":"p1798502753124-s48"}
+20:05:53.536 > [Barrera] Libre
+20:05:53.602 > [Shadow] accepted clientToken=p1798502753124-s48
+20:05:53.615 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":18,"ultima_deteccion":1798502751,"sensor_listo":true,"barrera":"libre","cortes":7,"ultimo_corte":1798502752,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":49,"uptime_s":429,"rssi":-49,"publicado_ms":1798502753581}},"clientToken":"p1798502753581-s49"}
+20:05:53.912 > [Shadow] accepted clientToken=p1798502753581-s49
+20:05:58.170 > [PIR] Movimiento detectado (#19)
+20:05:58.178 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":19,"ultima_deteccion":1798502758,"sensor_listo":true,"barrera":"libre","cortes":7,"ultimo_corte":1798502752,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":50,"uptime_s":434,"rssi":-54,"publicado_ms":1798502758143}},"clientToken":"p1798502758143-s50"}
+20:05:58.524 > [Shadow] accepted clientToken=p1798502758143-s50
+20:05:59.354 > [PIR] Sin movimiento
+20:05:59.362 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":19,"ultima_deteccion":1798502758,"sensor_listo":true,"barrera":"libre","cortes":7,"ultimo_corte":1798502752,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":51,"uptime_s":435,"rssi":-55,"publicado_ms":1798502759326}},"clientToken":"p1798502759326-s51"}
+20:05:59.751 > [Shadow] accepted clientToken=p1798502759326-s51
+20:06:20.340 > [PIR] Movimiento detectado (#20)
+20:06:20.348 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":20,"ultima_deteccion":1798502780,"sensor_listo":true,"barrera":"libre","cortes":7,"ultimo_corte":1798502752,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":52,"uptime_s":456,"rssi":-43,"publicado_ms":1798502780313}},"clientToken":"p1798502780313-s52"}
+20:06:20.736 > [Shadow] accepted clientToken=p1798502780313-s52
+20:06:20.972 > [Barrera] Corte detectado (#8)
+20:06:21.249 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":20,"ultima_deteccion":1798502780,"sensor_listo":true,"barrera":"cortada","cortes":8,"ultimo_corte":1798502780,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":53,"uptime_s":457,"rssi":-52,"publicado_ms":1798502781213}},"clientToken":"p1798502781213-s53"}
+20:06:21.523 > [PIR] Sin movimiento
+20:06:21.661 > [Shadow] accepted clientToken=p1798502781213-s53
+20:06:21.673 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":20,"ultima_deteccion":1798502780,"sensor_listo":true,"barrera":"cortada","cortes":8,"ultimo_corte":1798502780,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":54,"uptime_s":458,"rssi":-45,"publicado_ms":1798502781639}},"clientToken":"p1798502781639-s54"}
+20:06:21.957 > [Barrera] Libre
+20:06:21.974 > [Shadow] accepted clientToken=p1798502781639-s54
+20:06:21.986 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":20,"ultima_deteccion":1798502780,"sensor_listo":true,"barrera":"libre","cortes":8,"ultimo_corte":1798502780,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":55,"uptime_s":458,"rssi":-45,"publicado_ms":1798502781952}},"clientToken":"p1798502781952-s55"}
+20:06:22.383 > [Shadow] accepted clientToken=p1798502781952-s55
+20:06:26.340 > [PIR] Movimiento detectado (#21)
+20:06:26.348 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":21,"ultima_deteccion":1798502786,"sensor_listo":true,"barrera":"libre","cortes":8,"ultimo_corte":1798502780,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":56,"uptime_s":462,"rssi":-43,"publicado_ms":1798502786313}},"clientToken":"p1798502786313-s56"}
+20:06:26.677 > [Shadow] accepted clientToken=p1798502786313-s56
+20:06:27.525 > [PIR] Sin movimiento
+20:06:27.533 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":21,"ultima_deteccion":1798502786,"sensor_listo":true,"barrera":"libre","cortes":8,"ultimo_corte":1798502780,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":57,"uptime_s":463,"rssi":-51,"publicado_ms":1798502787498}},"clientToken":"p1798502787498-s57"}
+20:06:28.116 > [Shadow] accepted clientToken=p1798502787498-s57
+20:06:55.061 > [PIR] Movimiento detectado (#22)
+20:06:55.069 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":22,"ultima_deteccion":1798502815,"sensor_listo":true,"barrera":"libre","cortes":8,"ultimo_corte":1798502780,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":58,"uptime_s":491,"rssi":-39,"publicado_ms":1798502815035}},"clientToken":"p1798502815035-s58"}
+20:06:55.751 > [Barrera] Corte detectado (#9)
+20:06:56.068 > [Shadow] accepted clientToken=p1798502815035-s58
+20:06:56.081 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":22,"ultima_deteccion":1798502815,"sensor_listo":true,"barrera":"cortada","cortes":9,"ultimo_corte":1798502815,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":59,"uptime_s":492,"rssi":-52,"publicado_ms":1798502816047}},"clientToken":"p1798502816047-s59"}
+20:06:56.245 > [PIR] Sin movimiento
+20:06:56.495 > [Barrera] Libre
+20:06:56.579 > [Shadow] accepted clientToken=p1798502816047-s59
+20:06:56.590 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":22,"ultima_deteccion":1798502815,"sensor_listo":true,"barrera":"libre","cortes":9,"ultimo_corte":1798502815,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":60,"uptime_s":492,"rssi":-51,"publicado_ms":1798502816557}},"clientToken":"p1798502816557-s60"}
+20:06:56.986 > [Shadow] accepted clientToken=p1798502816557-s60
+20:07:00.863 > [PIR] Movimiento detectado (#23)
+20:07:00.871 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":23,"ultima_deteccion":1798502820,"sensor_listo":true,"barrera":"libre","cortes":9,"ultimo_corte":1798502815,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":61,"uptime_s":497,"rssi":-48,"publicado_ms":1798502820836}},"clientToken":"p1798502820836-s61"}
+20:07:01.188 > [Shadow] accepted clientToken=p1798502820836-s61
+20:07:02.044 > [PIR] Sin movimiento
+20:07:02.052 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":23,"ultima_deteccion":1798502820,"sensor_listo":true,"barrera":"libre","cortes":9,"ultimo_corte":1798502815,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":62,"uptime_s":498,"rssi":-35,"publicado_ms":1798502822018}},"clientToken":"p1798502822018-s62"}
+20:07:02.311 > [Shadow] accepted clientToken=p1798502822018-s62
+20:07:27.159 > [PIR] Movimiento detectado (#24)
+20:07:27.166 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":24,"ultima_deteccion":1798502847,"sensor_listo":true,"barrera":"libre","cortes":9,"ultimo_corte":1798502815,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":63,"uptime_s":523,"rssi":-39,"publicado_ms":1798502847132}},"clientToken":"p1798502847132-s63"}
+20:07:27.812 > [Shadow] accepted clientToken=p1798502847132-s63
+20:07:27.863 > [Barrera] Corte detectado (#10)
+20:07:28.321 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":24,"ultima_deteccion":1798502847,"sensor_listo":true,"barrera":"cortada","cortes":10,"ultimo_corte":1798502847,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":64,"uptime_s":524,"rssi":-50,"publicado_ms":1798502848287}},"clientToken":"p1798502848287-s64"}
+20:07:28.358 > [PIR] Sin movimiento
+20:07:28.674 > [Barrera] Libre
+20:07:28.936 > [Shadow] accepted clientToken=p1798502848287-s64
+20:07:28.948 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":24,"ultima_deteccion":1798502847,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1798502847,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":65,"uptime_s":525,"rssi":-48,"publicado_ms":1798502848916}},"clientToken":"p1798502848916-s65"}
+20:07:29.248 > [Shadow] accepted clientToken=p1798502848916-s65
+20:07:32.822 > [PIR] Movimiento detectado (#25)
+20:07:32.830 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":25,"ultima_deteccion":1798502852,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1798502847,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":66,"uptime_s":529,"rssi":-50,"publicado_ms":1798502852796}},"clientToken":"p1798502852796-s66"}
+20:07:33.150 > [Shadow] accepted clientToken=p1798502852796-s66
+20:07:34.007 > [PIR] Sin movimiento
+20:07:34.016 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":25,"ultima_deteccion":1798502852,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1798502847,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":67,"uptime_s":530,"rssi":-57,"publicado_ms":1798502853981}},"clientToken":"p1798502853981-s67"}
+20:07:34.367 > [Shadow] accepted clientToken=p1798502853981-s67
+20:07:55.010 > [PIR] Movimiento detectado (#26)
+20:07:55.018 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":26,"ultima_deteccion":1798502874,"sensor_listo":true,"barrera":"libre","cortes":10,"ultimo_corte":1798502847,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":68,"uptime_s":551,"rssi":-44,"publicado_ms":1798502874984}},"clientToken":"p1798502874984-s68"}
+20:07:55.456 > [Shadow] accepted clientToken=p1798502874984-s68
+20:07:55.619 > [Barrera] Corte detectado (#11)
+20:07:55.968 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":26,"ultima_deteccion":1798502874,"sensor_listo":true,"barrera":"cortada","cortes":11,"ultimo_corte":1798502875,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":69,"uptime_s":552,"rssi":-42,"publicado_ms":1798502875934}},"clientToken":"p1798502875934-s69"}
+20:07:56.194 > [PIR] Sin movimiento
+20:07:56.299 > [Barrera] Libre
+20:07:56.380 > [Shadow] accepted clientToken=p1798502875934-s69
+20:07:56.391 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":26,"ultima_deteccion":1798502874,"sensor_listo":true,"barrera":"libre","cortes":11,"ultimo_corte":1798502875,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":70,"uptime_s":552,"rssi":-42,"publicado_ms":1798502876359}},"clientToken":"p1798502876359-s70"}
+20:07:57.116 > [Shadow] accepted clientToken=p1798502876359-s70
+20:08:00.714 > [PIR] Movimiento detectado (#27)
+20:08:00.723 > [Shadow] reported -> {"state":{"reported":{"movimiento":true,"detecciones":27,"ultima_deteccion":1798502880,"sensor_listo":true,"barrera":"libre","cortes":11,"ultimo_corte":1798502875,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":71,"uptime_s":557,"rssi":-50,"publicado_ms":1798502880689}},"clientToken":"p1798502880689-s71"}
+20:08:01.089 > [Shadow] accepted clientToken=p1798502880689-s71
+20:08:01.900 > [PIR] Sin movimiento
+20:08:01.908 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":27,"ultima_deteccion":1798502880,"sensor_listo":true,"barrera":"libre","cortes":11,"ultimo_corte":1798502875,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":72,"uptime_s":558,"rssi":-53,"publicado_ms":1798502881874}},"clientToken":"p1798502881874-s72"}
+20:08:02.255 > [Shadow] accepted clientToken=p1798502881874-s72
+20:09:02.266 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":27,"ultima_deteccion":1798502880,"sensor_listo":true,"barrera":"libre","cortes":11,"ultimo_corte":1798502875,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":73,"uptime_s":618,"rssi":-41,"publicado_ms":1798502942233}},"clientToken":"p1798502942233-s73"}
+20:09:02.841 > [Shadow] accepted clientToken=p1798502942233-s73
+20:10:02.850 > [Shadow] reported -> {"state":{"reported":{"movimiento":false,"detecciones":27,"ultima_deteccion":1798502880,"sensor_listo":true,"barrera":"libre","cortes":11,"ultimo_corte":1798502875,"puerta":"abierta","alarma":"apagada","laser":"encendido","modo":"manual","max_detecciones":3,"ventana_min":1,"origen":"voz","seq":74,"uptime_s":679,"rssi":-56,"publicado_ms":1798503002820}},"clientToken":"p1798503002820-s74"}
+20:10:03.766 > [Shadow] accepted clientToken=p1798503002820-s74

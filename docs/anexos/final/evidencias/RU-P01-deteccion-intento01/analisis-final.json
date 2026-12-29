@@ -1,0 +1,180 @@
+{
+  "RU-P01": {
+    "distancia_cm": 11,
+    "pasadas": 20,
+    "detectadas": 20,
+    "porcentaje": 100.0,
+    "limite": "≥ 95 % (19 de 20)",
+    "archivo": "monitor-11cm.log",
+    "linea_calentamiento_terminado": 33,
+    "detecciones_en_monitor_tras_calentamiento": 21,
+    "excluidas": [
+      {
+        "numero": 1,
+        "linea": 34,
+        "hora": "2026-12-28T19:48:25.313-04:00",
+        "motivo": "50 ms después de 'Calentamiento terminado'; el sensor ya estaba activo, no corresponde a una pasada"
+      }
+    ],
+    "muestras": [
+      {
+        "pasada": 1,
+        "detectada": true,
+        "deteccion_monitor": 2,
+        "linea": 36,
+        "hora": "2026-12-28T19:48:34.619-04:00"
+      },
+      {
+        "pasada": 2,
+        "detectada": true,
+        "deteccion_monitor": 3,
+        "linea": 38,
+        "hora": "2026-12-28T19:48:40.896-04:00"
+      },
+      {
+        "pasada": 3,
+        "detectada": true,
+        "deteccion_monitor": 4,
+        "linea": 40,
+        "hora": "2026-12-28T19:48:45.862-04:00"
+      },
+      {
+        "pasada": 4,
+        "detectada": true,
+        "deteccion_monitor": 5,
+        "linea": 42,
+        "hora": "2026-12-28T19:48:50.790-04:00"
+      },
+      {
+        "pasada": 5,
+        "detectada": true,
+        "deteccion_monitor": 6,
+        "linea": 46,
+        "hora": "2026-12-28T19:48:55.786-04:00"
+      },
+      {
+        "pasada": 6,
+        "detectada": true,
+        "deteccion_monitor": 7,
+        "linea": 48,
+        "hora": "2026-12-28T19:49:04.144-04:00"
+      },
+      {
+        "pasada": 7,
+        "detectada": true,
+        "deteccion_monitor": 8,
+        "linea": 50,
+        "hora": "2026-12-28T19:49:10.253-04:00"
+      },
+      {
+        "pasada": 8,
+        "detectada": true,
+        "deteccion_monitor": 9,
+        "linea": 52,
+        "hora": "2026-12-28T19:49:15.267-04:00"
+      },
+      {
+        "pasada": 9,
+        "detectada": true,
+        "deteccion_monitor": 10,
+        "linea": 56,
+        "hora": "2026-12-28T19:49:20.304-04:00"
+      },
+      {
+        "pasada": 10,
+        "detectada": true,
+        "deteccion_monitor": 11,
+        "linea": 58,
+        "hora": "2026-12-28T19:49:25.676-04:00"
+      },
+      {
+        "pasada": 11,
+        "detectada": true,
+        "deteccion_monitor": 12,
+        "linea": 62,
+        "hora": "2026-12-28T19:49:30.656-04:00"
+      },
+      {
+        "pasada": 12,
+        "detectada": true,
+        "deteccion_monitor": 13,
+        "linea": 64,
+        "hora": "2026-12-28T19:49:35.867-04:00"
+      },
+      {
+        "pasada": 13,
+        "detectada": true,
+        "deteccion_monitor": 14,
+        "linea": 66,
+        "hora": "2026-12-28T19:49:41.702-04:00"
+      },
+      {
+        "pasada": 14,
+        "detectada": true,
+        "deteccion_monitor": 15,
+        "linea": 68,
+        "hora": "2026-12-28T19:49:46.668-04:00"
+      },
+      {
+        "pasada": 15,
+        "detectada": true,
+        "deteccion_monitor": 16,
+        "linea": 70,
+        "hora": "2026-12-28T19:49:51.780-04:00"
+      },
+      {
+        "pasada": 16,
+        "detectada": true,
+        "deteccion_monitor": 17,
+        "linea": 72,
+        "hora": "2026-12-28T19:49:56.929-04:00"
+      },
+      {
+        "pasada": 17,
+        "detectada": true,
+        "deteccion_monitor": 18,
+        "linea": 74,
+        "hora": "2026-12-28T19:50:03.758-04:00"
+      },
+      {
+        "pasada": 18,
+        "detectada": true,
+        "deteccion_monitor": 19,
+        "linea": 76,
+        "hora": "2026-12-28T19:50:09.276-04:00"
+      },
+      {
+        "pasada": 19,
+        "detectada": true,
+        "deteccion_monitor": 20,
+        "linea": 78,
+        "hora": "2026-12-28T19:50:15.816-04:00"
+      },
+      {
+        "pasada": 20,
+        "detectada": true,
+        "deteccion_monitor": 21,
+        "linea": 80,
+        "hora": "2026-12-28T19:50:29.439-04:00"
+      }
+    ],
+    "cortes_de_la_barrera_no_contados": [
+      {
+        "numero": 1,
+        "linea": 43,
+        "hora": "2026-12-28T19:48:50.818-04:00"
+      },
+      {
+        "numero": 2,
+        "linea": 54,
+        "hora": "2026-12-28T19:49:18.685-04:00"
+      },
+      {
+        "numero": 3,
+        "linea": 59,
+        "hora": "2026-12-28T19:49:25.965-04:00"
+      }
+    ],
+    "fuente_del_conteo": "deteccion-final.csv (anotado por Alejandro); el monitor solo registra lo detectado"
+  }
+}
