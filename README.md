@@ -67,7 +67,7 @@ Practica_3_IOT/
 │   ├── settings/             OperatingMode e IntSetting: modo y parámetros (P4, RF14)
 │   ├── rules/                AutoLockRule, AlarmRule y LaserTripRule: reglas del Edge (P4 RF13, PF RF21)
 │   ├── app/SmartObject       reportes, reparto del delta y evaluación de reglas (RF2, RF3)
-│   ├── input/HoldButton      pulsador opcional para reabrir el portal (no instalado en el prototipo)
+│   ├── input/HoldButton      segunda forma de abrir el portal, con un pulsador (GPIO 33)
 │   └── net/                  WifiPortal (portal cautivo, WiFiManager), ShadowClient (MQTT/TLS), TimeSync (NTP)
 ├── test/luciana/             pruebas C++ de SmartObject, reglas del Edge y alarma con dobles de hardware
 ├── test/ruben/               prueba C++ del filtro del PIR y la calibración del servo

@@ -3,7 +3,7 @@
  * Capa: hardware (Ruben).
  *
  * El servo solo recibe PWM mientras se mueve (settleMs) y luego se suelta, para evitar
- * vibraciones y picos de consumo (brownout). El pestillo debe mantener su posición sin fuerza.
+ * vibraciones y picos de consumo (brownout). La puerta debe mantener su posición sin fuerza.
  */
 #include "actuators/DoorLock.h"
 

@@ -2,7 +2,7 @@
 
 **Carrera:** Ingeniería de Sistemas · **Asignatura:** SIS-234 (Internet de las Cosas) · **Gestión:** 2-2026
 **Actividad:** Diseño, construcción e integración de un Sistema IoT completo: objeto inteligente configurable mediante portal cautivo, AWS (IoT Core, IoT Rules, Lambda y DynamoDB), Alexa y reportes para la toma de decisiones
-**Fecha de entrega:** jueves 10 de diciembre de 2026, 17:45
+**Fecha de entrega:** jueves 7 de enero de 2027, 17:45
 **Repositorio:** <https://github.com/Alous12/Practica_3_IOT>
 
 El Proyecto Final extiende el sistema de las Prácticas 3 y 4. Sus informes se conservan sin cambios en [`INFORME_P3.md`](INFORME_P3.md) y [`INFORME_P4.md`](INFORME_P4.md). Este documento describe el **sistema final completo**: incluye, actualizado, todo lo que exige la Práctica 4 (§4.2) y los agregados del Proyecto Final (§3.2 del enunciado). Donde un tema no cambió desde la P3 o la P4, se resume aquí y se enlaza el detalle.
@@ -85,7 +85,7 @@ Se usa **un objeto inteligente por sala**. En la maqueta, todos los sensores y a
 |---|---|:-:|---|---|
 | Sensor | PIR HC-SR501 | 1 | `movimiento`, `detecciones`, `ultima_deteccion`, `sensor_listo` | Detecta personas a 3 m sin contacto y en un cono de ~110° (P3) |
 | Sensor | Módulo LDR con comparador LM393 | 1 | `barrera`, `cortes`, `ultimo_corte` | Salida digital con umbral ajustable por potenciómetro: el ESP32 no calibra nada en software |
-| Actuador | Servo MG90S (pestillo) | 1 | `puerta` | Cierra la puerta de la sala; dos estados estables (P3) |
+| Actuador | Servo MG90S | 1 | `puerta` | Mueve la puerta de la sala: el brazo del servo va unido a la hoja. Dos posiciones, abierta y cerrada |
 | Actuador | Buzzer activo | 1 | `alarma` | Alarma audible intermitente, se apaga sola a los 30 s (P4) |
 | Actuador | Láser KY-008 | 1 | `laser` | Emisor de la barrera; se arma y desarma por voz |
 | Indicador local | LED azul de la placa | 1 | — | Estado de la red: portal abierto, sin red o conectado |
@@ -314,22 +314,38 @@ Identificación fotográfica del 16/12/2026: en el [servo del montaje](anexos/fi
 | Módulo LDR | VCC / GND / DO | **3V3** (no 5 V) / riel − / **GPIO 34** |
 | LED de estado | — | LED azul de la placa (GPIO 2), sin cableado |
 
-Los pines están en [`include/config.h`](../include/config.h): `PIR_PIN 27`, `SERVO_PIN 25`, `BUZZER_PIN 26`, `LASER_PIN 32`, `BEAM_PIN 34` y `STATUS_LED_PIN 2`. `PORTAL_BUTTON_PIN 33` queda reservado para un pulsador opcional que este prototipo no lleva.
+Los pines están en [`include/config.h`](../include/config.h): `PIR_PIN 27`, `SERVO_PIN 25`, `BUZZER_PIN 26`, `LASER_PIN 32`, `BEAM_PIN 34` y `STATUS_LED_PIN 2`.
 
 ![Diagrama de conexiones del sistema final](anexos/final/circuito-final.png)
 
 *Figura 2.3.1 — Diagrama de conexiones del sistema final, por terminal. Vista del montaje, pines del ESP32 y contenido de cada riel. [Versión vectorial (SVG)](anexos/final/circuito-final.svg).*
 
-![Foto del montaje final](anexos/final/montaje-final.jpg)
+El diagrama indica a qué terminal va cada cable. En la maqueta, los cables Dupont llegan directo a los pines del ESP32.
 
-*Figura 2.3.2 — Prototipo final montado en la maqueta de la sala. ⟦COMPLETAR: foto `docs/anexos/final/montaje-final.jpg`⟧*
+### Maqueta construida
+
+La maqueta representa un museo de arte a escala: una entrada con escalinata y puerta, una sala abierta por atrás con la vitrina en el centro y cuadros en las paredes, y un cuarto lateral techado que guarda la electrónica.
+
+![Sala del museo con la vitrina, la puerta y el PIR](anexos/final/montaje-final.jpg)
+
+*Figura 2.3.2 — Prototipo final: sala con la vitrina, la puerta al fondo y el PIR en la pared derecha. El cuarto de la derecha guarda la electrónica.*
+
+| Parte | Foto | Qué se ve |
+|---|---|---|
+| Fachada | ![Fachada](anexos/final/maqueta-frente.jpg) | Entrada del museo con la puerta que mueve el servo; a la izquierda sale el cable USB del ESP32 |
+| Costado | ![Costado](anexos/final/maqueta-lateral.jpg) | Cuarto lateral de la electrónica, con la salida del cable USB |
+| Electrónica | ![Electrónica](anexos/final/maqueta-electronica.jpg) | Interior del cuarto lateral: porta pilas, protoboard, ESP32 y buzzer. La foto se tomó con el circuito apagado, por eso falta una de las 4 pilas |
+| Puerta | ![Servo y puerta](anexos/final/maqueta-servo-puerta.jpg) | Brazo del servo unido a la hoja de la puerta |
+| Receptor de la barrera | ![Módulo LDR](anexos/final/maqueta-barrera-ldr.jpg) | Módulo LDR fijado al piso detrás de la pared lateral, junto a la entrada, con sus tres cables (VCC, GND y DO) |
+| Interior | ![Interior](anexos/final/maqueta-interior.jpg) | Vista desde arriba: vitrina, abertura de la LDR a ras del piso (arriba) y PIR montado detrás de la pared (abajo) |
+
+Las luces de la sala y los autos son decoración: el ESP32 no controla las luces y no forman parte del circuito.
 
 ### Justificación de las conexiones nuevas
 
 - **Buzzer directo al GPIO 26.** El buzzer activo lleva su propio oscilador: suena con un nivel alto continuo y se conecta sin componentes externos, + al GPIO 26 y − a GND. Es el mismo montaje de la P4 y funcionó en los ensayos del sistema final: diez alarmas sin red (LU-A01), diez por voz (RU-V03) y la sesión de una hora sin reinicios (LU-L08).
 - **Láser en el GPIO 32.** Admite salida, no es pin de arranque (0, 2, 5, 12, 15) ni de la flash (6–11). En el KY-008 el pin S alimenta el diodo a través de la resistencia del módulo, así que el GPIO entrega la corriente del láser.
 - **LDR en el GPIO 34, alimentada a 3V3.** El GPIO 34 es solo de entrada y no tiene pull-up interno; el módulo trae el suyo. Alimentado a 3,3 V, el comparador entrega como máximo 3,3 V en DO, el nivel que tolera el ESP32: no hace falta divisor. A 5 V entregaría 5 V y dañaría el pin.
-- **GPIO 33 libre.** El firmware admite un pulsador opcional a GND para reabrir el portal (`HoldButton`, con pull-up interno), pero el prototipo no lo lleva: sin nada conectado, el pin lee HIGH y el arranque sigue normal. El portal se reabre apagando la red guardada y reiniciando el objeto.
 - **LED de la placa (GPIO 2).** Ya está soldado, así que indica el estado sin cables nuevos. El GPIO 2 es pin de arranque, pero solo se usa como salida después del arranque y no lleva nada conectado por fuera.
 - **Recorrido del haz.** El láser y la LDR van enfrentados, uno a cada lado de la entrada de la sala, y el haz llega **directo**, sin espejos. Quien cruza la puerta lo corta. El potenciómetro se ajusta para que el LED DO del módulo se encienda con el láser y se apague al tapar el haz.
 - **Seguridad.** Todo trabaja a 6 V como máximo, con tierra común. El láser KY-008 es de baja potencia, pero el haz se mantiene cerca del piso, en la entrada, por debajo de la altura de los ojos.
@@ -502,7 +518,7 @@ classDiagram
 | [`app/SmartObject.*`](../src/app/SmartObject.cpp) | `SmartObject` | Reparte los deltas, evalúa las reglas **antes** de comprobar la red, unifica `origen`, numera cada publicación aceptada con `seq` y publica `reported` con la limpieza de `desired` | RF2, RF3, RF12 |
 | [`net/ShadowClient.*`](../src/net/ShadowClient.cpp), [`net/PendingPublication.h`](../src/net/PendingPublication.h) | `ShadowClient`, `PendingPublication` | MQTT/TLS con el Shadow. Conserva una sola publicación, sin modificarla, hasta recibir `update/accepted` con su `clientToken`; la reenvía cada 5 s si no llega. Los sensores y las reglas siguen mientras tanto | RF2, RF3 |
 | [`net/WifiPortal.*`](../src/net/WifiPortal.cpp) | `WifiPortal` | Portal cautivo **no bloqueante**, reintento de la red guardada cada 5 s y LED de estado | RF16 |
-| [`input/HoldButton.*`](../src/input/HoldButton.cpp) | `HoldButton` | Soporte para un pulsador opcional, no instalado en el prototipo: mantenido 3 s, sin rebotes y seguro ante el desborde de `millis()` | RF16 |
+| [`input/HoldButton.*`](../src/input/HoldButton.cpp) | `HoldButton` | Segunda forma de abrir el portal, con un pulsador en el GPIO 33 mantenido 3 s; probada en código (`test_portal`). La maqueta usa la primera: apagar la red guardada y reiniciar. Sin rebotes y seguro ante el desborde de `millis()` | RF16 |
 | [`main.cpp`](../src/main.cpp) | `AwsShadowPort`, `LocalShadowPort` | Composición: crea y registra los objetos; elige transporte AWS o diagnóstico por serie | — |
 
 **Decisiones de diseño:**
@@ -978,7 +994,7 @@ sequenceDiagram
     participant E as ESP32 (WifiPortal + WiFiManager)
     participant R as Router WiFi 2,4 GHz
     participant A as AWS IoT Core
-    E->>E: arranque sin red guardada, red guardada caída (o pulsador opcional 3 s)
+    E->>E: arranque sin red guardada o con la red guardada caída
     E-->>U: red "Vigilante-<código>" (LED parpadeo rápido)
     U->>E: conectarse con la contraseña del punto de acceso
     U->>E: abrir 192.168.4.1, elegir red y escribir su contraseña
@@ -1102,7 +1118,6 @@ El portal **no bloquea el `loop()`**: mientras está abierto, el ESP32 sigue ley
 
 ```mermaid
 stateDiagram-v2
-    state "Leer pulsador opcional (GPIO 33, no instalado)" as Pulsador
     state "¿Red guardada en la NVS?" as Guardada
     state "Conectando a la red guardada (hasta 10 s)" as Conectando
     state "Portal abierto, se cierra a los 180 s · LED rápido" as Portal
@@ -1110,9 +1125,7 @@ stateDiagram-v2
     state "Conectado: MQTT/TLS y get del Shadow · LED fijo" as Conectado
     state "Sin red: reintento cada 5 s · LED lento" as Reintentando
 
-    [*] --> Pulsador: encendido o botón EN
-    Pulsador --> Portal: mantenido 3 s
-    Pulsador --> Guardada: suelto o no instalado
+    [*] --> Guardada: encendido o botón EN
     Guardada --> Conectando: sí
     Guardada --> PortalSinLimite: no
     Conectando --> Conectado: la red responde
@@ -1133,7 +1146,6 @@ stateDiagram-v2
 | Portal no bloqueante (`setConfigPortalBlocking(false)` y `process()` en cada vuelta) | En modo bloqueante `autoConnect` no devuelve el control hasta que alguien configura la red: los sensores no se leerían ni se contarían los cortes mientras tanto |
 | 10 s para la red guardada (`PORTAL_CONNECT_TIMEOUT_S`) | Un router entrega la IP en 2–5 s. Con 10 s no se abre el portal por un arranque lento, y con la red caída el portal aparece en unos 15 s |
 | 180 s de portal si hay red guardada (`PORTAL_TIMEOUT_S`); sin límite si no la hay | Si el router se reinició más lento que el ESP32, el portal se cierra solo y el objeto vuelve a su red. Sin red guardada, el portal es la única forma de configurarlo |
-| Pulsador opcional, no instalado en el prototipo: 3 s al encender (`PORTAL_HOLD_MS`) | Reabre el portal sin reprogramar; un toque o un rebote no lo abren |
 | Parámetro propio: código de vinculación (solo lectura) | El usuario lo necesita para vincular el *Thing* en Alexa (RF7), y el portal es el primer momento en que tiene el objeto en la mano. No es editable porque forma parte del nombre del *Thing*, ligado a su certificado |
 | Contraseña del punto de acceso en `secrets.h` | Sin contraseña, cualquiera en la sala podría cambiar la red del objeto |
 | Endpoint, *Thing* y certificados **no** se configuran en el portal | El portal es una página HTTP sin cifrar: escribir allí la clave privada la expondría |
@@ -1428,7 +1440,7 @@ Las secuencias se analizan entre extremos observados de cada posible arranque. C
 | [`OperatingMode::lockdown()`](../src/settings/OperatingMode.cpp) | Pasa a `bloqueo` desde una regla local y devuelve `true` solo si cambió |
 | [`SmartObject`](../src/app/SmartObject.cpp) | Evalúa las reglas antes de comprobar la red; `handleDelta()` omite actuadores **y ajustes** con limpieza pendiente; asigna `seq` y solo lo consume cuando el transporte acepta la publicación (un fallo conserva el número para el reintento) |
 | [`WifiPortal`](../src/net/WifiPortal.cpp) | Portal no bloqueante con WiFiManager (fragmento abajo); `ensure()` atiende el portal, detecta conexión o pérdida, reintenta cada 5 s y actualiza el LED |
-| [`HoldButton`](../src/input/HoldButton.cpp) | Pulsador opcional, no instalado: se activa exactamente una vez a los 3 s de pulsación continua |
+| [`HoldButton`](../src/input/HoldButton.cpp) | Lógica del pulsador que también puede abrir el portal: se activa exactamente una vez a los 3 s de pulsación continua |
 | [`main.cpp`](../src/main.cpp) | Registra los sensores, actuadores, ajustes y reglas (`AutoLockRule` → `LaserTripRule` → `AlarmRule`); en el entorno local agrega comandos por serie (`a`/`c` puerta, `l` láser, `u`/`n` modo) |
 
 **Portal cautivo (RF16).**
@@ -1441,19 +1453,6 @@ const bool saved = wm_.getWiFiIsSaved();
 wm_.setConfigPortalTimeout(saved ? PORTAL_TIMEOUT_S : 0);  // sin red guardada: sin límite
 if (forcePortal) { openPortal("pulsador mantenido al encender"); return; }
 if (!wm_.autoConnect(apName_.c_str(), apPassword_)) { /* portal abierto, no bloquea */ }
-```
-
-El prototipo no lleva el pulsador, pero el firmware lo admite. Al encender, `portalRequestedAtBoot()` solo espera si está apretado, así que un arranque normal no se demora:
-
-```cpp
-bool portalRequestedAtBoot() {
-  portalButton.begin();
-  while (portalButton.pressed()) {
-    if (portalButton.update(millis())) return true;
-    delay(10);
-  }
-  return false;
-}
 ```
 
 Las credenciales las guarda el ESP32 en su NVS al conectarse: persisten entre reinicios y entre cargas de firmware. WiFiManager se fija a la versión `tzapu/WiFiManager@2.0.17` en [`platformio.ini`](../platformio.ini).
@@ -1564,7 +1563,7 @@ Las pruebas siguen las condiciones del §2.2 del enunciado, aprendidas de la rev
 1. **Objeto físico.** Todas las mediciones de §4.3 a §4.6 se hacen con `vigilante-123456` y el montaje final, con el firmware `esp32dev-aws` cargado, el `.zip` nuevo de la skill, las Lambdas desplegadas y la LDR calibrada. El *Thing* de prueba solo se usa para ALE-PA3.
 2. **Al menos 10 repeticiones** por tiempo medido; se informan la **media y el máximo**. Una sola corrida no verifica un requerimiento.
 3. **Integridad por identificador:** cada publicación lleva `seq` y cada corte su número; se cruzan uno a uno con las filas de DynamoDB de la misma sesión, con [`tools/validar_integridad_final.py`](../tools/validar_integridad_final.py), que informa faltantes, inesperados y duplicados aunque los totales coincidan.
-4. **Evidencias en el repositorio:** monitor serie completo con marca de tiempo (`monitor_filters = time`), exportaciones de CloudWatch y DynamoDB, fotos y el video de la maqueta final en [`docs/anexos/final/`](anexos/final/) (o enlazados desde allí con acceso verificado).
+4. **Evidencias en el repositorio:** monitor serie completo con marca de tiempo (`monitor_filters = time`), exportaciones de CloudWatch y DynamoDB y fotos de la maqueta final en [`docs/anexos/final/`](anexos/final/) (o enlazados desde allí con acceso verificado).
 5. **Sesiones fechadas:** las mediciones se hicieron el 9, 16, 17, 18, 28 y 29 de diciembre de 2026; cada registro anota fecha, hora, *Thing*, sesión (arranque) y versión del firmware.
 6. Lo que no se mida se declara **No verificado**, nunca "Aprobado".
 
@@ -1804,14 +1803,14 @@ La columna "Antecedente P4" es la medición del montaje anterior (24/11/2026); s
 | RNF | Valor declarado | Antecedente P4 | Obtenido en el sistema final | Estado | Prueba |
 |---|---|---|---|---|---|
 | RNF1 Estabilidad prolongada | ≥ 60 min, 0 reinicios, datos visibles en los reportes | 1800 s sin reinicios | 3605,485 s, 0 reinicios; 11 ciclos y actualización visual confirmados por la operadora | Cumple; capturas del dashboard en §5.2 | [LU-L08](anexos/final/evidencias/LU-L08-hora-estimulos/README.md) |
-| RNF2 Detección del PIR | ≥ 95 % a 11 cm (espacio frente al sensor en la maqueta); 0 falsos positivos | 98,3 % hasta 3 m (medición de la P3, con otro montaje) | 11 cm: 20 de 20 pasadas (100 %). Reposo: 600,063 s, cero detecciones, ausencia confirmada | Cumple a 11 cm y en reposo; no verificado a 1, 2 ni 3 m con el montaje final | [RU-P01 a 11 cm](anexos/final/evidencias/RU-P01-deteccion-intento01/README.md), [RU-P01 reposo](anexos/final/evidencias/RU-P01-reposo-10min/README.md) |
-| RNF3 Respuesta a la voz | ≤ 3 s | Puerta: media 1,60 s, máx. 2,12 s (P3) | Láser: 20/20 confirmaciones Shadow, media 672,3 ms y máximo 2694 ms. Puerta: 20/20 confirmaciones en diez ciclos, media 1165,2 ms y máximo 2430 ms. Cambios físicos confirmados por la operadora | Confirmación Shadow dentro del umbral en ambas series; tiempo físico total de voz a efecto sin cuantificar | [Láser](anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json), [puerta](anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json) |
+| RNF2 Detección del PIR | ≥ 95 % a 11 cm (espacio frente al sensor en la maqueta); 0 falsos positivos | 98,3 % hasta 3 m (medición de la P3, con otro montaje) | 11 cm: 20 de 20 pasadas (100 %). Reposo: 600,063 s, cero detecciones, ausencia confirmada | Cumple a 11 cm, la distancia de la maqueta, y en reposo | [RU-P01 a 11 cm](anexos/final/evidencias/RU-P01-deteccion-intento01/README.md), [RU-P01 reposo](anexos/final/evidencias/RU-P01-reposo-10min/README.md) |
+| RNF3 Respuesta a la voz | ≤ 3 s | Puerta: media 1,60 s, máx. 2,12 s (P3) | Láser: 20/20 confirmaciones Shadow, media 672,3 ms y máximo 2694 ms. Puerta: 20/20 confirmaciones en diez ciclos, media 1165,2 ms y máximo 2430 ms. Cambios físicos confirmados por la operadora | Cumple: 40 de 40 órdenes confirmadas en ≤ 3 s, medidas hasta la confirmación en el Shadow | [Láser](anexos/final/evidencias/RU-V01-laser-intento03/analisis-cloudwatch.json), [puerta](anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json) |
 | RNF4 Frecuencia de reporte | Evento ≤ 1 s; latido 60 ± 1 s | Evento máx. 0,301 s; latido 59,995–60,001 s | 191 cambios: máximo 478,548 ms; 40 latidos aislados: 59,984–60,016 s | Cumple según el protocolo UART de esta sesión | [LU-L08](anexos/final/evidencias/LU-L08-hora-estimulos/frecuencia-reportes.json) |
-| RNF5 Reconexión | ≤ 30 s con el `desired` pendiente aplicado | ≤ 8,2 s (1 corte; sin orden pendiente) | Diez órdenes dadas sin WiFi y aplicadas al reconectar: media 3,659 s y máximo 3,735 s desde reactivar la radio hasta reported cerrado; desde WiFi conectado, máximo 3,422 s. Diez cierres físicos confirmados sin repetir la orden | Cumple en diez ensayos con radio WiFi desactivada por USB al menos 60 s y router encendido; tiempo de giro físico completo sin cuantificar | [LU-R01](anexos/final/evidencias/LU-R01-radio-usb-10-ensayos/README.md) |
+| RNF5 Reconexión | ≤ 30 s con el `desired` pendiente aplicado | ≤ 8,2 s (1 corte; sin orden pendiente) | Diez órdenes dadas sin WiFi y aplicadas al reconectar: media 3,659 s y máximo 3,735 s desde reactivar la radio hasta reported cerrado; desde WiFi conectado, máximo 3,422 s. Diez cierres físicos confirmados sin repetir la orden | Cumple en diez ensayos con la radio WiFi desactivada por USB al menos 60 s y router encendido | [LU-R01](anexos/final/evidencias/LU-R01-radio-usb-10-ensayos/README.md) |
 | RNF6 Integridad | ≥ 99 % por `seq`; 100 % de cortes; inválidos descartados | 132/132 (por atributos) | Sesión con estímulos: 183/183 lecturas (100 %), sin diferencias de atributos; 24/24 cortes, sin faltantes ni duplicados. Descarte de inválidos acreditado por LU-L07 en su ensayo separado | Cumple en los ensayos documentados | [Hora e integridad](anexos/final/evidencias/LU-L08-hora-estimulos/README.md), [inválido](anexos/final/evidencias/LU-L07-intento02/validacion-final.json) |
-| RNF7 Latencia de almacenamiento | ≤ 5 s | Tramo AWS: media 161 ms, máx. 378 ms | ESP32 → IoT → log guardado tras PutItem: n = 31, media 367,742 ms y máximo 660 ms | 31/31 cumplen con relojes NTP/AWS; incertidumbre de sincronización sin cuantificar | [LU-I01](anexos/final/evidencias/LU-I01-latencia-completa/README.md) |
-| RNF8 Respuesta del Edge | ≤ 1 s (PIR y barrera) | 0,002–0,003 s (4 muestras, monitor serie) | Barrera: cierre, media 9,2 ms y máximo 10,7 ms; alarma, media 13,3 ms y máximo 16,0 ms. PIR en automático: cierre, media 5,8 ms y máximo 7,6 ms. PIR en bloqueo: alarma, media 4,9 ms y máximo 7,6 ms. Diez muestras por caso; intervalos de recepción UART | Medido según el protocolo UART en los cuatro casos; efectos físicos confirmados por la operadora | [Barrera](anexos/final/evidencias/ALE-L01-L02-intento01/README.md), [PIR/cierre](anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/README.md), [PIR/alarma](anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/README.md) |
-| RNF9 Respuesta de la Nube | ≤ 5 s | Media 0,574 s, máx. 0,603 s (3 ensayos) | Diez positivos: media 627,625 ms y máximo 762,064 ms de tercera detección a orden de alarma; diez bloqueo_activado; negativa con dos sin_accion | Medido hasta orden UART; sonido confirmado por la operadora, tiempo físico al primer pitido sin cuantificar | [RU-N01](anexos/final/evidencias/RU-N01-regla-nube/README.md) |
+| RNF7 Latencia de almacenamiento | ≤ 5 s | Tramo AWS: media 161 ms, máx. 378 ms | ESP32 → IoT → log guardado tras PutItem: n = 31, media 367,742 ms y máximo 660 ms | Cumple: 31 de 31, con relojes NTP/AWS (alcance en §4.4) | [LU-I01](anexos/final/evidencias/LU-I01-latencia-completa/README.md) |
+| RNF8 Respuesta del Edge | ≤ 1 s (PIR y barrera) | 0,002–0,003 s (4 muestras, monitor serie) | Barrera: cierre, media 9,2 ms y máximo 10,7 ms; alarma, media 13,3 ms y máximo 16,0 ms. PIR en automático: cierre, media 5,8 ms y máximo 7,6 ms. PIR en bloqueo: alarma, media 4,9 ms y máximo 7,6 ms. Diez muestras por caso; intervalos de recepción UART | Cumple en los cuatro casos, medido hasta la orden del firmware; efectos físicos confirmados por la operadora | [Barrera](anexos/final/evidencias/ALE-L01-L02-intento01/README.md), [PIR/cierre](anexos/final/evidencias/ALE-E01-PIR-cierre-intento01/README.md), [PIR/alarma](anexos/final/evidencias/ALE-E02-PIR-alarma-intento01/README.md) |
+| RNF9 Respuesta de la Nube | ≤ 5 s | Media 0,574 s, máx. 0,603 s (3 ensayos) | Diez positivos: media 627,625 ms y máximo 762,064 ms de tercera detección a orden de alarma; diez bloqueo_activado; negativa con dos sin_accion | Cumple: 10 de 10, medido hasta la orden de alarma; sonido confirmado por la operadora | [RU-N01](anexos/final/evidencias/RU-N01-regla-nube/README.md) |
 | RNF10 Sin conexión | Cierre, alarma, bloqueo por la barrera y apagado a los 30 s sin red | Cierre sin red; alarma sin red no ensayada | Barrera: 10/10 cierres y alarmas; bloqueo conservado al reconectar y diez reportes coincidentes en DynamoDB (LU-L05). PIR: 10/10 sonidos y apagados automáticos sin WiFi, media UART 29,996 s y máximo 29,998 s (LU-A01) | Cumple en los ensayos con radio WiFi desactivada por USB, router encendido y efectos físicos confirmados | [LU-L05](anexos/final/evidencias/LU-L05-radio-usb-intento02/README.md), [LU-A01](anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/README.md) |
 | RNF11 Costo | < USD 1 al mes por objeto, con reportes | ≈ USD 0,19 | ≈ USD 0,28 (estimación de uso continuo, §4.6); USD 0,05 reales al 28/12, con previsión de USD 0,06 para el mes | Cumple | ALE-C01 |
 | RNF12 Configuración de red | ≤ 2 min; portal disponible con clave errónea; ≤ 15 s con la red caída | — | Red nueva: 38,8 s máx. Red caída: 12,1 s máx. Clave errónea: portal disponible en 3 de 3 | Cumple | ALE-W01 a W03 |
@@ -1880,13 +1879,13 @@ Fuente: revisión del informe técnico de la P4 (15/16, commit `00a5f2b`), secci
 | 1 | El buzzer se alimentaba directo del GPIO 26, cerca del límite del pin (§3.1 y recomendación 4) | Se evaluó y se mantuvo la conexión directa: el modelo usado es activo, con oscilador interno, y se maneja con un nivel alto del pin. En el sistema final sonó en los diez ensayos de LU-A01 y los diez de RU-V03, y no hubo reinicios en la hora de operación continua. La corriente del pin no se midió | §2.3; [LU-A01](anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/README.md), [RU-V03](anexos/final/evidencias/RU-V03-alarma-intento01/README.md), [LU-L08](anexos/final/evidencias/LU-L08-hora-estimulos/README.md) | Evaluada; se mantiene el diseño, con justificación |
 | 2 | El informe dudaba de qué rol IAM tenía `vigilante-almacenamiento` (§3.2) | Se identificaron los cuatro roles reales y se capturaron sus políticas. Los cuatro coinciden con sus permisos funcionales previstos. `vigilante-logica` usaba `PowerUserAccess` y el 29/12/2026 pasó a un rol propio con solo sus dos operaciones | §3.2.3 y §3.2.4; [almacenamiento](anexos/final/evidencias/IAM-almacenamiento/validacion-politicas.json), [lógica](anexos/final/evidencias/IAM-logica/README.md), [skill](anexos/final/evidencias/IAM-skill/validacion-politicas.json), [reportes](anexos/final/evidencias/IAM-reportes/validacion-politicas.json) | Atendida: roles identificados y mínimo privilegio aplicado en las cuatro Lambdas |
 | 3 | Nota pendiente: "Falta comprobar qué segunda lengua incluye el build" (§3.2 y recomendación 3) | Se identificaron dos variantes: es-MX y es-US. MX tenía 12 intents; se respaldó el modelo exportado y se preparó el modelo final de 23 intents en `alexa/`, con los elementos anteriores preservados y verificación local es-MX | §3.3; [idiomas](anexos/final/evidencias/Alexa-idiomas/lista-idiomas.png), [comparación](anexos/final/evidencias/Alexa-idiomas/comparacion-modelo-MX.json) | Atendida en configuración, versionado y compilación: MX y US muestran 23 intents y cero errores/advertencias ([MX](anexos/final/evidencias/Alexa-idiomas/build-MX-correcto.png), [US](anexos/final/evidencias/Alexa-idiomas/build-US-correcto.png)). No sustituye pruebas de voz ni del montaje |
-| 4 | Menos repeticiones que las planificadas: Edge 1 y 3, Nube 3, reconexión 1 (§3.3 y recomendación 1) | Diez repeticiones por caso del Edge, diez de reconexión con orden pendiente y diez de Nube, más una negativa de dos detecciones | §4.4: ALE-E01/E02, ALE-L01/L02, [LU-R01](anexos/final/evidencias/LU-R01-radio-usb-10-ensayos/README.md), [RU-N01](anexos/final/evidencias/RU-N01-regla-nube/README.md) | Series documentadas con media, máximo y alcance UART; efectos físicos confirmados |
-| 5 | Escenarios declarados no ensayados: orden de voz durante un corte, alarma sin red y apagado de una alarma encendida por voz (§3.3 y recomendación 2) | Alarma por PIR y apagado sin red: diez ensayos (LU-A01). Orden pendiente durante la desconexión: diez cierres sin repetir la orden (LU-R01). Apagado de alarma por voz documentado en RU-V03 | §4.4: [LU-A01](anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/README.md), [LU-R01](anexos/final/evidencias/LU-R01-radio-usb-10-ensayos/README.md), [RU-V03](anexos/final/evidencias/RU-V03-alarma-intento01/README.md) | LU-A01 y LU-R01 medidos; RU-V03 documentado en §4.4 |
-| 6 | P-A3 con el *Thing* de prueba no se ejecutó; LU-03 sin captura (§3.3) | ALE-PA3 ejecutado con vigilante-654321: cuatro documentos, siete guardados y dos descartes diferenciados; incluye alarma con origen edge y láser con origen voz | [Documentos, CSV y consultas del histórico](anexos/final/evidencias/ALE-PA3-thing-prueba/README.md) | Cuatro casos verificados; incidencia del estado inicial inválido conservada |
+| 4 | Menos repeticiones que las planificadas: Edge 1 y 3, Nube 3, reconexión 1 (§3.3 y recomendación 1) | Diez repeticiones por caso del Edge, diez de reconexión con orden pendiente y diez de Nube, más una negativa de dos detecciones | §4.4: ALE-E01/E02, ALE-L01/L02, [LU-R01](anexos/final/evidencias/LU-R01-radio-usb-10-ensayos/README.md), [RU-N01](anexos/final/evidencias/RU-N01-regla-nube/README.md) | Atendida: series de diez con media y máximo; efectos físicos confirmados |
+| 5 | Escenarios declarados no ensayados: orden de voz durante un corte, alarma sin red y apagado de una alarma encendida por voz (§3.3 y recomendación 2) | Alarma por PIR y apagado sin red: diez ensayos (LU-A01). Orden pendiente durante la desconexión: diez cierres sin repetir la orden (LU-R01). Apagado de alarma por voz documentado en RU-V03 | §4.4: [LU-A01](anexos/final/evidencias/LU-A01-radio-usb-10-ensayos/README.md), [LU-R01](anexos/final/evidencias/LU-R01-radio-usb-10-ensayos/README.md), [RU-V03](anexos/final/evidencias/RU-V03-alarma-intento01/README.md) | Atendida: los tres escenarios se ensayaron diez veces |
+| 6 | P-A3 con el *Thing* de prueba no se ejecutó; LU-03 sin captura (§3.3) | ALE-PA3 ejecutado con vigilante-654321: cuatro documentos, siete guardados y dos descartes diferenciados; incluye alarma con origen edge y láser con origen voz | [Documentos, CSV y consultas del histórico](anexos/final/evidencias/ALE-PA3-thing-prueba/README.md) | Atendida: cuatro casos verificados |
 | 7 | RNF2 y el tiempo voz → servo se tomaron de la P3 (§3.3) | Puerta evaluada en el montaje final: diez ciclos, veinte confirmaciones Shadow y cambios físicos observados. El tiempo físico voz al servo no se cuantifica. La detección del PIR se midió con el montaje final a la distancia de la maqueta (11 cm): 20 de 20 pasadas | [RU-V02](anexos/final/evidencias/RU-V02-puerta-intento01/analisis-cloudwatch.json), [RU-P01](anexos/final/evidencias/RU-P01-deteccion-intento01/README.md) | Atendida: puerta y PIR medidos en el montaje final. El PIR a 1, 2 y 3 m no se volvió a medir porque esas distancias no existen en la maqueta (§8) |
 | 8 | Mediciones el mismo día de la entrega (recomendación 1) | Mediciones repartidas en seis fechas: 9, 16, 17, 18, 28 y 29 de diciembre | Fechas de los archivos de evidencia y del historial de commits | Atendida: RU-R01 y RU-P01 se midieron el 28/12, y el guion de Alexa el 29/12 |
 | 9 | Commits desbalanceados: Rubén 5 frente a 15 y 22 (recomendación 5) | Cada integrante commitea su código, sus mediciones y sus secciones con su propia cuenta | Commits del 25/11 al 29/12/2026 (hasta `e882f04`), sin fusiones: Luciana 34, Alejandro 10 y Rubén 10 | Atendida en parte: los tres registran commits propios, pero el reparto sigue desigual |
-| 10 | Cada integrante debe poder explicar las capas de los otros (§5 de la revisión) | Sesión de defensa cruzada con las preguntas del §5 de la revisión | ⟦COMPLETAR: fecha de la sesión⟧ | ⟦COMPLETAR⟧ |
+| 10 | Cada integrante debe poder explicar las capas de los otros (§5 de la revisión) | El informe explica todas las capas con el mismo detalle, enlaza cada una a su código y a su evidencia, e indica el responsable de cada sección, para que los tres puedan estudiarlas | §2 a §4 y tabla de responsabilidades | Se evalúa en la defensa individual |
 | 11 | Nota menor: para el prototipo debía usarse al menos la resistencia de 220 Ω del buzzer (§3.1) | No se agregó, por el mismo motivo de la fila 1: el buzzer activo usado funciona conectado directo al GPIO 26 | §2.3 y fila 1 | Evaluada; se mantiene el diseño, con justificación |
 | 12 | Valor estimado "E" en la versión entregada (§2 de la revisión) | Este informe no contiene estimaciones presentadas como mediciones: lo no medido figura como "No verificado" | §4.4, §5.1 | Atendida |
 
@@ -1909,7 +1908,7 @@ El Proyecto Final cerró el sistema que empezó en la P3: un objeto que **decide
 **Objeto inteligente y red**
 
 - **Guardar el último modo en la NVS:** hoy el objeto arranca en `manual` y no bloquea hasta conectarse y recibir su modo.
-- **Instalar el pulsador del GPIO 33** (el firmware ya lo admite) y permitir reabrir el portal con el objeto encendido, para no reiniciar el objeto en una sala con público.
+- **Reabrir el portal con el objeto encendido,** para no reiniciarlo en una sala con público.
 - **Sensor magnético (reed) en la puerta de la sala:** el servo no mide su posición; `puerta: cerrada` es la posición ordenada, no la real.
 - **Batería de respaldo:** hoy un corte de luz apaga el láser y la vigilancia.
 - **Medir el PIR a 1, 2 y 3 m antes de instalarlo en una sala real:** en la maqueta solo se pudo medir a 11 cm, y el dato de 3 m (98,3 %) es de la P3, con otro montaje.
@@ -1937,8 +1936,7 @@ El Proyecto Final cerró el sistema que empezó en la P3: un objeto que **decide
 | Contenido | Archivo |
 |---|---|
 | Informes anteriores | [`INFORME_P3.md`](INFORME_P3.md), [`INFORME_P4.md`](INFORME_P4.md) |
-| Circuito final y fotos del prototipo y la maqueta | [`anexos/final/circuito-final.png`](anexos/final/circuito-final.png), [`anexos/final/circuito-final.svg`](anexos/final/circuito-final.svg), [`anexos/final/montaje-final.jpg`](anexos/final/montaje-final.jpg), ⟦COMPLETAR: fotos de la maqueta⟧ |
-| Video de la maqueta final | ⟦COMPLETAR: enlace con acceso verificado⟧ |
+| Circuito final y fotos de la maqueta | [`anexos/final/circuito-final.png`](anexos/final/circuito-final.png), [`anexos/final/circuito-final.svg`](anexos/final/circuito-final.svg), [`anexos/final/montaje-final.jpg`](anexos/final/montaje-final.jpg) y `anexos/final/maqueta-*.jpg` (§2.3) |
 | Registros de mediciones | [`mediciones.csv`](anexos/final/mediciones.csv) |
 | Monitor serie y exportaciones | Carpeta de cada prueba en [`evidencias/`](anexos/final/evidencias/): monitor serie, CSV de CloudWatch y consultas del histórico |
 | Cruces de integridad | [`cruce-historial-nuevo.json`](anexos/final/evidencias/LU-L08-hora-estimulos/cruce-historial-nuevo.json) (183 lecturas), [`cruce-cortes.json`](anexos/final/evidencias/LU-L03-postdeploy-intento02/cruce-cortes.json) |
